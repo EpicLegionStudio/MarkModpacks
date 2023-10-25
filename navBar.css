@@ -1,0 +1,86 @@
+.navbar {
+    position: fixed;
+    top: 0px;
+    z-index: 9;
+    right: 0px;
+    width: 100%;
+    background-color: #231f20;
+}
+
+.logoBox {
+    position: relative;
+    float: left;
+ 
+}
+
+.logo {
+    position: relative;
+    width: 50px;
+    right: -0.7em;
+    top: 0.3em;
+    float: left;
+    overflow: hidden;
+    max-width: 100%;
+    padding-right: 10px;
+}
+
+.logoName {
+    position: relative;
+    font-family: "Goldman";
+    font-size: 35px;
+    color: rgb(205, 206, 207);
+    padding: 10px;
+    overflow: auto;
+    margin: 0px;
+    float: left;
+    max-width: 100%;
+}
+
+.navbar ul {
+    list-style-type: none;
+    padding-inline-start: 0px;
+    max-width: 100%;
+    margin: 0px;
+    overflow: auto;
+    transition: background-color 0.4s ease-in-out;
+}
+
+.navbar.scrolled ul {
+    background-color: rgb(18, 18, 47);
+    opacity: 0.95;
+}
+
+.navbar li a {
+    font-family: verdana;
+    font-size: 25px;
+    color: rgb(205, 206, 207);
+    padding: 25px;
+    border: 0px;
+    text-decoration: none;
+    transition: background-color 0.4s ease-in-out;
+    
+
+    max-width: 100%;
+}
+
+.navbar.scrolled a {
+    color: rgb(205, 206, 207);
+}
+
+.navbar a:hover {
+    background-color: #977d1f;
+    transition: color 0.4s ease-in-out;
+    color: rgb(255,255,255);
+}
+
+.navbar a:active {
+    background-color: #856a18;
+    
+}
+
+.navbar li {
+    padding-top: 15px;
+    padding-bottom: 15px;
+    float: right;
+    overflow: hidden;
+}
