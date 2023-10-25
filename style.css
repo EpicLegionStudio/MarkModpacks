@@ -4,22 +4,24 @@
     z-index: 9;
     right: 0px;
     width: 100%;
-    background-color: black;
+    background-color: #231f20;
 }
 
 .logoBox {
     position: relative;
     float: left;
+ 
 }
 
 .logo {
     position: relative;
     width: 50px;
     right: -0.7em;
-    top: 1em;
+    top: 0.3em;
     float: left;
     overflow: hidden;
     max-width: 100%;
+    padding-right: 10px;
 }
 
 .logoName {
@@ -56,6 +58,8 @@
     border: 0px;
     text-decoration: none;
     transition: background-color 0.4s ease-in-out;
+    
+
     max-width: 100%;
 }
 
@@ -64,12 +68,14 @@
 }
 
 .navbar a:hover {
-    background-color: rgb(17, 4, 23);
+    background-color: #d3ad44;
+    transition: color 0.4s ease-in-out;
+    color: rgb(255,255,255);
 }
 
 .navbar a:active {
-    background-color: rgb(44, 35, 91);
-    color: rgb(255, 255, 255);
+    background-color: #856a18;
+    
 }
 
 .navbar li {
