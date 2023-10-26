@@ -10,7 +10,6 @@
 .logoBox {
     position: relative;
     float: left;
- 
 }
 
 .logo {
@@ -58,8 +57,6 @@
     border: 0px;
     text-decoration: none;
     transition: background-color 0.4s ease-in-out;
-    
-
     max-width: 100%;
 }
 
@@ -70,12 +67,11 @@
 .navbar a:hover {
     background-color: #977d1f;
     transition: color 0.4s ease-in-out;
-    color: rgb(255,255,255);
+    color: rgb(255, 255, 255);
 }
 
 .navbar a:active {
     background-color: #856a18;
-    
 }
 
 .navbar li {
