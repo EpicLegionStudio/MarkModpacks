@@ -51,9 +51,9 @@
 
 .navbar li a {
     font-family: verdana;
-    font-size: 25px;
+    font-size: 17px;
     color: rgb(205, 206, 207);
-    padding: 25px;
+    padding: 32px;
     border: 0px;
     text-decoration: none;
     transition: background-color 0.4s ease-in-out;
@@ -75,8 +75,6 @@
 }
 
 .navbar li {
-    padding-top: 15px;
-    padding-bottom: 15px;
+    padding:20px 0px;
     float: right;
-    overflow: hidden;
 }
