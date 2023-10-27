@@ -1,5 +1,17 @@
+body,
+html {
+  height: 100%;
+}
+
+body {
+  background-image: url("/images/headerBackground.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
 * {
-    margin: 0px;
+  box-sizing: border-box;
 }
 
 @font-face {
@@ -44,12 +56,33 @@
     text-align: center;
 }
 
-.a {
-    background-color: rgb(20, 19, 19);
-    background-image: url("images\headerBackground.jpg");
+
+
+.bg-image {
+  backdrop-filter: blur(8px);
+  inset:0;
+  z-index: -1;
+  position: absolute;
 }
 
-.secondContainer {
-    height: 100vh;
-    background-color: blueviolet;
+.bg-text {
+  background-color: rgb(0, 0, 0); /* Fallback color */
+  background-color: rgba(0, 0, 0, 0.0); /* Black w/opacity/see-through */
+  color: white;
+  font-weight: bold;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  width: 80%;
+  padding: 20px;
+  text-align: center;
+  display: inline-block;
+  font-family: "pixelFont";
+}
+
+.Bottom{
+  position: absolute;
+  bottom: 0;
 }
