@@ -13,8 +13,6 @@
     display: flex;
     -webkit-flex-wrap: nowrap;
     flex-wrap: nowrap;
-    
-
 }
 
 .slide {
@@ -29,8 +27,6 @@
     flex-direction: column;
     gap: 1em;
     background-image: url("/images/headerBackground.jpg");
- 
- 
 }
 
 .title {
