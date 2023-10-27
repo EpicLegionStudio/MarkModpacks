@@ -35,7 +35,7 @@
 
 .title {
     color: rgb(225, 158, 0);
-    font-size: 6em;
+    font-size: 8vw;
     font-family: "pixelFont";
     text-align: center;
     font-weight: bold;
@@ -46,14 +46,13 @@
 }
 
 .description {
-    font-size: 2em;
+    font-size: 3vw;
     color: #ffffff;
     font-family: "pixelFont";
     text-align: center;
-
 }
 
 .secondContainer {
     height: 100vh;
-    background-color: #424242;
+    background-color: #2b2b2b;
 }
