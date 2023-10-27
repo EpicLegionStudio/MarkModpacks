@@ -13,12 +13,13 @@
     display: flex;
     -webkit-flex-wrap: nowrap;
     flex-wrap: nowrap;
+    
 
 }
 
 .slide {
     height: 100vh;
-    width: 100vw;
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -27,28 +28,32 @@
     background-repeat: no-repeat;
     flex-direction: column;
     gap: 1em;
+    background-image: url("/images/headerBackground.jpg");
+ 
+ 
 }
 
 .title {
-    color: #231f20;
-    font-size: 3em;
+    color: rgb(225, 158, 0);
+    font-size: 6em;
     font-family: "pixelFont";
     text-align: center;
     font-weight: bold;
+    background-color: #231f20;
+    border: 1px solid transparent;
+    border-radius: .75rem;
+    padding: 1.6rem 1.2rem;
 }
 
 .description {
     font-size: 2em;
-    color: #231f20;
+    color: #ffffff;
     font-family: "pixelFont";
     text-align: center;
-}
 
-.a {
-    background-image: url("/images/headerBackground.jpg");
 }
 
 .secondContainer {
     height: 100vh;
-    background-color: blueviolet;
+    background-color: rgb(232, 229, 235);
 }
