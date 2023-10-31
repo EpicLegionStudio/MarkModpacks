@@ -44,10 +44,7 @@
     transition: background-color 0.4s ease-in-out;
 }
 
-.navbar.scrolled ul {
-    background-color: rgb(18, 18, 47);
-    opacity: 0.95;
-}
+
 
 .navbar li a {
     font-family: verdana;
@@ -60,9 +57,6 @@
     max-width: 100%;
 }
 
-.navbar.scrolled a {
-    color: rgb(205, 206, 207);
-}
 
 .navbar a:hover {
     background-color: #977d1f;
@@ -73,6 +67,7 @@
 .navbar a:active {
     background-color: #856a18;
 }
+.navbar ul li a:focus {background-color: #04AA6D;}
 
 .navbar li {
     padding: 20px 0px;
