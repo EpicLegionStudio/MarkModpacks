@@ -57,11 +57,12 @@
 }
 
 .navbar li {
-   padding: 20px 0px;
+    padding: 20px 0px;
     float: right;
 }
 
-.navbarlinks_unselected, .navbar a.active{
+.navbarlinks_unselected,
+.navbar a.active {
     background-color: none;
     font-family: verdana;
     font-size: 17px;
