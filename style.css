@@ -1,5 +1,7 @@
 * {
     margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
 }
 
 @font-face {
@@ -48,7 +50,3 @@
     text-align: center;
 }
 
-.secondContainer {
-    height: 100vh;
-    background-color: rgb(22, 24, 28);
-}

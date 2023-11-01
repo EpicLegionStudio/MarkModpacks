@@ -14,4 +14,3 @@ function latch_state(newselect, normal_class, selected_class) {
     newselect.className = `${selected_class}`;
 }
 
-console.log("TESTETTSTETTSTTES");

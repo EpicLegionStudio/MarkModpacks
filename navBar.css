@@ -2,7 +2,7 @@
     position: fixed;
     top: 0px;
     z-index: 9;
-    right: 0px;
+    left: 0px;
     width: 100%;
     background-color: #231f20;
 }
@@ -14,9 +14,9 @@
 
 .logo {
     position: relative;
-    width: 45px;
-    right: -0.7em;
-    top: 0.5em;
+    width: 50px;
+    right: -0.5em;
+    top: 0.7em;
     float: left;
     overflow: hidden;
     max-width: 100%;
@@ -26,7 +26,7 @@
 .logoName {
     position: relative;
     font-family: "Goldman";
-    font-size: 35px;
+    font-size: 32px;
     color: rgb(205, 206, 207);
     padding: 10px;
     overflow: auto;
@@ -38,8 +38,10 @@
 .navbar ul {
     list-style-type: none;
     padding-inline-start: 0px;
+    box-sizing: border-box;
     max-width: 100%;
     margin: 0px;
+    padding: 0px;
     overflow: hidden;
     transition: background-color 0.4s ease-in-out;
 }
@@ -55,19 +57,12 @@
 }
 
 .navbar li {
-    padding: 20px 0px;
+   padding: 20px 0px;
     float: right;
 }
 
-.navbarlinks_unselected {
+.navbarlinks_unselected, .navbar a.active{
     background-color: none;
-}
-
-.navbarlinks_selected {
-    background-color: #856a18;
-}
-
-.navbarlinks_unselected {
     font-family: verdana;
     font-size: 17px;
     color: rgb(205, 206, 207);
@@ -79,6 +74,8 @@
 }
 
 .navbarlinks_selected {
+    background-color: #856a18;
+    box-sizing: border-box;
     font-family: verdana;
     font-size: 17px;
     color: rgb(255, 255, 255);
