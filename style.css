@@ -15,9 +15,11 @@
     display: flex;
     -webkit-flex-wrap: nowrap;
     flex-wrap: nowrap;
+    background-attachment: fixed;
 }
 
 .slide {
+    background-attachment: fixed;
     height: 100vh;
     width: 100%;
     display: flex;
