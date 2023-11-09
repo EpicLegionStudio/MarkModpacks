@@ -1,4 +1,5 @@
 .secondContainer {
     height: 100vh;
     background-color: rgb(22, 24, 28);
+    background: linear-gradient(135deg, hwb(220 9% 89%) 60%, rgb(63, 77, 77));
 }
