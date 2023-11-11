@@ -17,12 +17,30 @@ function latch_state(newselect, normal_class, selected_class) {
 
 // This part of the code handles the zooming of the hero page, 
 // you can change the value of the scroll_value divider to modify the zooming speed
+window.addEventListener("scroll", bannerZoom);
+window.addEventListener("resize", bannerZoom);
 
-window.addEventListener("scroll", heroZoom);
-function heroZoom() {
+function bannerZoom() {
     let scroll_value = document.documentElement.scrollTop;
     let banner = document.getElementById("banner");
+    let zoom_value = (scroll_value/15);
     if (scroll_value <= 1000) {
-        banner.style.backgroundSize = `auto ${100+(scroll_value/50)}%`;
+        banner.style.backgroundSize = `auto ${zoom_value+correction()}%`;
     }
 }
+
+// This part is needed to make sure people with wide screens 
+// will not get blank margins on the sides of the banner 
+function correction() {
+    let page_height = window.innerHeight;
+    let page_width = window.innerWidth;
+
+    let min_height = Math.floor((107 * page_width) / 192);
+    let extra = min_height - page_height;
+    let correction_value = 100;
+    if (extra > 0) {
+        correction_value += Math.floor(min_height*100/page_height);
+    }
+    return correction_value;
+}
+
