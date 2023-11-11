@@ -2,33 +2,26 @@
     height: 100vh;
     background: linear-gradient(hwb(220 10% 89%), hwb(220 20% 89%));
     display: flex;
-    justify-content: space-evenly; 
     list-style: none;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    
 
 }   
 
-
-
-.navbar2 li {
-    display: inline-block;
-    
-    display: flex;
-   justify-content: space-evenly; 
-}
-
 .navbar2 ul li{
-    display: inline-block;
-    justify-content: space-evenly; 
-    padding: 20px 20px;
-}
-.navbar2 a{
-    background-color: none;
-    font-family: verdana;
-    font-size: 17px;
-    color: rgb(205, 206, 207);
-    padding: 20px 20px;
-    border: 0px;
-    text-decoration: none;
-    transition: background-color 0.4s ease-in-out;
-    max-width: 100%;
-}
+    background: tomato;
+    padding: 5px;
+    width: 60px;
+    height: 50px;
+    margin: 5px;
+    line-height: 50px;
+    color: white;
+    font-weight: bold;
+    font-size: 2em;
+    text-align: center;
+    
+  }
+
+ 
