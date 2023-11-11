@@ -23,6 +23,6 @@ function heroZoom() {
     let scroll_value = document.documentElement.scrollTop;
     let banner = document.getElementById("banner");
     if (scroll_value <= 1000) {
-        banner.style.backgroundSize = `auto ${100+(scroll_value/50)}%`;
+        banner.style.backgroundSize = `auto ${100+(scroll_value/30)}%`;
     }
 }
