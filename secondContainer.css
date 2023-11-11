@@ -17,9 +17,11 @@
     margin: 0px;
     padding: 0px;
     overflow: hidden;
-    background-color: antiquewhite;
+    background-color: rgb(161, 161, 161);
 }
 .navbar2 li a{
+    font-family: verdana;
+    
     float: left;
     color: rgb(0, 0, 0);
     text-decoration: none;
