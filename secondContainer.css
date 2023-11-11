@@ -1,26 +1,31 @@
 .secondContainer {
     height: 100vh;
     background: linear-gradient(hwb(220 10% 89%), hwb(220 20% 89%));
-    display: flex;
-    list-style: none;
+    box-sizing: border-box;
+
     padding: 0;
     margin: 0;
     list-style: none;
-    
+    text-decoration: none;
 
 }   
-
-.navbar2 ul li{
-    background: tomato;
-    padding: 5px;
-    
-    margin: 5px;
-    line-height: 50px;
-    color: white;
-    font-weight: bold;
-    font-size: 2em;
+.navbar2 ul {
+    list-style-type: none;
+    padding-inline-start: 0px;
+    box-sizing: border-box;
+    max-width: 100%;
+    margin: 0px;
+    padding: 0px;
+    overflow: hidden;
+    background-color: antiquewhite;
+}
+.navbar2 li a{
+    float: left;
+    color: rgb(0, 0, 0);
+    text-decoration: none;
+    font-size: 3.2vw;
+    width: 20%;
+    padding:5vh;
     text-align: center;
-    
   }
-
  
