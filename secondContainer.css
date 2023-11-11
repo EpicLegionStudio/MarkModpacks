@@ -2,13 +2,12 @@
     height: 100vh;
     background: linear-gradient(hwb(220 10% 89%), hwb(220 20% 89%));
     box-sizing: border-box;
-
     padding: 0;
     margin: 0;
     list-style: none;
     text-decoration: none;
+}
 
-}   
 .navbar2 ul {
     list-style-type: none;
     padding-inline-start: 0px;
@@ -17,19 +16,18 @@
     margin: 0px;
     padding: 0px;
     overflow: hidden;
-    
+
     background-color: rgb(161, 161, 161);
 }
-.navbar2 li a{
+
+.navbar2 li a {
     font-family: "Goldman";
     font-weight: 700;
-    border-style: solid;
     float: left;
     color: rgb(0, 0, 0);
     text-decoration: none;
     font-size: 2.5vw;
     width: 20%;
-    padding:4vh;
+    padding: 4vh 0px;
     text-align: center;
-  }
- 
+}
