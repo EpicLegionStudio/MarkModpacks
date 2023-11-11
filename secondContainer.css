@@ -1,5 +1,74 @@
 .secondContainer {
     height: 100vh;
-    background-color: rgb(22, 24, 28);
-    background: linear-gradient(135deg, hwb(220 9% 89%) 60%, rgb(63, 77, 77));
+    background-color: hwb(220 10% 89%);
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    text-decoration: none;
 }
+
+.navbar2 ul {
+    list-style-type: none;
+    padding-inline-start: 0px;
+    box-sizing: border-box;
+    max-width: 100%;
+    margin: 0px;
+    padding: 0px;
+    overflow: hidden;
+    cursor: pointer;
+    background-color: rgb(149, 104, 34);
+}
+
+.navbar2 li a {
+    border-style: solid;
+    border-right: 3px solid hwb(220 10% 89%);
+    font-family: "Goldman";
+    font-weight: 700;
+    float: left;
+    color: rgb(0, 0, 0);
+    text-decoration: none;
+    font-size: 2.5vw;
+    width: 20%;
+    padding: 4vh 0px;
+    text-align: center;
+}
+
+.navbar2 a:hover {
+    background-color: hwb(220 20% 89%);
+    transition: color 0.4s ease-in-out;
+    color: rgb(255, 255, 255);
+}
+
+
+.navbarlinks_unselected,
+.navbar2 a.active {
+    background-color: none;
+
+    color: rgb(205, 206, 207);
+    padding: 20px 20px;
+    border: 0px;
+    text-decoration: none;
+    transition: background-color 0.4s ease-in-out;
+    max-width: 100%;
+}
+
+.navbarlinks_selected {
+    background-color: #856a18;
+    box-sizing: border-box;
+  
+  
+    color: rgb(255, 255, 255);
+    padding: 20px 20px;
+    border: 0px;
+    text-decoration: none;
+    transition: background-color 0.4s ease-in-out;
+    max-width: 100%;
+}
+
+.navbar2 li a:not(:last-child){
+    
+    border-right: 3px solid hwb(220 10% 89%);
+}
+
+    
