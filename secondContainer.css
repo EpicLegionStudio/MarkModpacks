@@ -17,17 +17,19 @@
     margin: 0px;
     padding: 0px;
     overflow: hidden;
+    
     background-color: rgb(161, 161, 161);
 }
 .navbar2 li a{
-    font-family: verdana;
-    
+    font-family: "Goldman";
+    font-weight: 700;
+    border-style: solid;
     float: left;
     color: rgb(0, 0, 0);
     text-decoration: none;
-    font-size: 3.2vw;
+    font-size: 2.5vw;
     width: 20%;
-    padding:5vh;
+    padding:4vh;
     text-align: center;
   }
  
