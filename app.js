@@ -39,7 +39,7 @@ function correction() {
     let extra = min_height - page_height;
     let correction_value = 100;
     if (extra > 0) {
-        correction_value += Math.floor(min_height*100/page_height);
+        correction_value = Math.floor(min_height*100/page_height);
     }
     return correction_value;
 }
