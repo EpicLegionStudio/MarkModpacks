@@ -3,7 +3,7 @@
     background: linear-gradient(hwb(220 10% 89%), hwb(220 20% 89%));
     display: flex;
     justify-content: space-evenly; 
-   
+    list-style: none;
 
 }   
 
