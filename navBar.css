@@ -87,10 +87,3 @@
     max-width: 100%;
 }
 
-.navbarlinks_unselected {
-    background-color: none;
-    color: rgb(205, 206, 207);
-    text-decoration: none;
-    transition: background-color 0.4s ease-in-out;
-    max-width: 100%;
-}
