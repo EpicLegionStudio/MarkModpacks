@@ -51,9 +51,7 @@
     max-width: 100%;
 }
 
-.opt_unselect {
-   
-}
+.opt_unselect {}
 
 .opt_select {
     background-color: hwb(220 10% 89%);
