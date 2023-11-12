@@ -51,21 +51,3 @@
     text-align: center;
 }
 
-.navbarlinks_selected {
-    background-color: #856a18;
-    box-sizing: border-box;
-    color: rgb(255, 255, 255);
-    padding: 20px 20px;
-    border: 0px;
-    text-decoration: none;
-    transition: background-color 0.4s ease-in-out;
-    max-width: 100%;
-}
-
-.navbarlinks_unselected {
-    background-color: none;
-    color: rgb(205, 206, 207);  
-    text-decoration: none;
-    transition: background-color 0.4s ease-in-out;
-    max-width: 100%;
-}

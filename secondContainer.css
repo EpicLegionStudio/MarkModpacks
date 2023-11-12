@@ -21,10 +21,6 @@
 }
 
 .navbar2 li a {
-    /* border-style: solid;
-    border-width: 2px;
-    border-bottom: none; */
-    /* border-top: none; */ 
     font-family: "Goldman";
     font-weight: 700;
     float: left;
@@ -33,25 +29,30 @@
     width: 20%;
     padding: 4vh 0px;
     text-align: center;
+    border-style: solid;
+
+    border-width: 4px;
+    border-top: none;
+    border-left: none;
+    border-right: none;
 }
 
 .navbar2 a:hover {
     background-color: hwb(220 15% 89%);
-    transition: color 0.4s ease-in-out;
-    color:#977d1f;
+    transition: background-color 0.4s ease-in-out;
+    color: #977d1f;
 }
 
 .navbar2 a:active {
     background-color: hwb(220 10% 89%);
     color: #856a18;
     text-decoration: none;
-    transition: background-color 0.4s ease-in-out;
+    transition: background-color 0.2s ease-in-out;
     max-width: 100%;
 }
 
 .opt_unselect {
-    background-color:#F5F5F5
-
+    background-color: rgb(136,136,136)
 }
 
 .opt_select {
@@ -59,7 +60,7 @@
     box-sizing: border-box;
     color: #856a18;
     padding: 20px 20px;
-    border: 0px;
+
     text-decoration: none;
     transition: background-color 0.4s ease-in-out;
     max-width: 100%;
