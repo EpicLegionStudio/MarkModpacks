@@ -1,3 +1,5 @@
+bannerZoom();
+
 // This part of the code handles the color of the navbar links 
 const all_section_links = document.querySelectorAll(".navbarlinks_unselected, .navbarlinks_selected");
 
