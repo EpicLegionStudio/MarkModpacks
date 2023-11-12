@@ -52,6 +52,7 @@
 
 .opt_unselect {
     transition: background-color 0.4s ease-in-out;
+    color: rgb(26, 26, 28);
 }
 
 .opt_select {
