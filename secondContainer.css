@@ -50,6 +50,10 @@
     max-width: 100%;
 }
 
+.opt_unselect {
+    transition: background-color 0.4s ease-in-out;
+}
+
 .opt_select {
     background-color: hwb(220 10% 89%);
     box-sizing: border-box;
