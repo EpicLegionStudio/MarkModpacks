@@ -27,10 +27,9 @@
     text-decoration: none;
     font-size: 2.5vw;
     width: 20%;
-    padding: 4vh 0px;
+    padding: 3.5vh 0px;
     text-align: center;
     border-style: solid;
-
     border-width: 4px;
     border-top: none;
     border-left: none;
@@ -58,8 +57,26 @@
     box-sizing: border-box;
     color: #856a18;
     padding: 20px 20px;
-
     text-decoration: none;
     transition: background-color 0.4s ease-in-out;
     max-width: 100%;
+}
+
+.description{
+    width: 50%;
+    height: 100%;
+    background-color: #1f975f;
+    display:flex;
+    flex-wrap: wrap;
+  
+}
+
+.title{
+    font-family: 'Fjalla One', sans-serif;
+    color:goldenrod;
+    font-size: 4.5vw;
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    padding-top: 4vh;
 }

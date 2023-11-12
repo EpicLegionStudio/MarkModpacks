@@ -32,7 +32,7 @@
     background-image: url("/images/headerBackground.jpg");
 }
 
-.title {
+.mainTitle {
     color: rgb(225, 158, 0);
     font-size: 7vw;
     font-family: "pixelFont";
@@ -40,11 +40,11 @@
     font-weight: bold;
     background-color: #231f20;
     border: 1px solid transparent;
-    border-radius: .75rem;
-    padding: 1.4rem;
+    border-radius: .75vw;
+    padding: 1.4vw;
 }
 
-.title2 {
+.mainTitle2 {
     font-size: 3.5vw;
     color: #ffffff;
     font-family: "pixelFont";
