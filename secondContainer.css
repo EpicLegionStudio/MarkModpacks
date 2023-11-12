@@ -39,14 +39,14 @@
 .navbar2 a:hover {
     background-color: hwb(220 15% 89%);
     transition: background-color 0.4s ease-in-out;
-    color: #977d1f;
+    color: #c1a43c;
 }
 
 .navbar2 a:active {
     background-color: hwb(220 10% 89%);
-    color: #856a18;
+    color: goldenrod;
     text-decoration: none;
-    transition: background-color 0.2s ease-in-out;
+    transition: background-color 0.4s ease-in-out;
     max-width: 100%;
 }
 
@@ -57,7 +57,7 @@
 .opt_select {
     background-color: hwb(220 10% 89%);
     box-sizing: border-box;
-    color: #856a18;
+    color: goldenrod;
     padding: 20px 20px;
     text-decoration: none;
     transition: background-color 0.4s ease-in-out;
