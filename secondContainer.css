@@ -50,8 +50,6 @@
     max-width: 100%;
 }
 
-.opt_unselect {}
-
 .opt_select {
     background-color: hwb(220 10% 89%);
     box-sizing: border-box;
@@ -62,18 +60,17 @@
     max-width: 100%;
 }
 
-.description{
+.description {
     width: 50%;
     height: 87%;
-   
-    display:flex;
+    display: flex;
     flex-wrap: wrap;
     align-content: center;
 }
 
-.title{
+.title {
     font-family: 'Fjalla One', sans-serif;
-    color:goldenrod;
+    color: goldenrod;
     font-size: 4.5vw;
     width: 100%;
     text-align: center;
@@ -83,12 +80,11 @@
     display: flex;
 }
 
-.summery{
+.summery {
     font-family: 'Fjalla One', sans-serif;
     color: azure;
     font-size: 2vw;
     text-align: left;
-   
     display: flex;
     justify-content: center;
     padding: 0vw 4vw 4vw 4vw;
