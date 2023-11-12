@@ -22,7 +22,6 @@
 
 .navbar2 li a {
     border-style: solid;
-    border-right: 3px solid hwb(220 10% 89%);
     font-family: "Goldman";
     font-weight: 700;
     float: left;
@@ -65,9 +64,5 @@
     max-width: 100%;
 }
 
-.navbar2 li a:not(:last-child){
-    
-    border-right: 3px solid hwb(220 10% 89%);
-}
 
     
