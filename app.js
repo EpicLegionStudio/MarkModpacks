@@ -46,3 +46,12 @@ function correction() {
     return correction_value;
 }
 
+//This part controls the second navbar of the website 
+
+const option_buttons = document.querySelectorAll(".opt_unselect, .opt_select");
+
+for (let i = 0; i < option_buttons.length; i++) {
+    option_buttons[i].addEventListener("click", function () {
+        latch_state(option_buttons[i], "opt_unselect", "opt_select")
+    });
+}
