@@ -28,6 +28,7 @@ function bannerZoom() {
     let zoom_value = (scroll_value / 15);
     if (scroll_value <= 1000) {
         banner.style.backgroundSize = `auto ${zoom_value + correction()}%`;
+        banner.style.opacity = `${1 - (scroll_value / 750)}`;
     }
 }
 
