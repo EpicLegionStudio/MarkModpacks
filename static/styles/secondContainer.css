@@ -87,10 +87,11 @@
 
 .summery {
     font-family: 'Fjalla One', sans-serif;
-    color: rgb(217, 232, 232);
+    color: rgb(189, 201, 201);
     font-size: 1.6vw;
     text-align: left;
     display: flex;
     justify-content: center;
     padding: 0vw 4vw 4vw 4vw;
 }
+
