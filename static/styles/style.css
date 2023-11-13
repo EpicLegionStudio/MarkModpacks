@@ -6,7 +6,7 @@
 
 @font-face {
     font-family: pixelFont;
-    src: url(VCR_OSD_MONO_1.001.ttf);
+    src: url("/static/fonts/VCR_OSD_MONO_1.001.ttf");
 }
 
 .bannerContainer {
@@ -29,7 +29,7 @@
     background-repeat: no-repeat;
     flex-direction: column;
     gap: 1em;
-    background-image: url("/images/headerBackground.jpg");
+    background-image: url("/static/images/headerBackground.jpg");
 }
 
 .mainTitle {
