@@ -85,7 +85,7 @@
     font-family: 'Fjalla One', sans-serif;
     color: goldenrod;
     font-size: 4.5vw;
-    width: 100%;
+    width: 50%;
     text-align: center;
     justify-content: center;
     padding: 4vh;
@@ -96,6 +96,7 @@
     font-family: 'Fjalla One', sans-serif;
     color: rgb(189, 201, 201);
     font-size: 1.6vw;
+    width: 50%;
     text-align: left;
     display: flex;
     justify-content: center;
