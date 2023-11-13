@@ -56,14 +56,18 @@ for (let i = 0; i < option_buttons.length; i++) {
     });
 }
 
-function change_textDL(){
+function change_textDL() {
     document.getElementById('Title')
-    .innerHTML="Dying Light";
+        .innerHTML = "Dying Light";
+    document.getElementById('Summery')
+        .innerHTML = "Hello Pilgrim! Welcome to Villedor, a once lavish city now in ruins due to the horrific Harran virus. You are very capable of surviving in such a town, though, as you have many techniques up your alley! You are a very good parkourist, with many moves to dodge zombies and climb up buildings to escape those near-death situations. Finally, you have tons of weapons in your arsenal to craft and use; for example, pipes, hammers, sticks, machetes, and the list goes on. Now it's your turn to go out there and defeat the zombies.";
 }
-     
-function change_textBP(){
+
+function change_textBP() {
     document.getElementById('Title')
-    .innerHTML="BruhPak 2";
+        .innerHTML = "BruhPak 2";
+    document.getElementById('Summery')
+        .innerHTML = "Bruhpak2 has all the fun and silliness that players love, plus OG Mods, magic, and a tech side for hardcore and veteran players, We fixed some bugs in the game that Mojang hadn't fixed yet, With the Caves and Cliff Update, we don't need to add any cave generation mods because Minecraft already has them! But they still need places to loot and look around, so we added a lot of caves and dungeons for you to keep exploring! Tech-savvy people can now try automating anything with moving belts, Tools powered by RF waves, computers, and even rockets and MISSLES!!! And builders, don't worry—I haven't forgotten about you! We have mods that let you make almost perfect buildings and brand-new decorations, right down to the smallest details!";
 }
 // function change_textDL() {
 // document.getElementById("DL").innerHTML= "Dying Light";
