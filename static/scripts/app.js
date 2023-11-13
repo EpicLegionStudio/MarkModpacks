@@ -25,9 +25,9 @@ window.addEventListener("resize", bannerZoom);
 function bannerZoom() {
     let scroll_value = document.documentElement.scrollTop;
     let banner = document.getElementById("banner");
-    let zoom_value = (scroll_value/15);
+    let zoom_value = (scroll_value / 15);
     if (scroll_value <= 1000) {
-        banner.style.backgroundSize = `auto ${zoom_value+correction()}%`;
+        banner.style.backgroundSize = `auto ${zoom_value + correction()}%`;
     }
 }
 
@@ -41,7 +41,7 @@ function correction() {
     let extra = min_height - page_height;
     let correction_value = 100;
     if (extra > 0) {
-        correction_value = Math.floor(min_height*100/page_height);
+        correction_value = Math.floor(min_height * 100 / page_height);
     }
     return correction_value;
 }
