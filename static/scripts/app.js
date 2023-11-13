@@ -9,6 +9,10 @@ for (let i = 0; i < all_section_links.length; i++) {
     });
 }
 
+function init() {
+    change_textDL();
+}
+
 function latch_state(newselect, normal_class, selected_class) {
     const mylist = document.getElementsByClassName(selected_class);
     for (element of mylist) {
@@ -19,6 +23,7 @@ function latch_state(newselect, normal_class, selected_class) {
 
 // This part of the code handles the zooming of the hero page, 
 // you can change the value of the scroll_value divider to modify the zooming speed
+window.onload = init;
 window.addEventListener("scroll", bannerZoom);
 window.addEventListener("resize", bannerZoom);
 
@@ -76,6 +81,13 @@ function change_textDL() {
         .innerHTML = "Dying Light";
     document.getElementById('Summary')
         .innerHTML = "Hello Pilgrim! Welcome to Villedor, a once lavish city now in ruins due to the horrific Harran virus. You are very capable of surviving in such a town, though, as you have many techniques up your alley! You are a very good parkourist, with many moves to dodge zombies and climb up buildings to escape those near-death situations. Finally, you have tons of weapons in your arsenal to craft and use; for example, pipes, hammers, sticks, machetes, and the list goes on. Now it's your turn to go out there and defeat the zombies.";
+    fetch("https://api.modrinth.com/v2/project/dying-light")
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById("Downloads").innerHTML = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",") + " Downloads"
+            document.getElementById("Followers").innerHTML = data.followers.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",") + " Followers"
+            document.getElementById("Versions").innerHTML = data.game_versions.join(" &nbsp· &nbsp")
+        });
 }
 
 function change_textBP() {
@@ -84,14 +96,25 @@ function change_textBP() {
         .innerHTML = "BruhPak 2";
     document.getElementById('Summary')
         .innerHTML = "Bruhpak2 has all the fun and silliness that players love, plus OG Mods, magic, and a tech side for hardcore and veteran players, We fixed some bugs in the game that Mojang hadn't fixed yet, With the Caves and Cliff Update, we don't need to add any cave generation mods because Minecraft already has them! But they still need places to loot and look around, so we added a lot of caves and dungeons for you to keep exploring! Tech-savvy people can now try automating anything with moving belts, Tools powered by RF waves, computers, and even rockets and MISSLES!!! And builders, don't worry—I haven't forgotten about you! We have mods that let you make almost perfect buildings and brand-new decorations, right down to the smallest details!";
+    document.getElementById("Downloads").innerHTML = ""
+    document.getElementById("Followers").innerHTML = ""
+    document.getElementById("Versions").innerHTML = ""
+
 }
 
 function change_textRIN() {
     selectedOption = 2;
     document.getElementById('Title')
-        .innerHTML = "";
+        .innerHTML = "title";
     document.getElementById('Summary')
-        .innerHTML = "";
+        .innerHTML = "write summary here write summary here write summary here";
+    fetch("https://api.modrinth.com/v2/project/rinthed")
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById("Downloads").innerHTML = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",") + " Downloads"
+            document.getElementById("Followers").innerHTML = data.followers.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",") + " Followers"
+            document.getElementById("Versions").innerHTML = data.game_versions.join(" &nbsp· &nbsp")
+        });
 }
 
 function change_textOTHERPACK2() {
@@ -100,6 +123,10 @@ function change_textOTHERPACK2() {
         .innerHTML = "";
     document.getElementById('Summary')
         .innerHTML = "";
+    document.getElementById("Downloads").innerHTML = ""
+    document.getElementById("Followers").innerHTML = ""
+    document.getElementById("Versions").innerHTML = ""
+
 }
 
 function change_textOTHERPACK3() {
@@ -108,6 +135,10 @@ function change_textOTHERPACK3() {
         .innerHTML = "";
     document.getElementById('Summary')
         .innerHTML = "";
+    document.getElementById("Downloads").innerHTML = ""
+    document.getElementById("Followers").innerHTML = ""
+    document.getElementById("Versions").innerHTML = ""
+
 }
 
 // function change_textDL() {
