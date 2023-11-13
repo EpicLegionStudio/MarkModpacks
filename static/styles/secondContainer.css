@@ -3,7 +3,7 @@
     background-color: rgb(26, 26, 28);
     box-sizing: border-box;
     padding: 0;
-    margin: 0 auto;
+    margin: 0;
     list-style: none;
     text-decoration: none;
 }
@@ -31,16 +31,14 @@
     width: 20%;
     padding: 3.5vh 0px;
     text-align: center;
-    transition: 0.4s;
+    position: relative;
 }
 
 .navbar2 li a:hover {
     background-color: hwb(220 15% 89%);
     color: goldenrod;
     text-decoration: none;
-    transition: background-color 0.4s ease-in-out;
     max-width: 100%;
-
 }
 
 .navbar2 hr {
@@ -51,40 +49,18 @@
     left: 0;
     border: none;
     background-color: goldenrod;
-    transition: 0.4s ease-in-out;
-}
-
-.navbar2 li:nth-child(1):hover ~ hr {
-    left: 0;
-}
-
-.navbar2 li:nth-child(2):hover ~ hr {
-    left: 20%;
-}
-
-.navbar2 li:nth-child(3):hover ~ hr {
-    left: 40%;
-}
-
-.navbar2 li:nth-child(4):hover ~ hr {
-    left: 60%;
-}
-
-.navbar2 li:nth-child(5):hover ~ hr {
-    left: 80%;
+    transition: 0.3s ease-in-out;
 }
 
 .opt_unselect {
-    transition: background-color 0.4s ease-in-out;
+    transition: background-color 0.3s ease-in-out;
     color: rgb(26, 26, 28);
-    left: 0;
 }
 
 .navbar2 a:active {
     background-color: hwb(220 10% 89%);
     color: goldenrod;
     text-decoration: none;
-    transition: background-color 0.4s ease-in-out;
     max-width: 100%;
 }
 
@@ -94,7 +70,7 @@
     color: goldenrod;
     padding: 20px 20px;
     text-decoration: none;
-    transition: background-color 0.4s ease-in-out;
+    transition: background-color 0.3s ease-in-out;
     max-width: 100%;
 }
 

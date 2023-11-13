@@ -56,7 +56,21 @@ for (let i = 0; i < option_buttons.length; i++) {
     });
 }
 
+let selectedOption = 0;
+
+function hoverOption(index) {
+    const sliderLine = document.getElementById('slider');
+
+    sliderLine.style.left = `${index * 20}%`;
+}
+
+const slider = document.getElementById('sliderNav');
+slider.addEventListener('mouseleave', function () {
+    hoverOption(selectedOption);
+});
+
 function change_textDL() {
+    selectedOption = 0;
     document.getElementById('Title')
         .innerHTML = "Dying Light";
     document.getElementById('Summary')
@@ -64,11 +78,37 @@ function change_textDL() {
 }
 
 function change_textBP() {
+    selectedOption = 1;
     document.getElementById('Title')
         .innerHTML = "BruhPak 2";
     document.getElementById('Summary')
         .innerHTML = "Bruhpak2 has all the fun and silliness that players love, plus OG Mods, magic, and a tech side for hardcore and veteran players, We fixed some bugs in the game that Mojang hadn't fixed yet, With the Caves and Cliff Update, we don't need to add any cave generation mods because Minecraft already has them! But they still need places to loot and look around, so we added a lot of caves and dungeons for you to keep exploring! Tech-savvy people can now try automating anything with moving belts, Tools powered by RF waves, computers, and even rockets and MISSLES!!! And builders, don't worry—I haven't forgotten about you! We have mods that let you make almost perfect buildings and brand-new decorations, right down to the smallest details!";
 }
+
+function change_textRIN() {
+    selectedOption = 2;
+    document.getElementById('Title')
+        .innerHTML = "";
+    document.getElementById('Summary')
+        .innerHTML = "";
+}
+
+function change_textOTHERPACK2() {
+    selectedOption = 3;
+    document.getElementById('Title')
+        .innerHTML = "";
+    document.getElementById('Summary')
+        .innerHTML = "";
+}
+
+function change_textOTHERPACK3() {
+    selectedOption = 4;
+    document.getElementById('Title')
+        .innerHTML = "";
+    document.getElementById('Summary')
+        .innerHTML = "";
+}
+
 // function change_textDL() {
 // document.getElementById("DL").innerHTML= "Dying Light";
 // document.getElementById("DLSum").innerHTML = "a";

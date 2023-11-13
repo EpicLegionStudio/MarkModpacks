@@ -56,16 +56,16 @@
     </div>
     <div class="secondContainer">
         <nav class="navbar2">
-            <ul>
-                <li><a class="opt_select" onclick="change_textDL()">Dying Light</a></li>
-                <li><a class="opt_unselect" onclick="change_textBP()">BruhPak 2</a></li>
-                <li><a class="opt_unselect" onclick="change_textRIN()">Rinthed</a></li>
-                <li><a class="opt_unselect">Rinthed</a></li>
-                <li><a class="opt_unselect">OMEGA</a></li>
-                <hr />
+            <ul id="sliderNav">
+                <li><a class="opt_select" onmouseover="hoverOption(0)" onclick="change_textDL()">Dying Light</a></li>
+                <li><a class="opt_unselect" onmouseover="hoverOption(1)" onclick="change_textBP()">BruhPak 2</a></li>
+                <li><a class="opt_unselect" onmouseover="hoverOption(2)" onclick="change_textRIN()">Rinthed</a></li>
+                <li><a class="opt_unselect" onmouseover="hoverOption(3)" onclick="change_textOTHERPACK2()">Rinthed</a></li>
+                <li><a class="opt_unselect" onmouseover="hoverOption(4)" onclick="change_textOTHERPACK3()">OMEGA</a></li>
+                <hr id="slider">
             </ul>
         </nav>
-        <div class="description">
+        <div class="deion">
             <div id="Title">Dying Light</div>
             <div id="Summary">Hello Pilgrim! Welcome to Villedor, a once lavish city now in ruins due to
                 the horrific Harran virus. You are very capable of surviving in such a town, though, as you have many
