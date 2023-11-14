@@ -1,6 +1,4 @@
-.secondContainer {
-    height: 100vh;
-    background-color: rgb(26, 26, 28);
+.secondContainerNav {
     box-sizing: border-box;
     padding: 0;
     margin: 0;
@@ -13,7 +11,6 @@
     padding-inline-start: 0px;
     box-sizing: border-box;
     max-width: 100%;
-    height: 95%;
     margin: 0px;
     padding: 0px;
     overflow: hidden;
@@ -74,14 +71,38 @@
     max-width: 100%;
 }
 
-.description {
+.SecondContainer {
+    position: relative;
+    width: 100%;
+    height: 110vh;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    flex-wrap: wrap;
+    background-color: aliceblue;
+
+}
+
+.leftSecondContainer {
     position: relative;
     width: 50%;
-    height: 87%;
+    height: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    background-color: hsl(240, 4%, 11%)
+}
+
+.rightSecondContainer {
+    position: relative;
+    width: 50%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(26, 26, 28)
 }
 
 #Heading {
@@ -134,4 +155,74 @@
     display: flex;
     justify-content: center;
     padding: 0 4vw 0 4vw;
+}
+
+.imageGallery{
+    width: 100%;
+    height: 100%;
+}
+
+.pagination a {
+    color: rgb(205, 206, 207);
+    text-decoration: none;
+    padding: 1vw;
+    text-align: center;
+    font-size: 1.5vw;
+    display: inline-block;
+    font-family: "Goldman", arial;
+    cursor: pointer;
+    transition: color 0.4s ease-in-out;
+
+}
+
+.pagination a:hover:not(.active) {
+    color: #ffffff;
+    transition: color 0.4s ease-in-out;
+
+}
+
+.redirect {
+    appearance: none;
+    background-color: #000000;
+    border: 2px solid #1A1A1A;
+    border-radius: 0.75vw;
+    box-sizing: border-box;
+    color: goldenrod;
+    cursor: pointer;
+    display: inline-block;
+    font-size: 1.8vw;
+    font-weight: 600;
+    line-height: normal;
+    margin-top: 4vw;
+    min-height: 60px;
+    min-width: 0;
+    outline: none;
+    padding: 1vw;
+    text-align: center;
+    text-decoration: none;
+    transition: all 300ms cubic-bezier(.23, 1, 0.32, 1);
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    width: 40%;
+    will-change: transform;
+    font-family: 'Goldman', sans-serif;
+}
+
+.redirect:disabled {
+    pointer-events: none;
+}
+
+.redirect:hover {
+    box-shadow: rgba(0, 0, 0, 0.25) 0 8px 15px;
+    transform: translateY(-0.3vw);
+}
+
+.redirect:active {
+    box-shadow: none;
+    transform: translateY(0);
+}
+
+.redirectIcon{
+    width: 1.4vw;
 }

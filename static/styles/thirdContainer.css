@@ -1,4 +1,28 @@
 .thirdContainer {
     height: 100vh;
     background-color: rgb(47, 50, 54);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+.box {
+    width: 65%;
+    height: 62%;
+    border: 1px solid black;
+    padding: 10px;
+    box-sizing: border-box;
+    background-color: #fff;
+    border-radius: 1.5vw;
+}
+.box img {
+    width: 5vw;
+    height: 5vw;
 }

@@ -3,3 +3,5 @@ Disallow: /static/
 Disallow: /.vscode/
 Disallow: __init__.py
 Disallow: scrapper.py
+
+Sitemap: https://epiclegion.com/sitemap.txt
