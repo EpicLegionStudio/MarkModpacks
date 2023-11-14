@@ -222,3 +222,8 @@
     box-shadow: none;
     transform: translateY(0);
 }
+
+.redirectIcon{
+    width: 1.5vw;
+    background-color: beige;
+}
