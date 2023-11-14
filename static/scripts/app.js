@@ -15,13 +15,13 @@ const navLinks = document.querySelectorAll(".navbarlinks_unselected, .navbarlink
 //     });
 // }
 
-// function latch_state(newselect, normal_class, selected_class) {
-//     const mylist = document.getElementsByClassName(selected_class);
-//     for (element of mylist) {
-//         element.className = `${normal_class}`;
-//     }
-//     newselect.className = `${selected_class}`;
-// }
+function latch_state(newselect, normal_class, selected_class) {
+    const mylist = document.getElementsByClassName(selected_class);
+    for (element of mylist) {
+        element.className = `${normal_class}`;
+    }
+    newselect.className = `${selected_class}`;
+}
 
 // This part of the code handles the zooming of the hero page, 
 // you can change the value of the scroll_value divider to modify the zooming speed
