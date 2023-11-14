@@ -1,4 +1,4 @@
-.secondContainer {
+.secondContainerNav {
     height: 100vh;
     background-color: rgb(26, 26, 28);
     box-sizing: border-box;
@@ -74,10 +74,34 @@
     max-width: 100%;
 }
 
+.SecondContainer {
+    position: relative;
+    width: 100%;
+    height: 87%;
+    display: flex;
+    background-color: antiquewhite;
+    flex-direction: column;
+    box-sizing: border-box;
+   
+}
+
 .leftSecondContainer {
     position: relative;
     width: 50%;
     height: 87%;
+    background-color: aqua;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.rightSecondContainer {
+    position: relative;
+    width: 50%;
+    height: 87%;
+    background-color: rgb(149, 255, 0);
     display: flex;
     flex-direction: column;
     align-items: center;
