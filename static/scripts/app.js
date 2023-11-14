@@ -168,13 +168,12 @@ function change_textEG() {
     document.getElementById('Summary')
         .innerHTML = "epic style";
     document.getElementById("Downloads").innerHTML = ""
-    document.getElementById("Versions").innerHTML = ""
+    document.getElementById("Versions").innerHTML = "1.12.2"
     fetch('https://api.cfwidget.com/411167')
-    .then(response => response.json())
-    .then(data => {
-        document.getElementById("Downloads").innerHTML = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",") + " Downloads"
-        document.getElementById("Version").innerHTML = data.download.versions[0]
-    });
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById("Downloads").innerHTML = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",") + " Downloads"
+        });
 
 }
 
