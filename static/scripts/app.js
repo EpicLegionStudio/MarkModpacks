@@ -116,7 +116,7 @@ function change_textBP() {
     document.getElementById('Title')
         .innerHTML = "BruhPak 2";
     document.getElementById('Summary')
-        .innerHTML = "Bruhpak2 has all the fun and silliness that players love, plus OG mods, magic, and a tech side for hardcore and veteran players. We fixed some bugs in the game that Mojang hadn't fixed yet, With the Caves and Cliffs Update, we don't need to add any cave generation mods because Minecraft already has them! But they still need places to loot and look around, so we added a lot of caves and dungeons for you to keep exploring! Tech-savvy people can now try automating anything with moving belts, tools powered by RF waves, computers, and even rockets and MISSLES!!! And builders, don't worry—I haven't forgotten about you! We have mods that let you make almost perfect buildings and brand-new decorations, right down to the smallest details!";
+        .innerHTML = "Bruhpak2 has all the fun and silliness that players love, plus OG mods, magic, and a tech side for hardcore and veteran players. We don't need to add any cave generation mods because Minecraft already has them, but they still need places to loot and look around, so we added a lot of caves and dungeons for you to keep exploring! Tech-savvy people can now try automating anything with moving belts, tools powered by RF waves, computers, and even rockets and MISSLES!!! And builders, don't worry—I haven't forgotten about you! We have mods that let you make almost perfect buildings and brand-new decorations, right down to the smallest details!";
     document.getElementById("Downloads").innerHTML = ""
     document.getElementById("Versions").innerHTML = "1.16.5"
     fetch('https://api.cfwidget.com/508176')
@@ -132,7 +132,7 @@ function change_textRIN() {
     document.getElementById('Title')
         .innerHTML = "Rinthed";
     document.getElementById('Summary')
-        .innerHTML = "A labyrinth of mods. Labyrinth : Something extremely complex | the rinthed pack is a complex pack with all types of mods going into it. As it shows the best forge mods modrinth has to offer and levels up with modrinth community. | as of right now im focused on dying light but i could resume this pack so stay tuned for update on discord and such. ";
+        .innerHTML = "write summary here write summary here write summary here";
     document.getElementById("Downloads").innerHTML = ""
     document.getElementById("Versions").innerHTML = ""
     fetch("https://api.modrinth.com/v2/project/rinthed")
@@ -148,7 +148,7 @@ function change_textWILD() {
     document.getElementById('Title')
         .innerHTML = "WILD";
     document.getElementById('Summary')
-        .innerHTML = "Hello and welcome to the WILD! This modpack features the best mods from the WILD update for both Forge and Fabric! This brings tons of new things to do in this amazing update, such as custom building, tons of QOL changes, bosses, and tons of new weapons to try out! Come and try this amazing pack. See ya there! ";
+        .innerHTML = "das wild";
     document.getElementById("Downloads").innerHTML = ""
     document.getElementById("Versions").innerHTML = ""
     fetch("https://api.modrinth.com/v2/project/wild")
@@ -157,30 +157,21 @@ function change_textWILD() {
             document.getElementById("Downloads").innerHTML = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",") + " Downloads"
             document.getElementById("Versions").innerHTML = data.game_versions.join(" &nbsp· &nbsp")
         });
-
-
 }
 
-function change_textOTHERPACK3() {
+function change_textEG() {
     selectedOption = 4;
     document.getElementById('Title')
         .innerHTML = "Epicly Galaxy";
     document.getElementById('Summary')
-        .innerHTML = "The First, the OG, the Alpha, the Omega, Here is the first ever pack ever made by Bruh. Made years ago when Twitch still owned CurseForge. This was a passion project made with my amigo Don (who is helping out the website as well!). Although it got its last update a while ago, you should still try it as it features a ton of things (mainly spacecraft) for 1.12.2. Thank you, everyone";
+        .innerHTML = "epic style";
     document.getElementById("Downloads").innerHTML = ""
-    document.getElementById("Versions").innerHTML = ""
+    document.getElementById("Versions").innerHTML = "1.12.2"
     fetch('https://api.cfwidget.com/411167')
-    .then(response => response.json())
-    .then(data => {
-        document.getElementById("Downloads").innerHTML = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",") + " Downloads"
-        document.getElementById("Version").innerHTML = data.download.versions[0]
-    });
-
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById("Downloads").innerHTML = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",") + " Downloads"
+        });
 }
-
-// function change_textDL() {
-// document.getElementById("DL").innerHTML= "Dying Light";
-// document.getElementById("DLSum").innerHTML = "a";
-// }
 
 
