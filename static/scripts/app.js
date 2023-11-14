@@ -42,6 +42,7 @@ function bannerZoom() {
 // This function changes the state of the navlinks as we scroll
 const sections = document.querySelectorAll('.secondContainer, .thirdContainer, .forthContainer, .fifthContainer, .bannerContainer');
 
+let oldScroll = 0;
 function navScroll() {
     for (let i = 0; i < sections.length; i++) {
         let scroll_value = document.documentElement.scrollTop;
@@ -55,11 +56,14 @@ function navScroll() {
             document.querySelector(`.navlinks a[href*="${section_id}"]`).className = `navbarlinks_selected`;
         }
     }
-    if (document.querySelector(`.navlinks a[href*="#2C"]`).className == `navbarlinks_selected`) {
+    let scrollingUp = (oldScroll < document.documentElement.scrollTop);
+    // Hide navbar on Modpack section
+    if (scrollingUp) {
         document.getElementsByClassName("navbar")[0].style.top = "-60px";
     } else {
-        document.getElementsByClassName("navbar")[0].style.top = "0px";
+        document.getElementsByClassName("navbar")[0].style.top = "0px"; 
     }
+    oldScroll = document.documentElement.scrollTop;
 }
 
 // This part is needed to make sure people with wide screens 
