@@ -77,18 +77,19 @@
 .SecondContainer {
     position: relative;
     width: 100%;
-    height: 87%;
+    height: 92%;
     display: flex;
     background-color: antiquewhite;
     flex-direction: column;
     box-sizing: border-box;
+    flex-wrap: wrap;
    
 }
 
 .leftSecondContainer {
     position: relative;
     width: 50%;
-    height: 87%;
+    height: 100%;
     background-color: aqua;
     display: flex;
     flex-direction: column;
@@ -100,7 +101,7 @@
 .rightSecondContainer {
     position: relative;
     width: 50%;
-    height: 87%;
+    height: 100%;
     background-color: rgb(149, 255, 0);
     display: flex;
     flex-direction: column;
