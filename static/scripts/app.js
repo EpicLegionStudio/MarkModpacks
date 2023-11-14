@@ -45,7 +45,7 @@ const sections = document.querySelectorAll('.secondContainer, .thirdContainer, .
 function navScroll() {
     for (let i =0; i<sections.length; i++) {
         let scroll_value = document.documentElement.scrollTop;
-        let section_top = sections[i].offsetTop;
+        let section_top = sections[i].offsetTop - 150;
         let section_height =  sections[i].offsetHeight;
         let section_id = sections[i].getAttribute('id');
         if (scroll_value >= section_top && scroll_value < section_top + section_height) {
