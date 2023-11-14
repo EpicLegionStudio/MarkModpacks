@@ -31,20 +31,20 @@
 
     <nav class="navbar">
         <div class="logoBox">
-            <a href="#">
+            <a href="#1C">
                 <img class="logo" src="../static/images/logoOffical.png">
                 <span class="logoName">Feline</span>
             </a>
         </div>
         <ul class="navlinks">
-            <li><a href="#" class="navbarlinks_unselected">Socials</a></li>
-            <li><a href="#" class="navbarlinks_unselected">Server</a></li>
-            <li><a href="#" class="navbarlinks_unselected">More</a></li>
-            <li><a href="#" class="navbarlinks_unselected">Modpacks</a></li>
-            <li><a href="#" class="navbarlinks_selected">Home</a></li>
+            <li><a href="#5C" class="navbarlinks_unselected">Socials</a></li>
+            <li><a href="#4C" class="navbarlinks_unselected">Server</a></li>
+            <li><a href="#3C" class="navbarlinks_unselected">More</a></li>
+            <li><a href="#2C" class="navbarlinks_unselected">Modpacks</a></li>
+            <li><a href="#1C" class="navbarlinks_selected">Home</a></li>
         </ul>
     </nav>
-    <div class="bannerContainer">
+    <div class="bannerContainer" id="1C">
         <div class="slide" id="banner">
             <div class="mainTitle">
                 EPIC LEGION
@@ -54,33 +54,41 @@
             </div>
         </div>
     </div>
-    <div class="secondContainer">
+    <div class="secondContainer" id="2C">
         <nav class="navbar2">
+<<<<<<< HEAD:templates/index.html
             <ul>
                 <li><a class="opt_select" onclick="change_textDL()">Dying Light</a></li>
                 <li><a class="opt_unselect" onclick="change_textBP()">BruhPak 2</a></li>
                 <li><a class="opt_unselect" onclick="change_textRIN()">Rinthed</a></li>
                 <li><a class="opt_unselect" onclick="change_textWILD()">WILD</a></li>
                 <li><a class="opt_unselect" onclick="change_textEPIC()">Epic Galaxy</a></li>
+=======
+            <ul id="sliderNav">
+                <li><a class="opt_select" onmouseover="hoverOption(0)" onclick="change_textDL()">Dying Light</a></li>
+                <li><a class="opt_unselect" onmouseover="hoverOption(1)" onclick="change_textBP()">BruhPak 2</a></li>
+                <li><a class="opt_unselect" onmouseover="hoverOption(2)" onclick="change_textRIN()">Rinthed</a></li>
+                <li><a class="opt_unselect" onmouseover="hoverOption(3)" onclick="change_textOTHERPACK2()">Rinthed</a></li>
+                <li><a class="opt_unselect" onmouseover="hoverOption(4)" onclick="change_textOTHERPACK3()">OMEGA</a></li>
+                <hr id="slider">
+>>>>>>> 56d8e9c4bf028c0ef34d92041076151231ef4a43:index.html
             </ul>
         </nav>
         <div class="description">
-            <div class="title" id="Title">Dying Light</div>
-            <div class="summery" id="Summery">Hello Pilgrim! Welcome to Villedor, a once lavish city now in ruins due to
-                the horrific Harran virus. You are very capable of surviving in such a town, though, as you have many
-                techniques up your alley! You are a very good parkourist, with many moves to dodge zombies and climb up
-                buildings to escape those near-death situations. Finally, you have tons of weapons in your arsenal to
-                craft and use; for example, pipes, hammers, sticks, machetes, and the list goes on. Now it's your turn
-                to go out there and defeat the zombies.</div>
+            <div id="Title"></div>
+            <div id="Summary"></div>
+            <p id="Downloads"></p>
+            <p id="Followers"></p>
+            <p id="Versions"></p>
         </div>
     </div>
-    <div class="thirdContainer">
+    <div class="thirdContainer" id="3C">
 
     </div>
-    <div class="forthContainer">
+    <div class="forthContainer" id="4C">
 
     </div>
-    <div class="fifthContainer">
+    <div class="fifthContainer" id="5C">
 
     </div>
 </body>

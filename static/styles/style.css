@@ -2,6 +2,7 @@
     margin: 0px;
     padding: 0px;
     box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
 @font-face {
@@ -10,11 +11,13 @@
 }
 
 .bannerContainer {
+    background-color: #000;
     width: 100%;
     height: 100vh;
     display: flex;
     -webkit-flex-wrap: nowrap;
     flex-wrap: nowrap;
+    scroll-behavior: smooth;
 }
 
 .slide {

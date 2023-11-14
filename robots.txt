@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /static/
+Disallow: /.vscode/
+Disallow: __init__.py
+Disallow: scrapper.py
