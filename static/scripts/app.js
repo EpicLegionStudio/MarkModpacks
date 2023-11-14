@@ -132,7 +132,7 @@ function change_textRIN() {
     document.getElementById('Title')
         .innerHTML = "Rinthed";
     document.getElementById('Summary')
-        .innerHTML = "write summary here write summary here write summary here";
+        .innerHTML = "A modpack thats full of loved mods made by Modrith.";
     document.getElementById("Downloads").innerHTML = ""
     document.getElementById("Versions").innerHTML = ""
     fetch("https://api.modrinth.com/v2/project/rinthed")
@@ -148,7 +148,7 @@ function change_textWILD() {
     document.getElementById('Title')
         .innerHTML = "WILD";
     document.getElementById('Summary')
-        .innerHTML = "das wild";
+        .innerHTML = "Hello and welcome to the WILD, this modepack features the best mods from the WILD update for both Forge and Fabric! It brings tons of new things to do in this amazing update, such as custom building, QOL changes, bosses, and tons of new weapons to try out! Come and try this amazing pack. See ya there!";
     document.getElementById("Downloads").innerHTML = ""
     document.getElementById("Versions").innerHTML = ""
     fetch("https://api.modrinth.com/v2/project/wild")
@@ -164,7 +164,7 @@ function change_textEG() {
     document.getElementById('Title')
         .innerHTML = "Epicly Galaxy";
     document.getElementById('Summary')
-        .innerHTML = "epic style";
+        .innerHTML = "The First, the OG, the Alpha, the Omega, Here is the first ever pack ever made by Bruh. Made years ago when Twitch still owned CurseForge. This was a passion project made with my amigo Don (who is helping out the website as well!). Although it got its last update a while ago, you should still try it as it features a ton of things (mainly spacecraft) for 1.12.2. Thank you, everyone.";
     document.getElementById("Downloads").innerHTML = ""
     document.getElementById("Versions").innerHTML = "1.12.2"
     fetch('https://api.cfwidget.com/411167')
