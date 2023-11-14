@@ -132,7 +132,7 @@ function change_textRIN() {
     document.getElementById('Title')
         .innerHTML = "Rinthed";
     document.getElementById('Summary')
-        .innerHTML = "A modpack thats full of loved mods made by Modrith.";
+        .innerHTML = "A labyrinth of mods. Labyrinth : Something extremely complex | the rinthed pack is a complex pack with all types of mods going into it. As it shows the best forge mods modrinth has to offer and levels up with modrinth community. | as of right now im focused on dying light but i could resume this pack so stay tuned for update on discord and such.";
     document.getElementById("Downloads").innerHTML = ""
     document.getElementById("Versions").innerHTML = ""
     fetch("https://api.modrinth.com/v2/project/rinthed")
