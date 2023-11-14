@@ -157,8 +157,6 @@ function change_textWILD() {
             document.getElementById("Downloads").innerHTML = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",") + " Downloads"
             document.getElementById("Versions").innerHTML = data.game_versions.join(" &nbsp· &nbsp")
         });
-
-
 }
 
 function change_textEG() {
@@ -174,12 +172,6 @@ function change_textEG() {
         .then(data => {
             document.getElementById("Downloads").innerHTML = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",") + " Downloads"
         });
-
 }
-
-// function change_textDL() {
-// document.getElementById("DL").innerHTML= "Dying Light";
-// document.getElementById("DLSum").innerHTML = "a";
-// }
 
 
