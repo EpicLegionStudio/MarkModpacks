@@ -116,7 +116,7 @@ function change_textBP() {
     document.getElementById('Title')
         .innerHTML = "BruhPak 2";
     document.getElementById('Summary')
-        .innerHTML = "Bruhpak2 has all the fun and silliness that players love, plus OG mods, magic, and a tech side for hardcore and veteran players. We fixed some bugs in the game that Mojang hadn't fixed yet, With the Caves and Cliffs Update, we don't need to add any cave generation mods because Minecraft already has them! But they still need places to loot and look around, so we added a lot of caves and dungeons for you to keep exploring! Tech-savvy people can now try automating anything with moving belts, tools powered by RF waves, computers, and even rockets and MISSLES!!! And builders, don't worry—I haven't forgotten about you! We have mods that let you make almost perfect buildings and brand-new decorations, right down to the smallest details!";
+        .innerHTML = "Bruhpak2 has all the fun and silliness that players love, plus OG mods, magic, and a tech side for hardcore and veteran players. We don't need to add any cave generation mods because Minecraft already has them, but they still need places to loot and look around, so we added a lot of caves and dungeons for you to keep exploring! Tech-savvy people can now try automating anything with moving belts, tools powered by RF waves, computers, and even rockets and MISSLES!!! And builders, don't worry—I haven't forgotten about you! We have mods that let you make almost perfect buildings and brand-new decorations, right down to the smallest details!";
     document.getElementById("Downloads").innerHTML = ""
     document.getElementById("Versions").innerHTML = "1.16.5"
     fetch('https://api.cfwidget.com/508176')
