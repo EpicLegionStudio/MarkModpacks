@@ -57,8 +57,8 @@ function navScroll() {
         }
     }
     let scrollingUp = (oldScroll < document.documentElement.scrollTop);
-    // Hide navbar on Modpack section
-    if (scrollingUp) {
+    // Hide navbar when necessary
+    if (scrollingUp || Math.abs(document.documentElement.scrollTop - sections[0].offsetHeight) < 25) {
         document.getElementsByClassName("navbar")[0].style.top = "-60px";
     } else {
         document.getElementsByClassName("navbar")[0].style.top = "0px";
