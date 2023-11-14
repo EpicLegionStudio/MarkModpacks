@@ -1,31 +1,33 @@
 bannerZoom();
 
-// This part of the code handles the color of the navbar links 
-const all_section_links = document.querySelectorAll(".navbarlinks_unselected, .navbarlinks_selected");
-
-for (let i = 0; i < all_section_links.length; i++) {
-    all_section_links[i].addEventListener("click", function () {
-        latch_state(all_section_links[i], "navbarlinks_unselected", "navbarlinks_selected")
-    });
-}
-
 function init() {
     change_textDL();
 }
+window.onload = init;
 
-function latch_state(newselect, normal_class, selected_class) {
-    const mylist = document.getElementsByClassName(selected_class);
-    for (element of mylist) {
-        element.className = `${normal_class}`;
-    }
-    newselect.className = `${selected_class}`;
-}
+// This part of the code handles the color of the navbar links 
+const navLinks = document.querySelectorAll(".navbarlinks_unselected, .navbarlinks_selected");
+
+
+// for (let i = 0; i < navLinks.length; i++) {
+//     navLinks[i].addEventListener("click", function () {
+//         latch_state(navLinks[i], "navbarlinks_unselected", "navbarlinks_selected")
+//     });
+// }
+
+// function latch_state(newselect, normal_class, selected_class) {
+//     const mylist = document.getElementsByClassName(selected_class);
+//     for (element of mylist) {
+//         element.className = `${normal_class}`;
+//     }
+//     newselect.className = `${selected_class}`;
+// }
 
 // This part of the code handles the zooming of the hero page, 
 // you can change the value of the scroll_value divider to modify the zooming speed
-window.onload = init;
-window.addEventListener("scroll", bannerZoom);
-window.addEventListener("resize", bannerZoom);
+
+window.addEventListener("scroll", () => {bannerZoom(); navScroll();});
+window.addEventListener("resize", bannerZoom());
 
 function bannerZoom() {
     let scroll_value = document.documentElement.scrollTop;
@@ -34,6 +36,24 @@ function bannerZoom() {
     if (scroll_value <= 1000) {
         banner.style.backgroundSize = `auto ${zoom_value + correction()}%`;
         banner.style.opacity = `${1 - (scroll_value / 750)}`;
+    }
+}
+
+// This function changes the state of the navlinks as we scroll
+const sections = document.querySelectorAll('.secondContainer, .thirdContainer, .forthContainer, .fifthContainer, .bannerContainer');
+
+function navScroll() {
+    for (let i =0; i<sections.length; i++) {
+        let scroll_value = document.documentElement.scrollTop;
+        let section_top = sections[i].offsetTop;
+        let section_height =  sections[i].offsetHeight;
+        let section_id = sections[i].getAttribute('id');
+        if (scroll_value >= section_top && scroll_value < section_top + section_height) {
+            for (let b = 0; b < navLinks.length; b++) {
+                navLinks[b].className = `navbarlinks_unselected`;
+            }
+            document.querySelector(`.navlinks a[href*="${section_id}"]`).className = `navbarlinks_selected`;
+        }
     }
 }
 
@@ -145,3 +165,5 @@ function change_textOTHERPACK3() {
 // document.getElementById("DL").innerHTML= "Dying Light";
 // document.getElementById("DLSum").innerHTML = "a";
 // }
+
+

@@ -2,6 +2,7 @@
     margin: 0px;
     padding: 0px;
     box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
 @font-face {
@@ -16,6 +17,7 @@
     display: flex;
     -webkit-flex-wrap: nowrap;
     flex-wrap: nowrap;
+    scroll-behavior: smooth;
 }
 
 .slide {
