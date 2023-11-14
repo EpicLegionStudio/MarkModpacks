@@ -5,16 +5,14 @@
     scroll-behavior: smooth;
 }
 
-.mainTitle::selection, .mainTitle2::selection{
+.mainTitle::selection,
+.mainTitle2::selection {
     user-select: none;
 }
-*:not(.mainTitle, .mainTitle2)::selection{
+
+*:not(.mainTitle, .mainTitle2)::selection {
     background-color: #424242
 }
-
-*::selection{
-}
-
 
 @font-face {
     font-family: pixelFont;
@@ -64,4 +62,3 @@
     font-family: "pixelFont";
     text-align: center;
 }
-
