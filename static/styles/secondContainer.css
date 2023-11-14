@@ -80,7 +80,10 @@
     height: 87%;
     display: flex;
     flex-wrap: wrap;
+<<<<<<< Updated upstream
     justify-content: center;
+=======
+>>>>>>> Stashed changes
 }
 
 #Title {
@@ -94,7 +97,15 @@
     display: flex;
 }
 
+<<<<<<< Updated upstream
 #Summary {
+=======
+<<<<<<< HEAD
+#Summery {
+=======
+#Summary {
+>>>>>>> 60c66cd7d92747eeb9aa5a862de732f9a8cceade
+>>>>>>> Stashed changes
     font-family: 'Fjalla One', sans-serif;
     color: rgb(189, 201, 201);
     font-size: 1.6vw;
@@ -104,6 +115,7 @@
 <<<<<<< HEAD
     padding: 0vw 4vw 4vw 4vw;
     text-indent: 2.6em;
+<<<<<<< Updated upstream
 }
 =======
     padding: 0 4vw 4vw 4vw;
@@ -148,3 +160,9 @@
     padding: 0 4vw 4vw 4vw;
 }
 >>>>>>> 56d8e9c4bf028c0ef34d92041076151231ef4a43
+=======
+=======
+    padding: 0 4vw 4vw 4vw;
+>>>>>>> 60c66cd7d92747eeb9aa5a862de732f9a8cceade
+}
+>>>>>>> Stashed changes
