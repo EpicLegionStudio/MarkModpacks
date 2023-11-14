@@ -79,20 +79,39 @@
     width: 50%;
     height: 87%;
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#Heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 #Title {
     font-family: 'Fjalla One', sans-serif;
     color: goldenrod;
-    font-size: 4.5vw;
-    position: relative  ;
-    left: 25%;
-    width: 50%;
+    font-size: 3.5vw;
+    position: relative;
+    align-self: center;
+    width: 100%;
     text-align: center;
     justify-content: center;
-    padding: 4vh;
+    padding: 4vh 0 2vh 0;
     display: flex;
+}
+
+#Versions {
+    font-family: 'Fjalla One', sans-serif;
+    position: relative;
+    width: 100%;
+    top: -6%;
+    color: rgb(220, 193, 105);
+    font-size: 1.5vw;
+    display: flex;
+    justify-content: center;
 }
 
 #Summary {
@@ -102,44 +121,17 @@
     text-align: left;
     display: flex;
     justify-content: center;
-    padding: 0vw 4vw 4vw 4vw;
+    padding: 2vw 4vw 4vw 4vw;
 }
 
 #Downloads {
     font-family: 'Fjalla One', sans-serif;
-    position: absolute;
-    left: 100%;
+    position: relative;
     width: 100%;
-    transform: translateY(175%);
-    color: rgb(189, 201, 201);
-    font-size: 2.6vw;
+    top: -4%;
+    color: rgb(220, 193, 105);
+    font-size: 1.6vw;
     display: flex;
     justify-content: center;
-    padding: 0 4vw 4vw 4vw;
-}
-
-#Followers {
-    font-family: 'Fjalla One', sans-serif;
-    position: absolute;
-    left: 100%;
-    width: 100%;
-    transform: translateY(225%);
-    color: rgb(189, 201, 201);
-    font-size: 2.6vw;
-    display: flex;
-    justify-content: center;
-    padding: 0 4vw 4vw 4vw;
-}
-
-#Versions {
-    font-family: 'Fjalla One', sans-serif;
-    position: absolute;
-    left: 100%;
-    width: 100%;
-    transform: translateY(350%);
-    color: rgb(238, 190, 47);
-    font-size: 2.0vw;
-    display: flex;
-    justify-content: center;
-    padding: 0 4vw 4vw 4vw;
+    padding: 0 4vw 0 4vw;
 }

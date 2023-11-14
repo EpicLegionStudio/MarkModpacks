@@ -7,6 +7,10 @@
     background-color: #231f20;
 }
 
+.navbar ul {
+    list-style-type: none;
+}
+
 .logoBox {
     position: relative;
     float: left;
