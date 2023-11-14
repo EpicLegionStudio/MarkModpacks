@@ -5,6 +5,17 @@
     scroll-behavior: smooth;
 }
 
+.mainTitle::selection, .mainTitle2::selection{
+    user-select: none;
+}
+*:not(.mainTitle, .mainTitle2)::selection{
+    background-color: #424242
+}
+
+*::selection{
+}
+
+
 @font-face {
     font-family: pixelFont;
     src: url("/static/fonts/VCR_OSD_MONO_1.001.ttf");
