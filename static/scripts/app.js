@@ -149,7 +149,7 @@ function change_textWILD() {
 
 }
 
-function change_textEPIC() {
+function change_textEG() {
     selectedOption = 4;
     document.getElementById('Title')
         .innerHTML = "";
