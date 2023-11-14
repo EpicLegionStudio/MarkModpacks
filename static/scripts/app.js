@@ -121,26 +121,6 @@ function change_textBP() {
     document.getElementById("Versions").innerHTML = ""
 
 }
-<<<<<<< HEAD
-function change_textRIN() {
-    document.getElementById('Title')
-        .innerHTML = "Rinthed";
-    document.getElementById('Summery')
-        .innerHTML = "A modpack thats full of loved mods made by Modrith.";
-}
-function change_textWILD() {
-    document.getElementById('Title')
-        .innerHTML = "WILD";
-    document.getElementById('Summery')
-        .innerHTML = "Bruhpak2 has all the fun and silliness that players love, plus OG Mods, magic, and a tech side for hardcore and veteran players, We fixed some bugs in the game that Mojang hadn't fixed yet, With the Caves and Cliff Update, we don't need to add any cave generation mods because Minecraft already has them! But they still need places to loot and look around, so we added a lot of caves and dungeons for you to keep exploring! Tech-savvy people can now try automating anything with moving belts, Tools powered by RF waves, computers, and even rockets and MISSLES!!! And builders, don't worry—I haven't forgotten about you! We have mods that let you make almost perfect buildings and brand-new decorations, right down to the smallest details!";
-}
-function change_textEPIC() {
-    document.getElementById('Title')
-        .innerHTML = "Epic Galaxy";
-    document.getElementById('Summery')
-        .innerHTML = "Bruhpak2 has all the fun and silliness that players love, plus OG Mods, magic, and a tech side for hardcore and veteran players, We fixed some bugs in the game that Mojang hadn't fixed yet, With the Caves and Cliff Update, we don't need to add any cave generation mods because Minecraft already has them! But they still need places to loot and look around, so we added a lot of caves and dungeons for you to keep exploring! Tech-savvy people can now try automating anything with moving belts, Tools powered by RF waves, computers, and even rockets and MISSLES!!! And builders, don't worry—I haven't forgotten about you! We have mods that let you make almost perfect buildings and brand-new decorations, right down to the smallest details!";
-}
-=======
 
 function change_textRIN() {
     selectedOption = 2;
@@ -187,4 +167,3 @@ function change_textOTHERPACK3() {
 // }
 
 
->>>>>>> 56d8e9c4bf028c0ef34d92041076151231ef4a43
