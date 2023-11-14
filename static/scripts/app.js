@@ -137,7 +137,7 @@ function change_textRIN() {
         });
 }
 
-function change_textOTHERPACK2() {
+function change_textWILD() {
     selectedOption = 3;
     document.getElementById('Title')
         .innerHTML = "";
@@ -149,7 +149,7 @@ function change_textOTHERPACK2() {
 
 }
 
-function change_textOTHERPACK3() {
+function change_textEPIC() {
     selectedOption = 4;
     document.getElementById('Title')
         .innerHTML = "";
