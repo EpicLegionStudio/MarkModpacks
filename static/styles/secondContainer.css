@@ -135,16 +135,3 @@
     justify-content: center;
     padding: 0 4vw 4vw 4vw;
 }
-
-#Followers {
-    font-family: 'Fjalla One', sans-serif;
-    position: absolute;
-    left: 100%;
-    width: 100%;
-    top: 50%;
-    color: rgb(189, 201, 201);
-    font-size: 2.6vw;
-    display: flex;
-    justify-content: center;
-    padding: 0 4vw 4vw 4vw;
-}
