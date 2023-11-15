@@ -62,8 +62,7 @@
     float: right;
 }
 
-.navbarlinks_unselected,
-.navlinks a:active {
+.navbarlinks_unselected, .navlinks a:active {
     background-color: none;
     font-family: verdana;
     font-size: 17px;
@@ -91,5 +90,4 @@
 .navlinks a:active {
     background-color: #856a18;
     color: rgb(255, 255, 255);
-    transition: background-color 0.1s ease-in-out;
 }
