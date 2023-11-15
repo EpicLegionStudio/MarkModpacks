@@ -169,7 +169,8 @@
     transition: transform 0.3s ease-in-out;
 }
 
-#ImageGallery, #ImageGalleryInactive {
+#ImageGallery,
+#ImageGalleryInactive {
     position: absolute;
     display: flex;
     flex-direction: column;
