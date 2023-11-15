@@ -74,7 +74,7 @@
 .SecondContainer {
     position: relative;
     width: 100%;
-    height: 110vh;
+    height: 100vh;
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
@@ -157,7 +157,7 @@
     padding: 0 4vw 0 4vw;
 }
 
-.imageGallery{
+.imageGallery {
     width: 42.5vw;
     height: 100%;
 }
@@ -223,6 +223,6 @@
     transform: translateY(0);
 }
 
-.redirectIcon{
+.redirectIcon {
     width: 1.4vw;
 }
