@@ -40,7 +40,7 @@ function navScroll() {
     for (let i = 0; i < sections.length; i++) {
         let scrollValue = document.documentElement.scrollTop;
         let sectionTop = sections[i].offsetTop;
-        let sectionHeight = sections[i].offsetHeight - 3 * sections[i].offsetHeight/4;
+        let sectionHeight = sections[i].offsetHeight - 3 * sections[i].offsetHeight / 4;
         let sectionId = sections[i].getAttribute('id');
         if (scrollValue >= sectionTop && scrollValue < sectionTop + sectionHeight) {
             for (let b = 0; b < navLinks.length; b++) {
@@ -184,6 +184,26 @@ function changeSelectedImage() {
         return;
     }
 
+    if (hoveredMini === null) {
+        if (document.querySelector(".imageArrow:hover") === null) {
+            return;
+        }
+        if (document.querySelector(".imageArrow:hover").id === "LeftArrowOverlay") {
+            index = selectedMini.id.split("i")[1];
+            index--;
+            if (index < 0) {
+                index = 4;
+            }
+        } else {
+            index = selectedMini.id.split("i")[1];
+            index++;
+            if (index > 4) {
+                index = 0;
+            }
+        }
+        hoveredMini = document.getElementById("i" + index);
+    }
+
     selectedMini.className = "miniImage";
     hoveredMini.className = "miniImage imageSelected";
 
@@ -205,21 +225,42 @@ function changeSelectedImage() {
         oldImage.style.animationName = '';
         newImage.style.animationName = '';
     }, { once: true });
+
+    var border = document.querySelector('.border');
+    var leftPos = hoveredMini.offsetLeft;
+    border.style.left = leftPos + 'px';
 }
 
 // Handle border of images in gallery
 var miniImages = document.querySelectorAll('.miniImage');
 var border = document.querySelector('.border');
-miniImages.forEach(function(miniImage) {
-    miniImage.addEventListener('mouseover', function() {
+miniImages.forEach(function (miniImage) {
+    miniImage.addEventListener('mouseover', function () {
         var leftPos = this.offsetLeft;
         border.style.left = leftPos + 'px';
     });
 });
 
 pagination = document.querySelector('.pagination');
-pagination.addEventListener('mouseleave', function() {
+pagination.addEventListener('mouseleave', function () {
     var selectedImage = document.querySelector('.imageSelected');
     var leftPos = selectedImage.offsetLeft;
     border.style.left = leftPos + 'px';
+});
+
+// Cursor follow thing
+imageContainer = document.querySelector('.imageContainer');
+imageContainer.addEventListener('mousemove', function (e) {
+    var circle = document.querySelector('.circle');
+    var rect = imageContainer.getBoundingClientRect();
+    circle.style.left = (e.clientX - rect.left)/0.9 + 'px';
+    circle.style.top = (e.clientY - rect.top)/0.9 + 'px';
+});
+imageContainer.addEventListener('mouseleave', function (e) {
+    var circle = document.querySelector('.circle');
+    circle.style.transform = 'scale(0)';
+});
+imageContainer.addEventListener('mouseenter', function (e) {
+    var circle = document.querySelector('.circle');
+    circle.style.transform = 'scale(1)';
 });

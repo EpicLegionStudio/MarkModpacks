@@ -9,12 +9,6 @@
     flex-direction: row;
 }
 
-@media only screen and (max-width: 600px) {
-    .secondContainer {
-        flex-direction: column;
-    }
-}
-
 .secondContainerNav {
     box-sizing: border-box;
     list-style: none;
@@ -87,7 +81,8 @@
 .leftSecondContainer {
     position: relative;
     display: flex;
-    flex: 1;
+    width: 50%;
+    height: 100%;
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -97,7 +92,8 @@
 .rightSecondContainer {
     position: relative;
     display: flex;
-    flex: 1;
+    width: 50%;
+    height: 100%;
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -153,29 +149,32 @@
 }
 
 .imageContainer {
-    position: absolute;
+    position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 80%;
+    width: 100%;
     height: 100%;
+    top: 5%;
     overflow: hidden;
 }
 
 .imageContainer:hover {
-    transform: scale(1.05);
+    transform: scale(0.9);
     transition: transform 0.3s ease-in-out;
 }
 
 .imageContainer:not(:hover) {
-    transform: scale(1);
+    transform: scale(0.8);
     transition: transform 0.3s ease-in-out;
 }
 
 #ImageGallery, #ImageGalleryInactive {
     position: absolute;
+    display: flex;
+    flex-direction: column;
+    scale: 0.5;
     animation-duration: 0.5s;
-    scale: 0.25;
 }
 
 @keyframes slideOutLeft {
@@ -226,6 +225,18 @@
     }
 }
 
+.circle {
+    position: absolute;
+    width: 4vw;
+    height: 4vw;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.5);
+    transform-origin: center;
+    transform: scale(1);
+    translate: -50% -50%;
+    transition: transform 0.2s ease-in-out;
+}
+
 .pagination {
     display: flex;
     position: absolute;
@@ -239,6 +250,7 @@
     width: 4vw;
     height: 2.25vw;
     filter: brightness(0.5);
+    transition: filter 0.3s ease-in-out;
 }
 
 .miniImage:not(hover):not(.imageSelected) {
@@ -249,6 +261,7 @@
 
 .miniImage:hover:not(.imageSelected) {
     filter: brightness(1);
+    transition: filter 0.3s ease-in-out;
 }
 
 .imageSelected {
@@ -283,7 +296,7 @@
     min-height: 10vh;
     min-width: 0;
     position: relative;
-    top: 34%;
+    top: -4%;
     outline: none;
     text-align: center;
     text-decoration: none;
