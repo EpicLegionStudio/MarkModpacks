@@ -158,7 +158,8 @@
 }
 
 .imageGallery{
-    width: 100%;
+    align-self: center;
+    width: 42.5vw;
     height: 100%;
 }
 
