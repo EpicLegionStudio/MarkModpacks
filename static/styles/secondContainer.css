@@ -89,17 +89,6 @@
     background-color: hsl(240, 4%, 11%)
 }
 
-.rightSecondContainer {
-    position: relative;
-    display: flex;
-    width: 50%;
-    height: 100%;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background-color: rgb(26, 26, 28)
-}
-
 #Heading {
     display: flex;
     flex-direction: column;
@@ -148,6 +137,17 @@
     padding: 0 4vw 0 4vw;
 }
 
+.rightSecondContainer {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(26, 26, 28)
+}
+
 .imageContainer {
     position: relative;
     display: flex;
@@ -166,17 +166,19 @@
 }
 
 .imageContainer:not(:hover) {
-    transform: scale(0.8);
+    transform: scale(0.85);
     transition: transform 0.3s ease-in-out;
 }
 
-#ImageGallery,
-#ImageGalleryInactive {
+#ImageGallery, #ImageGalleryInactive {
     position: absolute;
     display: flex;
-    flex-direction: column;
     scale: 0.5;
-    animation-duration: 0.5s;
+    animation-duration: 0.3s;
+}
+
+#ImageGalleryInactive.reset {
+    transition: transform 0.3s ease-in-out;
 }
 
 @keyframes slideOutLeft {
@@ -234,8 +236,7 @@
     border-radius: 50%;
     background-color: goldenrod;
     transform-origin: center;
-    transform: scale(1);
-    translate: -50% -50%;
+    transform: scale(0);
     transition: transform 0.2s ease-in-out;
     mix-blend-mode: hard-light;
 }
@@ -244,9 +245,10 @@
     display: flex;
     position: absolute;
     top: 60vh;
-    scale: 1.25;
+    scale: 1.5;
     flex-direction: row;
     justify-content: center;
+    cursor: pointer;
 }
 
 .miniImage {
