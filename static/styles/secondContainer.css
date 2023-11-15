@@ -3,7 +3,6 @@
     width: 100%;
     height: 86.5vh;
     display: flex;
-    flex-direction: column;
     box-sizing: border-box;
     flex-wrap: wrap;
     background-color: aliceblue;
@@ -13,10 +12,6 @@
 @media only screen and (max-width: 600px) {
     .secondContainer {
         flex-direction: column;
-    }
-
-    .leftSecondContainer, .rightSecondContainer {
-        width: 100%;
     }
 }
 
@@ -91,9 +86,8 @@
 
 .leftSecondContainer {
     position: relative;
-    width: 50%;
-    height: 100%;
     display: flex;
+    flex: 1;
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -102,9 +96,8 @@
 
 .rightSecondContainer {
     position: relative;
-    width: 50%;
-    height: 100%;
     display: flex;
+    flex: 1;
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -193,7 +186,7 @@
 .redirect {
     appearance: none;
     background-color: #000000;
-    border: 2px solid #1A1A1A;
+    border: none;
     border-radius: 0.75vw;
     box-sizing: border-box;
     color: goldenrod;
@@ -203,7 +196,7 @@
     font-weight: 600;
     line-height: normal;
     margin-top: 4vw;
-    min-height: 60px;
+    min-height: 10vh;
     min-width: 0;
     position: relative;
     top: -5%;

@@ -46,8 +46,8 @@ let oldScroll = 0;
 function navScroll() {
     for (let i = 0; i < sections.length; i++) {
         let scrollValue = document.documentElement.scrollTop;
-        let sectionTop = sections[i].offsetTop - 150;
-        let sectionHeight = sections[i].offsetHeight;
+        let sectionTop = sections[i].offsetTop;
+        let sectionHeight = sections[i].offsetHeight + sections[i].offsetHeight - 150;
         let sectionId = sections[i].getAttribute('id');
         if (scrollValue >= sectionTop && scrollValue < sectionTop + sectionHeight) {
             for (let b = 0; b < navLinks.length; b++) {
