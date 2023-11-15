@@ -251,10 +251,22 @@ pagination.addEventListener('mouseleave', function () {
 // Cursor follow thing
 imageContainer = document.querySelector('.imageContainer');
 imageContainer.addEventListener('mousemove', function (e) {
-    var circle = document.querySelector('.circle');
+    var circle;
     var rect = imageContainer.getBoundingClientRect();
-    circle.style.left = (e.clientX - rect.left)/0.9 + 'px';
-    circle.style.top = (e.clientY - rect.top)/0.9 + 'px';
+    if (e.clientX - rect.left < rect.width / 4) {
+        circle = document.getElementById('LeftArrowCircle');
+    } else if (e.clientX - rect.left > rect.width * 3 / 4) {
+        circle = document.getElementById('RightArrowCircle');
+    } else {
+        circle = document.getElementById('ExpandCircle');
+    }
+    circle.style.transform = 'scale(1)';
+    circle.style.left = (e.clientX - rect.left) / 0.9 + 'px';
+    circle.style.top = (e.clientY - rect.top) / 0.9 + 'px';
+    otherCircles = document.querySelectorAll('.circle:not(#' + circle.id + ')');
+    otherCircles.forEach(function (otherCircle) {
+        otherCircle.style.transform = 'scale(0)';
+    });
 });
 imageContainer.addEventListener('mouseleave', function (e) {
     var circle = document.querySelector('.circle');
