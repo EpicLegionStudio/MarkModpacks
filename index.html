@@ -77,17 +77,17 @@
             <div id="Summary"></div>
         </div>
         <div class="rightSecondContainer">
-            <div>
-                <img class="imageGallery" src="./static/images/DL1.png">
-            </div>
-            <div class="pagination">
-                <a href="">&nbsp&nbsp&nbsp&nbsp ⯇ &nbsp&nbsp&nbsp&nbsp</a>
-                <a href="">1</a>
-                <a href="">2</a>
-                <a href="">3</a>
-                <a href="">4</a>
-                <a href="">5</a>
-                <a href="">&nbsp&nbsp&nbsp&nbsp ⯈ &nbsp&nbsp&nbsp&nbsp</a>
+            <div class="imageContainer">
+                <img id="ImageGallery" src="./static/images/DL1.png">
+                <img id="ImageGalleryInactive" src="./static/images/DL1.png">
+                <div class="pagination">
+                    <a><img class="miniImage imageSelected" href="" src="./static/images/DL1.png" onclick="changeSelectedImage()"></a>
+                    <a><img class="miniImage" href="" src="./static/images/DL2.png" onclick="changeSelectedImage()"></a>
+                    <a><img class="miniImage" href="" src="./static/images/DL3.png" onclick="changeSelectedImage()"></a>
+                    <a><img class="miniImage" href="" src="./static/images/DL4.png" onclick="changeSelectedImage()"></a>
+                    <a><img class="miniImage" href="" src="./static/images/DL5.png" onclick="changeSelectedImage()"></a>
+                    <a class="border"></a>
+                </div>
             </div>
             <button class="redirect">Download <img class="redirectIcon" src="./static/images/share.png"></button>
         </div>

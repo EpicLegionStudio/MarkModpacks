@@ -8,13 +8,6 @@ window.onload = init;
 // This part of the code handles the color of the navbar links 
 const navLinks = document.querySelectorAll(".navbarlinks-unselected, .navbarlinks-selected");
 
-
-// for (let i = 0; i < navLinks.length; i++) {
-//     navLinks[i].addEventListener("click", function () {
-//         latch_state(navLinks[i], "navbarlinks-unselected", "navbarlinks-selected")
-//     });
-// }
-
 function latchState(newselect, normalClass, selectedClass) {
     const mylist = document.getElementsByClassName(selectedClass);
     for (element of mylist) {
@@ -181,3 +174,52 @@ function changeTextEG() {
             document.getElementById("Downloads").innerHTML = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",") + " Downloads";
         });
 }
+
+function changeSelectedImage() {
+    hoveredMini = document.querySelector(".miniImage:hover");
+    selectedMini = document.querySelector(".imageSelected");
+
+    // If the hovered image is the same as the selected image, return early
+    if (hoveredMini === selectedMini) {
+        return;
+    }
+
+    selectedMini.className = "miniImage";
+    hoveredMini.className = "miniImage imageSelected";
+
+    var oldImage = document.getElementById("ImageGallery");
+    var newImage = document.getElementById("ImageGalleryInactive");
+
+    if (hoveredMini.offsetLeft > selectedMini.offsetLeft) {
+        oldImage.style.animationName = 'slideOutLeft';
+        newImage.style.animationName = 'slideInRight';
+    } else {
+        oldImage.style.animationName = 'slideOutRight';
+        newImage.style.animationName = 'slideInLeft';
+    }
+
+    newImage.src = hoveredMini.src;
+
+    newImage.addEventListener('animationend', function () {
+        oldImage.src = hoveredMini.src;
+        oldImage.style.animationName = '';
+        newImage.style.animationName = '';
+    }, { once: true });
+}
+
+// Handle border of images in gallery
+var miniImages = document.querySelectorAll('.miniImage');
+var border = document.querySelector('.border');
+miniImages.forEach(function(miniImage) {
+    miniImage.addEventListener('mouseover', function() {
+        var leftPos = this.offsetLeft;
+        border.style.left = leftPos + 'px';
+    });
+});
+
+pagination = document.querySelector('.pagination');
+pagination.addEventListener('mouseleave', function() {
+    var selectedImage = document.querySelector('.imageSelected');
+    var leftPos = selectedImage.offsetLeft;
+    border.style.left = leftPos + 'px';
+});
