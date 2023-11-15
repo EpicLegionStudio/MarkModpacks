@@ -88,9 +88,6 @@
     transition: background-color 0.3s ease-in-out;
     max-width: 100%;
 }
-
-<<<<<<< HEAD
-=======
 .SecondContainer {
     position: relative;
     width: 100%;
@@ -100,10 +97,8 @@
     box-sizing: border-box;
     flex-wrap: wrap;
     background-color: aliceblue;
-
 }
 
->>>>>>> 5177179cb0597dfaed58a0bc7d87967223ad1be2
 .leftSecondContainer {
     position: relative;
     width: 50%;
