@@ -89,6 +89,21 @@
     max-width: 100%;
 }
 
+<<<<<<< HEAD
+=======
+.SecondContainer {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    flex-wrap: wrap;
+    background-color: aliceblue;
+
+}
+
+>>>>>>> 5177179cb0597dfaed58a0bc7d87967223ad1be2
 .leftSecondContainer {
     position: relative;
     width: 50%;
@@ -159,8 +174,8 @@
     padding: 0 4vw 0 4vw;
 }
 
-.imageGallery{
-    width: 100%;
+.imageGallery {
+    width: 42.5vw;
     height: 100%;
     padding: 6vh 0 0 0;
 }
@@ -233,6 +248,6 @@
     transform: translateY(0);
 }
 
-.redirectIcon{
+.redirectIcon {
     width: 1.4vw;
 }
