@@ -253,8 +253,8 @@ imageContainer = document.querySelector('.imageContainer');
 imageContainer.addEventListener('mousemove', function (e) {
     var circle = document.querySelector('.circle');
     var rect = imageContainer.getBoundingClientRect();
-    circle.style.left = (e.clientX - rect.left)/0.9 + 'px';
-    circle.style.top = (e.clientY - rect.top)/0.9 + 'px';
+    circle.style.left = (e.clientX - rect.left) / 0.9 + 'px';
+    circle.style.top = (e.clientY - rect.top) / 0.9 + 'px';
 });
 imageContainer.addEventListener('mouseleave', function (e) {
     var circle = document.querySelector('.circle');
