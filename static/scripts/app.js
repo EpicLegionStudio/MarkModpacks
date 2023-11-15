@@ -132,7 +132,6 @@ function change_textBP() {
         .then(response => response.json())
         .then(data => {
             document.getElementById("Downloads").innerHTML = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",") + " Downloads";
-            document.getElementById("Version").innerHTML = data.download.versions[0];
         });
 }
 

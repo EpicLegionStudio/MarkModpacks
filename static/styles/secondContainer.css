@@ -1,7 +1,27 @@
+.secondContainer {
+    position: relative;
+    width: 100%;
+    height: 86.5vh;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    flex-wrap: wrap;
+    background-color: aliceblue;
+    flex-direction: row;
+}
+/*still working on this - don*/
+@media only screen and (max-width: 600px) {
+    .secondContainer {
+        flex-direction: column; /* Add this */
+    }
+
+    .leftSecondContainer, .rightSecondContainer {
+        width: 100%;
+    }
+}
+
 .secondContainerNav {
     box-sizing: border-box;
-    padding: 0;
-    margin: 0;
     list-style: none;
     text-decoration: none;
 }
@@ -11,8 +31,6 @@
     padding-inline-start: 0px;
     box-sizing: border-box;
     max-width: 100%;
-    margin: 0px;
-    padding: 0px;
     overflow: hidden;
     cursor: pointer;
     background-color: rgb(149, 104, 34);
@@ -71,18 +89,6 @@
     max-width: 100%;
 }
 
-.SecondContainer {
-    position: relative;
-    width: 100%;
-    height: 110vh;
-    display: flex;
-    flex-direction: column;
-    box-sizing: border-box;
-    flex-wrap: wrap;
-    background-color: aliceblue;
-
-}
-
 .leftSecondContainer {
     position: relative;
     width: 50%;
@@ -117,7 +123,6 @@
     font-size: 3.5vw;
     position: relative;
     align-self: center;
-    width: 100%;
     text-align: center;
     justify-content: center;
     padding: 4vh 0 2vh 0;
@@ -127,8 +132,7 @@
 #Versions {
     font-family: 'Fjalla One', sans-serif;
     position: relative;
-    width: 100%;
-    top: -6%;
+    top: -5%;
     color: rgb(220, 193, 105);
     font-size: 1.5vw;
     display: flex;
@@ -148,8 +152,6 @@
 #Downloads {
     font-family: 'Fjalla One', sans-serif;
     position: relative;
-    width: 100%;
-    top: -4%;
     color: rgb(220, 193, 105);
     font-size: 1.6vw;
     display: flex;
@@ -160,12 +162,13 @@
 .imageGallery{
     width: 100%;
     height: 100%;
+    padding: 6vh 0 0 0;
 }
 
 .pagination a {
-    color: rgb(205, 206, 207);
+    color: #888888;
     text-decoration: none;
-    padding: 1vw;
+    padding: 1vw 1vw 0;
     text-align: center;
     font-size: 1.5vw;
     display: inline-block;
@@ -175,7 +178,13 @@
 
 }
 
-.pagination a:hover:not(.active) {
+.pagination a:hover {
+    color: #ffffff;
+    transition: color 0.4s ease-in-out;
+
+}
+
+.pagination a.active {
     color: #ffffff;
     transition: color 0.4s ease-in-out;
 
@@ -196,8 +205,9 @@
     margin-top: 4vw;
     min-height: 60px;
     min-width: 0;
+    position: relative;
+    top: -5%;
     outline: none;
-    padding: 1vw;
     text-align: center;
     text-decoration: none;
     transition: all 300ms cubic-bezier(.23, 1, 0.32, 1);
