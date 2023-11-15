@@ -157,6 +157,7 @@
     height: 100%;
     top: 5%;
     overflow: hidden;
+    cursor: none;
 }
 
 .imageContainer:hover {
