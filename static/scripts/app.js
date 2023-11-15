@@ -1,26 +1,26 @@
 bannerZoom();
 
 function init() {
-    change_textDL();
+    changeTextDL();
 }
 window.onload = init;
 
 // This part of the code handles the color of the navbar links 
-const navLinks = document.querySelectorAll(".navbarlinks_unselected, .navbarlinks_selected");
+const navLinks = document.querySelectorAll(".navbarlinks-unselected, .navbarlinks-selected");
 
 
 // for (let i = 0; i < navLinks.length; i++) {
 //     navLinks[i].addEventListener("click", function () {
-//         latch_state(navLinks[i], "navbarlinks_unselected", "navbarlinks_selected")
+//         latch_state(navLinks[i], "navbarlinks-unselected", "navbarlinks-selected")
 //     });
 // }
 
-function latch_state(newselect, normal_class, selected_class) {
-    const mylist = document.getElementsByClassName(selected_class);
+function latchState(newselect, normalClass, selectedClass) {
+    const mylist = document.getElementsByClassName(selectedClass);
     for (element of mylist) {
-        element.className = `${normal_class}`;
+        element.className = `${normalClass}`;
     }
-    newselect.className = `${selected_class}`;
+    newselect.className = `${selectedClass}`;
 }
 
 // This part of the code handles the zooming of the hero page, 
@@ -30,12 +30,12 @@ window.addEventListener("scroll", () => { bannerZoom(); navScroll(); });
 window.addEventListener("resize", bannerZoom());
 
 function bannerZoom() {
-    let scroll_value = document.documentElement.scrollTop;
+    let scrollValue = document.documentElement.scrollTop;
     let banner = document.getElementById("banner");
-    let zoom_value = (scroll_value / 15);
-    if (scroll_value <= 1000) {
-        banner.style.backgroundSize = `auto ${zoom_value + correction()}%`;
-        banner.style.opacity = `${1 - (scroll_value / 750)}`;
+    let zoomValue = (scrollValue / 15);
+    if (scrollValue <= 1000) {
+        banner.style.backgroundSize = `auto ${zoomValue + correction()}%`;
+        banner.style.opacity = `${1 - (scrollValue / 750)}`;
     }
 }
 
@@ -45,15 +45,15 @@ const sections = document.querySelectorAll('.secondContainer, .thirdContainer, .
 let oldScroll = 0;
 function navScroll() {
     for (let i = 0; i < sections.length; i++) {
-        let scroll_value = document.documentElement.scrollTop;
-        let section_top = sections[i].offsetTop - 150;
-        let section_height = sections[i].offsetHeight;
-        let section_id = sections[i].getAttribute('id');
-        if (scroll_value >= section_top && scroll_value < section_top + section_height) {
+        let scrollValue = document.documentElement.scrollTop;
+        let sectionTop = sections[i].offsetTop - 150;
+        let sectionHeight = sections[i].offsetHeight;
+        let sectionId = sections[i].getAttribute('id');
+        if (scrollValue >= sectionTop && scrollValue < sectionTop + sectionHeight) {
             for (let b = 0; b < navLinks.length; b++) {
-                navLinks[b].className = `navbarlinks_unselected`;
+                navLinks[b].className = `navbarlinks-unselected`;
             }
-            document.querySelector(`.navlinks a[href*="${section_id}"]`).className = `navbarlinks_selected`;
+            document.querySelector(`.navlinks a[href*="${sectionId}"]`).className = `navbarlinks-selected`;
         }
     }
     let scrollingUp = (oldScroll < document.documentElement.scrollTop);
@@ -69,25 +69,25 @@ function navScroll() {
 // This part is needed to make sure people with wide screens 
 // will not get blank margins on the sides of the banner 
 function correction() {
-    let page_height = window.innerHeight;
-    let page_width = window.innerWidth;
+    let pageHeight = window.innerHeight;
+    let pageWidth = window.innerWidth;
 
-    let min_height = Math.floor((107 * page_width) / 192);
-    let extra = min_height - page_height;
-    let correction_value = 100;
+    let minHeight = Math.floor((107 * pageWidth) / 192);
+    let extra = minHeight - pageHeight;
+    let correctionValue = 100;
     if (extra > 0) {
-        correction_value = Math.floor(min_height * 100 / page_height);
+        correctionValue = Math.floor(minHeight * 100 / pageHeight);
     }
-    return correction_value;
+    return correctionValue;
 }
 
 //This part controls the second navbar of the website 
 
-const option_buttons = document.querySelectorAll(".opt_unselect, .opt_select");
+const optionButtons = document.querySelectorAll(".opt-unselect, .opt-select");
 
-for (let i = 0; i < option_buttons.length; i++) {
-    option_buttons[i].addEventListener("click", function () {
-        latch_state(option_buttons[i], "opt_unselect", "opt_select");
+for (let i = 0; i < optionButtons.length; i++) {
+    optionButtons[i].addEventListener("click", function () {
+        latchState(optionButtons[i], "opt-unselect", "opt-select");
     });
 }
 
@@ -104,7 +104,7 @@ slider.addEventListener('mouseleave', function () {
     hoverOption(selectedOption);
 });
 
-function change_textDL() {
+function changeTextDL() {
     selectedOption = 0;
     document.getElementById('Title')
         .innerHTML = "Dying Light";
@@ -120,7 +120,7 @@ function change_textDL() {
         });
 }
 
-function change_textBP() {
+function changeTextBP() {
     selectedOption = 1;
     document.getElementById('Title')
         .innerHTML = "BruhPak 2";
@@ -135,7 +135,7 @@ function change_textBP() {
         });
 }
 
-function change_textRIN() {
+function changeTextRIN() {
     selectedOption = 2;
     document.getElementById('Title')
         .innerHTML = "Rinthed";
@@ -151,7 +151,7 @@ function change_textRIN() {
         });
 }
 
-function change_textWILD() {
+function changeTextWILD() {
     selectedOption = 3;
     document.getElementById('Title')
         .innerHTML = "WILD";
@@ -167,7 +167,7 @@ function change_textWILD() {
         });
 }
 
-function change_textEG() {
+function changeTextEG() {
     selectedOption = 4;
     document.getElementById('Title')
         .innerHTML = "Epicly Galaxy";

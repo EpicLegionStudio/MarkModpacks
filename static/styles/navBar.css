@@ -62,7 +62,7 @@
     float: right;
 }
 
-.navbarlinks_unselected, .navlinks a:active {
+.navbarlinks-unselected, .navlinks a:active {
     background-color: none;
     font-family: verdana;
     font-size: 17px;
@@ -74,7 +74,7 @@
     max-width: 100%;
 }
 
-.navbarlinks_selected {
+.navbarlinks-selected {
     background-color: #856a18;
     box-sizing: border-box;
     font-family: verdana;

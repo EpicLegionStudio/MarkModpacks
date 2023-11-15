@@ -9,7 +9,7 @@
     background-color: aliceblue;
     flex-direction: row;
 }
-/*still working on this - don*/
+
 @media only screen and (max-width: 600px) {
     .secondContainer {
         flex-direction: column;
@@ -67,7 +67,7 @@
     transition: 0.3s ease-in-out;
 }
 
-.opt_unselect {
+.opt-unselect {
     transition: background-color 0.3s ease-in-out;
     color: rgb(26, 26, 28);
 }
@@ -79,7 +79,7 @@
     max-width: 100%;
 }
 
-.opt_select {
+.opt-select {
     background-color: hwb(220 10% 89%);
     box-sizing: border-box;
     color: goldenrod;
