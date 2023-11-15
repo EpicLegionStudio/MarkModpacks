@@ -185,21 +185,20 @@ function changeSelectedImage() {
     }
 
     if (hoveredMini === null) {
-        if (document.querySelector(".imageArrow:hover") === null) {
-            return;
-        }
-        if (document.querySelector(".imageArrow:hover").id === "LeftArrowOverlay") {
+        if (document.querySelector(".circle:hover").id === "LeftArrowCircle") {
             index = selectedMini.id.split("i")[1];
             index--;
             if (index < 0) {
                 index = 4;
             }
-        } else {
+        } else if (document.querySelector(".circle:hover").id === "RightArrowCircle"){
             index = selectedMini.id.split("i")[1];
             index++;
             if (index > 4) {
                 index = 0;
             }
+        } else {
+            return;
         }
         hoveredMini = document.getElementById("i" + index);
     }
@@ -269,10 +268,26 @@ imageContainer.addEventListener('mousemove', function (e) {
     });
 });
 imageContainer.addEventListener('mouseleave', function (e) {
-    var circle = document.querySelector('.circle');
+    var circle;
+    var rect = imageContainer.getBoundingClientRect();
+    if (e.clientX - rect.left < rect.width / 4) {
+        circle = document.getElementById('LeftArrowCircle');
+    } else if (e.clientX - rect.left > rect.width * 3 / 4) {
+        circle = document.getElementById('RightArrowCircle');
+    } else {
+        circle = document.getElementById('ExpandCircle');
+    }
     circle.style.transform = 'scale(0)';
 });
 imageContainer.addEventListener('mouseenter', function (e) {
-    var circle = document.querySelector('.circle');
+    var circle;
+    var rect = imageContainer.getBoundingClientRect();
+    if (e.clientX - rect.left < rect.width / 4) {
+        circle = document.getElementById('LeftArrowCircle');
+    } else if (e.clientX - rect.left > rect.width * 3 / 4) {
+        circle = document.getElementById('RightArrowCircle');
+    } else {
+        circle = document.getElementById('ExpandCircle');
+    }
     circle.style.transform = 'scale(1)';
 });

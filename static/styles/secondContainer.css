@@ -229,14 +229,15 @@
 
 .circle {
     position: absolute;
-    width: 4vw;
-    height: 4vw;
+    width: 4.7vw;
+    height: 4.7vw;
     border-radius: 50%;
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: goldenrod;
     transform-origin: center;
     transform: scale(1);
     translate: -50% -50%;
     transition: transform 0.2s ease-in-out;
+    mix-blend-mode: hard-light;
 }
 
 .pagination {
