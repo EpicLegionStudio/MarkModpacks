@@ -5,8 +5,16 @@
     scroll-behavior: smooth;
 }
 
-.mainTitle::selection,
-.mainTitle2::selection {
+body {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+body::-webkit-scrollbar { 
+    display: none;
+}
+
+.mainTitle::selection,.mainTitle2::selection {
     user-select: none;
 }
 

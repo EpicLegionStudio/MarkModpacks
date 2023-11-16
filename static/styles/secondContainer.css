@@ -181,6 +181,10 @@
     transition: transform 0.3s ease-in-out;
 }
 
+#ImageGalleryInactive.transition {
+    transition: transform 0.2s ease-in-out;
+}
+
 @keyframes slideOutLeft {
     from {
         transform: translateX(0);
@@ -233,12 +237,19 @@
     position: absolute;
     width: 4.7vw;
     height: 4.7vw;
+    display: flex;
     border-radius: 50%;
     background-color: goldenrod;
     transform-origin: center;
     transform: scale(0);
     transition: transform 0.2s ease-in-out;
     mix-blend-mode: hard-light;
+}
+
+.arrow {
+    position: relative;
+    transform-origin: center;
+    transition: transform 0.2s ease-in-out;
 }
 
 .pagination {

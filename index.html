@@ -80,9 +80,15 @@
             <div class="imageContainer">
                 <img id="ImageGallery" src="./static/images/DL1.png">
                 <img id="ImageGalleryInactive" src="./static/images/DL1.png">
-                <a><img id="RightArrowCircle" class="circle" src="./static/images/rightArrow.png" onclick="changeSelectedImage()"></a>
-                <a><img id="LeftArrowCircle" class="circle" src="./static/images/leftArrow.png" onclick="changeSelectedImage()"></a>
-                <a><img id="ExpandCircle" class="circle" src="./static/images/expandArrow.png"></a>
+                <a class="circle" id="RightArrowCircle">
+                    <img class="arrow" id="RightArrow" src="./static/images/rightArrow.png" onclick="changeSelectedImage()">
+                </a>
+                <a class="circle" id="LeftArrowCircle">
+                    <img class="arrow" id="LeftArrow" src="./static/images/leftArrow.png" onclick="changeSelectedImage()">
+                </a>
+                <a class="circle" id="ExpandArrowCircle">
+                    <img class="arrow" id="ExpandArrow" src="./static/images/expandArrow.png">
+                </a>
                 <div class="pagination">
                     <a><img class="miniImage imageSelected" id="i0" src="./static/images/DL1.png" onclick="changeSelectedImage()"></a>
                     <a><img class="miniImage" id="i1" src="./static/images/DL2.png" onclick="changeSelectedImage()"></a>

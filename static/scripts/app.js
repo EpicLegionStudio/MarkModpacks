@@ -253,11 +253,11 @@ imageContainer.addEventListener('mousemove', function (e) {
     var circle;
     var rect = imageContainer.getBoundingClientRect();
     if (e.clientX - rect.left < rect.width / 4) {
-        circle = document.getElementById('LeftArrowCircle');
+        circle = document.querySelector('#LeftArrowCircle');
     } else if (e.clientX - rect.left > rect.width * 3 / 4) {
-        circle = document.getElementById('RightArrowCircle');
+        circle = document.querySelector('#RightArrowCircle');
     } else {
-        circle = document.getElementById('ExpandCircle');
+        circle = document.querySelector('#ExpandArrowCircle');
     }
     if (document.querySelector('.pagination:hover') !== null) {
         circle.style.transform = 'scale(0)';
@@ -270,14 +270,21 @@ imageContainer.addEventListener('mousemove', function (e) {
     if (transform && transform !== 'none') {
         var values = transform.split('(')[1].split(')')[0].split(',');
         scale = values[0];
-    } circle.style.transform = 'scale(1)';
+    }
+    var arrow = circle.children[0];
+    arrow.style.transform = 'scale(1)';
+    circle.style.opacity = '1';
+    circle.style.transform = 'scale(1)';
     circle.style.left = ((e.clientX - rect.left) / scale - circle.offsetWidth / 2) + 'px';
     circle.style.top = ((e.clientY - rect.top) / scale - circle.offsetWidth / 2) + 'px';
-    otherCircles = document.querySelectorAll('.circle:not(#' + circle.id + ')');
-    otherCircles.forEach(function (otherCircle) {
-        otherCircle.style.transform = 'scale(0)';
+    otherArrows = document.querySelectorAll('.arrow:not(#' + circle.id.substring(0, circle.id.length - 6) + ')');
+    otherArrows.forEach(function (otherArrow) {
+        otherArrow.style.transform = 'scale(0)';
+        otherArrowParent = document.getElementById(otherArrow.id + 'Circle');
+        otherArrowParent.style.opacity = '0';
     });
 });
+
 imageContainer.addEventListener('mouseleave', function (e) {
     var circle;
     var rect = imageContainer.getBoundingClientRect();
@@ -286,9 +293,16 @@ imageContainer.addEventListener('mouseleave', function (e) {
     } else if (e.clientX - rect.left > rect.width * 3 / 4) {
         circle = document.getElementById('RightArrowCircle');
     } else {
-        circle = document.getElementById('ExpandCircle');
+        circle = document.getElementById('ExpandArrowCircle');
     }
     circle.style.transform = 'scale(0)';
+
+    var imageGallery = document.querySelector('#ImageGalleryInactive');
+    imageGallery.classList.add('transition');
+    setTimeout(function () {
+        imageGallery.classList.remove('transition');
+    }, 500);
+    return;
 });
 
 imageContainer.addEventListener('mouseenter', function (e) {
@@ -299,7 +313,7 @@ imageContainer.addEventListener('mouseenter', function (e) {
     } else if (e.clientX - rect.left > rect.width * 3 / 4) {
         circle = document.getElementById('RightArrowCircle');
     } else {
-        circle = document.getElementById('ExpandCircle');
+        circle = document.getElementById('ExpandArrowCircle');
     }
     circle.style.transform = 'scale(1)';
 });
@@ -323,7 +337,7 @@ document.addEventListener('mousemove', function (e) {
     }
 
     var xPercent = (e.clientX / window.innerWidth) * 20 - 10;
-    var yPercent = (e.clientY / window.innerHeight) * 20 - 10;
+    var yPercent = (e.clientY / window.innerHeight) * 8 - 4;
 
     var translateX = Math.max(-20, Math.min(20, xPercent));
     var translateY = Math.max(-15, Math.min(15, yPercent));
