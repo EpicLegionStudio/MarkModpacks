@@ -175,6 +175,9 @@ function changeTextEG() {
         });
 }
 
+var imageIndex = 0;
+var imageGallery = document.getElementById('ImageGallery');
+
 function changeSelectedImage() {
     hoveredMini = document.querySelector(".miniImage:hover");
     selectedMini = document.querySelector(".imageSelected");
@@ -206,24 +209,8 @@ function changeSelectedImage() {
     selectedMini.className = "miniImage";
     hoveredMini.className = "miniImage imageSelected";
 
-    var oldImage = document.getElementById("ImageGallery");
-    var newImage = document.getElementById("ImageGalleryInactive");
-
-    if (hoveredMini.offsetLeft > selectedMini.offsetLeft) {
-        oldImage.style.animationName = 'slideOutLeft';
-        newImage.style.animationName = 'slideInRight';
-    } else {
-        oldImage.style.animationName = 'slideOutRight';
-        newImage.style.animationName = 'slideInLeft';
-    }
-
-    newImage.src = hoveredMini.src;
-
-    newImage.addEventListener('animationend', function () {
-        oldImage.src = hoveredMini.src;
-        oldImage.style.animationName = '';
-        newImage.style.animationName = '';
-    }, { once: true });
+    imageIndex = hoveredMini.id.split("i")[1] - 1;
+    showNextImage();
 
     var border = document.querySelector('.border');
     var leftPos = hoveredMini.offsetLeft;
@@ -274,6 +261,10 @@ imageContainer.addEventListener('mousemove', function (e) {
     var arrow = circle.children[0];
     arrow.style.transform = 'scale(1)';
     circle.style.opacity = '1';
+    circles = document.querySelectorAll('.circle');
+    circles.forEach(function (circle) {
+        circle.style.transform = 'scale(1)';
+    });
     circle.style.transform = 'scale(1)';
     circle.style.left = ((e.clientX - rect.left) / scale - circle.offsetWidth / 2) + 'px';
     circle.style.top = ((e.clientY - rect.top) / scale - circle.offsetWidth / 2) + 'px';
@@ -297,7 +288,7 @@ imageContainer.addEventListener('mouseleave', function (e) {
     }
     circle.style.transform = 'scale(0)';
 
-    var imageGallery = document.querySelector('#ImageGalleryInactive');
+    var imageGallery = document.querySelector('#ImageGallery');
     imageGallery.classList.add('transition');
     setTimeout(function () {
         imageGallery.classList.remove('transition');
@@ -326,7 +317,7 @@ pagination.addEventListener('mousemove', function () {
 });
 
 document.addEventListener('mousemove', function (e) {
-    var imageGallery = document.querySelector('#ImageGalleryInactive');
+    var imageGallery = document.querySelector('#ImageGallery');
     if (document.querySelector('.imageContainer:hover') != null) {
         imageGallery.classList.add('reset');
         imageGallery.style.transform = 'translateX(0%) translateY(0%)';
@@ -336,7 +327,7 @@ document.addEventListener('mousemove', function (e) {
         return;
     }
 
-    var xPercent = (e.clientX / window.innerWidth) * 20 - 10;
+    var xPercent = (e.clientX / window.innerWidth) * 6 - 3;
     var yPercent = (e.clientY / window.innerHeight) * 8 - 4;
 
     var translateX = Math.max(-20, Math.min(20, xPercent));
@@ -344,3 +335,54 @@ document.addEventListener('mousemove', function (e) {
 
     imageGallery.style.transform = 'translateX(' + translateX + '%) translateY(' + translateY + '%)';
 });
+
+function showNextImage() {
+    imageIndex++;
+    if (imageIndex > 4) {
+        imageIndex = 0;
+    }
+    imageGallery.style.translate = (-(imageIndex - 2) * 26) + '%';
+
+    hoveredMini = document.getElementById("i" + imageIndex);
+    selectedMini = document.querySelector(".imageSelected");
+
+    selectedMini.className = "miniImage";
+    hoveredMini.className = "miniImage imageSelected";
+
+    imageIndex = hoveredMini.id.split("i")[1];
+
+    var border = document.querySelector('.border');
+    var leftPos = hoveredMini.offsetLeft;
+    border.style.left = leftPos + 'px';
+}
+
+function showPreviousImage() {
+    imageIndex--;
+    if (imageIndex < 0) {
+        imageIndex = 4;
+    }
+    imageGallery.style.translate = (-(imageIndex - 2) * 26) + '%';
+
+    hoveredMini = document.getElementById("i" + imageIndex);
+    selectedMini = document.querySelector(".imageSelected");
+
+    selectedMini.className = "miniImage";
+    hoveredMini.className = "miniImage imageSelected";
+
+    imageIndex = hoveredMini.id.split("i")[1];
+
+    var border = document.querySelector('.border');
+    var leftPos = hoveredMini.offsetLeft;
+    border.style.left = leftPos + 'px';
+}
+
+function enlargeImage() {
+    var selectedImage = document.querySelector('.imageSelected');
+    var clonedImage = selectedImage.cloneNode();
+    clonedImage.style.width = '100%';
+    clonedImage.style.height = '100%';
+    var container = document.getElementById('EnlargedImageContainer');
+    container.innerHTML = '';
+    container.appendChild(clonedImage);
+    container.style.scale = '1';
+}

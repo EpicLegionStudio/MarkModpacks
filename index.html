@@ -78,19 +78,25 @@
         </div>
         <div class="rightSecondContainer">
             <div class="imageContainer">
-                <img id="ImageGallery" src="./static/images/DL1.png">
-                <img id="ImageGalleryInactive" src="./static/images/DL1.png">
+                <div id="ImageGallery">
+                    <img src="./static/images/DL1.png" class="gallery-image">
+                    <img src="./static/images/DL2.png" class="gallery-image">
+                    <img src="./static/images/DL3.png" class="gallery-image">
+                    <img src="./static/images/DL4.png" class="gallery-image">
+                    <img src="./static/images/DL5.png" class="gallery-image">
+                </div>
                 <a class="circle" id="RightArrowCircle">
-                    <img class="arrow" id="RightArrow" src="./static/images/rightArrow.png" onclick="changeSelectedImage()">
+                    <img class="arrow" id="RightArrow" src="./static/images/rightArrow.png" onclick="showNextImage()">
                 </a>
                 <a class="circle" id="LeftArrowCircle">
-                    <img class="arrow" id="LeftArrow" src="./static/images/leftArrow.png" onclick="changeSelectedImage()">
+                    <img class="arrow" id="LeftArrow" src="./static/images/leftArrow.png" onclick="showPreviousImage()">
                 </a>
                 <a class="circle" id="ExpandArrowCircle">
-                    <img class="arrow" id="ExpandArrow" src="./static/images/expandArrow.png">
+                    <img class="arrow" id="ExpandArrow" src="./static/images/expandArrow.png" onclick="enlargeImage()">
                 </a>
                 <div class="pagination">
-                    <a><img class="miniImage imageSelected" id="i0" src="./static/images/DL1.png" onclick="changeSelectedImage()"></a>
+                    <a><img class="miniImage imageSelected" id="i0" src="./static/images/DL1.png"
+                            onclick="changeSelectedImage()"></a>
                     <a><img class="miniImage" id="i1" src="./static/images/DL2.png" onclick="changeSelectedImage()"></a>
                     <a><img class="miniImage" id="i2" src="./static/images/DL3.png" onclick="changeSelectedImage()"></a>
                     <a><img class="miniImage" id="i3" src="./static/images/DL4.png" onclick="changeSelectedImage()"></a>
@@ -99,6 +105,9 @@
                 </div>
             </div>
             <button class="redirect">Download <img class="redirectIcon" src="./static/images/share.png"></button>
+        </div>
+        <div id="EnlargedImageContainer" onclick="this.style.scale = '0'">
+
         </div>
     </div>
 

@@ -170,67 +170,29 @@
     transition: transform 0.3s ease-in-out;
 }
 
-#ImageGallery, #ImageGalleryInactive {
+#ImageGallery {
     position: absolute;
+    overflow: hidden;
     display: flex;
-    scale: 0.5;
-    animation-duration: 0.3s;
+    flex-direction: row;
+    height: 100%;
+    scale: 1.3;
+    translate: 52%;
+    transition: translate 0.3s ease-in-out;
 }
 
-#ImageGalleryInactive.reset {
+.gallery-image {
+    flex: 1 0 20%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#ImageGallery.reset {
     transition: transform 0.3s ease-in-out;
 }
 
-#ImageGalleryInactive.transition {
+#ImageGallery.transition {
     transition: transform 0.2s ease-in-out;
-}
-
-@keyframes slideOutLeft {
-    from {
-        transform: translateX(0);
-        opacity: 1;
-    }
-
-    to {
-        transform: translateX(-100%);
-        opacity: 0;
-    }
-}
-
-@keyframes slideInRight {
-    from {
-        transform: translateX(100%);
-        opacity: 0;
-    }
-
-    to {
-        transform: translateX(0);
-        opacity: 1;
-    }
-}
-
-@keyframes slideOutRight {
-    from {
-        transform: translateX(0);
-        opacity: 1;
-    }
-
-    to {
-        transform: translateX(100%);
-        opacity: 0;
-    }
-}
-
-@keyframes slideInLeft {
-    from {
-        transform: translateX(-100%);
-        opacity: 0;
-    }
-
-    to {
-        transform: translateX(0);
-        opacity: 1;
-    }
 }
 
 .circle {
@@ -297,6 +259,14 @@
     pointer-events: none;
 }
 
+.zoomed {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(2);
+    z-index: 1000;
+}
+
 .redirect {
     appearance: none;
     background-color: #000000;
@@ -342,4 +312,23 @@
 
 .redirectIcon {
     width: 1.4vw;
+}
+
+#EnlargedImageContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.8);
+    scale: 0;
+    transition: scale 0.2s ease-in-out;
+}
+
+#EnlargedImageContainer img {
+    max-width: 90%;
+    max-height: 90%;
 }
