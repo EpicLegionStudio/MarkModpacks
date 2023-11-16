@@ -239,6 +239,7 @@
     transform: scale(0);
     transition: transform 0.2s ease-in-out;
     mix-blend-mode: hard-light;
+    opacity: 1.5;
 }
 
 .pagination {
