@@ -201,11 +201,10 @@
     height: 4.7vw;
     display: flex;
     border-radius: 50%;
-    background-color: rgba(218, 165, 32, 0.6);;
+    background-color: rgba(255, 196, 0, 0.6);
     transform-origin: center;
     transform: scale(0);
     transition: transform 0.2s ease-in-out;
-    opacity: 1.5;
 }
 
 .arrow {
