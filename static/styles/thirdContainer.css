@@ -1,6 +1,6 @@
 .thirdContainer {
     height: 100vh;
-    background-color: hsl(240, 4%, 11%);
+    background-color: hwb(240 11% 89%);
     display: flex;
     justify-content: space-evenly;
     align-items: center;
@@ -10,16 +10,16 @@
     box-sizing: border-box;
     font-family: Arial, sans-serif;
 }
-.box {
+.thirdContainerBox {
     width: 40%;
     height: 72%;
     border: 1px solid black;
     padding: 10px;
     box-sizing: border-box;
-    background-color: #fff;
+    background-color: hwb(240 51% 89%);
     border-radius: 1.5vw;
 }
-.box img {
+.thirdContainerBox img {
     width: 5vw;
     height: 5vw;
 }
