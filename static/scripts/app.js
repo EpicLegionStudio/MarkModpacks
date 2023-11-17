@@ -377,12 +377,6 @@ function showPreviousImage() {
 }
 
 function enlargeImage() {
-    var selectedImage = document.querySelector('.imageSelected');
-    var clonedImage = selectedImage.cloneNode();
-    clonedImage.style.width = '100%';
-    clonedImage.style.height = '100%';
     var container = document.getElementById('EnlargedImageContainer');
-    container.innerHTML = '';
-    container.appendChild(clonedImage);
     container.style.scale = '1';
 }

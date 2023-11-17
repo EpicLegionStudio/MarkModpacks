@@ -201,11 +201,10 @@
     height: 4.7vw;
     display: flex;
     border-radius: 50%;
-    background-color: goldenrod;
+    background-color: rgba(218, 165, 32, 0.6);;
     transform-origin: center;
     transform: scale(0);
     transition: transform 0.2s ease-in-out;
-    mix-blend-mode: hard-light;
     opacity: 1.5;
 }
 
@@ -259,14 +258,6 @@
     pointer-events: none;
 }
 
-.zoomed {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%) scale(2);
-    z-index: 1000;
-}
-
 .redirect {
     appearance: none;
     background-color: #000000;
@@ -316,19 +307,25 @@
 
 #EnlargedImageContainer {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    top: 50%;
+    left: 50%;
+    width: 1920px;
+    height: 1080px;
+    transform-origin: center;
+    transform: translate(-50%, -50%) scale(0.6);
     display: flex;
-    justify-content: center;
+    flex-direction: row;
     align-items: center;
+    overflow: hidden;
+    outline: 30vw solid rgba(0, 0, 0, 0.8);
     background: rgba(0, 0, 0, 0.8);
     scale: 0;
     transition: scale 0.2s ease-in-out;
 }
 
 #EnlargedImageContainer img {
-    max-width: 90%;
-    max-height: 90%;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: left 0.3s ease-in-out;
 }
