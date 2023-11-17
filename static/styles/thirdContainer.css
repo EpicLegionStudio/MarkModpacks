@@ -1,6 +1,6 @@
 .thirdContainer {
     height: 100vh;
-    background-color: hwb(240 11% 89%);
+    background-color: rgb(26, 26, 28);
     display: flex;
     justify-content: space-evenly;
     align-items: center;
