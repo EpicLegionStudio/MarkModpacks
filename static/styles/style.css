@@ -50,7 +50,7 @@ body::-webkit-scrollbar {
     transform-origin: center;
     transform: scale(1);
     background-image: url("/static/images/headerBackgroundNight.png");
-    transition: transform 1.5s ease-out, opacity 1.5s ease-in;
+    transition: transform 1.25s ease-out, opacity 1.25s ease-in;
 }
 
 .mainTitle {

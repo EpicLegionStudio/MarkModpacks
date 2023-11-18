@@ -17,6 +17,17 @@ document.addEventListener('DOMContentLoaded', function() {
     mainTitle2.style.transform = 'scaleY(1)';
 });
 
+const homePage = document.getElementById("banner");
+
+homePage.addEventListener("transitionstart", function () {
+    document.querySelector(".secondContainerNav").style.transform = "translateY(-100%)";
+});
+
+homePage.addEventListener("transitionend", function () {
+    window.location.href = "#2C";
+    document.querySelector(".secondContainerNav").style.transform = "translateY(0%)";
+});
+
 function bannerZoom() {
     let scrollValue = document.documentElement.scrollTop;
     let banner = document.getElementById("banner");
