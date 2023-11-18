@@ -10,6 +10,12 @@ window.onload = init;
 
 window.addEventListener("scroll", () => { bannerZoom(); });
 window.addEventListener("resize", bannerZoom());
+document.addEventListener('DOMContentLoaded', function() {
+    var mainTitle = document.querySelector('.mainTitle');
+    var mainTitle2 = document.querySelector('.mainTitle2');
+    mainTitle.style.transform = 'scaleY(1)';
+    mainTitle2.style.transform = 'scaleY(1)';
+});
 
 function bannerZoom() {
     let scrollValue = document.documentElement.scrollTop;
@@ -18,6 +24,14 @@ function bannerZoom() {
     if (scrollValue <= 1000) {
         banner.style.backgroundSize = `auto ${zoomValue + correction()}%`;
     }
+}
+
+function latchState(newselect, normalClass, selectedClass) {
+    const mylist = document.getElementsByClassName(selectedClass);
+    for (element of mylist) {
+        element.className = `${normalClass}`;
+    }
+    newselect.className = `${selectedClass}`;
 }
 
 // This part is needed to make sure people with wide screens 
@@ -34,8 +48,6 @@ function correction() {
     }
     return correctionValue;
 }
-
-//This part controls the second navbar of the website 
 
 const optionButtons = document.querySelectorAll(".opt-unselect, .opt-select");
 

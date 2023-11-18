@@ -44,7 +44,8 @@ body::-webkit-scrollbar {
     width: 100%;
     display: flex;
     background-size: auto;
-    background-position: top center;
+    background-position: top;
+    background-position-y: 50%;
     background-repeat: no-repeat;
     flex-direction: column;
     background-image: url("/static/images/headerBackgroundNight.png");
@@ -53,26 +54,21 @@ body::-webkit-scrollbar {
 .mainTitle {
     color: hsl(216, 20%, 54%);
     position: relative;
-    top: 10%;
+    top: 7%;
     left: 5%;
     font-size: 7vw;
     font-family: "Goldman";
-    transition: height 0.3s ease-in-out;
+    transform: scaleY(0);
+    transition: transform 0.4s ease-in-out;
 }
 
 .mainTitle2 {
     font-size: 2.5vw;
-    color: #ffffff;
+    color: hsl(216, 30%, 54%);
     position: relative;
     top: 7.5%;
-    left: 5%;
+    left: 5.5%;
     font-family: "Goldman";
-    transition: height 0.3s ease-in-out;
-}
-
-pre{
-    color: hsl(216, 30%, 54%);
-    text-indent: 0.35%;
-    font-family: "Goldman";
-
+    transform: scaleY(0);
+    transition: transform 0.4s ease-in-out;
 }
