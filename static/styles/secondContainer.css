@@ -40,7 +40,7 @@
 
 .navbar2 li a:hover {
     background-color: hwb(220 15% 89%);
-    color: goldenrod;
+    color: hsl(227, 45%, 41%);
     text-decoration: none;
     max-width: 100%;
 }
@@ -97,7 +97,7 @@
 
 #Title {
     font-family: 'Fjalla One', sans-serif;
-    color: goldenrod;
+    color: hsl(227, 55%, 41%);
     font-size: 3.5vw;
     position: relative;
     align-self: center;
@@ -111,7 +111,7 @@
     font-family: 'Fjalla One', sans-serif;
     position: relative;
     top: -5%;
-    color: rgb(220, 193, 105);
+    color: hsl(227, 40%, 41%);
     font-size: 1.5vw;
     display: flex;
     justify-content: center;
@@ -130,7 +130,7 @@
 #Downloads {
     font-family: 'Fjalla One', sans-serif;
     position: relative;
-    color: rgb(220, 193, 105);
+    color: hsl(227, 40%, 41%);
     font-size: 1.6vw;
     display: flex;
     justify-content: center;
@@ -264,7 +264,7 @@
     border: none;
     border-radius: 0.75vw;
     box-sizing: border-box;
-    color: goldenrod;
+    color: hsl(227, 55%, 41%);
     cursor: pointer;
     display: inline-block;
     font-size: 1.8vw;
