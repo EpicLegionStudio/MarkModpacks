@@ -51,7 +51,7 @@ body::-webkit-scrollbar {
 }
 
 .mainTitle {
-    color: hsl(216, 29%, 54%);
+    color: hsl(216, 20%, 54%);
     position: relative;
     top: 10%;
     left: 5%;
@@ -71,7 +71,7 @@ body::-webkit-scrollbar {
 }
 
 pre{
-    color: hsl(216, 39%, 54%);
+    color: hsl(216, 30%, 54%);
     text-indent: 0.35%;
     font-family: "Goldman";
 
