@@ -11,6 +11,7 @@
     font-family: Arial, sans-serif;
 }
 .thirdContainerBox {
+    color: #f0f0f0;
     width: 40%;
     height: 72%;
     border: 1px solid black;
@@ -21,7 +22,8 @@
     font-size: 45px;
 }
 .thirdContainerBox img {
-    width: 5vw;
-    height: 5vw;
+    width: 6vw;
+    height: 6vw;
+    word-spacing: normal;
 }
 
