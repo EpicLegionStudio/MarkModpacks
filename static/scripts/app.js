@@ -36,7 +36,7 @@ homePage.addEventListener("transitionstart", function () {
         headers[i].style.filter = "blur(5px)";
     }
     summary = document.getElementById("Summary");
-    summary.style.transform = "translateY(-40%)";
+    summary.style.transform = "translateY(-20%)";
     summary.style.opacity = 0;
     summary.style.filter = "blur(5px)";
     imageContainer.style.transform = 'translateY(-5%)';
