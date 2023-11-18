@@ -15,12 +15,12 @@ body::-webkit-scrollbar {
     display: none;
 }
 
-.mainTitle::selection,.mainTitle2::selection {
+.mainTitle::selection,.mainTitle2::selection, pre::selection {
     user-select: none;
 }
 
-*:not(.mainTitle, .mainTitle2)::selection {
-    background-color: #424242
+*:not(.mainTitle, .mainTitle2, pre)::selection {
+    background-color: rgb(64, 70, 85)
 }
 
 @font-face {
