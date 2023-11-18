@@ -52,7 +52,7 @@
     bottom: 0;
     left: 0;
     border: none;
-    background-color: hsl(227, 55%, 41%);
+    background-color: hsl(216, 43%, 36%);
     transition: 0.3s ease-in-out;
 }
 
@@ -71,7 +71,7 @@
 .opt-select {
     background-color: hwb(220 5% 89%);
     box-sizing: border-box;
-    color: hsl(227, 55%, 41%);
+    color: hsl(216, 43%, 36%);
     padding: 20px 20px;
     text-decoration: none;
     transition: background-color 0.3s ease-in-out;
@@ -97,8 +97,8 @@
 
 #Title {
     font-family: 'Fjalla One', sans-serif;
-    color: hsl(227, 55%, 41%);
-    font-size: 3.5vw;
+    color: hsl(216, 43%, 36%);
+    font-size: 4.2vw;
     position: relative;
     align-self: center;
     text-align: center;
@@ -109,18 +109,21 @@
 
 #Versions {
     font-family: 'Fjalla One', sans-serif;
+    font-weight: bolder;
     position: relative;
     top: -5%;
-    color: hsl(226, 39%, 47%);
-    font-size: 1.35vw;
+    color: hsl(216, 35%, 36%);
+    font-size: 1.2vw;
     display: flex;
     justify-content: center;
 }
 
 #Summary {
-    font-family: 'Goldman', sans-serif;
+    font-family: sans-serif;
+    font-weight: bolder;
+    text-indent: 7%;
     color: rgb(174, 185, 185);
-    font-size: 1.3vw;
+    font-size: 1.35vw;
     text-align: left;
     display: flex;
     justify-content: center;
@@ -129,9 +132,10 @@
 
 #Downloads {
     font-family: 'Fjalla One', sans-serif;
+    font-weight: bolder;
     position: relative;
-    color: hsl(226, 39%, 47%);
-    font-size: 1.45vw;
+    color: hsl(216, 43%, 36%);
+    font-size: 1.2vw;
     display: flex;
     justify-content: center;
     padding: 0 4vw 0 4vw;
