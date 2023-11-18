@@ -18,8 +18,10 @@
     box-sizing: border-box;
     background-color: hwb(240 51% 89%);
     border-radius: 1.5vw;
+    font-size: 45px;
 }
 .thirdContainerBox img {
     width: 5vw;
     height: 5vw;
 }
+
