@@ -263,16 +263,20 @@ imageContainer.addEventListener('mousemove', function (e) {
     circle.style.opacity = '1';
     circles = document.querySelectorAll('.circle');
     circles.forEach(function (circle) {
-        circle.style.transform = 'scale(1)';
+        if (!circle.id.includes('Big')) {
+            circle.style.transform = 'scale(1)';
+        }
     });
     circle.style.transform = 'scale(1)';
     circle.style.left = ((e.clientX - rect.left) / scale - circle.offsetWidth / 2) + 'px';
     circle.style.top = ((e.clientY - rect.top) / scale - circle.offsetWidth / 2) + 'px';
     otherArrows = document.querySelectorAll('.arrow:not(#' + circle.id.substring(0, circle.id.length - 6) + ')');
     otherArrows.forEach(function (otherArrow) {
-        otherArrow.style.transform = 'scale(0)';
         otherArrowParent = document.getElementById(otherArrow.id + 'Circle');
-        otherArrowParent.style.opacity = '0';
+        if (otherArrowParent !== null) {
+            otherArrowParent.style.opacity = '0';
+            otherArrow.style.transform = 'scale(0)';
+        }
     });
 });
 
@@ -312,7 +316,9 @@ imageContainer.addEventListener('mouseenter', function (e) {
 pagination.addEventListener('mousemove', function () {
     var circles = document.querySelectorAll('.circle');
     circles.forEach(function (circle) {
-        circle.style.transform = 'scale(0)';
+        if (!circle.id.includes('Big')) {
+            circle.style.transform = 'scale(0)';
+        }
     });
 });
 
@@ -327,7 +333,7 @@ document.addEventListener('mousemove', function (e) {
         return;
     }
 
-    var xPercent = (e.clientX / window.innerWidth) * 6 - 3;
+    var xPercent = (e.clientX / window.innerWidth) * 2 - 1;
     var yPercent = (e.clientY / window.innerHeight) * 8 - 4;
 
     var translateX = Math.max(-20, Math.min(20, xPercent));
@@ -376,7 +382,77 @@ function showPreviousImage() {
     border.style.left = leftPos + 'px';
 }
 
+enlargedContainer = document.getElementById('EnlargedImageContainer');
+
 function enlargeImage() {
-    var container = document.getElementById('EnlargedImageContainer');
-    container.style.scale = '1';
+    updateImagePositions();
+    enlargedContainer.style.scale = '1';
+}
+
+enlargedContainer.onmousemove = function (event) {
+    var rect = this.getBoundingClientRect();
+    var x = event.clientX - rect.left;
+    var y = event.clientY - rect.top;
+
+    var circle;
+    if (x < rect.width / 4) {
+        circle = document.getElementById('LeftArrowCircleBig');
+    } else if (x > rect.width * 3 / 4) {
+        circle = document.getElementById('RightArrowCircleBig');
+    } else {
+        circle = document.getElementById('ContractArrowCircleBig');
+    }
+
+    circle.style.transform = 'scale(1)';
+    circle.style.opacity = '1';
+    circle.children[0].style.transform = 'scale(1)';
+
+    circle.style.left = x / 0.6 - circle.offsetWidth / 2 + 'px';
+    circle.style.top = y / 0.6 - circle.offsetWidth / 2 + 'px';
+
+    var otherArrows = document.querySelectorAll('.arrow:not(#' + 'Big' + circle.id.substring(0, circle.id.length - 9) + ')');
+    otherArrows.forEach(function (otherArrow) {
+        otherArrowParent = document.getElementById(otherArrow.id.substring(3) + 'CircleBig');
+        if (otherArrowParent !== null) {
+            otherArrowParent.style.opacity = '0';
+            otherArrow.style.transform = 'scale(0)';
+        }
+    });
+};
+
+enlargedContainer.onmouseenter = function (event) {
+    document.getElementById('RightArrowCircleBig').style.transform = 'scale(1)';
+    document.getElementById('LeftArrowCircleBig').style.transform = 'scale(1)';
+}
+
+enlargedContainer.onmouseleave = function (event) {
+    document.getElementById('RightArrowCircleBig').style.transform = 'scale(0)';
+    document.getElementById('LeftArrowCircleBig').style.transform = 'scale(0)';
+}
+
+function nextEnlargedImage() {
+    imageIndex++;
+    if (imageIndex > 4) {
+        imageIndex = 0;
+    }
+    updateImagePositions();
+}
+
+function previousEnlargedImage() {
+    imageIndex--;
+    if (imageIndex < 0) {
+        imageIndex = 4;
+    }
+    updateImagePositions();
+}
+
+function updateImagePositions() {
+    var imgs = document.querySelectorAll('.big-image');
+    imgs.forEach(function (img) {
+        img.style.transform = 'translateX(' + (-(imageIndex) * 100) + '%)';
+    });
+}
+
+function contractImage() {
+    enlargedContainer.style.scale = '0';
 }
