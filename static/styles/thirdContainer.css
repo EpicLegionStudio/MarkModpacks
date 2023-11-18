@@ -1,28 +1,27 @@
 .thirdContainer {
     height: 100vh;
-    background-color: rgb(47, 50, 54);
+    background-color: rgb(26, 26, 28);
     display: flex;
-    justify-content: center;
+    justify-content: space-evenly;
     align-items: center;
     height: 100vh;
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     font-family: Arial, sans-serif;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
 }
-.box {
-    width: 65%;
-    height: 62%;
+.thirdContainerBox {
+    width: 40%;
+    height: 72%;
     border: 1px solid black;
     padding: 10px;
     box-sizing: border-box;
-    background-color: #fff;
+    background-color: hwb(240 51% 89%);
     border-radius: 1.5vw;
+    font-size: 45px;
 }
-.box img {
+.thirdContainerBox img {
     width: 5vw;
     height: 5vw;
 }
+
