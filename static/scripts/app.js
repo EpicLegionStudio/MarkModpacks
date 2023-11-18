@@ -49,36 +49,36 @@ homePage.addEventListener("transitionend", function () {
     for (let i = 0; i < 5; i++) {
         setTimeout(function () {
             document.getElementById("2Nav" + (i + 1)).style.transform = "translateY(0%)";
-        }, 200 * i);
+        }, 100 * i);
     }
     document.getElementById("slider").style.left = `${selectedOption * 20}%`;
     setTimeout(function () {
         title = document.getElementById("Title");
         title.style.transform = "translateY(0%)";
         title.style.opacity = 1;
-    }, 800 + 200);
+    }, 400 + 100);
 
     headers = document.getElementById("Heading").children;
     for (let i = 1; i < headers.length; i++) {
         setTimeout(function () {
             headers[i].style.transform = "translateY(0%)";
             headers[i].style.opacity = 1;
-        }, 800 + 200 + 200);
+        }, 400 + 100 + 100);
     }
     setTimeout(function () {
         summary = document.getElementById("Summary");
         summary.style.transform = "translateY(0%)";
         summary.style.opacity = 1;
-    }, 800 + 200 + 200 + 200);
+    }, 400 + 100 + 100 + 100);
     setTimeout(function () {
         imageContainer.style.transform = 'translateY(0%) scale(0.85)';
         imageContainer.style.opacity = 1;
-    }, 800 + 200 + 200 + 200 + 100);
+    }, 400 + 100 + 100);
     setTimeout(function () {
         downloadButton = document.querySelector(".redirect");
         downloadButton.style.transform = 'translateY(0%)';
         downloadButton.style.opacity = 1;
-    }, 800 + 200 + 200 + 200 + 100 + 400);
+    }, 400 + 100 + 100 + 100 + 200);
 });
 
 function bannerZoom() {
