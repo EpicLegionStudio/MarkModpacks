@@ -39,7 +39,7 @@
 }
 
 .navbar2 li a:hover {
-    background-color: hwb(220 15% 89%);
+    background-color: hwb(220 7% 89%);
     color: hsl(227, 45%, 41%);
     text-decoration: none;
     max-width: 100%;
@@ -69,7 +69,7 @@
 }
 
 .opt-select {
-    background-color: hwb(220 10% 89%);
+    background-color: hwb(220 5% 89%);
     box-sizing: border-box;
     color: hsl(227, 55%, 41%);
     padding: 20px 20px;
@@ -86,7 +86,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background-color: rgb(26, 26, 28)
+    background-color: hwb(220 5% 89%);
 }
 
 #Heading {
@@ -145,7 +145,7 @@
     height: 100%;
     align-items: center;
     justify-content: center;
-    background-color: rgb(26, 26, 28)
+    background-color: hwb(220 5% 89%);
 }
 
 .imageContainer {
