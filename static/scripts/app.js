@@ -5,21 +5,10 @@ function init() {
 }
 window.onload = init;
 
-// This part of the code handles the color of the navbar links 
-const navLinks = document.querySelectorAll(".navbarlinks-unselected, .navbarlinks-selected");
-
-function latchState(newselect, normalClass, selectedClass) {
-    const mylist = document.getElementsByClassName(selectedClass);
-    for (element of mylist) {
-        element.className = `${normalClass}`;
-    }
-    newselect.className = `${selectedClass}`;
-}
-
 // This part of the code handles the zooming of the hero page, 
 // you can change the value of the scroll_value divider to modify the zooming speed
 
-window.addEventListener("scroll", () => { bannerZoom(); navScroll(); });
+window.addEventListener("scroll", () => { bannerZoom();});
 window.addEventListener("resize", bannerZoom());
 
 function bannerZoom() {
@@ -28,35 +17,7 @@ function bannerZoom() {
     let zoomValue = (scrollValue / 15);
     if (scrollValue <= 1000) {
         banner.style.backgroundSize = `auto ${zoomValue + correction()}%`;
-        banner.style.opacity = `${1 - (scrollValue / 750)}`;
     }
-}
-
-// This function changes the state of the navlinks as we scroll
-const sections = document.querySelectorAll('.secondContainer, .thirdContainer, .forthContainer, .fifthContainer, .bannerContainer');
-
-let oldScroll = 0;
-function navScroll() {
-    for (let i = 0; i < sections.length; i++) {
-        let scrollValue = document.documentElement.scrollTop;
-        let sectionTop = sections[i].offsetTop;
-        let sectionHeight = sections[i].offsetHeight - 3 * sections[i].offsetHeight / 4;
-        let sectionId = sections[i].getAttribute('id');
-        if (scrollValue >= sectionTop && scrollValue < sectionTop + sectionHeight) {
-            for (let b = 0; b < navLinks.length; b++) {
-                navLinks[b].className = `navbarlinks-unselected`;
-            }
-            document.querySelector(`.navlinks a[href*="${sectionId}"]`).className = `navbarlinks-selected`;
-        }
-    }
-    let scrollingUp = (oldScroll < document.documentElement.scrollTop);
-    // Hide navbar when necessary
-    if (scrollingUp || Math.abs(document.documentElement.scrollTop - sections[0].offsetHeight) < 25) {
-        document.getElementsByClassName("navbar")[0].style.top = "-8.5vh";
-    } else {
-        document.getElementsByClassName("navbar")[0].style.top = "0px";
-    }
-    oldScroll = document.documentElement.scrollTop;
 }
 
 // This part is needed to make sure people with wide screens 

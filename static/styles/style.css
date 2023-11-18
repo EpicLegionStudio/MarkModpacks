@@ -8,6 +8,7 @@
 body {
     -ms-overflow-style: none;
     scrollbar-width: none;
+    overflow-x: hidden;
 }
 
 body::-webkit-scrollbar { 
@@ -42,31 +43,29 @@ body::-webkit-scrollbar {
     height: 100%;
     width: 100%;
     display: flex;
-    align-items: center;
-    justify-content: center;
     background-size: auto;
     background-position: top center;
     background-repeat: no-repeat;
     flex-direction: column;
-    gap: 1em;
-    background-image: url("/static/images/headerBackground.jpg");
+    background-image: url("/static/images/headerBackgroundNight.png");
 }
 
 .mainTitle {
-    color: rgb(225, 158, 0);
+    color: white;
+    position: relative;
+    top: 10%;
+    left: 5%;
     font-size: 7vw;
-    font-family: "pixelFont";
-    text-align: center;
-    font-weight: bold;
-    background-color: #231f20;
-    border: 1px solid transparent;
-    border-radius: .75vw;
-    padding: 1.4vw;
+    font-family: "Goldman";
+    transition: height 0.3s ease-in-out;
 }
 
 .mainTitle2 {
-    font-size: 3.5vw;
+    font-size: 2.5vw;
     color: #ffffff;
-    font-family: "pixelFont";
-    text-align: center;
+    position: relative;
+    top: 10%;
+    left: 5%;
+    font-family: "Goldman";
+    transition: height 0.3s ease-in-out;
 }
