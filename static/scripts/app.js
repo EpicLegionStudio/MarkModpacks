@@ -61,32 +61,32 @@ homePage.addEventListener("transitionend", function () {
         title.style.transform = "translateY(0%)";
         title.style.opacity = 1;
         title.style.filter = "blur(0px)";
-    }, 400 + 100);
+    }, 0 + 100);
     headers = document.getElementById("Heading").children;
     for (let i = 1; i < headers.length; i++) {
         setTimeout(function () {
             headers[i].style.transform = "translateY(0%)";
             headers[i].style.opacity = 1;
             headers[i].style.filter = "blur(0px)";
-        }, 400 + 100 + 200 * i);
+        }, 0 + 100 + 200 * i);
     }
     setTimeout(function () {
         summary = document.getElementById("Summary");
         summary.style.transform = "translateY(0%)";
         summary.style.opacity = 1;
         summary.style.filter = "blur(0px)";
-    }, 400 + 100 + 400 + 100);
+    }, 0 + 100 + 300);
     setTimeout(function () {
         imageContainer.style.transform = 'translateY(0%) scale(0.85)';
         imageContainer.style.opacity = 1;
         imageContainer.style.filter = "blur(0px)";
-    }, 400 + 100);
+    }, 300 + 100 + 100);
     setTimeout(function () {
         downloadButton = document.querySelector(".redirect");
         downloadButton.style.transform = 'translateY(0%)';
         downloadButton.style.opacity = 1;
         downloadButton.style.filter = "blur(0px)";
-    }, 400 + 100 + 200);
+    }, 300 + 100 + 100);
 });
 
 function bannerZoom() {
