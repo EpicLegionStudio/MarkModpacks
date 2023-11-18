@@ -143,7 +143,7 @@
     display: flex;
     justify-content: center;
     padding: 2vw 4vw 4vw 4vw;
-    transform: translateY(-100%);
+    transform: translateY(-50%);
     opacity: 0;
     transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out;
 }
@@ -183,7 +183,7 @@
     top: 5%;
     overflow: hidden;
     cursor: none;
-    transform: translateY(-100%);
+    transform: translateY(-50%);
     opacity: 0;
     transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out;
 }

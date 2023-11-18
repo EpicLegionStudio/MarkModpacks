@@ -35,9 +35,9 @@ homePage.addEventListener("transitionstart", function () {
         headers[i].style.opacity = 0;
     }
     summary = document.getElementById("Summary");
-    summary.style.transform = "translateY(-100%)";
+    summary.style.transform = "translateY(-50%)";
     summary.style.opacity = 0;
-    imageContainer.style.transform = 'translateY(-100%)';
+    imageContainer.style.transform = 'translateY(-50%)';
     imageContainer.style.opacity = 0;
     downloadButton = document.querySelector(".redirect");
     downloadButton.style.transform = 'translateY(-100%)';
@@ -52,27 +52,33 @@ homePage.addEventListener("transitionend", function () {
         }, 200 * i);
     }
     document.getElementById("slider").style.left = `${selectedOption * 20}%`;
+    setTimeout(function () {
+        title = document.getElementById("Title");
+        title.style.transform = "translateY(0%)";
+        title.style.opacity = 1;
+    }, 800 + 200);
+
     headers = document.getElementById("Heading").children;
-    for (let i = 0; i < headers.length; i++) {
+    for (let i = 1; i < headers.length; i++) {
         setTimeout(function () {
             headers[i].style.transform = "translateY(0%)";
             headers[i].style.opacity = 1;
-        }, 800 + 200 * i);
+        }, 800 + 200 + 200);
     }
     setTimeout(function () {
         summary = document.getElementById("Summary");
         summary.style.transform = "translateY(0%)";
         summary.style.opacity = 1;
-    }, 800 + 400 + 200);
+    }, 800 + 200 + 200 + 200);
     setTimeout(function () {
         imageContainer.style.transform = 'translateY(0%) scale(0.85)';
         imageContainer.style.opacity = 1;
-    }, 800 + 400 + 200 + 100);
+    }, 800 + 200 + 200 + 200 + 100);
     setTimeout(function () {
         downloadButton = document.querySelector(".redirect");
         downloadButton.style.transform = 'translateY(0%)';
         downloadButton.style.opacity = 1;
-    }, 800 + 400 + 200 + 100 + 200);
+    }, 800 + 200 + 200 + 200 + 100 + 400);
 });
 
 function bannerZoom() {
