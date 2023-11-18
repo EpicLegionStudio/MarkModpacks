@@ -8,7 +8,7 @@ window.onload = init;
 // This part of the code handles the zooming of the hero page, 
 // you can change the value of the scroll_value divider to modify the zooming speed
 
-window.addEventListener("scroll", () => { bannerZoom();});
+window.addEventListener("scroll", () => { bannerZoom(); });
 window.addEventListener("resize", bannerZoom());
 
 function bannerZoom() {
