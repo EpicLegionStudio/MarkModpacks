@@ -33,15 +33,19 @@ homePage.addEventListener("transitionstart", function () {
     for (let i = 0; i < headers.length; i++) {
         headers[i].style.transform = "translateY(-100%)";
         headers[i].style.opacity = 0;
+        headers[i].style.filter = "blur(5px)";
     }
     summary = document.getElementById("Summary");
-    summary.style.transform = "translateY(-50%)";
+    summary.style.transform = "translateY(-40%)";
     summary.style.opacity = 0;
-    imageContainer.style.transform = 'translateY(-50%)';
+    summary.style.filter = "blur(5px)";
+    imageContainer.style.transform = 'translateY(-5%)';
     imageContainer.style.opacity = 0;
+    imageContainer.style.filter = "blur(5px)";
     downloadButton = document.querySelector(".redirect");
     downloadButton.style.transform = 'translateY(-100%)';
     downloadButton.style.opacity = 0;
+    downloadButton.style.filter = "blur(5px)";
 });
 
 homePage.addEventListener("transitionend", function () {
@@ -56,29 +60,33 @@ homePage.addEventListener("transitionend", function () {
         title = document.getElementById("Title");
         title.style.transform = "translateY(0%)";
         title.style.opacity = 1;
+        title.style.filter = "blur(0px)";
     }, 400 + 100);
-
     headers = document.getElementById("Heading").children;
     for (let i = 1; i < headers.length; i++) {
         setTimeout(function () {
             headers[i].style.transform = "translateY(0%)";
             headers[i].style.opacity = 1;
-        }, 400 + 100 + 100);
+            headers[i].style.filter = "blur(0px)";
+        }, 400 + 100 + 200 * i);
     }
     setTimeout(function () {
         summary = document.getElementById("Summary");
         summary.style.transform = "translateY(0%)";
         summary.style.opacity = 1;
-    }, 400 + 100 + 100 + 100);
+        summary.style.filter = "blur(0px)";
+    }, 400 + 100 + 400 + 100);
     setTimeout(function () {
         imageContainer.style.transform = 'translateY(0%) scale(0.85)';
         imageContainer.style.opacity = 1;
-    }, 400 + 100 + 100);
+        imageContainer.style.filter = "blur(0px)";
+    }, 400 + 100);
     setTimeout(function () {
         downloadButton = document.querySelector(".redirect");
         downloadButton.style.transform = 'translateY(0%)';
         downloadButton.style.opacity = 1;
-    }, 400 + 100 + 100 + 100 + 200);
+        downloadButton.style.filter = "blur(0px)";
+    }, 400 + 100 + 200);
 });
 
 function bannerZoom() {

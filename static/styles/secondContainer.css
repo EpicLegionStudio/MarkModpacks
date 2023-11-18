@@ -115,7 +115,8 @@
     display: flex;
     transform: translateY(-100%);
     opacity: 0;
-    transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out;
+    filter: blur(5px);
+    transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out, filter 0.2s ease-in-out;
 }
 
 #Versions {
@@ -129,7 +130,8 @@
     justify-content: center;
     transform: translateY(-100%);
     opacity: 0;
-    transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out;
+    filter: blur(5px);
+    transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out, filter 0.2s ease-in-out;
 }
 
 #Summary {
@@ -145,7 +147,8 @@
     padding: 2vw 4vw 4vw 4vw;
     transform: translateY(-50%);
     opacity: 0;
-    transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out;
+    filter: blur(5px);
+    transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out, filter 0.2s ease-in-out;
 }
 
 #Downloads {
@@ -159,7 +162,8 @@
     padding: 0 4vw 0 4vw;
     transform: translateY(-100%);
     opacity: 0;
-    transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out;
+    filter: blur(5px);
+    transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out, filter 0.2s ease-in-out;
 }
 
 .rightSecondContainer {
@@ -183,9 +187,10 @@
     top: 5%;
     overflow: hidden;
     cursor: none;
-    transform: translateY(-50%);
+    transform: translateY(-5%);
     opacity: 0;
-    transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out;
+    filter: blur(5px);
+    transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out, filter 0.2s ease-in-out;
 }
 
 .imageContainer:hover {
