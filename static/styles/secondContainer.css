@@ -97,7 +97,7 @@
 
 #Title {
     font-family: 'Fjalla One', sans-serif;
-    color: #2e47a3;
+    color: hsl(227, 55%, 41%);
     font-size: 3.5vw;
     position: relative;
     align-self: center;
@@ -111,7 +111,7 @@
     font-family: 'Fjalla One', sans-serif;
     position: relative;
     top: -5%;
-    color: hsl(227, 40%, 41%);
+    color: hsl(226, 39%, 47%);
     font-size: 1.5vw;
     display: flex;
     justify-content: center;
@@ -130,7 +130,7 @@
 #Downloads {
     font-family: 'Fjalla One', sans-serif;
     position: relative;
-    color: hsl(227, 40%, 41%);
+    color: hsl(226, 39%, 47%);
     font-size: 1.6vw;
     display: flex;
     justify-content: center;
