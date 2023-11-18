@@ -63,7 +63,7 @@
 
 .navbar2 a:active {
     background-color: hwb(220 10% 89%);
-    color: goldenrod;
+    color: hsl(216, 43%, 36%);
     text-decoration: none;
     max-width: 100%;
 }
