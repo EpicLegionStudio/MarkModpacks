@@ -60,8 +60,9 @@
     font-weight: bolder;
     text-indent: 7%;
     color: rgb(190, 203, 203);
-    font-size: 1.35vw;
+    font-size: 1.75vw;
     text-align: left;
     display: flex;
     justify-content: center;
+    padding: 4vw;
 }
