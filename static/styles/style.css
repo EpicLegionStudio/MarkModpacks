@@ -102,7 +102,6 @@ pre::selection {
     top: -4.7%;
     left: 5%;
     font-family: "blockFont";
-
     transform: scaleY(0);
     transition: transform 0.4s ease-in-out;
 }
