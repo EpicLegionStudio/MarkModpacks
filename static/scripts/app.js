@@ -48,7 +48,16 @@ homePage.addEventListener("transitionstart", function () {
     downloadButton.style.filter = "blur(5px)";
 });
 
-homePage.addEventListener("transitionend", function () {
+let isFirstLoad = true;
+
+homePage.addEventListener("transitionend", function (event) {
+    if (isFirstLoad) {
+        isFirstLoad = false;
+        return;
+    }
+    if (event.target !== homePage) {
+        return;
+    }
     updateImagePositions();
     window.location.href = "#2C";
     for (let i = 0; i < 5; i++) {

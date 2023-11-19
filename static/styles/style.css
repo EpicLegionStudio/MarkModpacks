@@ -50,7 +50,6 @@ pre::selection {
     background-repeat: no-repeat;
     flex-direction: column;
     transform-origin: center;
-    transform: scale(1);
     background-image: url("/static/images/headerBackgroundNight.png");
     transition: transform 1.25s ease-out, opacity 1.25s ease-in;
 }
