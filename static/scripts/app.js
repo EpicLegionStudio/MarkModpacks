@@ -1,5 +1,3 @@
-bannerZoom();
-
 function init() {
     changeTextDL();
 }
@@ -10,8 +8,6 @@ window.onload = init;
 
 let selectedOption = 0;
 
-window.addEventListener("scroll", () => { bannerZoom(); });
-window.addEventListener("resize", bannerZoom());
 document.addEventListener('DOMContentLoaded', function () {
     var mainTitle = document.querySelector('.mainTitle');
     var mainTitle2 = document.querySelector('.mainTitle2');
@@ -19,8 +15,32 @@ document.addEventListener('DOMContentLoaded', function () {
     mainTitle2.style.transform = 'scaleY(1)';
 });
 
+
+
 const homePage = document.getElementById("banner");
-imageContainer = document.querySelector('.imageContainer');
+const imageContainer = document.querySelector('.imageContainer');
+const firstContainer = document.querySelector('.bannerContainer');
+const secondContainer = document.querySelector('.secondContainer');
+
+var handleFirstContainer = function(e) {
+    if (window.scrollY == 0) {
+        e.preventDefault();
+        homePage.style.transform = "scale(10)";
+        homePage.style.opacity = 0;    
+    }
+};
+
+var handleSecondContainer = function(e) {
+    homePage.style.transform = "scale(1)";
+    homePage.style.opacity = 1;
+    setTimeout(function () {
+        window.location.href = "#1C";
+    }, 200);
+}
+
+firstContainer.addEventListener('scroll', handleFirstContainer, false);
+firstContainer.addEventListener('mousewheel', handleFirstContainer, false);
+firstContainer.addEventListener('touchmove', handleFirstContainer, false);
 
 homePage.addEventListener("transitionstart", function () {
     document.getElementById("2Nav1").style.transform = "translateY(-100%)";
@@ -56,6 +76,9 @@ homePage.addEventListener("transitionend", function (event) {
         return;
     }
     if (event.target !== homePage) {
+        return;
+    }
+    if (homePage.style.opacity === "1") {
         return;
     }
     updateImagePositions();
@@ -98,15 +121,6 @@ homePage.addEventListener("transitionend", function (event) {
         downloadButton.style.filter = "blur(0px)";
     }, 300 + 100 + 450);
 });
-
-function bannerZoom() {
-    let scrollValue = document.documentElement.scrollTop;
-    let banner = document.getElementById("banner");
-    let zoomValue = (scrollValue / 15);
-    if (scrollValue <= 1000) {
-        banner.style.backgroundSize = `auto ${zoomValue + correction()}%`;
-    }
-}
 
 function latchState(newselect, normalClass, selectedClass) {
     const mylist = document.getElementsByClassName(selectedClass);
