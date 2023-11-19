@@ -109,7 +109,8 @@ pre::selection {
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     -moz-background-clip: text;
-    -moz-text-fill-color: transparent;    position: relative;
+    -moz-text-fill-color: transparent;
+    position: relative;
     top: -6.7%;
     left: 4.3%;
     font-family: "gameFont";
