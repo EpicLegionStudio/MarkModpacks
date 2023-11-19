@@ -28,8 +28,8 @@
 }
 
 .thirdContainerBox img {
-    margin-top: 2%;
-    margin-left: 2%;
+    align-self: center;
+    margin:2%;    
     width: 7vw;
     height: 7vw;
 }
@@ -45,7 +45,6 @@
 
 .modpackTitle {
     font-family: "Goldman";
-    align-self: self-start;
     font-size: 3vw;
     align-self: center;
 }
