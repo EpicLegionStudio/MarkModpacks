@@ -178,6 +178,7 @@ function changeTextDL() {
             document.getElementById("Downloads").innerHTML = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",") + " Downloads";
             document.getElementById("Versions").innerHTML = data.game_versions.join(" &nbsp· &nbsp");
         });
+        updateDownloadButton("https://modrinth.com/modpack/dying-light");
 }
 
 function changeTextBP() {
@@ -193,6 +194,7 @@ function changeTextBP() {
         .then(data => {
             document.getElementById("Downloads").innerHTML = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",") + " Downloads";
         });
+        updateDownloadButton("https://www.curseforge.com/minecraft/modpacks/bruhpak-2");
 }
 
 function changeTextRIN() {
@@ -209,6 +211,7 @@ function changeTextRIN() {
             document.getElementById("Downloads").innerHTML = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",") + " Downloads";
             document.getElementById("Versions").innerHTML = data.game_versions.join(" &nbsp· &nbsp");
         });
+        updateDownloadButton("https://modrinth.com/modpack/rinthed");
 }
 
 function changeTextWILD() {
@@ -225,6 +228,7 @@ function changeTextWILD() {
             document.getElementById("Downloads").innerHTML = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",") + " Downloads";
             document.getElementById("Versions").innerHTML = data.game_versions.join(" &nbsp· &nbsp");
         });
+        updateDownloadButton("https://modrinth.com/modpack/wild");
 }
 
 function changeTextEG() {
@@ -240,6 +244,7 @@ function changeTextEG() {
         .then(data => {
             document.getElementById("Downloads").innerHTML = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",") + " Downloads";
         });
+        updateDownloadButton("https://example.com/epic-galaxy-download");
 }
 
 var imageIndex = 0;
@@ -521,4 +526,8 @@ function updateImagePositions() {
 
 function contractImage() {
     enlargedContainer.style.scale = '0';
+}
+
+function updateDownloadButton(url) {
+    document.getElementById("downloadButton").setAttribute("onclick", `window.location.href='${url}'`);
 }
