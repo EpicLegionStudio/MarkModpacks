@@ -12,7 +12,7 @@ let selectedOption = 0;
 
 window.addEventListener("scroll", () => { bannerZoom(); });
 window.addEventListener("resize", bannerZoom());
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     var mainTitle = document.querySelector('.mainTitle');
     var mainTitle2 = document.querySelector('.mainTitle2');
     mainTitle.style.transform = 'scaleY(1)';
