@@ -22,15 +22,15 @@ const imageContainer = document.querySelector('.imageContainer');
 const firstContainer = document.querySelector('.bannerContainer');
 const secondContainer = document.querySelector('.secondContainer');
 
-var handleFirstContainer = function(e) {
+var handleFirstContainer = function (e) {
     if (window.scrollY == 0) {
         e.preventDefault();
         homePage.style.transform = "scale(10)";
-        homePage.style.opacity = 0;    
+        homePage.style.opacity = 0;
     }
 };
 
-var handleSecondContainer = function(e) {
+var handleSecondContainer = function (e) {
     homePage.style.transform = "scale(1)";
     homePage.style.opacity = 1;
     setTimeout(function () {
@@ -178,7 +178,7 @@ function changeTextDL() {
             document.getElementById("Downloads").innerHTML = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",") + " Downloads";
             document.getElementById("Versions").innerHTML = data.game_versions.join(" &nbsp· &nbsp");
         });
-        updateDownloadButton("https://modrinth.com/modpack/dying-light");
+    updateDownloadButton("https://modrinth.com/modpack/dying-light");
 }
 
 function changeTextBP() {
@@ -194,7 +194,7 @@ function changeTextBP() {
         .then(data => {
             document.getElementById("Downloads").innerHTML = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",") + " Downloads";
         });
-        updateDownloadButton("https://www.curseforge.com/minecraft/modpacks/bruhpak-2");
+    updateDownloadButton("https://www.curseforge.com/minecraft/modpacks/bruhpak-2");
 }
 
 function changeTextRIN() {
@@ -211,7 +211,7 @@ function changeTextRIN() {
             document.getElementById("Downloads").innerHTML = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",") + " Downloads";
             document.getElementById("Versions").innerHTML = data.game_versions.join(" &nbsp· &nbsp");
         });
-        updateDownloadButton("https://modrinth.com/modpack/rinthed");
+    updateDownloadButton("https://modrinth.com/modpack/rinthed");
 }
 
 function changeTextWILD() {
@@ -228,7 +228,7 @@ function changeTextWILD() {
             document.getElementById("Downloads").innerHTML = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",") + " Downloads";
             document.getElementById("Versions").innerHTML = data.game_versions.join(" &nbsp· &nbsp");
         });
-        updateDownloadButton("https://modrinth.com/modpack/wild");
+    updateDownloadButton("https://modrinth.com/modpack/wild");
 }
 
 function changeTextEG() {
@@ -244,7 +244,7 @@ function changeTextEG() {
         .then(data => {
             document.getElementById("Downloads").innerHTML = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",") + " Downloads";
         });
-        updateDownloadButton("https://www.curseforge.com/minecraft/modpacks/epic-yeeto");
+    updateDownloadButton("https://www.curseforge.com/minecraft/modpacks/epic-yeeto");
 }
 
 var imageIndex = 0;
