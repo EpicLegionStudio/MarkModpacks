@@ -16,11 +16,13 @@ body::-webkit-scrollbar {
 
 .mainTitle::selection,
 .mainTitle2::selection,
+.mainTitle3::selection,
+.title3Image,
 pre::selection {
     user-select: none;
 }
 
-*:not(.mainTitle, .mainTitle2, pre)::selection {
+*:not(.mainTitle, .mainTitle2, .mainTitle3, .title3Image, pre)::selection {
     background-color: rgb(64, 70, 85)
 }
 
