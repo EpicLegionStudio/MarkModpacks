@@ -27,6 +27,24 @@
 
 }
 
+.titleBox {
+    border-radius: 1.5vw;
+    display: flex;
+    text-align: center;
+    background-color: rgb(70, 83, 83);
+    width: 100%;
+    height: 20%;
+    top: 20px;
+    margin-top: 15px;
+}
+
+.modpackTitle {
+    align-self: center;
+    font-family: "Goldman";
+    font-size: 2.5vw;
+    padding: 15px;
+}
+
 .thirdContainerBox img {
     align-self: center;
 
@@ -36,20 +54,6 @@
     border: 3px solid #000000;
 }
 
-.titleBox {
-    border-radius: 1.5vw;
-    display: flex;
-    text-align: center;
-    background-color: rgb(70, 83, 83);
-    width: 100%;
-    height: 20%;
-    top:20px;
-    margin-top: 15px;
-}
-
-.modpackTitle {
-    align-self: center;
-    font-family: "Goldman";
-    font-size: 2.5vw;
-    padding: 15px;
+.thirdContainerDescription {
+    text-indent: 10%;
 }
