@@ -33,7 +33,7 @@ pre::selection {
 
 @font-face {
     font-family: gameFont;
-    src: url("/static/fonts/gameFont.ttf");
+    src: url("/static/fonts/VCR_OSD_MONO_1.001.ttf");
 }
 
 @font-face {
@@ -102,6 +102,7 @@ pre::selection {
     top: -4.7%;
     left: 5%;
     font-family: "blockFont";
+
     transform: scaleY(0);
     transition: transform 0.4s ease-in-out;
 }
@@ -112,6 +113,7 @@ pre::selection {
     position: relative;
     top: -6.7%;
     left: 4.3%;
+    font-family: "pixelFont";
 }
 
 .title3Image {
