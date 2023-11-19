@@ -32,7 +32,7 @@
 }
 
 .navbar2 li a {
-    font-family: "Goldman";
+    font-family: "blockFont";
     font-weight: 700;
     float: left;
     text-decoration: none;
@@ -104,9 +104,9 @@
 }
 
 #Title {
-    font-family: 'Fjalla One', sans-serif;
+    font-family: 'Goldman', sans-serif;
     color: hsl(216, 43%, 36%);
-    font-size: 4.2vw;
+    font-size: 4vw;
     position: relative;
     align-self: center;
     text-align: center;
