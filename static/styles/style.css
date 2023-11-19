@@ -74,7 +74,7 @@ pre::selection {
     -moz-background-clip: text;
     -moz-text-fill-color: transparent;
     position: relative;
-    top: 5%;
+    top: 4%;
     left: 5%;
     font-size: 11vw;
     font-family: "blockFont";
@@ -94,7 +94,7 @@ pre::selection {
     -moz-background-clip: text;
     -moz-text-fill-color: transparent;
     position: relative;
-    top: -3.5%;
+    top: -4.7%;
     left: 5%;
     font-family: "blockFont";
     transform: scaleY(0);
@@ -105,7 +105,7 @@ pre::selection {
     font-size: 1.45vw;
     color: hsl(216, 40%, 54%);
     position: relative;
-    top: -5.7%;
+    top: -6.7%;
     left: 4.3%;
     font-family: "gameFont";
     transition: transform 0.4s ease-in-out;
