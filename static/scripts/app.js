@@ -531,3 +531,4 @@ function contractImage() {
 function updateDownloadButton(url) {
     document.getElementById("downloadButton").setAttribute("onclick", `window.location.href='${url}'`);
 }
+
