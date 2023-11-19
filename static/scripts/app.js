@@ -532,8 +532,8 @@ function updateDownloadButton(url) {
     document.getElementById("downloadButton").setAttribute("onclick", `window.location.href='${url}'`);
 }
 
-const fader = document.querySelector('.fade');
+// const fader = document.querySelector('.fade');
 
-setInterval(() => {
-    fader.classList.toggle('hide');
-}, 750);
+// setInterval(() => {
+//     fader.classList.toggle('hide');
+// }, 750);
