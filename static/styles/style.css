@@ -84,7 +84,6 @@ pre::selection {
 
 .mainTitle2 {
     font-size: 3.5vw;
-    color: hsl(216, 30%, 54%);
     background-color: red;
     background-image: linear-gradient(45deg, hsl(216, 50%, 54%), hsl(216, 15%, 54%));
     background-size: 100%;
@@ -103,8 +102,14 @@ pre::selection {
 
 .mainTitle3 {
     font-size: 1.45vw;
-    color: hsl(216, 40%, 54%);
-    position: relative;
+    background-color: red;
+    background-image: linear-gradient(45deg, hsl(216, 60%, 54%), hsl(216, 25%, 54%));
+    background-size: 100%;
+    background-repeat: repeat;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -moz-background-clip: text;
+    -moz-text-fill-color: transparent;    position: relative;
     top: -6.7%;
     left: 4.3%;
     font-family: "gameFont";
