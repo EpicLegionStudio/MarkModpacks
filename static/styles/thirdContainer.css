@@ -29,9 +29,11 @@
 
 .thirdContainerBox img {
     align-self: center;
-    margin: 3%;
-    width: 7vw;
-    height: 7vw;
+    margin: 0%;
+    width: 8vw;
+    height: 8vw;
+    border-radius: 1vw;
+    border: 5px solid #000000;
 }
 
 .titleBox {
