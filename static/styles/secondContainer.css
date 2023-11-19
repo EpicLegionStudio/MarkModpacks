@@ -131,10 +131,25 @@
     font-weight: bolder;
     position: relative;
     top: -5%;
-    color: hsl(216, 43%, 36%);
+    color: hsl(216, 55%, 47%);
     font-size: 1.2vw;
     display: flex;
     justify-content: center;
+    transform: translateY(-100%);
+    opacity: 0;
+    filter: blur(5px);
+    transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out, filter 0.2s ease-in-out;
+}
+
+#Downloads {
+    font-family: 'Fjalla One', sans-serif;
+    font-weight: bolder;
+    position: relative;
+    color: hsl(216, 55%, 47%);
+    font-size: 1.2vw;
+    display: flex;
+    justify-content: center;
+    padding: 0 4vw 0 4vw;
     transform: translateY(-100%);
     opacity: 0;
     filter: blur(5px);
@@ -153,21 +168,6 @@
     justify-content: center;
     padding: 2vw 4vw 4vw 4vw;
     transform: translateY(-20%);
-    opacity: 0;
-    filter: blur(5px);
-    transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out, filter 0.2s ease-in-out;
-}
-
-#Downloads {
-    font-family: 'Fjalla One', sans-serif;
-    font-weight: bolder;
-    position: relative;
-    color: hsl(216, 43%, 36%);
-    font-size: 1.2vw;
-    display: flex;
-    justify-content: center;
-    padding: 0 4vw 0 4vw;
-    transform: translateY(-100%);
     opacity: 0;
     filter: blur(5px);
     transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out, filter 0.2s ease-in-out;
