@@ -29,6 +29,11 @@ pre::selection {
     src: url("/static/fonts/VCR_OSD_MONO_1.001.ttf");
 }
 
+@font-face {
+    font-family: gameFont;
+    src: url;
+}
+
 .bannerContainer {
     background-color: hwb(220 5% 89%);
     width: 100%;
