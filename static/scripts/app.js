@@ -244,7 +244,7 @@ function changeTextEG() {
         .then(data => {
             document.getElementById("Downloads").innerHTML = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",") + " Downloads";
         });
-        updateDownloadButton("https://example.com/epic-galaxy-download");
+        updateDownloadButton("https://www.curseforge.com/minecraft/modpacks/epic-yeeto");
 }
 
 var imageIndex = 0;
