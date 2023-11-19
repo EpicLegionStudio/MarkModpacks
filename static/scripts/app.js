@@ -12,7 +12,7 @@ let selectedOption = 0;
 
 window.addEventListener("scroll", () => { bannerZoom(); });
 window.addEventListener("resize", bannerZoom());
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     var mainTitle = document.querySelector('.mainTitle');
     var mainTitle2 = document.querySelector('.mainTitle2');
     mainTitle.style.transform = 'scaleY(1)';
@@ -49,6 +49,7 @@ homePage.addEventListener("transitionstart", function () {
 });
 
 homePage.addEventListener("transitionend", function () {
+    updateImagePositions();
     window.location.href = "#2C";
     for (let i = 0; i < 5; i++) {
         setTimeout(function () {
@@ -68,7 +69,7 @@ homePage.addEventListener("transitionend", function () {
             headers[i].style.transform = "translateY(0%)";
             headers[i].style.opacity = 1;
             headers[i].style.filter = "blur(0px)";
-        }, 0 + 100 + 200 * i);
+        }, 0 + 100 + 100 * i);
     }
     setTimeout(function () {
         summary = document.getElementById("Summary");
@@ -80,13 +81,13 @@ homePage.addEventListener("transitionend", function () {
         imageContainer.style.transform = 'translateY(0%) scale(0.85)';
         imageContainer.style.opacity = 1;
         imageContainer.style.filter = "blur(0px)";
-    }, 300 + 100 + 100);
+    }, 300 + 100 + 150);
     setTimeout(function () {
         downloadButton = document.querySelector(".redirect");
         downloadButton.style.transform = 'translateY(0%)';
         downloadButton.style.opacity = 1;
         downloadButton.style.filter = "blur(0px)";
-    }, 300 + 100 + 100);
+    }, 300 + 100 + 450);
 });
 
 function bannerZoom() {
@@ -258,24 +259,20 @@ function changeSelectedImage() {
     var border = document.querySelector('.border');
     var leftPos = hoveredMini.offsetLeft;
     border.style.left = leftPos + 'px';
+    var bigBorder = document.querySelector('.big-border');
+    bigBorder.style.left = leftPos * 1.5 + 'px';
 }
 
-// Handle border of images in gallery
-var miniImages = document.querySelectorAll('.miniImage');
-var border = document.querySelector('.border');
-miniImages.forEach(function (miniImage) {
-    miniImage.addEventListener('mouseover', function () {
-        var leftPos = this.offsetLeft;
+pagination = document.querySelectorAll('.pagination');
+
+for (let i = 0; i < pagination.length; i++) {
+    pagination[i].addEventListener('mouseleave', function () {
+        var selectedImage = document.querySelectorAll('.imageSelected')[i];
+        var leftPos = selectedImage.offsetLeft;
+        var border = document.querySelector('.border');
         border.style.left = leftPos + 'px';
     });
-});
-
-pagination = document.querySelector('.pagination');
-pagination.addEventListener('mouseleave', function () {
-    var selectedImage = document.querySelector('.imageSelected');
-    var leftPos = selectedImage.offsetLeft;
-    border.style.left = leftPos + 'px';
-});
+}
 
 // Cursor follow thing
 imageContainer.addEventListener('mousemove', function (e) {
@@ -355,15 +352,6 @@ imageContainer.addEventListener('mouseenter', function (e) {
     circle.style.transform = 'scale(1)';
 });
 
-pagination.addEventListener('mousemove', function () {
-    var circles = document.querySelectorAll('.circle');
-    circles.forEach(function (circle) {
-        if (!circle.id.includes('Big')) {
-            circle.style.transform = 'scale(0)';
-        }
-    });
-});
-
 document.addEventListener('mousemove', function (e) {
     var imageGallery = document.querySelector('#ImageGallery');
     if (document.querySelector('.imageContainer:hover') != null) {
@@ -402,6 +390,7 @@ function showNextImage() {
     var border = document.querySelector('.border');
     var leftPos = hoveredMini.offsetLeft;
     border.style.left = leftPos + 'px';
+    updateImagePositions();
 }
 
 function showPreviousImage() {
@@ -422,9 +411,15 @@ function showPreviousImage() {
     var border = document.querySelector('.border');
     var leftPos = hoveredMini.offsetLeft;
     border.style.left = leftPos + 'px';
+    updateImagePositions();
 }
 
 enlargedContainer = document.getElementById('EnlargedImageContainer');
+
+let bigImages = document.querySelectorAll('.big-image');
+bigImages.forEach((img, index) => {
+    img.style.transform = `translateX(${index * 100}%)`;
+});
 
 function enlargeImage() {
     updateImagePositions();
@@ -445,18 +440,24 @@ enlargedContainer.onmousemove = function (event) {
         circle = document.getElementById('ContractArrowCircleBig');
     }
 
+    if (document.querySelector('.pagination:hover') !== null) {
+        circle.style.transform = 'scale(0)';
+        return;
+    }
+
     circle.style.transform = 'scale(1)';
     circle.style.opacity = '1';
     circle.children[0].style.transform = 'scale(1)';
 
-    circle.style.left = x / 0.6 - circle.offsetWidth / 2 + 'px';
-    circle.style.top = y / 0.6 - circle.offsetWidth / 2 + 'px';
+    circle.style.left = x / 1 - circle.offsetWidth / 2 + 'px';
+    circle.style.top = y / 1 - circle.offsetWidth / 2 + 'px';
 
     var otherArrows = document.querySelectorAll('.arrow:not(#' + 'Big' + circle.id.substring(0, circle.id.length - 9) + ')');
     otherArrows.forEach(function (otherArrow) {
         otherArrowParent = document.getElementById(otherArrow.id.substring(3) + 'CircleBig');
         if (otherArrowParent !== null) {
             otherArrowParent.style.opacity = '0';
+            otherArrowParent.style.transform = 'scale(1)';
             otherArrow.style.transform = 'scale(0)';
         }
     });
@@ -491,7 +492,7 @@ function previousEnlargedImage() {
 function updateImagePositions() {
     var imgs = document.querySelectorAll('.big-image');
     imgs.forEach(function (img) {
-        img.style.transform = 'translateX(' + (-(imageIndex) * 100) + '%)';
+        img.style.transform = 'translateX(' + (-(imageIndex - 2) * 100) + '%)';
     });
 }
 
