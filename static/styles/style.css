@@ -10,11 +10,13 @@ body {
     overflow-x: hidden;
 }
 
-body::-webkit-scrollbar { 
+body::-webkit-scrollbar {
     display: none;
 }
 
-.mainTitle::selection,.mainTitle2::selection, pre::selection {
+.mainTitle::selection,
+.mainTitle2::selection,
+pre::selection {
     user-select: none;
 }
 
