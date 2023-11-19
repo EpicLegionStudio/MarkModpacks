@@ -26,12 +26,17 @@ pre::selection {
 
 @font-face {
     font-family: pixelFont;
-    src: url("/static/fonts/VCR_OSD_MONO_1.001.ttf");
+    src: url("/static/fonts/pixelFont.ttf");
 }
 
 @font-face {
     font-family: gameFont;
-    src: url;
+    src: url("/static/fonts/gameFont.ttf");
+}
+
+@font-face {
+    font-family: blockFont;
+    src: url("/static/fonts/Blockletter.otf");
 }
 
 .bannerContainer {
@@ -62,21 +67,21 @@ pre::selection {
 .mainTitle {
     color: hsl(216, 20%, 54%);
     position: relative;
-    top: 7%;
+    top: 5%;
     left: 5%;
-    font-size: 7vw;
-    font-family: "Goldman";
+    font-size: 11vw;
+    font-family: "blockFont";
     transform: scaleY(0);
     transition: transform 0.4s ease-in-out;
 }
 
 .mainTitle2 {
-    font-size: 2.5vw;
+    font-size: 3.5vw;
     color: hsl(216, 30%, 54%);
     position: relative;
-    top: 5%;
-    left: 5.5%;
-    font-family: "Goldman";
+    top: -3.5%;
+    left: 5%;
+    font-family: "blockFont";
     transform: scaleY(0);
     transition: transform 0.4s ease-in-out;
 }
@@ -85,9 +90,9 @@ pre::selection {
     font-size: 1.5vw;
     color: hsl(216, 30%, 54%);
     position: relative;
-    top: 6%;
-    left: 5.5%;
-    font-family: "Goldman";
-    
+    top: -4%;
+    left: 4.9%;
+    font-family: "gameFont";
+
     transition: transform 0.4s ease-in-out;
 }
