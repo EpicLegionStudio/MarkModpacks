@@ -536,4 +536,4 @@ function updateDownloadButton(url) {
 
 // setInterval(() => {
 //     fader.classList.toggle('hide');
-// }, 750);
+// }, 750); 
