@@ -226,6 +226,7 @@
     transform: translateY(0%);
     opacity: 1;
     filter: blur(0px);
+    border-radius: 1.75vw;
     transition:
         transform 0.2s ease-in-out,
         opacity 0.2s ease-in-out,
@@ -439,7 +440,9 @@
     pointer-events: none;
 }
 
-#RightArrowCircleBig, #LeftArrowCircleBig, #ContractArrowCircleBig {
+#RightArrowCircleBig,
+#LeftArrowCircleBig,
+#ContractArrowCircleBig {
     width: 4vw;
     height: 4vw;
 }
