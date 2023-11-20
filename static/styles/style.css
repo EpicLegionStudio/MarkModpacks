@@ -83,7 +83,7 @@ pre::selection {
 
 @keyframes left1 {
     from {
-        transform: translateX(40%);
+        transform: translateX(25%);
     }
 
     to {
@@ -93,7 +93,7 @@ pre::selection {
 
 @keyframes left2 {
     from {
-        transform: translateX(45%);
+        transform: translateX(55%);
     }
 
     to {
@@ -103,7 +103,7 @@ pre::selection {
 
 @keyframes left3 {
     from {
-        transform: translateX(50%);
+        transform: translateX(65%);
     }
 
     to {
