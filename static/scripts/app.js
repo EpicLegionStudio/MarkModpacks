@@ -70,8 +70,12 @@ homePage.addEventListener("transitionstart", function (event) {
     document.getElementById("2Nav5").style.transform = "translateY(-100%)";
     document.getElementById("slider").style.left = "-20%";
     headers = document.getElementById("Heading").children;
-    for (let i = 0; i < headers.length; i++) {
-        headers[i].style.transform = "translateY(-100%)";
+    title = document.getElementById("Title");
+    title.style.transform = "translateY(-100%)";
+    title.style.opacity = 0;
+    title.style.filter = "blur(5px)";
+    for (let i = 1; i < headers.length; i++) {
+        headers[i].style.transform = "translateY(-200%)";
         headers[i].style.opacity = 0;
         headers[i].style.filter = "blur(5px)";
     }
@@ -114,21 +118,21 @@ homePage.addEventListener("transitionend", function (event) {
         title.style.transform = "translateY(0%)";
         title.style.opacity = 1;
         title.style.filter = "blur(0px)";
-    }, 0 + 100);
+    }, 0);
     headers = document.getElementById("Heading").children;
     for (let i = 1; i < headers.length; i++) {
         setTimeout(function () {
             headers[i].style.transform = "translateY(0%)";
             headers[i].style.opacity = 1;
             headers[i].style.filter = "blur(0px)";
-        }, 0 + 100 + 100 * i);
+        }, 0 + 100);
     }
     setTimeout(function () {
         summary = document.getElementById("Summary");
         summary.style.transform = "translateY(0%)";
         summary.style.opacity = 1;
         summary.style.filter = "blur(0px)";
-    }, 0 + 100 + 300);
+    }, 0 + 200);
     setTimeout(function () {
         imageContainer.style.transform = 'translateY(0%) scale(0.85)';
         imageContainer.style.opacity = 1;
@@ -190,13 +194,13 @@ function changeTextDL() {
         .innerHTML = "Dying Light";
     document.getElementById('Summary')
         .innerHTML = "Hello Pilgrim! Welcome to Villedor, a once lavish city now in ruins due to the horrific Harran virus. You are very capable of surviving in such a town, though, as you have many techniques up your alley! You are a very good parkourist, with many moves to dodge zombies and climb up buildings to escape those near-death situations. Finally, you have tons of weapons in your arsenal to craft and use; for example, pipes, hammers, sticks, machetes, and the list goes on. Now it's your turn to go out there and defeat the zombies.";
-    document.getElementById("Downloads").innerHTML = "";
-    document.getElementById("Versions").innerHTML = "";
+    document.getElementById("DownloadsText").textContent = "";
+    document.getElementById("VersionsText").textContent = "";
     fetch("https://api.modrinth.com/v2/project/dying-light")
         .then(response => response.json())
         .then(data => {
-            document.getElementById("Downloads").innerHTML = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",") + " Downloads";
-            document.getElementById("Versions").innerHTML = data.game_versions.join(" &nbsp· &nbsp");
+            document.getElementById("DownloadsText").textContent = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            document.getElementById("VersionsText").textContent = data.game_versions.join(" · ");
         });
     updateDownloadButton("https://modrinth.com/modpack/dying-light");
 }
@@ -207,12 +211,12 @@ function changeTextBP() {
         .innerHTML = "BruhPak 2";
     document.getElementById('Summary')
         .innerHTML = "Bruhpak2 has all the fun and silliness that players love, plus OG mods, magic, and a tech side for hardcore and veteran players. Tech-savvy people can now try automating anything with moving belts, tools powered by RF waves, computers, and even rockets and MISSLES!!! And builders, don't worry—I haven't forgotten about you! We have mods that let you make almost perfect buildings and brand-new decorations, right down to the smallest details!";
-    document.getElementById("Downloads").innerHTML = "";
-    document.getElementById("Versions").innerHTML = "1.16.5";
+    document.getElementById("DownloadsText").textContent = "";
+    document.getElementById("VersionsText").textContent = "1.16.5";
     fetch('https://api.cfwidget.com/508176')
         .then(response => response.json())
         .then(data => {
-            document.getElementById("Downloads").innerHTML = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",") + " Downloads";
+            document.getElementById("Downloads").textContent = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
         });
     updateDownloadButton("https://www.curseforge.com/minecraft/modpacks/bruhpak-2");
 }
@@ -223,13 +227,13 @@ function changeTextRIN() {
         .innerHTML = "Rinthed";
     document.getElementById('Summary')
         .innerHTML = "A labyrinth of mods. Labyrinth: Something extremely complex | the rinthed pack is a complex pack with all types of mods going into it. As it shows the best forge mods Modrinth has to offer and levels up with Modrinth community. As of right now im focused on dying light but I could resume this pack so stay tuned for updates on discord and such.";
-    document.getElementById("Downloads").innerHTML = "";
-    document.getElementById("Versions").innerHTML = "";
+    document.getElementById("DownloadsText").textContent = "";
+    document.getElementById("VersionsText").textContent = "";
     fetch("https://api.modrinth.com/v2/project/rinthed")
         .then(response => response.json())
         .then(data => {
-            document.getElementById("Downloads").innerHTML = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",") + " Downloads";
-            document.getElementById("Versions").innerHTML = data.game_versions.join(" &nbsp· &nbsp");
+            document.getElementById("DownloadsText").textContent = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            document.getElementById("VersionsText").textContent = data.game_versions.join(" · ");
         });
     updateDownloadButton("https://modrinth.com/modpack/rinthed");
 }
@@ -240,13 +244,13 @@ function changeTextWILD() {
         .innerHTML = "WILD";
     document.getElementById('Summary')
         .innerHTML = "Hello and welcome to the WILD, this modepack features the best mods from the WILD update for both Forge and Fabric! It brings tons of new things to do in this amazing update, such as custom building, QOL changes, bosses, and tons of new weapons to try out! Come and try this amazing pack. See ya there!";
-    document.getElementById("Downloads").innerHTML = "";
-    document.getElementById("Versions").innerHTML = "";
+    document.getElementById("DownloadsText").textContent = "";
+    document.getElementById("VersionsText").textContent = "";
     fetch("https://api.modrinth.com/v2/project/wild")
         .then(response => response.json())
         .then(data => {
-            document.getElementById("Downloads").innerHTML = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",") + " Downloads";
-            document.getElementById("Versions").innerHTML = data.game_versions.join(" &nbsp· &nbsp");
+            document.getElementById("DownloadsText").textContent = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            document.getElementById("VersionsText").textContent = data.game_versions.join(" · ");
         });
     updateDownloadButton("https://modrinth.com/modpack/wild");
 }
@@ -257,12 +261,12 @@ function changeTextEG() {
         .innerHTML = "Epicly Galaxy";
     document.getElementById('Summary')
         .innerHTML = "The First, the OG, the Alpha, the Omega, Here is the first ever pack ever made by Bruh. Made years ago when Twitch still owned CurseForge. This was a passion project made with my amigo Don (who is helping out the website as well!). Although it got its last update a while ago, you should still try it as it features a ton of things (mainly spacecraft) for 1.12.2. Thank you, everyone.";
-    document.getElementById("Downloads").innerHTML = "";
-    document.getElementById("Versions").innerHTML = "1.12.2";
+    document.getElementById("DownloadsText").textContent = "";
+    document.getElementById("VersionsText").textContent = "1.12.2";
     fetch('https://api.cfwidget.com/411167')
         .then(response => response.json())
         .then(data => {
-            document.getElementById("Downloads").innerHTML = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",") + " Downloads";
+            document.getElementById("DownloadsText").textContent = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
         });
     updateDownloadButton("https://www.curseforge.com/minecraft/modpacks/epic-yeeto");
 }

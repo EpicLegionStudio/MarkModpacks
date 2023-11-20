@@ -139,13 +139,18 @@
     font-size: 1.2vw;
     display: flex;
     justify-content: center;
-    transform: translateY(-100%);
+    transform: translateY(-200%);
     opacity: 0;
     filter: blur(5px);
     transition:
         transform 0.2s ease-in-out,
         opacity 0.2s ease-in-out,
         filter 0.2s ease-in-out;
+}
+
+#VersionsImage {
+    position: relative;
+    width: 1.5vw;
 }
 
 #Downloads {
@@ -157,13 +162,18 @@
     display: flex;
     justify-content: center;
     padding: 0 4vw 0 4vw;
-    transform: translateY(-100%);
+    transform: translateY(-200%);
     opacity: 0;
     filter: blur(5px);
     transition:
         transform 0.2s ease-in-out,
         opacity 0.2s ease-in-out,
         filter 0.2s ease-in-out;
+}
+
+#DownloadsImage {
+    position: relative;
+    width: 1.5vw;
 }
 
 #Summary {
@@ -417,7 +427,18 @@
     top: -2.5%;
     width: 4vw;
     height: 2.25vw;
+
+    #DownloadsImage {
+        position: relative;
+
+        width: 1.5vw;
+    }
     border: 0.2vw solid #ffffff;
     transition: left 0.3s ease-in-out;
     pointer-events: none;
+}
+
+#RightArrowCircleBig, #LeftArrowCircleBig, #ContractArrowCircleBig {
+    width: 4vw;
+    height: 4vw;
 }
