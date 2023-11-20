@@ -1,3 +1,7 @@
+.blankContainer {
+    height: 100vh;
+}
+
 .thirdContainer {
     height: 100vh;
     background-color: hsl(216, 43%, 36%);
@@ -10,6 +14,7 @@
     box-sizing: border-box;
     font-family: Arial, sans-serif;
     flex-wrap: wrap;
+    z-index: 0;
 }
 
 .thirdContainerBox {

@@ -46,13 +46,14 @@ body::-webkit-scrollbar {
     background-color: hwb(220 5% 89%);
     width: 100%;
     height: 100vh;
-    display: flex;
     -webkit-flex-wrap: nowrap;
     flex-wrap: nowrap;
     scroll-behavior: smooth;
 }
 
 .slide {
+    position: absolute;
+    z-index: 2;
     background-attachment: fixed;
     height: 100%;
     width: 100%;
@@ -66,7 +67,8 @@ body::-webkit-scrollbar {
     background-image: url("/static/images/headerBackgroundNight.png");
     transition:
         transform 1.25s ease-out,
-        opacity 1.25s ease-in;
+        opacity 1.25s ease-in,
+        top 0.3s ease-out;
 }
 
 #TitleContainer {

@@ -97,9 +97,28 @@ var handleSecondContainer = function (e) {
     }
 }
 
-secondContainer.addEventListener('wheel', handleSecondContainer, false);
+window.addEventListener('scroll', function() {
+    var scrollPosition = window.scrollY;
+    var banner = document.getElementById('banner');
+    var bannerHeight = banner.offsetHeight;
 
-firstContainer.addEventListener('wheel', handleFirstContainer, false);
+    var secondContainer = document.querySelector('.secondContainer');
+    var secondContainerNavContainer = document.querySelector('.secondContainerNavContainer');
+
+    if (scrollPosition >= bannerHeight * 2) {
+        secondContainer.style.position = 'absolute';
+        secondContainerNavContainer.style.position = 'absolute';
+    } else {
+        banner.style.scale = 1 - ((scrollPosition / bannerHeight) / 20);
+        banner.style.borderRadius = `${scrollPosition / bannerHeight * 10}%`;
+        secondContainer.style.position = 'fixed';
+        secondContainerNavContainer.style.position = 'fixed';
+    }
+});
+
+// secondContainer.addEventListener('wheel', handleSecondContainer, false);
+
+// firstContainer.addEventListener('wheel', handleFirstContainer, false);
 
 homePage.addEventListener("transitionstart", function (event) {
     if (event.target !== homePage) {
