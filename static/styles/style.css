@@ -18,12 +18,12 @@ body::-webkit-scrollbar {
 .mainTitle2::selection,
 .mainTitle3::selection,
 .title3Image,
-.fade,
-pre::selection {
+#Title,
+.fade {
     user-select: none;
 }
 
-*:not(.mainTitle, .mainTitle2, .mainTitle3, .title3Image, .fade, pre)::selection {
+*:not(.mainTitle, .mainTitle2, .mainTitle3, .title3Image, #Title, .fade)::selection {
     background-color: rgb(64, 70, 85);
 }
 
@@ -169,7 +169,6 @@ pre::selection {
     animation:
         text-clip 1s 0s cubic-bezier(0.5, 0, 0.1, 1) both,
         left3 1s 1s cubic-bezier(0.5, 0, 0.1, 1) both;
-  
 }
 
 .title3Image {
