@@ -18,12 +18,12 @@ body::-webkit-scrollbar {
 .mainTitle2::selection,
 .mainTitle3::selection,
 .title3Image,
-.fade,
-pre::selection {
+#Title,
+.fade {
     user-select: none;
 }
 
-*:not(.mainTitle, .mainTitle2, .mainTitle3, .title3Image, .fade, pre)::selection {
+*:not(.mainTitle, .mainTitle2, .mainTitle3, .title3Image, #Title, .fade)::selection {
     background-color: rgb(64, 70, 85);
 }
 
@@ -64,7 +64,9 @@ pre::selection {
     flex-direction: column;
     transform-origin: center;
     background-image: url("/static/images/headerBackgroundNight.png");
-    transition: transform 1.25s ease-out, opacity 1.25s ease-in;
+    transition:
+        transform 1.25s ease-out,
+        opacity 1.25s ease-in;
 }
 
 #TitleContainer {
@@ -128,7 +130,9 @@ pre::selection {
     padding-bottom: 1.5vh;
     font-size: 11.25vw;
     font-family: "blockFont";
-    animation: text-clip 1s 0s cubic-bezier(0.5, 0, 0.1, 1) both, left1 1s 1s cubic-bezier(0.5, 0, 0.1, 1) both;
+    animation:
+        text-clip 1s 0s cubic-bezier(0.5, 0, 0.1, 1) both,
+        left1 1s 1s cubic-bezier(0.5, 0, 0.1, 1) both;
 }
 
 .mainTitle2 {
@@ -145,11 +149,13 @@ pre::selection {
     -moz-background-clip: text;
     -moz-text-fill-color: transparent;
     position: relative;
-    top: -4.7vh;
+    top: -6vh;
     left: 5vw;
     padding-bottom: 1vh;
     font-family: "blockFont";
-    animation: text-clip 1s 0s cubic-bezier(0.5, 0, 0.1, 1) both, left2 1s 1s cubic-bezier(0.5, 0, 0.1, 1) both;
+    animation:
+        text-clip 1s 0s cubic-bezier(0.5, 0, 0.1, 1) both,
+        left2 1s 1s cubic-bezier(0.5, 0, 0.1, 1) both;
 }
 
 .mainTitle3 {
@@ -157,15 +163,17 @@ pre::selection {
     font-size: 1.7vw;
     color: hsl(216, 40%, 54%);
     position: relative;
-    top: -6.5vh;
+    top: -8.5vh;
     left: 4.3vw;
     font-family: "pixelFont";
-    animation: text-clip 1s 0s cubic-bezier(0.5, 0, 0.1, 1) both, left3 1s 1s cubic-bezier(0.5, 0, 0.1, 1) both;
+    animation:
+        text-clip 1s 0s cubic-bezier(0.5, 0, 0.1, 1) both,
+        left3 1s 1s cubic-bezier(0.5, 0, 0.1, 1) both;
 }
 
 .title3Image {
     width: 2vw;
     position: relative;
-    top: 21%;
+    top: 1vh;
     left: 0.5%;
 }

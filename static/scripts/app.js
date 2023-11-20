@@ -14,8 +14,8 @@ document.addEventListener('DOMContentLoaded', function () {
     mainTitle3.classList.add('reveal');
 });
 
-window.addEventListener("keydown", function(e) {
-    if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].indexOf(e.code) > -1) {
+window.addEventListener("keydown", function (e) {
+    if (["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].indexOf(e.code) > -1) {
         e.preventDefault();
     }
 }, false);
@@ -40,7 +40,7 @@ var handleFirstContainer = function (e) {
     }
 };
 
-var handleSecondContainer = function(e) {
+var handleSecondContainer = function (e) {
     var secondContainerCutoff = firstContainer.offsetHeight;
     e.preventDefault();
     if (window.scrollY - secondContainerCutoff < 0.3 && window.getComputedStyle(homePage).opacity == 0 && e.deltaY < 0) {
@@ -558,9 +558,12 @@ function contractImage() {
 function updateDownloadButton(url) {
     document.getElementById("downloadButton").setAttribute("onclick", `window.location.href='${url}'`);
 }
+var delayInMilliseconds = 1500; //1.5 second
 
-const fader = document.querySelector('.fade');
+setTimeout(function () {
+    const fader = document.querySelector('.fade');
 
-setInterval(() => {
-    fader.classList.toggle('hide');
-}, 750);
+    setInterval(() => {
+        fader.classList.toggle('hide');
+    }, 750);
+}, delayInMilliseconds);
