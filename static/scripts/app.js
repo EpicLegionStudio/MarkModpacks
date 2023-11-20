@@ -97,24 +97,53 @@ var handleSecondContainer = function (e) {
     }
 }
 
-window.addEventListener('scroll', function() {
+var inCollapseTransition = false;
+var inExpandTransition = false;
+
+window.addEventListener('scroll', function () {
     var scrollPosition = window.scrollY;
     var banner = document.getElementById('banner');
     var bannerHeight = banner.offsetHeight;
 
-    var secondContainer = document.querySelector('.secondContainer');
-    var secondContainerNavContainer = document.querySelector('.secondContainerNavContainer');
+    var midTextContainer = document.querySelector('.midTextContainer');
+    var secondContainerNav = document.querySelector('.secondContainerNavContainer');
 
     if (scrollPosition >= bannerHeight * 2) {
-        secondContainer.style.position = 'absolute';
-        secondContainerNavContainer.style.position = 'absolute';
+        midTextContainer.style.opacity = 0;
+        setTimeout(function () {
+            midTextContainer.style.zIndex = -1;
+            expandSecondContainer();
+        }, 300);
+        if (scrollPosition >= bannerHeight * 3) {
+            secondContainer.style.position = 'absolute';
+            secondContainerNav.style.position = 'absolute';
+        } else {
+            secondContainer.style.position = 'fixed';
+            secondContainerNav.style.position = 'fixed';
+        }
     } else {
         if (scrollPosition < bannerHeight / 2) {
             banner.style.scale = 1 - ((scrollPosition / bannerHeight) / 20);
         }
-        banner.style.borderRadius = `${scrollPosition / bannerHeight * 8}vw`;
-        secondContainer.style.position = 'fixed';
-        secondContainerNavContainer.style.position = 'fixed';
+        banner.style.borderRadius = `${scrollPosition / bannerHeight * 6}vw`;
+        collapseSecondContainer();
+        setTimeout(function () {
+            midTextContainer.style.opacity = 1;
+            midTextContainer.style.zIndex = 1;
+            inCollapseTransition = false;
+        }, 200);
+        if (scrollPosition > bannerHeight) {
+            var n = Math.floor((scrollPosition - bannerHeight) / bannerHeight * 44);
+            var midText = document.getElementById('MidText');
+            var text = midText.textContent.split('');
+
+            for (var i = 0; i < text.length; i++) {
+                if (i < n) {
+                    text[i] = '<span class="highlight">' + text[i] + '</span>';
+                }
+            }
+            midText.innerHTML = text.join('');
+        }
     }
 });
 
@@ -122,10 +151,11 @@ window.addEventListener('scroll', function() {
 
 // firstContainer.addEventListener('wheel', handleFirstContainer, false);
 
-homePage.addEventListener("transitionstart", function (event) {
-    if (event.target !== homePage) {
+function collapseSecondContainer() {
+    if (inCollapseTransition) {
         return;
     }
+    inCollapseTransition = true;
     document.getElementById("2Nav1").style.transform = "translateY(-100%)";
     document.getElementById("2Nav2").style.transform = "translateY(-100%)";
     document.getElementById("2Nav3").style.transform = "translateY(-100%)";
@@ -153,23 +183,14 @@ homePage.addEventListener("transitionstart", function (event) {
     downloadButton.style.transform = 'translateY(-100%)';
     downloadButton.style.opacity = 0;
     downloadButton.style.filter = "blur(5px)";
-});
+}
 
-let isFirstLoad = true;
-
-homePage.addEventListener("transitionend", function (event) {
-    if (isFirstLoad) {
-        isFirstLoad = false;
+function expandSecondContainer() {
+    if (inExpandTransition) {
         return;
     }
-    if (event.target !== homePage) {
-        return;
-    }
-    if (homePage.style.opacity === "1") {
-        return;
-    }
+    inExpandTransition = true;
     updateImagePositions();
-    window.location.href = "#2C";
     for (let i = 0; i < 5; i++) {
         setTimeout(function () {
             document.getElementById("2Nav" + (i + 1)).style.transform = "translateY(0%)";
@@ -206,8 +227,9 @@ homePage.addEventListener("transitionend", function (event) {
         downloadButton.style.transform = 'translateY(0%)';
         downloadButton.style.opacity = 1;
         downloadButton.style.filter = "blur(0px)";
+        inExpandTransition = false;
     }, 450);
-});
+}
 
 function latchState(newselect, normalClass, selectedClass) {
     const mylist = document.getElementsByClassName(selectedClass);

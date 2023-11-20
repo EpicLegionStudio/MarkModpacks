@@ -179,3 +179,29 @@ body::-webkit-scrollbar {
     top: 1vh;
     left: 0.5%;
 }
+
+.midTextContainer {
+    position: fixed;
+    height: 100vh;
+    width: 100vw;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    background-color: rgb(12, 37, 59);
+    transition: opacity 0.3s ease-in-out;
+}
+
+#MidText {
+    position: relative;
+    top: 40%;
+    left: 10%;
+    max-width: 55%;
+    font-family: "Tahoma", sans-serif;
+    font-weight: bold;
+    font-size: 4.5vw;
+    color: rgb(185, 240, 243);
+}
+
+.highlight {
+    color: white;
+}
