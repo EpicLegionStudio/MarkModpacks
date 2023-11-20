@@ -3,16 +3,15 @@ function init() {
 }
 window.onload = init;
 
-// This part of the code handles the zooming of the hero page, 
-// you can change the value of the scroll_value divider to modify the zooming speed
-
 let selectedOption = 0;
 
 document.addEventListener('DOMContentLoaded', function () {
     var mainTitle = document.querySelector('.mainTitle');
     var mainTitle2 = document.querySelector('.mainTitle2');
-    mainTitle.style.transform = 'scaleY(1)';
-    mainTitle2.style.transform = 'scaleY(1)';
+    var mainTitle3 = document.querySelector('.mainTitle3');
+    mainTitle.classList.add('reveal');
+    mainTitle2.classList.add('reveal');
+    mainTitle3.classList.add('reveal');
 });
 
 window.addEventListener("keydown", function(e) {
@@ -42,10 +41,8 @@ var handleFirstContainer = function (e) {
 };
 
 var handleSecondContainer = function(e) {
-    e.preventDefault();
     var secondContainerCutoff = firstContainer.offsetHeight;
-    console.log(window.scrollY - secondContainerCutoff)
-    console.log("o" + window.getComputedStyle(homePage).opacity)
+    e.preventDefault();
     if (window.scrollY - secondContainerCutoff < 0.3 && window.getComputedStyle(homePage).opacity == 0 && e.deltaY < 0) {
         window.scrollTo(0, secondContainerCutoff);
         homePage.style.transform = "scale(1)";
@@ -53,6 +50,8 @@ var handleSecondContainer = function(e) {
         setTimeout(function () {
             window.location.href = "#1C";
         }, 200);
+    } else if (e.deltaY > 0) {
+        // window.location.href = "#3C"
     }
 }
 
@@ -60,7 +59,10 @@ secondContainer.addEventListener('wheel', handleSecondContainer, false);
 
 firstContainer.addEventListener('wheel', handleFirstContainer, false);
 
-homePage.addEventListener("transitionstart", function () {
+homePage.addEventListener("transitionstart", function (event) {
+    if (event.target !== homePage) {
+        return;
+    }
     document.getElementById("2Nav1").style.transform = "translateY(-100%)";
     document.getElementById("2Nav2").style.transform = "translateY(-100%)";
     document.getElementById("2Nav3").style.transform = "translateY(-100%)";
@@ -553,8 +555,8 @@ function updateDownloadButton(url) {
     document.getElementById("downloadButton").setAttribute("onclick", `window.location.href='${url}'`);
 }
 
-// const fader = document.querySelector('.fade');
+const fader = document.querySelector('.fade');
 
-// setInterval(() => {
-//     fader.classList.toggle('hide');
-// }, 750); 
+setInterval(() => {
+    fader.classList.toggle('hide');
+}, 750);
