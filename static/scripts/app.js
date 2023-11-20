@@ -1,9 +1,51 @@
 function init() {
-    changeTextDL();
+    fetchModpackData();
 }
 window.onload = init;
 
 let selectedOption = 0;
+
+var DLDownloadsText;
+var DLVersionsText;
+var BPDownloadsText;
+var RINDownloadsText;
+var RINVersionsText;
+var WILDDownloadsText;
+var WILDVersionsText;
+var EGDownloadsText;
+
+// Fetch appropriate data
+function fetchModpackData() {
+    fetch("https://api.modrinth.com/v2/project/dying-light")
+        .then(response => response.json())
+        .then(data => {
+            DLDownloadsText = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            DLVersionsText = data.game_versions.join(" · ");
+            changeTextDL();
+        });
+    fetch('https://api.cfwidget.com/508176')
+        .then(response => response.json())
+        .then(data => {
+            BPDownloadsText = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+        });
+    fetch("https://api.modrinth.com/v2/project/rinthed")
+        .then(response => response.json())
+        .then(data => {
+            RINDownloadsText = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            RINVersionsText = data.game_versions.join(" · ");
+        });
+    fetch("https://api.modrinth.com/v2/project/wild")
+        .then(response => response.json())
+        .then(data => {
+            WILDDownloadsText = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            WILDVersionsText = data.game_versions.join(" · ");
+        });
+    fetch('https://api.cfwidget.com/411167')
+        .then(response => response.json())
+        .then(data => {
+            EGDownloadsText = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+        });
+}
 
 document.addEventListener('DOMContentLoaded', function () {
     var mainTitle = document.querySelector('.mainTitle');
@@ -196,12 +238,8 @@ function changeTextDL() {
         .innerHTML = "Hello Pilgrim! Welcome to Villedor, a once lavish city now in ruins due to the horrific Harran virus. You are very capable of surviving in such a town, though, as you have many techniques up your alley! You are a very good parkourist, with many moves to dodge zombies and climb up buildings to escape those near-death situations. Finally, you have tons of weapons in your arsenal to craft and use; for example, pipes, hammers, sticks, machetes, and the list goes on. Now it's your turn to go out there and defeat the zombies.";
     document.getElementById("DownloadsText").textContent = "";
     document.getElementById("VersionsText").textContent = "";
-    fetch("https://api.modrinth.com/v2/project/dying-light")
-        .then(response => response.json())
-        .then(data => {
-            document.getElementById("DownloadsText").textContent = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
-            document.getElementById("VersionsText").textContent = data.game_versions.join(" · ");
-        });
+    document.getElementById("DownloadsText").textContent = DLDownloadsText;
+    document.getElementById("VersionsText").textContent = DLVersionsText;
     updateDownloadButton("https://modrinth.com/modpack/dying-light");
 }
 
@@ -213,11 +251,7 @@ function changeTextBP() {
         .innerHTML = "Bruhpak2 has all the fun and silliness that players love, plus OG mods, magic, and a tech side for hardcore and veteran players. Tech-savvy people can now try automating anything with moving belts, tools powered by RF waves, computers, and even rockets and MISSLES!!! And builders, don't worry—I haven't forgotten about you! We have mods that let you make almost perfect buildings and brand-new decorations, right down to the smallest details!";
     document.getElementById("DownloadsText").textContent = "";
     document.getElementById("VersionsText").textContent = "1.16.5";
-    fetch('https://api.cfwidget.com/508176')
-        .then(response => response.json())
-        .then(data => {
-            document.getElementById("DownloadsText").textContent = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
-        });
+    document.getElementById("DownloadsText").textContent = BPDownloadsText;
     updateDownloadButton("https://www.curseforge.com/minecraft/modpacks/bruhpak-2");
 }
 
@@ -229,12 +263,8 @@ function changeTextRIN() {
         .innerHTML = "A labyrinth of mods. Labyrinth: Something extremely complex | the rinthed pack is a complex pack with all types of mods going into it. As it shows the best forge mods Modrinth has to offer and levels up with Modrinth community. As of right now im focused on dying light but I could resume this pack so stay tuned for updates on discord and such.";
     document.getElementById("DownloadsText").textContent = "";
     document.getElementById("VersionsText").textContent = "";
-    fetch("https://api.modrinth.com/v2/project/rinthed")
-        .then(response => response.json())
-        .then(data => {
-            document.getElementById("DownloadsText").textContent = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
-            document.getElementById("VersionsText").textContent = data.game_versions.join(" · ");
-        });
+    document.getElementById("DownloadsText").textContent = DLDownloadsText;
+    document.getElementById("VersionsText").textContent = DLVersionsText;
     updateDownloadButton("https://modrinth.com/modpack/rinthed");
 }
 
@@ -246,12 +276,8 @@ function changeTextWILD() {
         .innerHTML = "Hello and welcome to the WILD, this modepack features the best mods from the WILD update for both Forge and Fabric! It brings tons of new things to do in this amazing update, such as custom building, QOL changes, bosses, and tons of new weapons to try out! Come and try this amazing pack. See ya there!";
     document.getElementById("DownloadsText").textContent = "";
     document.getElementById("VersionsText").textContent = "";
-    fetch("https://api.modrinth.com/v2/project/wild")
-        .then(response => response.json())
-        .then(data => {
-            document.getElementById("DownloadsText").textContent = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
-            document.getElementById("VersionsText").textContent = data.game_versions.join(" · ");
-        });
+    document.getElementById("DownloadsText").textContent = WILDDownloadsText;
+    document.getElementById("VersionsText").textContent = WILDVersionsText;
     updateDownloadButton("https://modrinth.com/modpack/wild");
 }
 
@@ -263,11 +289,7 @@ function changeTextEG() {
         .innerHTML = "The First, the OG, the Alpha, the Omega, Here is the first ever pack ever made by Bruh. Made years ago when Twitch still owned CurseForge. This was a passion project made with my amigo Don (who is helping out the website as well!). Although it got its last update a while ago, you should still try it as it features a ton of things (mainly spacecraft) for 1.12.2. Thank you, everyone.";
     document.getElementById("DownloadsText").textContent = "";
     document.getElementById("VersionsText").textContent = "1.12.2";
-    fetch('https://api.cfwidget.com/411167')
-        .then(response => response.json())
-        .then(data => {
-            document.getElementById("DownloadsText").textContent = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
-        });
+    document.getElementById("DownloadsText").textContent = EGDownloadsText;
     updateDownloadButton("https://www.curseforge.com/minecraft/modpacks/epic-yeeto");
 }
 
