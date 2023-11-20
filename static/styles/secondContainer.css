@@ -220,6 +220,7 @@
     transform: translateY(-5%);
     opacity: 0;
     filter: blur(5px);
+    border-radius: 1.75vw;
     transition:
         transform 0.2s ease-in-out,
         opacity 0.2s ease-in-out,
@@ -273,7 +274,7 @@
     height: 4.7vw;
     display: flex;
     border-radius: 50%;
-    background-color: rgba(19, 34, 93, 0.8);
+    background-color: rgba(19, 34, 93, 0.9);
     transform-origin: center;
     transform: scale(0);
     transition: transform 0.2s ease-in-out;
