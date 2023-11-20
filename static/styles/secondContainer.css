@@ -371,10 +371,10 @@
 #BigPagination {
     display: flex;
     position: fixed;
-    transform: scale(1.5);
+    transform: scale(1.1);
     margin-left: auto;
     margin-right: auto;
-    top: 75%;
+    top: 80%;
     flex-direction: row;
     justify-content: center;
     cursor: pointer;

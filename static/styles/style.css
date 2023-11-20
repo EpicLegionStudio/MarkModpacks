@@ -6,8 +6,8 @@
 
 body {
     -ms-overflow-style: none;
-    scrollbar-width: none;
     overflow-x: hidden;
+    scrollbar-width: none;
 }
 
 body::-webkit-scrollbar {
@@ -56,7 +56,7 @@ pre::selection {
     display: flex;
     background-size: auto;
     background-position: top;
-    background-position-y: 50%;
+    background-position-y: 60%;
     background-repeat: no-repeat;
     flex-direction: column;
     transform-origin: center;
@@ -65,6 +65,7 @@ pre::selection {
 }
 
 .mainTitle {
+    display: block;
     background-color: red;
     background-image: linear-gradient(45deg, hsl(216, 60%, 54%), hsl(216, 25%, 54%));
     background-size: 100%;
@@ -74,16 +75,17 @@ pre::selection {
     -moz-background-clip: text;
     -moz-text-fill-color: transparent;
     position: relative;
-    top: 4%;
-    left: 5%;
-    font-size: 11vw;
+    top: 4vh;
+    left: 5vw;
+    font-size: 11.25vw;
     font-family: "blockFont";
     transform: scaleY(0);
     transition: transform 0.4s ease-in-out;
 }
 
 .mainTitle2 {
-    font-size: 3.5vw;
+    display: block;
+    font-size: 3.75vw;
     color: hsl(216, 30%, 54%);
     background-color: red;
     background-image: linear-gradient(45deg, hsl(216, 50%, 54%), hsl(216, 15%, 54%));
@@ -94,19 +96,20 @@ pre::selection {
     -moz-background-clip: text;
     -moz-text-fill-color: transparent;
     position: relative;
-    top: -4.7%;
-    left: 5%;
+    top: -4.7vh;
+    left: 5vw;
     font-family: "blockFont";
     transform: scaleY(0);
     transition: transform 0.4s ease-in-out;
 }
 
 .mainTitle3 {
-    font-size: 1.45vw;
+    display: block;
+    font-size: 1.7vw;
     color: hsl(216, 40%, 54%);
     position: relative;
-    top: -6.7%;
-    left: 4.3%;
+    top: -6.7vh;
+    left: 4.3vw;
     font-family: "gameFont";
     transition: transform 0.4s ease-in-out;
 }
