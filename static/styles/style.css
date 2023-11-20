@@ -16,12 +16,15 @@ body::-webkit-scrollbar {
 
 .mainTitle::selection,
 .mainTitle2::selection,
+.mainTitle3::selection,
+.title3Image,
+.fade,
 pre::selection {
     user-select: none;
 }
 
-*:not(.mainTitle, .mainTitle2, pre)::selection {
-    background-color: rgb(64, 70, 85)
+*:not(.mainTitle, .mainTitle2, .mainTitle3, .title3Image, .fade, pre)::selection {
+    background-color: rgb(64, 70, 85);
 }
 
 @font-face {
@@ -31,7 +34,7 @@ pre::selection {
 
 @font-face {
     font-family: gameFont;
-    src: url("/static/fonts/gameFont.ttf");
+    src: url("/static/fonts/VCR_OSD_MONO_1.001.ttf");
 }
 
 @font-face {
@@ -61,7 +64,9 @@ pre::selection {
     flex-direction: column;
     transform-origin: center;
     background-image: url("/static/images/headerBackgroundNight.png");
-    transition: transform 1.25s ease-out, opacity 1.25s ease-in;
+    transition:
+        transform 1.25s ease-out,
+        opacity 1.25s ease-in;
 }
 
 .mainTitle {
@@ -71,6 +76,7 @@ pre::selection {
     background-size: 100%;
     background-repeat: repeat;
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
     -moz-background-clip: text;
     -moz-text-fill-color: transparent;
@@ -92,6 +98,7 @@ pre::selection {
     background-size: 100%;
     background-repeat: repeat;
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
     -moz-background-clip: text;
     -moz-text-fill-color: transparent;
