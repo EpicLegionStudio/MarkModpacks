@@ -163,7 +163,7 @@ pre::selection {
     font-size: 1.7vw;
     color: hsl(216, 40%, 54%);
     position: relative;
-    top: -8vh;
+    top: -8.5vh;
     left: 4.3vw;
     font-family: "pixelFont";
     animation:
@@ -174,6 +174,6 @@ pre::selection {
 .title3Image {
     width: 2vw;
     position: relative;
-    top: 0.9vh;
+    top: 1vh;
     left: 0.5%;
 }
