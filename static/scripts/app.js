@@ -216,7 +216,7 @@ function changeTextBP() {
     fetch('https://api.cfwidget.com/508176')
         .then(response => response.json())
         .then(data => {
-            document.getElementById("Downloads").textContent = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            document.getElementById("DownloadsText").textContent = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
         });
     updateDownloadButton("https://www.curseforge.com/minecraft/modpacks/bruhpak-2");
 }
