@@ -109,8 +109,10 @@ window.addEventListener('scroll', function() {
         secondContainer.style.position = 'absolute';
         secondContainerNavContainer.style.position = 'absolute';
     } else {
-        banner.style.scale = 1 - ((scrollPosition / bannerHeight) / 20);
-        banner.style.borderRadius = `${scrollPosition / bannerHeight * 10}%`;
+        if (scrollPosition < bannerHeight / 2) {
+            banner.style.scale = 1 - ((scrollPosition / bannerHeight) / 20);
+        }
+        banner.style.borderRadius = `${scrollPosition / bannerHeight * 8}vw`;
         secondContainer.style.position = 'fixed';
         secondContainerNavContainer.style.position = 'fixed';
     }
