@@ -44,101 +44,102 @@
                 </div>
             </div>
         </div>
-    </div>
-    <div class="secondContainerNavContainer" id="2C">
-        <div class="secondContainerNav">
-            <nav class="navbar2">
-                <ul id="sliderNav">
-                    <li><a class="opt-select" id="2Nav1" onmouseover="hoverOption(0)" onclick="changeTextDL()">Dying
-                            Light</a></li>
-                    <li><a class="opt-unselect" id="2Nav2" onmouseover="hoverOption(1)" onclick="changeTextBP()">BruhPak
-                            2</a></li>
-                    <li><a class="opt-unselect" id="2Nav3" onmouseover="hoverOption(2)"
-                            onclick="changeTextRIN()">Rinthed</a></li>
-                    <li><a class="opt-unselect" id="2Nav4" onmouseover="hoverOption(3)"
-                            onclick="changeTextWILD()">WILD</a></li>
-                    <li><a class="opt-unselect" id="2Nav5" onmouseover="hoverOption(4)" onclick="changeTextEG()">Epic
-                            Galaxy</a></li>
-                    <hr id="slider">
-                </ul>
-            </nav>
-        </div>
-    </div>
-    <div class="secondContainer" id="2C">
-        <div class="leftSecondContainer">
-            <div id="Heading">
-                <p id="Title" onclick="window.location.href = '#3C'"></p>
-                <span id="Versions">
-                    <img id="VersionsImage" src="./static/images/checkmark.png">
-                    <p id="VersionsText"></p>
-                </span>
-                <span id="Downloads">
-                    <img id="DownloadsImage" src="./static/images/download.png">
-                    <p id="DownloadsText"></p>
-                </span>
+        <div class="secondContainerNavContainer" id="2CNav">
+            <div class="secondContainerNav">
+                <nav class="navbar2">
+                    <ul id="sliderNav">
+                        <li><a class="opt-select" id="2Nav1" onmouseover="hoverOption(0)" onclick="changeTextDL()">Dying
+                                Light</a></li>
+                        <li><a class="opt-unselect" id="2Nav2" onmouseover="hoverOption(1)" onclick="changeTextBP()">BruhPak
+                                2</a></li>
+                        <li><a class="opt-unselect" id="2Nav3" onmouseover="hoverOption(2)"
+                                onclick="changeTextRIN()">Rinthed</a></li>
+                        <li><a class="opt-unselect" id="2Nav4" onmouseover="hoverOption(3)"
+                                onclick="changeTextWILD()">WILD</a></li>
+                        <li><a class="opt-unselect" id="2Nav5" onmouseover="hoverOption(4)" onclick="changeTextEG()">Epic
+                                Galaxy</a></li>
+                        <hr id="slider">
+                    </ul>
+                </nav>
             </div>
-            <div id="Summary"></div>
         </div>
-        <div class="rightSecondContainer">
-            <div class="imageContainer">
-                <div id="ImageGallery">
-                    <img src="./static/images/DL1.png" class="gallery-image">
-                    <img src="./static/images/DL2.png" class="gallery-image">
-                    <img src="./static/images/DL3.png" class="gallery-image">
-                    <img src="./static/images/DL4.png" class="gallery-image">
-                    <img src="./static/images/DL5.png" class="gallery-image">
+        <div class="secondContainer" id="2C">
+            <div class="leftSecondContainer">
+                <div id="Heading">
+                    <p id="Title" onclick="window.location.href = '#3C'"></p>
+                    <span id="Versions">
+                        <img id="VersionsImage" src="./static/images/checkmark.png">
+                        <p id="VersionsText"></p>
+                    </span>
+                    <span id="Downloads">
+                        <img id="DownloadsImage" src="./static/images/download.png">
+                        <p id="DownloadsText"></p>
+                    </span>
                 </div>
-                <a class="circle" id="RightArrowCircle">
-                    <img class="arrow" id="RightArrow" src="./static/images/rightArrow.png" onclick="showNextImage()">
+                <div id="Summary"></div>
+            </div>
+            <div class="rightSecondContainer">
+                <div class="imageContainer">
+                    <div id="ImageGallery">
+                        <img src="./static/images/DL1.png" class="gallery-image">
+                        <img src="./static/images/DL2.png" class="gallery-image">
+                        <img src="./static/images/DL3.png" class="gallery-image">
+                        <img src="./static/images/DL4.png" class="gallery-image">
+                        <img src="./static/images/DL5.png" class="gallery-image">
+                    </div>
+                    <a class="circle" id="RightArrowCircle">
+                        <img class="arrow" id="RightArrow" src="./static/images/rightArrow.png" onclick="showNextImage()">
+                    </a>
+                    <a class="circle" id="LeftArrowCircle">
+                        <img class="arrow" id="LeftArrow" src="./static/images/leftArrow.png" onclick="showPreviousImage()">
+                    </a>
+                    <a class="circle" id="ExpandArrowCircle">
+                        <img class="arrow" id="ExpandArrow" src="./static/images/expandArrow.png" onclick="enlargeImage()">
+                    </a>
+                    <div class="pagination">
+                        <a><img class="miniImage imageSelected" id="i0" src="./static/images/DL1.png"
+                                onclick="changeSelectedImage()"></a>
+                        <a><img class="miniImage" id="i1" src="./static/images/DL2.png" onclick="changeSelectedImage()"></a>
+                        <a><img class="miniImage" id="i2" src="./static/images/DL3.png" onclick="changeSelectedImage()"></a>
+                        <a><img class="miniImage" id="i3" src="./static/images/DL4.png" onclick="changeSelectedImage()"></a>
+                        <a><img class="miniImage" id="i4" src="./static/images/DL5.png" onclick="changeSelectedImage()"></a>
+                        <a class="border"></a>
+                    </div>
+                </div>
+                <button class="redirect" id="downloadButton" onclick="redirect()">Download</button>
+            </div>
+            <div id="EnlargedImageContainer">
+                <img src="./static/images/DL1.png" class="big-image">
+                <img src="./static/images/DL2.png" class="big-image">
+                <img src="./static/images/DL3.png" class="big-image">
+                <img src="./static/images/DL4.png" class="big-image">
+                <img src="./static/images/DL5.png" class="big-image">
+                <a class="circle" id="RightArrowCircleBig">
+                    <img class="arrow" id="BigRightArrow" src="./static/images/rightArrow.png"
+                        onclick="nextEnlargedImage()">
                 </a>
-                <a class="circle" id="LeftArrowCircle">
-                    <img class="arrow" id="LeftArrow" src="./static/images/leftArrow.png" onclick="showPreviousImage()">
+                <a class="circle" id="LeftArrowCircleBig">
+                    <img class="arrow" id="BigLeftArrow" src="./static/images/leftArrow.png"
+                        onclick="previousEnlargedImage()">
                 </a>
-                <a class="circle" id="ExpandArrowCircle">
-                    <img class="arrow" id="ExpandArrow" src="./static/images/expandArrow.png" onclick="enlargeImage()">
+                <a class="circle" id="ContractArrowCircleBig">
+                    <img class="arrow" id="BigContractArrow" src="./static/images/contractArrow.png"
+                        onclick="contractImage()">
                 </a>
-                <div class="pagination">
-                    <a><img class="miniImage imageSelected" id="i0" src="./static/images/DL1.png"
+                <div class="pagination" id="BigPagination">
+                    <a><img class="miniImage imageSelected" id="bi0" src="./static/images/DL1.png"
                             onclick="changeSelectedImage()"></a>
-                    <a><img class="miniImage" id="i1" src="./static/images/DL2.png" onclick="changeSelectedImage()"></a>
-                    <a><img class="miniImage" id="i2" src="./static/images/DL3.png" onclick="changeSelectedImage()"></a>
-                    <a><img class="miniImage" id="i3" src="./static/images/DL4.png" onclick="changeSelectedImage()"></a>
-                    <a><img class="miniImage" id="i4" src="./static/images/DL5.png" onclick="changeSelectedImage()"></a>
-                    <a class="border"></a>
+                    <a><img class="miniImage" id="bi1" src="./static/images/DL2.png" onclick="changeSelectedImage()"></a>
+                    <a><img class="miniImage" id="bi2" src="./static/images/DL3.png" onclick="changeSelectedImage()"></a>
+                    <a><img class="miniImage" id="bi3" src="./static/images/DL4.png" onclick="changeSelectedImage()"></a>
+                    <a><img class="miniImage" id="bi4" src="./static/images/DL5.png" onclick="changeSelectedImage()"></a>
+                    <a class="big-border"></a>
                 </div>
             </div>
-            <button class="redirect" id="downloadButton" onclick="redirect()">Download</button>
         </div>
-        <div id="EnlargedImageContainer">
-            <img src="./static/images/DL1.png" class="big-image">
-            <img src="./static/images/DL2.png" class="big-image">
-            <img src="./static/images/DL3.png" class="big-image">
-            <img src="./static/images/DL4.png" class="big-image">
-            <img src="./static/images/DL5.png" class="big-image">
-            <a class="circle" id="RightArrowCircleBig">
-                <img class="arrow" id="BigRightArrow" src="./static/images/rightArrow.png"
-                    onclick="nextEnlargedImage()">
-            </a>
-            <a class="circle" id="LeftArrowCircleBig">
-                <img class="arrow" id="BigLeftArrow" src="./static/images/leftArrow.png"
-                    onclick="previousEnlargedImage()">
-            </a>
-            <a class="circle" id="ContractArrowCircleBig">
-                <img class="arrow" id="BigContractArrow" src="./static/images/contractArrow.png"
-                    onclick="contractImage()">
-            </a>
-            <div class="pagination" id="BigPagination">
-                <a><img class="miniImage imageSelected" id="bi0" src="./static/images/DL1.png"
-                        onclick="changeSelectedImage()"></a>
-                <a><img class="miniImage" id="bi1" src="./static/images/DL2.png" onclick="changeSelectedImage()"></a>
-                <a><img class="miniImage" id="bi2" src="./static/images/DL3.png" onclick="changeSelectedImage()"></a>
-                <a><img class="miniImage" id="bi3" src="./static/images/DL4.png" onclick="changeSelectedImage()"></a>
-                <a><img class="miniImage" id="bi4" src="./static/images/DL5.png" onclick="changeSelectedImage()"></a>
-                <a class="big-border"></a>
-            </div>
-        </div>
+    
     </div>
-
+    <div class="blankContainer"></div>
     <div class="thirdContainer" id="3C">
         <div class="thirdContainerBox">
             <div class="titleBox">
