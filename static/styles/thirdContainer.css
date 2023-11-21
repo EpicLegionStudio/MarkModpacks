@@ -10,7 +10,7 @@
     box-sizing: border-box;
     font-family: Arial, sans-serif;
     flex-wrap: wrap;
-    z-index: 0;
+    z-index: -1;
 }
 
 .thirdContainerBox {
