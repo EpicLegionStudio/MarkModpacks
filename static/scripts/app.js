@@ -112,15 +112,27 @@ window.addEventListener('scroll', function () {
 
     if (scrollPosition >= bannerHeight * 2.5) {
         if (midTextContainer.style.position !== 'absolute') {
+            midText2.style.transform = 'translateY(-100vh)';
             midTextContainer.style.position = 'absolute';
             midTextContainer.style.top = `${bannerHeight * 2.5}px`;
         }
-        if (scrollPosition >= bannerHeight * 4.5) {
+        if (scrollPosition >= bannerHeight * 5) {
             secondContainer.style.position = 'absolute';
             secondContainerNav.style.position = 'absolute';
         } else {
             secondContainer.style.position = 'fixed';
             secondContainerNav.style.position = 'fixed';
+            if (scrollPosition >= bannerHeight * 3.75) {
+                secondContainer.children[1].children[0].style.display = 'none';
+                var spaceContainer = secondContainer.children[1].children[1];
+                spaceContainer.style.display = 'flex';
+                var scale = 1 + 5 * (scrollPosition - bannerHeight * 3.75) / (bannerHeight * 3.75);
+                var translation = -75 * (scrollPosition - bannerHeight * 3.75) / (bannerHeight * 3.75);
+                secondContainer.style.transform = `scale(${scale}) translateX(${translation}%)`;
+            } else {
+                secondContainer.children[1].children[0].style.display = 'flex';
+                secondContainer.children[1].children[1].style.display = 'none';
+            }
         }
     } else {
         if (midTextContainer.style.position !== 'fixed') {
@@ -136,8 +148,8 @@ window.addEventListener('scroll', function () {
             midText.style.transform = 'translateY(0)';
         } else {
             midText.style.transform = 'translateY(-40vh)';
-            var n = Math.floor((scrollPosition - bannerHeight) / bannerHeight * 88);
             var text = midText.textContent.split('');
+            var n = Math.floor((scrollPosition - bannerHeight) / bannerHeight * (text.length + 1) * 2);
             for (var i = 0; i < text.length; i++) {
                 if (i < n) {
                     text[i] = '<span class="highlight">' + text[i] + '</span>';
@@ -151,8 +163,8 @@ window.addEventListener('scroll', function () {
                     midText2.style.transform = 'translateY(0)';
                 } else {
                     midText2.style.transform = 'translateY(-40vh)';
-                    n = Math.floor((scrollPosition - bannerHeight * 2) / bannerHeight * 62);
                     var text2 = midText2.textContent.split('');
+                    n = Math.floor((scrollPosition - bannerHeight * 2) / bannerHeight * (text2.length + 1) * 2);
                     for (var i = 0; i < text2.length; i++) {
                         if (i < n) {
                             text2[i] = '<span class="highlight">' + text2[i] + '</span>';

@@ -20,6 +20,7 @@
     flex-direction: column;
     transform-origin: center;
     background-image: url("/static/images/spaceBackground.jpg");
+    background-size: cover;
     transition:
         transform 1.25s ease-out,
         opacity 1.25s ease-in;
