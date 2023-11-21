@@ -622,8 +622,8 @@ function contractImage() {
 function updateDownloadButton(url) {
     document.getElementById("downloadButton").setAttribute("onclick", `window.location.href='${url}'`);
 }
-var delayInMilliseconds = 1500; //1.5 second
 
+var delayInMilliseconds = 1500; //1.5 second
 setTimeout(function () {
     const fader = document.querySelector('.fade');
 
