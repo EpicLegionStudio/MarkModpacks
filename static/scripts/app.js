@@ -107,14 +107,15 @@ window.addEventListener('scroll', function () {
 
     var midTextContainer = document.querySelector('.midTextContainer');
     var secondContainerNav = document.querySelector('.secondContainerNavContainer');
+    var midText = document.getElementById('MidText');
+    var midText2 = document.getElementById('MidText2');
 
-    if (scrollPosition >= bannerHeight * 2) {
-        midTextContainer.style.opacity = 0;
-        setTimeout(function () {
-            midTextContainer.style.zIndex = -1;
-            expandSecondContainer();
-        }, 300);
-        if (scrollPosition >= bannerHeight * 3) {
+    if (scrollPosition >= bannerHeight * 2.5) {
+        if (midTextContainer.style.position !== 'absolute') {
+            midTextContainer.style.position = 'absolute';
+            midTextContainer.style.top = `${bannerHeight * 2.5}px`;
+        }
+        if (scrollPosition >= bannerHeight * 4.5) {
             secondContainer.style.position = 'absolute';
             secondContainerNav.style.position = 'absolute';
         } else {
@@ -122,27 +123,40 @@ window.addEventListener('scroll', function () {
             secondContainerNav.style.position = 'fixed';
         }
     } else {
+        if (midTextContainer.style.position !== 'fixed') {
+            midTextContainer.style.position = 'fixed';
+            midTextContainer.style.top = '0';
+        }
         if (scrollPosition < bannerHeight / 2) {
             banner.style.scale = 1 - ((scrollPosition / bannerHeight) / 20);
         }
+        if (scrollPosition < bannerHeight) {
+            midText.style.top = `${100 - (scrollPosition - 200) / bannerHeight * 100}%`;
+        }
         banner.style.borderRadius = `${scrollPosition / bannerHeight * 6}vw`;
-        collapseSecondContainer();
-        setTimeout(function () {
-            midTextContainer.style.opacity = 1;
-            midTextContainer.style.zIndex = 1;
-            inCollapseTransition = false;
-        }, 200);
         if (scrollPosition > bannerHeight) {
-            var n = Math.floor((scrollPosition - bannerHeight) / bannerHeight * 44);
-            var midText = document.getElementById('MidText');
+            var n = Math.floor((scrollPosition - bannerHeight) / bannerHeight * 88);
             var text = midText.textContent.split('');
-
             for (var i = 0; i < text.length; i++) {
                 if (i < n) {
                     text[i] = '<span class="highlight">' + text[i] + '</span>';
                 }
             }
+
+            var text2 = midText2.textContent.split('');
+            for (var i = 0; i < text2.length; i++) {
+                if (i < n) {
+                    text2[i] = '<span class="highlight">' + text2[i] + '</span>';
+                }
+            }
+
             midText.innerHTML = text.join('');
+            if (scrollPosition > bannerHeight * 1.5) {
+                midText.style.transform = 'translateY(-100vh)';
+                midText2.style.top = `${100 - (scrollPosition - bannerHeight * 1.5) / bannerHeight * 100}%`;
+            } else {
+                midText.style.transform = 'translateY(0)';
+            }
         }
     }
 });
