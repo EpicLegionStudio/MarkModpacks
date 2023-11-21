@@ -130,11 +130,11 @@ window.addEventListener('scroll', function () {
         if (scrollPosition < bannerHeight / 2) {
             banner.style.scale = 1 - ((scrollPosition / bannerHeight) / 20);
         }
-        if (scrollPosition < bannerHeight) {
-            midText.style.top = `${120 - (scrollPosition - 200) / bannerHeight * 100}%`;
-        }
         banner.style.borderRadius = `${scrollPosition / bannerHeight * 6}vw`;
-        if (scrollPosition > bannerHeight) {
+        if (scrollPosition < bannerHeight) {
+            midText.style.top = `${100 - (scrollPosition - 500) / bannerHeight * 100}%`;
+        } else {
+            midText.style.transform = 'translateY(-40vh)';
             var n = Math.floor((scrollPosition - bannerHeight) / bannerHeight * 88);
             var text = midText.textContent.split('');
             for (var i = 0; i < text.length; i++) {
@@ -154,8 +154,6 @@ window.addEventListener('scroll', function () {
             if (scrollPosition > bannerHeight * 1.5) {
                 midText.style.transform = 'translateY(-100vh)';
                 midText2.style.top = `${100 - (scrollPosition - bannerHeight * 1.5) / bannerHeight * 100}%`;
-            } else {
-                midText.style.transform = 'translateY(0)';
             }
         }
     }
