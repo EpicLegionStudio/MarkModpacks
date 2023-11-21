@@ -118,7 +118,7 @@ body::-webkit-scrollbar {
 .mainTitle {
     display: block;
     background-color: red;
-    background-image: linear-gradient(45deg, hsl(216, 60%, 54%), hsl(216, 25%, 54%));
+    background-image: linear-gradient(45deg, hsl(216, 57%, 49%), hsl(216, 45%, 54%));
     background-size: 100%;
     background-repeat: repeat;
     -webkit-background-clip: text;
@@ -142,7 +142,8 @@ body::-webkit-scrollbar {
     font-size: 3.75vw;
     color: hsl(216, 30%, 54%);
     background-color: red;
-    background-image: linear-gradient(45deg, hsl(216, 50%, 54%), hsl(216, 15%, 54%));
+    background-image: linear-gradient(45deg, hsl(216, 47%, 49%), hsl(216, 35%, 54%));
+
     background-size: 100%;
     background-repeat: repeat;
     -webkit-background-clip: text;
@@ -188,6 +189,7 @@ body::-webkit-scrollbar {
     left: 0;
     z-index: 2;
     background-color: rgb(12, 37, 59);
+    background-image: linear-gradient(135deg, hsl(208, 66%, 14%), hsl(208, 96%, 21%));
     transition: opacity 0.3s ease-in-out;
 }
 
@@ -199,7 +201,7 @@ body::-webkit-scrollbar {
     font-family: "Tahoma", sans-serif;
     font-weight: bold;
     font-size: 4.5vw;
-    color: rgb(185, 240, 243);
+    color: #29b6f6;
     transition: transform 0.3s ease-in;
 }
 
@@ -212,5 +214,5 @@ body::-webkit-scrollbar {
 }
 
 .highlight {
-    color: white;
+    color: rgb(228, 228, 228);
 }
