@@ -133,6 +133,7 @@ window.addEventListener('scroll', function () {
         banner.style.borderRadius = `${scrollPosition / bannerHeight * 6}vw`;
         if (scrollPosition < bannerHeight) {
             midText.style.top = `${100 - (scrollPosition - 500) / bannerHeight * 100}%`;
+            midText.style.transform = 'translateY(0)';
         } else {
             midText.style.transform = 'translateY(-40vh)';
             var n = Math.floor((scrollPosition - bannerHeight) / bannerHeight * 88);
@@ -142,18 +143,23 @@ window.addEventListener('scroll', function () {
                     text[i] = '<span class="highlight">' + text[i] + '</span>';
                 }
             }
-
-            var text2 = midText2.textContent.split('');
-            for (var i = 0; i < text2.length; i++) {
-                if (i < n) {
-                    text2[i] = '<span class="highlight">' + text2[i] + '</span>';
-                }
-            }
-
             midText.innerHTML = text.join('');
             if (scrollPosition > bannerHeight * 1.5) {
                 midText.style.transform = 'translateY(-100vh)';
-                midText2.style.top = `${100 - (scrollPosition - bannerHeight * 1.5) / bannerHeight * 100}%`;
+                if (scrollPosition < bannerHeight * 2) {
+                    midText2.style.top = `${100 - (scrollPosition - bannerHeight * 1.5) / bannerHeight * 100}%`;
+                    midText2.style.transform = 'translateY(0)';
+                } else {
+                    midText2.style.transform = 'translateY(-40vh)';
+                    n = Math.floor((scrollPosition - bannerHeight * 2) / bannerHeight * 62);
+                    var text2 = midText2.textContent.split('');
+                    for (var i = 0; i < text2.length; i++) {
+                        if (i < n) {
+                            text2[i] = '<span class="highlight">' + text2[i] + '</span>';
+                        }
+                    }
+                    midText2.innerHTML = text2.join('');        
+                }
             }
         }
     }
