@@ -200,7 +200,7 @@ body::-webkit-scrollbar {
     font-family: "Tahoma", sans-serif;
     font-weight: bold;
     font-size: 4.5vw;
-    color: hsl(198, 44%, 54%);
+    color: #29b6f6;
     transition: transform 0.3s ease-in;
 }
 
