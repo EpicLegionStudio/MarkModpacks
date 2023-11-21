@@ -244,7 +244,6 @@ function latchState(newselect, normalClass, selectedClass) {
 function correction() {
     let pageHeight = window.innerHeight;
     let pageWidth = window.innerWidth;
-
     let minHeight = Math.floor((107 * pageWidth) / 192);
     let extra = minHeight - pageHeight;
     let correctionValue = 100;
