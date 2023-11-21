@@ -76,7 +76,7 @@
 
 .opt-unselect {
     transition: background-color 0.3s ease-in-out;
-    background-color: hsl(216, 43%, 36%);
+    background-color: hsl(216, 57%, 49%);
     color: rgb(26, 26, 28);
 }
 
@@ -90,7 +90,7 @@
 .opt-select {
     background-color: hwb(220 5% 89%);
     box-sizing: border-box;
-    color: hsl(216, 43%, 36%);
+    color: hsl(216, 57%, 49%);
     padding: 20px 20px;
     text-decoration: none;
     transition: background-color 0.3s ease-in-out;
@@ -146,7 +146,7 @@
     font-weight: bolder;
     position: relative;
     top: -5%;
-    color: hsl(216, 55%, 47%);
+    color: hsl(216, 57%, 49%);
     font-size: 1.2vw;
     display: flex;
     justify-content: center;
