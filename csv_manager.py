@@ -59,9 +59,9 @@ def create_user(username:str, password:str) -> str:
         if username in usersnames:
             return f"""Error: username "{username}" already exists"""
         else:
-            userid = 0
-            while (userid in usersids or userid == 0):
-                userid = random.randint(1,999999)
+            userid = ""
+            while ((userid in usersids) or userid == ""):
+                userid = str(hex(random.randint(1,999_999_999)))
             salt, hashed = generate_hash(password)
             with open("data/csv/users.csv", "a", newline="") as csv_file:
                 users_csv = csv.DictWriter(csv_file, fieldnames=fieldnames_users)
@@ -107,14 +107,14 @@ def delete_user(userid):
 def create_like(user_id:str, message_id:str, effect:bool) -> str:
     with open("data/csv/likes.csv", "r") as csv_file:
         likes_csv = [row for row in csv.DictReader(csv_file)]
-        likes_ids = [eval(row["like_id"]) for row in likes_csv]
+        likes_ids = [row["like_id"] for row in likes_csv]
         status = any([True for row in likes_csv if (row["message_id"]==message_id and row["user_id"]==user_id)])
         if status:
             return "Error: User already liked this comment"
         else:
-            like_id = 0x0
-            while (like_id in likes_ids or like_id == 0x0):
-                like_id = hex(random.randint(1,999_999_999))
+            like_id = ""
+            while ((like_id in likes_ids) or like_id == ""):
+                like_id = str(hex(random.randint(1,999_999_999)))
 
             with open("data/csv/likes.csv", "a", newline="") as csv_file:
                 likes_csv = csv.DictWriter(csv_file, fieldnames=fieldnames_likes)
@@ -126,10 +126,24 @@ def create_like(user_id:str, message_id:str, effect:bool) -> str:
                 likes_csv.writerow(data)
                 return "Success: Like created"
 
-print(create_like("599160", "599161", True))
-
 def delete_like(user_id:str, like_id:str) -> str:
-    return None
+    with open("data/csv/likes.csv", "r") as csv_file:
+        likes_csv = [row for row in csv.DictReader(csv_file)]
+        old_file = likes_csv
+        current_likes = {row["like_id"]:row["user_id"] for row in likes_csv}
+        if like_id in current_likes:
+            if current_likes[like_id] == user_id:
+                row = list(current_likes.keys()).index(like_id)
+                with open("data/csv/likes.csv", "w", newline="") as csv_file:
+                    likes_csv = csv.DictWriter(csv_file, fieldnames=fieldnames_likes)
+                    old_file.pop(row)
+                    likes_csv.writeheader()
+                    likes_csv.writerows(old_file)
+                    return "Success: Like as been deleted" 
+            else:
+                return "Error: Permission denied"
+        else:
+            return "Error: Like id does not exist"
 
 
 # Management of the messages 
@@ -139,9 +153,9 @@ def create_message(user_id:str,message_content:str,parent_id:str=None) -> str:
     with open("data/csv/messages.csv", "r") as csv_file:
         message_csv = csv.DictReader(csv_file)
         messages_ids = [message["message_id"] for message in message_csv]
-        message_id = 0
-        while (message_id in messages_ids or message_id == 0):
-            message_id = random.randint(1,999999)
+        message_id = ""
+        while ((message_id in messages_ids) or message_id == ""):
+            message_id = str(hex(random.randint(1,999_999_999)))
         with open("data/csv/messages.csv", "a", newline="") as csv_file:
             message_csv = csv.DictWriter(csv_file, fieldnames=fieldnames_messages)
             data = {
