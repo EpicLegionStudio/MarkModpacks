@@ -110,29 +110,29 @@ window.addEventListener('scroll', function () {
     var midText = document.getElementById('MidText');
     var midText2 = document.getElementById('MidText2');
 
-    if (scrollPosition >= bannerHeight * 2.5) {
+    if (scrollPosition >= bannerHeight * 3.5) {
         if (midTextContainer.style.position !== 'absolute') {
             midText2.style.transform = 'translateY(-100vh)';
             midTextContainer.style.position = 'absolute';
-            midTextContainer.style.top = `${bannerHeight * 2.5}px`;
+            midTextContainer.style.top = `${bannerHeight * 3.5}px`;
         }
-        if (scrollPosition >= bannerHeight * 5) {
+        if (scrollPosition >= bannerHeight * 5.5) {
             secondContainer.style.position = 'absolute';
             secondContainerNav.style.position = 'absolute';
         } else {
             secondContainer.style.position = 'fixed';
             secondContainerNav.style.position = 'fixed';
-            if (scrollPosition >= bannerHeight * 3.75) {
-                secondContainer.children[1].children[0].style.display = 'none';
-                var spaceContainer = secondContainer.children[1].children[1];
-                spaceContainer.style.display = 'flex';
-                var scale = 1 + 5 * (scrollPosition - bannerHeight * 3.75) / (bannerHeight * 3.75);
-                var translation = -75 * (scrollPosition - bannerHeight * 3.75) / (bannerHeight * 3.75);
-                secondContainer.style.transform = `scale(${scale}) translateX(${translation}%)`;
-            } else {
-                secondContainer.children[1].children[0].style.display = 'flex';
-                secondContainer.children[1].children[1].style.display = 'none';
-            }
+            // if (scrollPosition >= bannerHeight * 3.75) {
+            //     secondContainer.children[1].children[0].style.display = 'none';
+            //     var spaceContainer = secondContainer.children[1].children[1];
+            //     spaceContainer.style.display = 'flex';
+            //     var scale = 1 + 5 * (scrollPosition - bannerHeight * 3.75) / (bannerHeight * 3.75);
+            //     var translation = -75 * (scrollPosition - bannerHeight * 3.75) / (bannerHeight * 3.75);
+            //     secondContainer.style.transform = `scale(${scale}) translateX(${translation}%)`;
+            // } else {
+            //     secondContainer.children[1].children[0].style.display = 'flex';
+            //     secondContainer.children[1].children[1].style.display = 'none';
+            // }
         }
     } else {
         if (midTextContainer.style.position !== 'fixed') {
@@ -149,22 +149,22 @@ window.addEventListener('scroll', function () {
         } else {
             midText.style.transform = 'translateY(-40vh)';
             var text = midText.textContent.split('');
-            var n = Math.floor((scrollPosition - bannerHeight) / bannerHeight * (text.length + 1) * 2);
+            var n = Math.floor((scrollPosition - bannerHeight) / bannerHeight * (text.length + 1));
             for (var i = 0; i < text.length; i++) {
                 if (i < n) {
                     text[i] = '<span class="highlight">' + text[i] + '</span>';
                 }
             }
             midText.innerHTML = text.join('');
-            if (scrollPosition > bannerHeight * 1.5) {
+            if (scrollPosition > bannerHeight * 2) {
                 midText.style.transform = 'translateY(-100vh)';
-                if (scrollPosition < bannerHeight * 2) {
-                    midText2.style.top = `${100 - (scrollPosition - bannerHeight * 1.5) / bannerHeight * 100}%`;
+                if (scrollPosition < bannerHeight * 2.5) {
+                    midText2.style.top = `${100 - (scrollPosition - bannerHeight * 2) / bannerHeight * 100}%`;
                     midText2.style.transform = 'translateY(0)';
                 } else {
                     midText2.style.transform = 'translateY(-40vh)';
                     var text2 = midText2.textContent.split('');
-                    n = Math.floor((scrollPosition - bannerHeight * 2) / bannerHeight * (text2.length + 1) * 2);
+                    n = Math.floor((scrollPosition - bannerHeight * 2.5) / bannerHeight * (text2.length + 1));
                     for (var i = 0; i < text2.length; i++) {
                         if (i < n) {
                             text2[i] = '<span class="highlight">' + text2[i] + '</span>';
