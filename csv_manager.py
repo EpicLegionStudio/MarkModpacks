@@ -94,8 +94,7 @@ def modify_username(userid:str, new_username:str) -> str:
             }
         old_file[row] = new_row
         users_csv.writeheader()
-        for line in old_file:
-            users_csv.writerow(line)
+        users_csv.writerows(old_file)
     return "Success: User name changed"
 
 def delete_user(userid):
@@ -128,25 +127,53 @@ def create_message(user_id:str,message_content:str,parent_id=None) -> str:
             
     return "Sucess: New message created"
 
-# def modify_message(user_id:str, message_id:str, new_msg_content:str) -> str:
-#     with open("data/csv/messages.csv", "r") as csv_file:
-#         messages_csv = csv.DictReader(csv_file)
-#         messages = {message["message_id"]:message["user_id"] for message in messages_csv}
-#         print(messages)
-#         if message_id in messages:
-#             if messages[message_id]==user_id:
-#                 with open("data/csv/messages.csv", "w", newline="") as csv_file:
-#                     messages
-#                     pass
-#             else:
-#                 return "Error: Denied permisson"
-#         else:
-#             return "Error: Message does not exist"
-
-        
-print(modify_message("449723","34168", "meow"))
+def modify_message(user_id:str, message_id:str, new_msg_content:str) -> str:
+    with open("data/csv/messages.csv", "r") as csv_file:
+        messages_csv = [message for message in csv.DictReader(csv_file)]
+        old_file = messages_csv
+        messages = {message["message_id"]:message["user_id"] for message in messages_csv}
+        if message_id in messages:
+            if messages[message_id]==user_id:
+                row = list(messages.keys()).index(message_id)
+                with open("data/csv/messages.csv", "w", newline="") as csv_file:
+                    messages_csv = csv.DictWriter(csv_file, fieldnames=fieldnames_messages)
+                    new_row = {"message_id":message_id,
+                               "parent_id":old_file[row]["parent_id"],
+                               "user_id":user_id,
+                               "message_content":new_msg_content,
+                               "time":old_file[row]["time"]
+                                }
+                    old_file[row] = new_row
+                    messages_csv.writeheader()
+                    messages_csv.writerows(old_file)
+                    return "Success: Message modified" 
+            else:
+                return "Error: Denied permisson"
+        else:
+            return "Error: Message does not exist"
+      
 def delete_message(user_id:str, message_id:str) -> str:
-    return None
+    with open("data/csv/messages.csv", "r") as csv_file:
+        messages_csv = [message for message in csv.DictReader(csv_file)]
+        old_file = messages_csv
+        messages = {message["message_id"]:message["user_id"] for message in messages_csv}
+        if message_id in messages:
+            if messages[message_id]==user_id:
+                row = list(messages.keys()).index(message_id)
+                with open("data/csv/messages.csv", "w", newline="") as csv_file:
+                    messages_csv = csv.DictWriter(csv_file, fieldnames=fieldnames_messages)
+                    old_file.pop(row)
+                    messages_csv.writeheader()
+                    messages_csv.writerows(old_file)
+                    return "Success: Message as been deleted" 
+            else:
+                return "Error: Denied permisson"
+        else:
+            return "Error: Message does not exist"
+
+
+# Management of likes 
+
 
 # while 1:
 #     username = input("Username: ")
