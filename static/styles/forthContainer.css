@@ -19,8 +19,10 @@
     background-repeat: no-repeat;
     flex-direction: column;
     transform-origin: center;
-    background-image: url("/static/images/spaceBackground.jpg");
+    background-image: url("/static/images/spaceBackgroundSmaller.jpg");
     background-size: cover;
+    transform-origin: top left;
+    overflow: hidden;
     transition:
         transform 1.25s ease-out,
         opacity 1.25s ease-in;
