@@ -10,11 +10,18 @@ from typing import TypeAlias
 
 JSON_data: TypeAlias = str
 
+
+fieldnames_users = ["user_id","user_name","salt","hashed"]
+fieldnames_likes = ["like_id","effect","message_id","user_id"]
+fieldnames_messages = ["message_id","parent_id","user_id","message_content","time"]
+
 random.seed(10)
+
+
 # Management of passwords   
 
-def generate_hash(passwrd:str) -> bytes:
-    password = f"{passwrd}".encode("ASCII")
+def generate_hash(passwrd:str) -> tuple[bytes]:
+    password = passwrd.encode("ASCII")
     salt = secrets.token_bytes(16)
     hashed = hashlib.pbkdf2_hmac("sha256", password, salt, 500000)
     return salt, hashed
@@ -55,8 +62,7 @@ def create_user(username:str, password:str) -> str:
                 userid = random.randint(1,999999)
             salt, hashed = generate_hash(password)
             with open("data/csv/users.csv", "a", newline="") as csv_file:
-                fieldnames = ["user_id","user_name","salt","hashed"]
-                users_csv = csv.DictWriter(csv_file, fieldnames=fieldnames)
+                users_csv = csv.DictWriter(csv_file, fieldnames=fieldnames_users)
                 data = {
                     "user_id":f"{userid}",
                     "user_name":f"{username}",
@@ -79,8 +85,7 @@ def modify_username(userid:str, new_username:str) -> str:
             return "Error: User id not found"
     
     with open("data/csv/users.csv", "w", newline="") as csv_file:
-        fieldnames = ["user_id","user_name","salt","hashed"]
-        users_csv = csv.DictWriter(csv_file, fieldnames=fieldnames)
+        users_csv = csv.DictWriter(csv_file, fieldnames=fieldnames_users)
         new_row = {
             "user_id":userid, 
             "user_name":new_username, 
@@ -102,12 +107,44 @@ def delete_user(userid):
 def get_messages() -> JSON_data:
     return None 
 
-def create_message(user_id:str, message_id:str) -> str:
-    return None
+# add errors ?
+def create_message(user_id:str,message_content:str,parent_id=None) -> str:
+    with open("data/csv/messages.csv", "r") as csv_file:
+        message_csv = csv.DictReader(csv_file)
+        messages_ids = [message["message_id"] for message in message_csv]
+        message_id = 0
+        while (message_id in messages_ids or message_id == 0):
+            message_id = random.randint(1,999999)
+        with open("data/csv/messages.csv", "a", newline="") as csv_file:
+            message_csv = csv.DictWriter(csv_file, fieldnames=fieldnames_messages)
+            data = {
+                "message_id":message_id,
+                "parent_id":parent_id,
+                "user_id":user_id,
+                "message_content":message_content,
+                "time":time.time()
+            }
+            message_csv.writerow(data)
+            
+    return "Sucess: New message created"
 
-def modify_message(user_id:str, message_id:str) -> str:
-    return None
+# def modify_message(user_id:str, message_id:str, new_msg_content:str) -> str:
+#     with open("data/csv/messages.csv", "r") as csv_file:
+#         messages_csv = csv.DictReader(csv_file)
+#         messages = {message["message_id"]:message["user_id"] for message in messages_csv}
+#         print(messages)
+#         if message_id in messages:
+#             if messages[message_id]==user_id:
+#                 with open("data/csv/messages.csv", "w", newline="") as csv_file:
+#                     messages
+#                     pass
+#             else:
+#                 return "Error: Denied permisson"
+#         else:
+#             return "Error: Message does not exist"
 
+        
+print(modify_message("449723","34168", "meow"))
 def delete_message(user_id:str, message_id:str) -> str:
     return None
 
@@ -117,3 +154,12 @@ def delete_message(user_id:str, message_id:str) -> str:
 #         break
 #     password = input("Password: ")
 #     print(create_user(username, password))
+
+# while 1:
+#     x = input("uid: ")
+#     if x=="1":
+#         break
+#     y = input("message: ")
+#     z = input("parent_id: ")
+#     print(create_message(x,y,z))
+

@@ -1,1 +1,3 @@
-message_id,user_id,parent_message,message_content,time
+message_id,parent_id,user_id,message_content,time
+599160,,449723,hello world,1700662445.8233132
+34168,599160,449723,how are you ,1700662510.961314
