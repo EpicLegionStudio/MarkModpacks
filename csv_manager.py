@@ -12,13 +12,14 @@ JSON_data: TypeAlias = str
 
 
 fieldnames_users = ["user_id","user_name","salt","hashed"]
-fieldnames_likes = ["like_id","effect","message_id","user_id"]
+fieldnames_likes = ["like_id","message_id","user_id","effect"]
 fieldnames_messages = ["message_id","parent_id","user_id","message_content","time"]
 
 random.seed(10)
 
 
 # Management of passwords   
+# TODO: add email login option 
 
 def generate_hash(passwrd:str) -> tuple[bytes]:
     password = passwrd.encode("ASCII")
@@ -46,6 +47,7 @@ def verify_password(username:str, passwrd:str) -> bool:
     
 
 # Management of the users 
+# TODO: add email column 
 
 def create_user(username:str, password:str) -> str:
 
@@ -100,14 +102,40 @@ def modify_username(userid:str, new_username:str) -> str:
 def delete_user(userid):
     return None
 
+# Management of likes 
+
+def create_like(user_id:str, message_id:str, effect:bool) -> str:
+    with open("data/csv/likes.csv", "r") as csv_file:
+        likes_csv = [row for row in csv.DictReader(csv_file)]
+        likes_ids = [eval(row["like_id"]) for row in likes_csv]
+        status = any([True for row in likes_csv if (row["message_id"]==message_id and row["user_id"]==user_id)])
+        if status:
+            return "Error: User already liked this comment"
+        else:
+            like_id = 0x0
+            while (like_id in likes_ids or like_id == 0x0):
+                like_id = hex(random.randint(1,999_999_999))
+
+            with open("data/csv/likes.csv", "a", newline="") as csv_file:
+                likes_csv = csv.DictWriter(csv_file, fieldnames=fieldnames_likes)
+                data = {"like_id":like_id,
+                        "message_id":message_id,
+                        "user_id":user_id,
+                        "effect":effect
+                        }
+                likes_csv.writerow(data)
+                return "Success: Like created"
+
+print(create_like("599160", "599161", True))
+
+def delete_like(user_id:str, like_id:str) -> str:
+    return None
+
 
 # Management of the messages 
 
-def get_messages() -> JSON_data:
-    return None 
-
-# add errors ?
-def create_message(user_id:str,message_content:str,parent_id=None) -> str:
+# TODO: add errors ?
+def create_message(user_id:str,message_content:str,parent_id:str=None) -> str:
     with open("data/csv/messages.csv", "r") as csv_file:
         message_csv = csv.DictReader(csv_file)
         messages_ids = [message["message_id"] for message in message_csv]
@@ -172,8 +200,13 @@ def delete_message(user_id:str, message_id:str) -> str:
             return "Error: Message does not exist"
 
 
-# Management of likes 
+# Fecht data 
 
+def get_messages() -> JSON_data:
+    return None 
+
+def get_likes() -> int:
+    return None
 
 # while 1:
 #     username = input("Username: ")

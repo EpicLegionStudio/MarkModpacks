@@ -1,1 +1,3 @@
-like_id,effect,message_id,user_id
+like_id,message_id,user_id,effect
+0x2491dc35,449723,599160,True
+0x2491dc35,599161,599160,True
