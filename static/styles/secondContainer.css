@@ -300,8 +300,9 @@
 
 .pagination {
     display: flex;
-    position: absolute;
-    top: 60vh;
+    position: relative;
+    align-self: flex-end;
+    margin-bottom: 1.5vw;
     scale: 1.5;
     flex-direction: row;
     justify-content: center;
