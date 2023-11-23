@@ -655,7 +655,6 @@ function updateDownloadButton(url) {
 
 var delayInMilliseconds = 1500; //1.5 second
 
-
 setTimeout(function () {
     const fader = document.querySelector('.fade');
 
@@ -669,5 +668,5 @@ const el = document.querySelector('.mainTitle3');
 setTimeout(() => {
     el.style.visibility = 'visible';
 
-    
-}, 1900); // 👈️ delay in
+
+}, 1900); 
