@@ -4,6 +4,7 @@ import random
 import secrets
 import json
 import time
+import pprint
 from typing import TypeAlias
 
 
@@ -251,11 +252,24 @@ class Selector:
         pass
 
     def fetch_messages(self) -> JSON_data:
-        with open("data/csv/messages.csv", "r") as csv_file:
-            messages_csv = [line for line in csv.DictReader(csv_file)]
+        with open("data/csv/test.csv", "r") as csv_file:
+            messages_csv = {line["message_id"]:line for line in csv.DictReader(csv_file)}
+            data = {}
+            for message_id in messages_csv:
+                if messages_csv[message_id]["parent_id"] == "None":
+                    data[message_id] = self.format_subtree(messages_csv[message_id], messages_csv)
+            return json.dumps(data)
 
-
-        return None 
+    def format_subtree(self, item_infos, selected_csv):
+        children = eval(item_infos["children_ids"])
+        nodes = len(children)
+        if nodes == 0:
+            return item_infos
+        else:
+            item_infos["children_ids"]=[]
+            for child in children:
+                item_infos["children_ids"].append({child:self.format_subtree(selected_csv[child], selected_csv)})
+            return item_infos
 
     def users(self) -> JSON_data:
         return None
