@@ -273,7 +273,7 @@ class Selector:
             return item_infos
     
     # TODO: test this to make sure it doesnt have bugs 
-    def get_username(self, user_id:str) -> JSON_data:
+    def fetch_username(self, user_id:str) -> JSON_data:
         with open("data/csv/users.csv", "r") as csv_file:
             users_csv = csv.DictReader(csv_file)
             for line in users_csv:
@@ -281,9 +281,16 @@ class Selector:
                     return json.dumps(line["user_name"])
         return json.dumps("Error: Username not found")
     
-    def get_email(self, user_id) -> JSON_data:
-        return None
-
-    def get_likes(self, message_id) -> JSON_data:
+    # TODO: test this to make sure it doesnt have bugs
+    def fetch_likes(self, message_id:str) -> JSON_data:
+        with open("data/csv/likes.csv", "r") as csv_file:
+            likes_csv = csv.DictReader(csv_file)
+            total_likes = 0 
+            for line in likes_csv:
+                if line["message_id"] == message_id:
+                    total_likes += 1
+            return json.dumps(total_likes)
+    
+    def fetch_email(self, user_id) -> JSON_data:
         return None
 
