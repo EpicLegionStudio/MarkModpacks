@@ -669,4 +669,4 @@ setTimeout(() => {
     el.style.visibility = 'visible';
 
 
-}, 1900); 
+}, 1950); 
