@@ -10,7 +10,7 @@ from typing import TypeAlias
 JSON_data: TypeAlias = str
 
 
-fieldnames_users = ["user_id","user_name","salt","hashed"]
+fieldnames_users = ["user_id","user_name","email","salt","hashed"]
 fieldnames_likes = ["message_id","user_id","effect"]
 fieldnames_messages = ["message_id","children_ids","parent_id","user_id","message_content","time"]
 
@@ -43,9 +43,9 @@ def verify_password(username:str, passwrd:str) -> tuple[bool,str]:
     
 
 # Management of the users 
-# TODO: add email column 
+# TODO: rewrite properly + verify email is an email before creating 
 
-def create_user(username:str, password:str) -> str:
+def create_user(username:str, email:str, password:str) -> str:
 
     with open("data/csv/users.csv", "r") as csv_file:
         users_csv = csv.DictReader(csv_file)
@@ -53,22 +53,18 @@ def create_user(username:str, password:str) -> str:
         usersnames = [users[1] for users in current_users]
         usersids = [users[0] for users in current_users]
         if username in usersnames:
-            return f"""Error: username "{username}" already exists"""
+            return "Error: Username already exists"
         else:
             userid = ""
             while ((userid in usersids) or userid == ""):
                 userid = str(hex(random.randint(1,999_999_999)))
+
             salt, hashed = generate_hash(password)
             with open("data/csv/users.csv", "a", newline="") as csv_file:
                 users_csv = csv.DictWriter(csv_file, fieldnames=fieldnames_users)
-                data = {
-                    "user_id":f"{userid}",
-                    "user_name":f"{username}",
-                    "salt":salt,
-                    "hashed":hashed
-                }
+                data = {"user_id":userid,"user_name":username,"email":email,"salt":salt,"hashed":hashed}
                 users_csv.writerow(data)
-                return f"""Success: User "{username}" created"""
+                return "Success: User created"
 
 def modify_username(userid:str, new_username:str) -> str:
     row = None
@@ -87,6 +83,7 @@ def modify_username(userid:str, new_username:str) -> str:
         new_row = {
             "user_id":userid, 
             "user_name":new_username, 
+            "email":old_file[row]["email"],
             "salt":old_file[row]["salt"],
             "hashed":old_file[row]["hashed"]
             }
@@ -94,6 +91,9 @@ def modify_username(userid:str, new_username:str) -> str:
         users_csv.writeheader()
         users_csv.writerows(old_file)
     return "Success: User name changed"
+
+def modify_email() -> str:
+    return None
 
 def delete_user(userid):
     return None
