@@ -6,7 +6,7 @@ import json
 import time
 import pprint
 from typing import TypeAlias
-
+# TODO: Could possibly have to turn str return into JSON_data
 
 JSON_data: TypeAlias = str
 
@@ -98,6 +98,7 @@ def modify_email() -> str:
 
 def delete_user(userid):
     return None
+
 
 # Management of likes 
 # NOTE: PLEASE RUN delete_like BEFORE create_like TO DELETE PREVIOUS REACTION 
@@ -252,13 +253,13 @@ class Selector:
         pass
 
     def fetch_messages(self) -> JSON_data:
-        with open("data/csv/test.csv", "r") as csv_file:
+        with open("data/csv/messages.csv", "r") as csv_file:
             messages_csv = {line["message_id"]:line for line in csv.DictReader(csv_file)}
             data = {}
             for message_id in messages_csv:
                 if messages_csv[message_id]["parent_id"] == "None":
                     data[message_id] = self.format_subtree(messages_csv[message_id], messages_csv)
-            return json.dumps(data)
+            return json.dumps(data, indent=2)
 
     def format_subtree(self, item_infos, selected_csv):
         children = eval(item_infos["children_ids"])
@@ -280,3 +281,5 @@ class Selector:
     def get_likes(self, message_id) -> JSON_data:
         return None
 
+obj = Selector()
+print(obj.fetch_messages())
