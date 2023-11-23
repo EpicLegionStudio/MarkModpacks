@@ -667,8 +667,7 @@ setTimeout(function () {
 const el = document.querySelector('.mainTitle3');
 
 setTimeout(() => {
-  el.style.visibility = 'visible';
+    el.style.visibility = 'visible';
 
-  // 👇️ if you used `display` to hide the element
-  // el.style.display = 'block';
+    
 }, 1900); // 👈️ delay in
