@@ -7,13 +7,12 @@ import time
 from typing import TypeAlias
 
 
-
 JSON_data: TypeAlias = str
 
 
 fieldnames_users = ["user_id","user_name","salt","hashed"]
-fieldnames_likes = ["like_id","message_id","user_id","effect"]
-fieldnames_messages = ["message_id","parent_id","user_id","message_content","time"]
+fieldnames_likes = ["message_id","user_id","effect"]
+fieldnames_messages = ["message_id","childs_ids","user_id","message_content","time"]
 
 random.seed(10)
 
@@ -103,47 +102,49 @@ def delete_user(userid):
     return None
 
 # Management of likes 
+# TODO: REMOVE LIKE ID AND USE ONLY MESSAGE_ID AND USER_ID TO AVOID DUPLICATES
+# NOTE: PLEASE RUN delete_like BEFORE create_like TO DELETE PREVIOUS REACTION 
 
-def create_like(user_id:str, message_id:str, effect:bool) -> str:
-    with open("data/csv/likes.csv", "r") as csv_file:
-        likes_csv = [row for row in csv.DictReader(csv_file)]
-        likes_ids = [row["like_id"] for row in likes_csv]
-        status = any([True for row in likes_csv if (row["message_id"]==message_id and row["user_id"]==user_id)])
-        if status:
-            return "Error: User already liked this comment"
-        else:
-            like_id = ""
-            while ((like_id in likes_ids) or like_id == ""):
-                like_id = str(hex(random.randint(1,999_999_999)))
+# def create_like(user_id:str, message_id:str, effect:bool) -> str:
+#     with open("data/csv/likes.csv", "r") as csv_file:
+#         likes_csv = [row for row in csv.DictReader(csv_file)]
+#         likes_ids = [row["like_id"] for row in likes_csv]
+#         status = any([True for row in likes_csv if (row["message_id"]==message_id and row["user_id"]==user_id)])
+#         if status:
+#             return "Error: User already liked this comment"
+#         else:
+#             like_id = ""
+#             while ((like_id in likes_ids) or like_id == ""):
+#                 like_id = str(hex(random.randint(1,999_999_999)))
 
-            with open("data/csv/likes.csv", "a", newline="") as csv_file:
-                likes_csv = csv.DictWriter(csv_file, fieldnames=fieldnames_likes)
-                data = {"like_id":like_id,
-                        "message_id":message_id,
-                        "user_id":user_id,
-                        "effect":effect
-                        }
-                likes_csv.writerow(data)
-                return "Success: Like created"
+#             with open("data/csv/likes.csv", "a", newline="") as csv_file:
+#                 likes_csv = csv.DictWriter(csv_file, fieldnames=fieldnames_likes)
+#                 data = {"like_id":like_id,
+#                         "message_id":message_id,
+#                         "user_id":user_id,
+#                         "effect":effect
+#                         }
+#                 likes_csv.writerow(data)
+#                 return "Success: Like created"
 
-def delete_like(user_id:str, like_id:str) -> str:
-    with open("data/csv/likes.csv", "r") as csv_file:
-        likes_csv = [row for row in csv.DictReader(csv_file)]
-        old_file = likes_csv
-        current_likes = {row["like_id"]:row["user_id"] for row in likes_csv}
-        if like_id in current_likes:
-            if current_likes[like_id] == user_id:
-                row = list(current_likes.keys()).index(like_id)
-                with open("data/csv/likes.csv", "w", newline="") as csv_file:
-                    likes_csv = csv.DictWriter(csv_file, fieldnames=fieldnames_likes)
-                    old_file.pop(row)
-                    likes_csv.writeheader()
-                    likes_csv.writerows(old_file)
-                    return "Success: Like as been deleted" 
-            else:
-                return "Error: Permission denied"
-        else:
-            return "Error: Like id does not exist"
+# def delete_like(user_id:str, like_id:str) -> str:
+#     with open("data/csv/likes.csv", "r") as csv_file:
+#         likes_csv = [row for row in csv.DictReader(csv_file)]
+#         old_file = likes_csv
+#         current_likes = {row["like_id"]:row["user_id"] for row in likes_csv}
+#         if like_id in current_likes:
+#             if current_likes[like_id] == user_id:
+#                 row = list(current_likes.keys()).index(like_id)
+#                 with open("data/csv/likes.csv", "w", newline="") as csv_file:
+#                     likes_csv = csv.DictWriter(csv_file, fieldnames=fieldnames_likes)
+#                     old_file.pop(row)
+#                     likes_csv.writeheader()
+#                     likes_csv.writerows(old_file)
+#                     return "Success: Like as been deleted" 
+#             else:
+#                 return "Error: Permission denied"
+#         else:
+#             return "Error: Like id does not exist"
 
 
 # Management of the messages 
@@ -151,21 +152,40 @@ def delete_like(user_id:str, like_id:str) -> str:
 # TODO: add errors ?
 def create_message(user_id:str,message_content:str,parent_id:str=None) -> str:
     with open("data/csv/messages.csv", "r") as csv_file:
-        message_csv = csv.DictReader(csv_file)
-        messages_ids = [message["message_id"] for message in message_csv]
+        messages_csv = [line for line in csv.DictReader(csv_file)]
+        old_file = messages_csv
+        messages_ids = [message["message_id"] for message in messages_csv]
         message_id = ""
         while ((message_id in messages_ids) or message_id == ""):
             message_id = str(hex(random.randint(1,999_999_999)))
+
+        if not(parent_id==None):
+            print(messages_ids, parent_id)
+            row = messages_ids.index(parent_id)
+            childs:list = eval(messages_csv[row]["childs_ids"])
+            childs.append(message_id)
+            with open("data/csv/messages.csv", "w", newline="") as csv_file:
+                messages_csv = csv.DictWriter(csv_file, fieldnames=fieldnames_messages)
+                new_row = {"message_id":old_file[row]["message_id"],
+                            "childs_ids":childs,
+                            "user_id":old_file[row]["user_id"],
+                            "message_content":old_file[row]["message_content"],
+                            "time":old_file[row]["time"]
+                            }
+                old_file[row] = new_row
+                messages_csv.writeheader()
+                messages_csv.writerows(old_file)
+
         with open("data/csv/messages.csv", "a", newline="") as csv_file:
-            message_csv = csv.DictWriter(csv_file, fieldnames=fieldnames_messages)
+            messages_csv = csv.DictWriter(csv_file, fieldnames=fieldnames_messages)
             data = {
                 "message_id":message_id,
-                "parent_id":parent_id,
+                "childs_ids":"[]",
                 "user_id":user_id,
                 "message_content":message_content,
                 "time":time.time()
             }
-            message_csv.writerow(data)
+            messages_csv.writerow(data)
             
     return "Sucess: New message created"
 
@@ -180,7 +200,7 @@ def modify_message(user_id:str, message_id:str, new_msg_content:str) -> str:
                 with open("data/csv/messages.csv", "w", newline="") as csv_file:
                     messages_csv = csv.DictWriter(csv_file, fieldnames=fieldnames_messages)
                     new_row = {"message_id":message_id,
-                               "parent_id":old_file[row]["parent_id"],
+                               "childs_ids":old_file[row]["childs_ids"],
                                "user_id":user_id,
                                "message_content":new_msg_content,
                                "time":old_file[row]["time"]
@@ -193,7 +213,8 @@ def modify_message(user_id:str, message_id:str, new_msg_content:str) -> str:
                 return "Error: Denied permisson"
         else:
             return "Error: Message does not exist"
-      
+
+# TODO: delete message from parent also       
 def delete_message(user_id:str, message_id:str) -> str:
     with open("data/csv/messages.csv", "r") as csv_file:
         messages_csv = [message for message in csv.DictReader(csv_file)]
@@ -216,11 +237,23 @@ def delete_message(user_id:str, message_id:str) -> str:
 
 # Fecht data 
 
-def get_messages() -> JSON_data:
-    return None 
+class Selector:
 
-def get_likes() -> int:
-    return None
+    def __init__(self) -> None:
+        response = None  
+        pass
+
+    def fetch_messages(self) -> JSON_data:
+        with open("data/csv/messages.csv", "r") as csv_file:
+            messages_csv = [line for line in csv.DictReader(csv_file)]
+
+        return None 
+
+    def users(self) -> JSON_data:
+        return None
+
+    def likes(self) -> int:
+        return None
 
 # while 1:
 #     username = input("Username: ")
@@ -237,3 +270,9 @@ def get_likes() -> int:
 #     z = input("parent_id: ")
 #     print(create_message(x,y,z))
 
+# users = ["bella", "margarita", "arnav", "julie"]
+# for i in range(50):
+#     x = random.choice(users)
+#     y = input("content: ")
+#     z = input("parent: ")
+#     create_message(x,y,z)

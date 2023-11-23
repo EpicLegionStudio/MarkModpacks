@@ -1,4 +1,5 @@
-message_id,parent_id,user_id,message_content,time
-599160,,449723,hello world,1700662445.8233132
-34168,599160,449723,meow,1700662510.961314
-599161,,449723,hello world,1700662445.8233132
+message_id,childs_ids,user_id,message_content,time
+0x1b72eb15,"['0x24ff72af', '0xd30b6a1']",bella,parent,1700697234.5961354
+0x1ee24a5c,[],bella,holla,1700697282.9482813
+0x24ff72af,[],bella,hi ,1700697706.5035508
+0xd30b6a1,[],bella,how are you ,1700697732.4136288
