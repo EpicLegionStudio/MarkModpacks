@@ -57,8 +57,7 @@
 .thirdContainerDescription {
     position: relative;
     font-family: sans-serif;
-    font-weight: bolder;
-    text-indent: 7%;
+    text-indent: 3.5vw;
     color: rgb(190, 203, 203);
     font-size: 1.75vw;
     text-align: left;
