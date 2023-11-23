@@ -26,23 +26,20 @@ def generate_hash(passwrd:str) -> tuple[bytes]:
     hashed = hashlib.pbkdf2_hmac("sha256", password, salt, 500000)
     return salt, hashed
 
-def verify_password(username:str, passwrd:str) -> bool:
+def verify_password(username:str, passwrd:str) -> tuple[bool,str]:
     with open("data/csv/users.csv", "r") as csv_file:
         users_csv = csv.DictReader(csv_file)
         current_users = [[line["salt"], line["hashed"], line["user_name"]] for line in users_csv]
         usersnames = [users[2] for users in current_users]
         if username not in usersnames:
-            print(f"""Error: username "{username}" does not exists""")
-            return False
+            return (False, f"""Error: username "{username}" does not exists""")
         else:
             salt = eval([x[0] for x in current_users if x[2]==username][0])
             hashed = eval([x[1] for x in current_users if x[2]==username][0])
             generated_hash = hashlib.pbkdf2_hmac("sha256", passwrd.encode("ASCII"), salt, 500000)
             if hashed==generated_hash:
-                print(f"""Success: Good password""")
-                return True
-        print(f"""Error: incorrect password """)
-        return False
+                return (True, f"""Success: Good password""")
+        return (False, f"""Error: incorrect password """)
     
 
 # Management of the users 
@@ -102,50 +99,47 @@ def delete_user(userid):
     return None
 
 # Management of likes 
-# TODO: REMOVE LIKE ID AND USE ONLY MESSAGE_ID AND USER_ID TO AVOID DUPLICATES
 # NOTE: PLEASE RUN delete_like BEFORE create_like TO DELETE PREVIOUS REACTION 
 
-# def create_like(user_id:str, message_id:str, effect:bool) -> str:
-#     with open("data/csv/likes.csv", "r") as csv_file:
-#         likes_csv = [row for row in csv.DictReader(csv_file)]
-#         likes_ids = [row["like_id"] for row in likes_csv]
-#         status = any([True for row in likes_csv if (row["message_id"]==message_id and row["user_id"]==user_id)])
-#         if status:
-#             return "Error: User already liked this comment"
-#         else:
-#             like_id = ""
-#             while ((like_id in likes_ids) or like_id == ""):
-#                 like_id = str(hex(random.randint(1,999_999_999)))
+def create_like(user_id:str, message_id:str, effect:str) -> str:
+    with open("data/csv/likes.csv", "r") as csv_file:
+        likes_csv = [line for line in csv.DictReader(csv_file)]
+        like_already_exist = False 
+        for line in likes_csv:
+            if (line["message_id"]==message_id) and (line["user_id"]==user_id):
+                like_already_exist=True
+                break 
 
-#             with open("data/csv/likes.csv", "a", newline="") as csv_file:
-#                 likes_csv = csv.DictWriter(csv_file, fieldnames=fieldnames_likes)
-#                 data = {"like_id":like_id,
-#                         "message_id":message_id,
-#                         "user_id":user_id,
-#                         "effect":effect
-#                         }
-#                 likes_csv.writerow(data)
-#                 return "Success: Like created"
+        if not(like_already_exist):
+            with open("data/csv/likes.csv", "a", newline="") as csv_file:
+                likes_csv = csv.DictWriter(csv_file, fieldnames=fieldnames_likes)
+                data = {"message_id":message_id,"user_id":user_id,"effect":effect}
+                likes_csv.writerow(data)
+                return "Success: Like has been added"
+        else:
+            return "Error: Please delete existant data"
 
-# def delete_like(user_id:str, like_id:str) -> str:
-#     with open("data/csv/likes.csv", "r") as csv_file:
-#         likes_csv = [row for row in csv.DictReader(csv_file)]
-#         old_file = likes_csv
-#         current_likes = {row["like_id"]:row["user_id"] for row in likes_csv}
-#         if like_id in current_likes:
-#             if current_likes[like_id] == user_id:
-#                 row = list(current_likes.keys()).index(like_id)
-#                 with open("data/csv/likes.csv", "w", newline="") as csv_file:
-#                     likes_csv = csv.DictWriter(csv_file, fieldnames=fieldnames_likes)
-#                     old_file.pop(row)
-#                     likes_csv.writeheader()
-#                     likes_csv.writerows(old_file)
-#                     return "Success: Like as been deleted" 
-#             else:
-#                 return "Error: Permission denied"
-#         else:
-#             return "Error: Like id does not exist"
+def delete_like(user_id:str, message_id:str) -> str:
+    with open("data/csv/likes.csv", "r") as csv_file:
+        likes_csv = [line for line in csv.DictReader(csv_file)]
+        old_file = likes_csv
+        like_already_exist = False 
 
+        for index,line in enumerate(likes_csv):
+            if (line["message_id"]==message_id) and (line["user_id"]==user_id):
+                like_already_exist=True
+                old_file.pop(index)
+                break 
+
+        if like_already_exist:
+            with open("data/csv/likes.csv", "w", newline="") as csv_file:
+                likes_csv = csv.DictWriter(csv_file, fieldnames=fieldnames_likes)
+                likes_csv.writeheader()
+                likes_csv.writerows(old_file)
+                return "Success: Like has been deleted"
+        else:
+            return "Error: Like does not exist"
+        
 
 # Management of the messages 
 
@@ -247,22 +241,6 @@ def delete_message(user_id:str, message_id:str) -> str:
         else:
             return "Error: Message does not exist"
 
-# for i in range(int(input("N: "))):
-#     x = input("id: ")
-#     y = input("message: ")
-#     z = input("parent: ")
-#     print(create_message(x,y,z))
-
-# for i in range(int(input("N: "))):
-#     x = input("id: ")
-#     y = input("id msg: ")
-#     z = input("message new: ")
-#     print(modify_message(x,y,z))
-
-# for i in range(int(input("N: "))):
-#     x = input("id: ")
-#     y = input("msg id: ")
-#     print(delete_message(x,y))
 
 # Fecht data 
 
@@ -276,6 +254,7 @@ class Selector:
         with open("data/csv/messages.csv", "r") as csv_file:
             messages_csv = [line for line in csv.DictReader(csv_file)]
 
+
         return None 
 
     def users(self) -> JSON_data:
@@ -284,24 +263,3 @@ class Selector:
     def likes(self) -> int:
         return None
 
-# while 1:
-#     username = input("Username: ")
-#     if username=="1":
-#         break
-#     password = input("Password: ")
-#     print(create_user(username, password))
-
-# while 1:
-#     x = input("uid: ")
-#     if x=="1":
-#         break
-#     y = input("message: ")
-#     z = input("parent_id: ")
-#     print(create_message(x,y,z))
-
-# users = ["bella", "margarita", "arnav", "julie"]
-# for i in range(50):
-#     x = random.choice(users)
-#     y = input("content: ")
-#     z = input("parent: ")
-#     create_message(x,y,z)
