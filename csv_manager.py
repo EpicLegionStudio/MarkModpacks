@@ -271,9 +271,12 @@ class Selector:
                 item_infos["children_ids"].append({child:self.format_subtree(selected_csv[child], selected_csv)})
             return item_infos
 
-    def users(self) -> JSON_data:
+    def get_username(self, user_id) -> JSON_data:
+        return None
+    
+    def get_email(self, user_id) -> JSON_data:
         return None
 
-    def likes(self) -> int:
+    def get_likes(self, message_id) -> JSON_data:
         return None
 
