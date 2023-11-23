@@ -1,5 +1,3 @@
-message_id,childs_ids,user_id,message_content,time
-0x1b72eb15,"['0x24ff72af', '0xd30b6a1']",bella,parent,1700697234.5961354
-0x1ee24a5c,[],bella,holla,1700697282.9482813
-0x24ff72af,[],bella,hi ,1700697706.5035508
-0xd30b6a1,[],bella,how are you ,1700697732.4136288
+message_id,children_ids,parent_id,user_id,message_content,time
+0x2591dc35,[],None,2,Barkkk Barkkk nya nyapasu,1700705184.8599854
+0x2491dc35,[],None,1,Shiny made a website,1700709104.898824

@@ -12,7 +12,7 @@ JSON_data: TypeAlias = str
 
 fieldnames_users = ["user_id","user_name","salt","hashed"]
 fieldnames_likes = ["message_id","user_id","effect"]
-fieldnames_messages = ["message_id","childs_ids","user_id","message_content","time"]
+fieldnames_messages = ["message_id","children_ids","parent_id","user_id","message_content","time"]
 
 random.seed(10)
 
@@ -149,8 +149,8 @@ def delete_user(userid):
 
 # Management of the messages 
 
-# TODO: add errors ?
-def create_message(user_id:str,message_content:str,parent_id:str=None) -> str:
+# TODO: add errors? 
+def create_message(user_id:str,message_content:str,parent_id:str="None") -> str:
     with open("data/csv/messages.csv", "r") as csv_file:
         messages_csv = [line for line in csv.DictReader(csv_file)]
         old_file = messages_csv
@@ -159,19 +159,20 @@ def create_message(user_id:str,message_content:str,parent_id:str=None) -> str:
         while ((message_id in messages_ids) or message_id == ""):
             message_id = str(hex(random.randint(1,999_999_999)))
 
-        if not(parent_id==None):
-            print(messages_ids, parent_id)
+        if not(parent_id=="None"):
             row = messages_ids.index(parent_id)
-            childs:list = eval(messages_csv[row]["childs_ids"])
-            childs.append(message_id)
+            children:list[str] = eval(messages_csv[row]["children_ids"])
+            children.append(message_id)
             with open("data/csv/messages.csv", "w", newline="") as csv_file:
                 messages_csv = csv.DictWriter(csv_file, fieldnames=fieldnames_messages)
-                new_row = {"message_id":old_file[row]["message_id"],
-                            "childs_ids":childs,
-                            "user_id":old_file[row]["user_id"],
-                            "message_content":old_file[row]["message_content"],
-                            "time":old_file[row]["time"]
-                            }
+                new_row = {
+                    "message_id":old_file[row]["message_id"],
+                    "children_ids":children,
+                    "parent_id":old_file[row]["parent_id"],
+                    "user_id":old_file[row]["user_id"],
+                    "message_content":old_file[row]["message_content"],
+                    "time":old_file[row]["time"]
+                    }
                 old_file[row] = new_row
                 messages_csv.writeheader()
                 messages_csv.writerows(old_file)
@@ -180,7 +181,8 @@ def create_message(user_id:str,message_content:str,parent_id:str=None) -> str:
             messages_csv = csv.DictWriter(csv_file, fieldnames=fieldnames_messages)
             data = {
                 "message_id":message_id,
-                "childs_ids":"[]",
+                "children_ids":"[]",
+                "parent_id":parent_id,
                 "user_id":user_id,
                 "message_content":message_content,
                 "time":time.time()
@@ -200,7 +202,8 @@ def modify_message(user_id:str, message_id:str, new_msg_content:str) -> str:
                 with open("data/csv/messages.csv", "w", newline="") as csv_file:
                     messages_csv = csv.DictWriter(csv_file, fieldnames=fieldnames_messages)
                     new_row = {"message_id":message_id,
-                               "childs_ids":old_file[row]["childs_ids"],
+                               "children_ids":old_file[row]["children_ids"],
+                               "parent_id":old_file[row]["parent_id"],
                                "user_id":user_id,
                                "message_content":new_msg_content,
                                "time":old_file[row]["time"]
@@ -213,27 +216,53 @@ def modify_message(user_id:str, message_id:str, new_msg_content:str) -> str:
                 return "Error: Denied permisson"
         else:
             return "Error: Message does not exist"
-
-# TODO: delete message from parent also       
+      
 def delete_message(user_id:str, message_id:str) -> str:
     with open("data/csv/messages.csv", "r") as csv_file:
-        messages_csv = [message for message in csv.DictReader(csv_file)]
+        messages_csv = {message["message_id"]:message for message in csv.DictReader(csv_file)}
         old_file = messages_csv
-        messages = {message["message_id"]:message["user_id"] for message in messages_csv}
-        if message_id in messages:
-            if messages[message_id]==user_id:
-                row = list(messages.keys()).index(message_id)
+        if message_id in messages_csv:
+            if messages_csv[message_id]["user_id"]==user_id:
+
+                if not(messages_csv[message_id]["parent_id"]=="None"): 
+                    parent_id = messages_csv[message_id]["parent_id"]
+                    children = eval(messages_csv[parent_id]["children_ids"])
+                    children.remove(message_id)
+                    old_file[parent_id]["children_ids"] = children
+                    
+                if not(messages_csv[message_id]["children_ids"]=="[]"):
+                    children_ids = eval(messages_csv[message_id]["children_ids"])
+                    for child_id in children_ids:
+                        del old_file[child_id]
+
+                del old_file[message_id]
+                
                 with open("data/csv/messages.csv", "w", newline="") as csv_file:
                     messages_csv = csv.DictWriter(csv_file, fieldnames=fieldnames_messages)
-                    old_file.pop(row)
                     messages_csv.writeheader()
-                    messages_csv.writerows(old_file)
+                    messages_csv.writerows(list(old_file.values()))
                     return "Success: Message as been deleted" 
             else:
                 return "Error: Denied permisson"
         else:
             return "Error: Message does not exist"
 
+# for i in range(int(input("N: "))):
+#     x = input("id: ")
+#     y = input("message: ")
+#     z = input("parent: ")
+#     print(create_message(x,y,z))
+
+# for i in range(int(input("N: "))):
+#     x = input("id: ")
+#     y = input("id msg: ")
+#     z = input("message new: ")
+#     print(modify_message(x,y,z))
+
+# for i in range(int(input("N: "))):
+#     x = input("id: ")
+#     y = input("msg id: ")
+#     print(delete_message(x,y))
 
 # Fecht data 
 
