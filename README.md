@@ -1,6 +1,6 @@
 hi frog
 
-PLEASE INSTALL:
+You may install:
 - Python 3.11 or newer
 - Python Flask module (pip install Flask)
 
