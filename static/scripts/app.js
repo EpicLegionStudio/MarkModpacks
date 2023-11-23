@@ -170,7 +170,7 @@ window.addEventListener('scroll', function () {
                             text2[i] = '<span class="highlight">' + text2[i] + '</span>';
                         }
                     }
-                    midText2.innerHTML = text2.join('');        
+                    midText2.innerHTML = text2.join('');
                 }
             }
         }
@@ -654,6 +654,8 @@ function updateDownloadButton(url) {
 }
 
 var delayInMilliseconds = 1500; //1.5 second
+
+
 setTimeout(function () {
     const fader = document.querySelector('.fade');
 
@@ -661,3 +663,12 @@ setTimeout(function () {
         fader.classList.toggle('hide');
     }, 750);
 }, delayInMilliseconds);
+
+const el = document.querySelector('.mainTitle3');
+
+setTimeout(() => {
+  el.style.visibility = 'visible';
+
+  // 👇️ if you used `display` to hide the element
+  // el.style.display = 'block';
+}, 1900); // 👈️ delay in
