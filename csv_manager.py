@@ -6,7 +6,7 @@ import json
 import time
 import pprint
 from typing import TypeAlias
-# TODO: Could possibly have to turn str return into JSON_data
+# TODO: Could possibly have to turn str returns into JSON_data
 
 JSON_data: TypeAlias = str
 
@@ -271,9 +271,15 @@ class Selector:
             for child in children:
                 item_infos["children_ids"].append({child:self.format_subtree(selected_csv[child], selected_csv)})
             return item_infos
-
-    def get_username(self, user_id) -> JSON_data:
-        return None
+    
+    # TODO: test this to make sure it doesnt have bugs 
+    def get_username(self, user_id:str) -> JSON_data:
+        with open("data/csv/users.csv", "r") as csv_file:
+            users_csv = csv.DictReader(csv_file)
+            for line in users_csv:
+                if line["user_id"] == user_id:
+                    return json.dumps(line["user_name"])
+        return json.dumps("Error: Username not found")
     
     def get_email(self, user_id) -> JSON_data:
         return None
@@ -281,5 +287,3 @@ class Selector:
     def get_likes(self, message_id) -> JSON_data:
         return None
 
-obj = Selector()
-print(obj.fetch_messages())
