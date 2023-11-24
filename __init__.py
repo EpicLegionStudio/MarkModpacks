@@ -1,7 +1,6 @@
 from flask import Flask, render_template, session
 from markupsafe import Markup, escape
 import csv_manager
-import json
 import time
 
 app = Flask(__name__)
@@ -15,8 +14,13 @@ def home_page():
     session["username"] = None
     return render_template("dummy.html", session=session)
 
+# API for interacting with CSV files
+# SECTION 1: MESSAGES
+# SECTION 2: USERS
+# SECTION 3: LIKES
+# SECTION 4: FETCH DATA (read)
 
-# API SECTION: MESSAGES
+# API SECTION 1: MESSAGES
 @app.route("/api/create_message/<UserId>/<Message>/<ParentId>")
 def create_message(UserId,Message,ParentId):
     UserId,Message,ParentId = [escape(i) for i in [UserId,Message,ParentId]]
@@ -32,7 +36,7 @@ def delete_message(UserId,MessageID):
     UserId,MessageID = [escape(i) for i in [UserId,MessageID]]
     return csv_manager.delete_message(UserId,MessageID)
 
-# API SECTION: USERS
+# API SECTION 2: USERS
 @app.route("/api/create_user/<UserName>/<Email>/<Password>")
 def create_user(UserId,MessageID):
     UserName,Email,Password = [escape(i) for i in [UserName,Email,Password]]
@@ -43,7 +47,7 @@ def modify_username(UserId,UserName):
     UserId,UserName = [escape(i) for i in [UserId,UserName]]
     return csv_manager.modify_username(UserId,UserName)
 
-# API SECTION: LIKES
+# API SECTION 3: LIKES
 @app.route("/api/delete_message/<UserId>/<MessageId>/<Effect>")
 def create_like(UserId,MessageId,Effect):
     UserId,MessageId,Effect = [escape(i) for i in [UserId,MessageId,Effect]]
@@ -54,7 +58,7 @@ def delete_like(UserId,MessageId):
     UserId,MessageId = [escape(i) for i in [UserId,MessageId]]
     return csv_manager.delete_like(UserId,MessageId)
 
-# API SECTION: FETCH DATA 
+# API SECTION 4: FETCH DATA 
 @app.route("/api/messages")
 def fetch_messages():
     return data.fetch_messages()
