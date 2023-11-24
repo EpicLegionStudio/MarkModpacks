@@ -1,6 +1,7 @@
-hi -frog
-you need python 
+hi frog
 
-you need python Flask module 
-pip install Flask
+You may install:
+- Python 3.11 or newer
+- Python Flask module (pip install Flask)
+
 
