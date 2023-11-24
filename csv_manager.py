@@ -6,7 +6,6 @@ import json
 import time
 import pprint
 from typing import TypeAlias
-# TODO: Could possibly have to turn str returns into JSON_data
 
 JSON_data: TypeAlias = str
 
@@ -27,6 +26,7 @@ def generate_hash(passwrd:str) -> tuple[bytes]:
     hashed = hashlib.pbkdf2_hmac("sha256", password, salt, 500000)
     return salt, hashed
 
+# TODO: RETURN USERID FOR FRONTEND TO USE
 def verify_password(username:str, passwrd:str) -> tuple[bool,str]:
     with open("data/csv/users.csv", "r") as csv_file:
         users_csv = csv.DictReader(csv_file)
