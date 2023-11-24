@@ -38,9 +38,9 @@ def delete_message(UserId,MessageID):
 
 # API SECTION 2: USERS
 @app.route("/api/create_user/<UserName>/<Email>/<Password>")
-def create_user(UserId,MessageID):
+def create_user(UserName,Email,Password):
     UserName,Email,Password = [escape(i) for i in [UserName,Email,Password]]
-    return csv_manager.create_user(UserId,MessageID)
+    return csv_manager.create_user(UserName,Email,Password)
 
 @app.route("/api/delete_message/<UserId>/<UserName>")
 def modify_username(UserId,UserName):

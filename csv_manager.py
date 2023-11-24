@@ -44,7 +44,9 @@ def verify_password(username:str, passwrd:str) -> tuple[bool,str]:
     
 
 # Management of the users 
-# TODO: rewrite properly + verify email is an email before creating 
+# TODO: rewrite properly + 
+# TODO: verify email is an email before creating 
+# TODO: verify that email is not in use before creating
 
 def create_user(username:str, email:str, password:str) -> str:
 
