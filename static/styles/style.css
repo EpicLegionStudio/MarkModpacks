@@ -189,7 +189,7 @@ body::-webkit-scrollbar {
     left: 0;
     z-index: 2;
     background-color: rgb(12, 37, 59);
-    background-image: linear-gradient(135deg, hsl(208, 66%, 14%), hsl(208, 96%, 21%));
+    background-image: linear-gradient(135deg, hsl(208, 63%, 36%), hsl(208, 85%, 47%));
     transition: opacity 0.3s ease-in-out;
 }
 
@@ -202,7 +202,7 @@ body::-webkit-scrollbar {
     font-family: "Tahoma", sans-serif;
     font-weight: bold;
     font-size: 4.5vw;
-    color: #29b6f6;
+    color: rgb(18, 64, 105);
     transition: transform 0.3s ease-in;
 }
 
@@ -215,6 +215,6 @@ body::-webkit-scrollbar {
 }
 
 .highlight {
-    color: rgb(228, 228, 228);
+    color: #000328
 }
 
