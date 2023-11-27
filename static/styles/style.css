@@ -42,6 +42,11 @@ body::-webkit-scrollbar {
     src: url("/static/fonts/Blockletter.otf");
 }
 
+@font-face {
+    font-family: popW;
+    src: url("/static/fonts/popW.ttf");
+}
+
 .bannerContainer {
     background-color: hwb(220 5% 89%);
     width: 100%;
@@ -217,6 +222,8 @@ body::-webkit-scrollbar {
 .highlight {
     color: #000328;
     color: rgb(18, 47, 102);
-    text-shadow:4px 1px #222324, 1px 3px #222324, 2px 4px #222324;
+    text-shadow:
+        4px 1px #222324,
+        1px 3px #222324,
+        2px 4px #222324;
 }
-
