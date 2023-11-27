@@ -199,10 +199,10 @@ body::-webkit-scrollbar {
     left: 10%;
     top: 40%;
     max-width: 55%;
-    font-family: "Tahoma", sans-serif;
+    font-family: "blockFont", sans-serif;
     font-weight: bold;
     font-size: 4.5vw;
-    color: rgb(18, 64, 105);
+    color: rgb(18, 63, 102);
     transition: transform 0.3s ease-in;
 }
 
@@ -215,6 +215,8 @@ body::-webkit-scrollbar {
 }
 
 .highlight {
-    color: #000328
+    color: #000328;
+    color: rgb(18, 47, 102);
+    text-shadow:4px 1px #222324, 1px 3px #222324, 2px 4px #222324;
 }
 
