@@ -203,12 +203,12 @@ body::-webkit-scrollbar {
     position: relative;
     left: 10%;
     top: 40%;
-    max-width: 55%;
-    font-family: "blockFont", sans-serif;
-    font-weight: bold;
-    letter-spacing: 0.15vw;
-    line-height: 4.5vw;
+    max-width: 65%;
+    font-family: "Helvetica", sans-serif;
+    letter-spacing: 0.1vw;
+    line-height: 12vh;
     font-size: 5.25vw;
+    font-weight: bold;
     color: rgb(18, 63, 102);
     transition: transform 0.3s ease-in;
 }
@@ -222,10 +222,5 @@ body::-webkit-scrollbar {
 }
 
 .highlight {
-    color: #000328;
-    color: rgb(18, 47, 102);
-    text-shadow:
-        4px 1px #222324,
-        1px 3px #222324,
-        2px 4px #222324;
+    color: rgb(9, 31, 51);
 }
