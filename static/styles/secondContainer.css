@@ -343,55 +343,6 @@
     pointer-events: none;
 }
 
-/* .redirect {
-    appearance: none;
-    background-color: #000000;
-    border: none;
-    border-radius: 0.75vw;
-    box-sizing: border-box;
-    color: hsl(216, 55%, 47%);
-    cursor: pointer;
-    display: inline-block;
-    font-size: 1.8vw;
-    font-weight: 600;
-    line-height: normal;
-    margin-top: 4vw;
-    min-height: 5vw;
-    min-width: 0;
-    position: relative;
-    top: -4%;
-    outline: none;
-    text-align: center;
-    text-decoration: none;
-    opacity: 1;
-    transform: translateY(0%);
-    transition: all 0.2s cubic-bezier(0.23, 1, 0.32, 1);
-    user-select: none;
-    -webkit-user-select: none;
-    touch-action: manipulation;
-    width: 40%;
-    will-change: transform;
-    font-family: "Goldman", sans-serif;
-}
-
-.redirect:disabled {
-    pointer-events: none;
-}
-
-.redirect:hover {
-    box-shadow: rgba(0, 0, 0, 0.25) 0 8px 15px;
-    transform: translateY(-0.3vw);
-}
-
-.redirect:active {
-    box-shadow: none;
-    transform: translateY(0);
-}
-
-.redirectIcon {
-    width: 1.4vw;
-} */
-
 #EnlargedImageContainer {
     position: fixed;
     top: 50%;

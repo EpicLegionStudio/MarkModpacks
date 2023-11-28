@@ -2,13 +2,12 @@
     height: 100vh;
 }
 
-.conveyorBelt{
+.conveyorBelt {
     width: 100%;
-    
 }
 
-.conveyorBelt1{
-    width:27%;
+.conveyorBelt1 {
+    width: 27%;
     background-color: rgb(195, 195, 35);
     text-align: center;
 }
