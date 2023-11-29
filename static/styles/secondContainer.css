@@ -167,11 +167,10 @@
     font-family: "popW", sans-serif;
     font-weight: bolder;
     position: relative;
-    color: hsl(216, 55%, 47%);
+    color: hsl(216, 57%, 49%);
     font-size: 1.2vw;
     display: flex;
     justify-content: center;
-    padding: 0 4vw 0 4vw;
     transform: translateY(0%);
     opacity: 1;
     filter: blur(0px);
