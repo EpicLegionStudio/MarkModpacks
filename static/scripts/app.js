@@ -1,6 +1,76 @@
 function init() {
+    window.scrollTo(0, 0);
     fetchModpackData();
+    new SmoothScroll(document, 120, 12)
 }
+
+// this is fucking copy pasted (by don)
+function SmoothScroll(target, speed, smooth) {
+    if (target === document)
+        target = (document.scrollingElement
+            || document.documentElement
+            || document.body.parentNode
+            || document.body)
+
+    var moving = false
+    var pos = target.scrollTop
+    var frame = target === document.body
+        && document.documentElement
+        ? document.documentElement
+        : target
+
+    target.addEventListener('mousewheel', scrolled, { passive: false })
+    target.addEventListener('DOMMouseScroll', scrolled, { passive: false })
+
+    function scrolled(e) {
+        e.preventDefault();
+
+        var delta = normalizeWheelDelta(e)
+
+        pos += -delta * speed
+        pos = Math.max(0, Math.min(pos, target.scrollHeight - frame.clientHeight)) // limit scrolling
+
+        if (!moving) update()
+    }
+
+    function normalizeWheelDelta(e) {
+        if (e.detail) {
+            if (e.wheelDelta)
+                return e.wheelDelta / e.detail / 40 * (e.detail > 0 ? 1 : -1) // Opera
+            else
+                return -e.detail / 3
+        } else
+            return e.wheelDelta / 120
+    }
+
+    function update() {
+        moving = true
+
+        var delta = (pos - target.scrollTop) / smooth
+
+        target.scrollTop += delta
+
+        if (Math.abs(delta) > 0.5)
+            requestFrame(update)
+        else
+            moving = false
+    }
+
+    var requestFrame = function () {
+        return (
+            window.requestAnimationFrame ||
+            window.webkitRequestAnimationFrame ||
+            window.mozRequestAnimationFrame ||
+            window.oRequestAnimationFrame ||
+            window.msRequestAnimationFrame ||
+            function (func) {
+                window.setTimeout(func, 1000 / 50);
+            }
+        );
+    }()
+}
+// above code was copy pasted by don
+
 window.onload = init;
 
 let selectedOption = 0;
@@ -75,11 +145,11 @@ window.addEventListener('load', function () {
 });
 
 var handleFirstContainer = function (e) {
-    if (window.scrollY == 0 && e.deltaY > 0) {
-        e.preventDefault();
-        homePage.style.transform = "scale(10)";
-        homePage.style.opacity = 0;
-    }
+    // if (window.scrollY == 0 && e.deltaY > 0) {
+    //     e.preventDefault();
+    //     homePage.style.transform = "scale(10)";
+    //     homePage.style.opacity = 0;
+    // }
 };
 
 var handleSecondContainer = function (e) {
@@ -144,10 +214,10 @@ window.addEventListener('scroll', function () {
         }
         banner.style.borderRadius = `${scrollPosition / bannerHeight * 6}vw`;
         if (scrollPosition < bannerHeight) {
-            midText.style.top = `${100 - (scrollPosition - 500) / bannerHeight * 100}%`;
+            midText.style.top = `${100 - (scrollPosition - (bannerHeight/2)) / bannerHeight * 100}%`;
             midText.style.transform = 'translateY(0)';
         } else {
-            midText.style.transform = 'translateY(-40vh)';
+            midText.style.transform = 'translateY(-50%)';
             var text = midText.textContent.split('');
             var n = Math.floor((scrollPosition - bannerHeight) / bannerHeight * (text.length + 1));
             for (var i = 0; i < text.length; i++) {
@@ -157,12 +227,12 @@ window.addEventListener('scroll', function () {
             }
             midText.innerHTML = text.join('');
             if (scrollPosition > bannerHeight * 2) {
-                midText.style.transform = 'translateY(-100vh)';
+                midText.style.transform = 'translateY(-120vh)';
                 if (scrollPosition < bannerHeight * 2.5) {
                     midText2.style.top = `${100 - (scrollPosition - bannerHeight * 2) / bannerHeight * 100}%`;
                     midText2.style.transform = 'translateY(0)';
                 } else {
-                    midText2.style.transform = 'translateY(-40vh)';
+                    midText2.style.transform = 'translateY(-150%)';
                     var text2 = midText2.textContent.split('');
                     n = Math.floor((scrollPosition - bannerHeight * 2.5) / bannerHeight * (text2.length + 1));
                     for (var i = 0; i < text2.length; i++) {
@@ -335,8 +405,8 @@ function changeTextRIN() {
         .innerHTML = "A labyrinth of mods. Labyrinth: Something extremely complex | the rinthed pack is a complex pack with all types of mods going into it. As it shows the best forge mods Modrinth has to offer and levels up with Modrinth community. As of right now im focused on dying light but I could resume this pack so stay tuned for updates on discord and such.";
     document.getElementById("DownloadsText").textContent = "";
     document.getElementById("VersionsText").textContent = "";
-    document.getElementById("DownloadsText").textContent = DLDownloadsText;
-    document.getElementById("VersionsText").textContent = DLVersionsText;
+    document.getElementById("DownloadsText").textContent = RINDownloadsText;
+    document.getElementById("VersionsText").textContent = RINVersionsText;
     updateDownloadButton("https://modrinth.com/modpack/rinthed");
 }
 
@@ -650,7 +720,7 @@ function contractImage() {
 }
 
 function updateDownloadButton(url) {
-    document.getElementById("downloadButton").setAttribute("onclick", `window.location.href='${url}'`);
+    // document.getElementById("downloadButton").setAttribute("onclick", `window.location.href='${url}'`);
 }
 
 var delayInMilliseconds = 1500; //1.5 second

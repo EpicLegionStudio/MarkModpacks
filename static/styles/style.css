@@ -53,7 +53,6 @@ body::-webkit-scrollbar {
     height: 100vh;
     -webkit-flex-wrap: nowrap;
     flex-wrap: nowrap;
-    scroll-behavior: smooth;
 }
 
 .slide {
@@ -63,9 +62,9 @@ body::-webkit-scrollbar {
     height: 100%;
     width: 100%;
     display: flex;
-    background-size: auto;
-    background-position: top;
+    background-size: cover;
     background-position-y: 80%;
+    background-position-x: center;
     background-repeat: no-repeat;
     flex-direction: column;
     transform-origin: center;
@@ -202,19 +201,13 @@ body::-webkit-scrollbar {
 #MidText2 {
     position: relative;
     left: 10%;
-    top: 40%;
+    top: 50%;
     max-width: 65%;
     font-family: "Helvetica", sans-serif;
-    letter-spacing: 0.1vw;
-    line-height: 12vh;
     font-size: 5.25vw;
     font-weight: bold;
     color: rgb(18, 63, 102);
-    transition: transform 0.3s ease-in;
-}
-
-#MidText {
-    transform: translateY(0%);
+    transition: transform 0.3s ease-in-out;
 }
 
 #MidText2 {
