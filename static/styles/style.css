@@ -205,8 +205,6 @@ body::-webkit-scrollbar {
     top: 40%;
     max-width: 65%;
     font-family: "Helvetica", sans-serif;
-    letter-spacing: 0.1vw;
-    line-height: 12vh;
     font-size: 5.25vw;
     font-weight: bold;
     color: rgb(18, 63, 102);
