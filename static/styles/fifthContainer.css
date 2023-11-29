@@ -1,27 +1,26 @@
 .fifthContainer {
+    height: auto;
     background-color: hsl(220, 1%, 57%);
     flex-wrap: wrap;
     display: flex;
-    padding-top: 4vw;
-    padding-bottom: 4vw;
-    align-items: center;
     justify-content: space-evenly;
+    align-content: space-evenly;
+    gap: 2vw;
+    padding-top: 2vw;
+    padding-bottom: 2vw;
 }
 
 .fifthContainerBox {
-    color: hsl(0, 0%, 94%);
-    width: 300px;
+    color: hsl(0, 0%, 0%);
+    width: 400px;
+    min-width: 20vw;
     height: 40vw;
-    border: 1px solid black;
-    box-sizing: border-box;
     padding: 20px;
-    margin: 1vw;
-    background-color: rgb(13 18 28);
-    border-radius: 1.5vw;
+    background-color: rgb(239, 239, 239);
+    border-radius: 0.5vw;
     font-size: 1.5vw;
     flex-wrap: wrap;
     z-index: 0;
- 
 }
 
 .titleBox2 {
@@ -51,11 +50,11 @@
     border: 3px solid #000000;
 }
 
-.thirdContainerDescription {
+.fifthContainerDescription {
     position: relative;
     font-family: sans-serif;
     text-indent: 3.5vw;
-    color: rgb(190, 203, 203);
+    color: rgb(0, 0, 0);
     font-size: 1.75vw;
     text-align: left;
     display: flex;
