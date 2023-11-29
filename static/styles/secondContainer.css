@@ -14,7 +14,7 @@
     background-color: aliceblue;
     flex-direction: row;
     z-index: 0;
-    background-color: hwb(220 5% 89%);
+    background-color: rgb(11, 31, 50);
 }
 
 .secondContainerNavContainer {
@@ -78,21 +78,21 @@
 
 .opt-unselect {
     transition: background-color 0.3s ease-in-out;
-    background-color: hsl(216, 57%, 49%);
-    color: rgb(26, 26, 28);
+    background-color: hwb(220 5% 89%);
+    color: hsl(216, 48%, 43%);
 }
 
 .navbar2 a:active {
-    background-color: hwb(220 10% 89%);
-    color: hsl(216, 43%, 36%);
+    background-color: rgb(11, 31, 50);
+    color: hsl(216, 48%, 43%);
     text-decoration: none;
     max-width: 100%;
 }
 
 .opt-select {
-    background-color: hwb(220 5% 89%);
+    background-color: rgb(11, 31, 50);
     box-sizing: border-box;
-    color: hsl(216, 57%, 49%);
+    color: hsl(216, 48%, 43%);
     padding: 20px 20px;
     text-decoration: none;
     transition: background-color 0.3s ease-in-out;
