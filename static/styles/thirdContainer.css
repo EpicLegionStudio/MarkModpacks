@@ -39,7 +39,6 @@
     align-self: center;
     font-family: "blockFont";
     font-size: 2vw;
-    padding: 1vw;
     line-height: 2.5vw;
     color: hsl(216, 48%, 43%);
 }
@@ -50,6 +49,8 @@
     height: 8vw;
     border-radius: 1vw;
     border: 3px solid #000000;
+    margin-right: 1vw;
+
 }
 
 .thirdContainerDescription {
