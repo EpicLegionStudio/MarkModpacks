@@ -261,7 +261,7 @@ function collapseSecondContainer() {
     document.getElementById("2Nav3").style.transform = "translateY(-100%)";
     document.getElementById("2Nav4").style.transform = "translateY(-100%)";
     document.getElementById("2Nav5").style.transform = "translateY(-100%)";
-    document.getElementById("slider").style.left = "-20%";
+    document.getElementById("Slider").style.left = "-20%";
     headers = document.getElementById("Heading").children;
     title = document.getElementById("Title");
     title.style.transform = "translateY(-100%)";
@@ -296,7 +296,7 @@ function expandSecondContainer() {
             document.getElementById("2Nav" + (i + 1)).style.transform = "translateY(0%)";
         }, 100 * i);
     }
-    document.getElementById("slider").style.left = `${selectedOption * 20}%`;
+    document.getElementById("Slider").style.left = `${selectedOption * 20}%`;
     setTimeout(function () {
         title = document.getElementById("Title");
         title.style.transform = "translateY(0%)";
@@ -362,7 +362,7 @@ for (let i = 0; i < optionButtons.length; i++) {
 }
 
 function hoverOption(index) {
-    const sliderLine = document.getElementById('slider');
+    const sliderLine = document.getElementById('Slider');
 
     sliderLine.style.left = `${index * 20}%`;
 }

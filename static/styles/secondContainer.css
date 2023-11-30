@@ -4,21 +4,17 @@
 }
 
 .secondContainer {
-    position: fixed;
     top: 14.5vh;
     width: 100%;
     height: 85.5vh;
     display: flex;
-    box-sizing: border-box;
     flex-wrap: wrap;
-    background-color: aliceblue;
     flex-direction: row;
     z-index: 0;
     background-color: rgb(11, 31, 50);
 }
 
 .secondContainerNavContainer {
-    position: fixed;
     width: 100%;
     height: 14.5vh;
     top: 0;
@@ -28,16 +24,20 @@
 }
 
 .secondContainerNav {
-    box-sizing: border-box;
     list-style: none;
     text-decoration: none;
+    height: 14.5vh;
+}
+
+.navbar2 {
+    height: 100%;
 }
 
 .navbar2 ul {
     list-style-type: none;
     padding-inline-start: 0px;
+    height: 100%;
     box-sizing: border-box;
-    max-width: 100%;
     overflow: hidden;
     cursor: pointer;
     background-color: hwb(220 5% 89%);
@@ -51,52 +51,33 @@
     text-decoration: none;
     font-size: 3vw;
     width: 20%;
-    padding: 2.7vh 0px;
-    text-align: center;
+    display: flex;
+    justify-content: center;
+    line-height: 14.5vh;
     position: relative;
     transform: translateY(0%);
     transition: transform 0.3s ease-in-out;
-}
-
-.navbar2 li a:hover {
-    background-color: hwb(220 7% 89%);
     color: hsl(216, 47%, 49%);
-    text-decoration: none;
-    max-width: 100%;
+    z-index: 1;
 }
 
-.navbar2 hr {
+#Slider {
     position: absolute;
-    height: 0.75vh;
+    height: 100%;
     width: 20%;
     bottom: 0;
     left: 0%;
-    border: none;
-    background-color: #175598;
+    border-bottom: 1vh solid hsl(216, 47%, 49%);
+    background-color: rgb(11, 31, 50);
     transition: 0.3s ease-in-out;
 }
 
 .opt-unselect {
     transition: background-color 0.3s ease-in-out;
-    background-color: hwb(220 5% 89%);
-    color: hsl(216, 48%, 43%);
-}
-
-.navbar2 a:active {
-    background-color: rgb(11, 31, 50);
-    color: hsl(216, 48%, 43%);
-    text-decoration: none;
-    max-width: 100%;
 }
 
 .opt-select {
-    background-color: rgb(11, 31, 50);
-    box-sizing: border-box;
-    color: hsl(216, 48%, 43%);
-    padding: 20px 20px;
-    text-decoration: none;
     transition: background-color 0.3s ease-in-out;
-    max-width: 100%;
 }
 
 .leftSecondContainer {
@@ -134,7 +115,6 @@
     display: flex;
     transform: translateY(0%);
     opacity: 1;
-    filter: blur(0px);
     transition:
         transform 0.2s ease-in-out,
         opacity 0.2s ease-in-out,
@@ -151,7 +131,6 @@
     justify-content: center;
     transform: translateY(0%);
     opacity: 1;
-    filter: blur(0px);
     transition:
         transform 0.2s ease-in-out,
         opacity 0.2s ease-in-out,
@@ -173,7 +152,6 @@
     justify-content: center;
     transform: translateY(0%);
     opacity: 1;
-    filter: blur(0px);
     transition:
         transform 0.2s ease-in-out,
         opacity 0.2s ease-in-out,
@@ -199,7 +177,6 @@
     line-height: 1.5vw;
     transform: translateY(0%);
     opacity: 1;
-    filter: blur(0px);
     transition:
         transform 0.2s ease-in-out,
         opacity 0.2s ease-in-out,
@@ -227,7 +204,6 @@
     cursor: none;
     transform: translateY(0%);
     opacity: 1;
-    filter: blur(0px);
     border-radius: 1.75vw;
     transition:
         transform 0.2s ease-in-out,
