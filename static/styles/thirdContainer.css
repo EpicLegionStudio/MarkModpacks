@@ -4,7 +4,6 @@
     display: flex;
     justify-content: space-evenly;
     align-items: center;
-    height: 100vh;
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -19,7 +18,7 @@
     border: 1px solid black;
     padding: 20px;
     box-sizing: border-box;
-    background-color: rgb(13 18 28);
+    background-color: rgb(11, 31, 50);
     border-radius: 1.5vw;
     font-size: 1.5vw;
     display: flex;
@@ -33,17 +32,15 @@
     text-align: center;
     width: 100%;
     height: 20%;
-    top: 20px;
-    margin-top: 15px;
+    padding: 1vw;
 }
 
 .modpackTitle {
     align-self: center;
     font-family: "blockFont";
-    font-size: 175%;
-    padding-left: 2vw;
-    margin: -10px;
-    color: hsl(216, 43%, 36%);
+    font-size: 2vw;
+    line-height: 2.5vw;
+    color: hsl(216, 48%, 43%);
 }
 
 .thirdContainerBox img {
@@ -52,6 +49,8 @@
     height: 8vw;
     border-radius: 1vw;
     border: 3px solid #000000;
+    margin-right: 1vw;
+
 }
 
 .thirdContainerDescription {

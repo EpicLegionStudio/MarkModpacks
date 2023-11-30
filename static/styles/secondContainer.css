@@ -14,7 +14,7 @@
     background-color: aliceblue;
     flex-direction: row;
     z-index: 0;
-    background-color: hwb(220 5% 89%);
+    background-color: rgb(11, 31, 50);
 }
 
 .secondContainerNavContainer {
@@ -78,21 +78,21 @@
 
 .opt-unselect {
     transition: background-color 0.3s ease-in-out;
-    background-color: hsl(216, 57%, 49%);
-    color: rgb(26, 26, 28);
+    background-color: hwb(220 5% 89%);
+    color: hsl(216, 48%, 43%);
 }
 
 .navbar2 a:active {
-    background-color: hwb(220 10% 89%);
-    color: hsl(216, 43%, 36%);
+    background-color: rgb(11, 31, 50);
+    color: hsl(216, 48%, 43%);
     text-decoration: none;
     max-width: 100%;
 }
 
 .opt-select {
-    background-color: hwb(220 5% 89%);
+    background-color: rgb(11, 31, 50);
     box-sizing: border-box;
-    color: hsl(216, 57%, 49%);
+    color: hsl(216, 48%, 43%);
     padding: 20px 20px;
     text-decoration: none;
     transition: background-color 0.3s ease-in-out;
@@ -116,7 +116,7 @@
 }
 
 #Title {
-    font-family: "Goldman", sans-serif;
+    font-family: "blockFont", sans-serif;
     background-color: red;
     background-image: linear-gradient(45deg, hsl(216, 57%, 49%), hsl(216, 45%, 54%));
     background-size: 100%;
@@ -126,14 +126,13 @@
     -webkit-text-fill-color: transparent;
     -moz-background-clip: text;
     -moz-text-fill-color: transparent;
-    font-size: 4.25vw;
+    font-size: 5.25vw;
     position: relative;
     align-self: center;
     text-align: center;
     justify-content: center;
     display: flex;
     transform: translateY(0%);
-    padding-bottom: 0.5vw;
     opacity: 1;
     filter: blur(0px);
     transition:
@@ -143,7 +142,7 @@
 }
 
 #Versions {
-    font-family: "Fjalla One", sans-serif;
+    font-family: "popW", sans-serif;
     font-weight: bolder;
     position: relative;
     color: hsl(216, 57%, 49%);
@@ -165,14 +164,13 @@
 }
 
 #Downloads {
-    font-family: "Fjalla One", sans-serif;
+    font-family: "popW", sans-serif;
     font-weight: bolder;
     position: relative;
-    color: hsl(216, 55%, 47%);
+    color: hsl(216, 57%, 49%);
     font-size: 1.2vw;
     display: flex;
     justify-content: center;
-    padding: 0 4vw 0 4vw;
     transform: translateY(0%);
     opacity: 1;
     filter: blur(0px);

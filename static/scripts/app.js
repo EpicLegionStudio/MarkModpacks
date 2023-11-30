@@ -214,7 +214,7 @@ window.addEventListener('scroll', function () {
         }
         banner.style.borderRadius = `${scrollPosition / bannerHeight * 6}vw`;
         if (scrollPosition < bannerHeight) {
-            midText.style.top = `${100 - (scrollPosition - (bannerHeight/2)) / bannerHeight * 100}%`;
+            midText.style.top = `${100 - (scrollPosition - (bannerHeight / 2)) / bannerHeight * 100}%`;
             midText.style.transform = 'translateY(0)';
         } else {
             midText.style.transform = 'translateY(-50%)';
