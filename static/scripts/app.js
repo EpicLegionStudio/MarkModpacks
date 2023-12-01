@@ -136,7 +136,7 @@ function versionsScrollerFunction () {
     }
 }
 
-let versionsScroller = setInterval(versionsScrollerFunction, 1000);
+let versionsScroller = setInterval(versionsScrollerFunction, 2000);
 
 document.addEventListener('DOMContentLoaded', function () {
     let mainTitle = document.querySelector('.mainTitle');
@@ -397,7 +397,7 @@ function changeTextDL() {
     document.getElementById("SliderBackground").style.left = "0%";
     document.getElementById("VersionsText").style.transform = "translateY(0%)";
     clearInterval(versionsScroller);
-    versionsScroller = setInterval(versionsScrollerFunction, 1000);
+    versionsScroller = setInterval(versionsScrollerFunction, 2000);
     selectedOption = 0;
     document.getElementById('Title')
         .innerHTML = "Dying Light";
