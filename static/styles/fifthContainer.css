@@ -37,6 +37,10 @@
     height: 100%;
 }
 
+.fifthContainerRight {
+    width: 65%;
+}
+
 .aboutUs {
     height: 70vh;
     display: flex;
@@ -49,11 +53,12 @@
 }
 
 .profilePicture {
-    width: 27%;
+    width: 25%;
+    height: 25%;
     height: auto;
     border-radius: 50%;
     border: 2px solid;
-    margin: 0vw 4vw 0vw 4vw;
+    margin: 0vw 2vw 0vw 4vw;
 }
 
 .profileDetails {
@@ -62,6 +67,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    background-color: blue;
 }
 .profileDetailsContainer {
     display: flex;
