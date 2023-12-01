@@ -6,46 +6,50 @@
 }
 
 .aboutUsContainer {
-    height: 22.5vh;
+    height: 30vh;
     width: 100%;
-    background-color: rgb(11, 31, 50);
     display: flex;
     justify-content: center;
     align-items: center;
     text-align: center;
+    border-bottom: solid 3px rgb(11, 31, 50);
+    ;
 }
 
 .aboutUsTitle {
     font-family: "krona one", sans-serif;
-    color: rgb(244, 239, 236);
-    font-size: 3.5vw;
+    color: rgb(11, 31, 50);
+    font-size: 600%;
     text-align: center;
-}
-
-.fifthContainerLeft {
-    height: 22.5vh;
-    width: 30%;
-    background-color: rgb(11, 31, 50);
+    align-self: flex-end;
+    margin-bottom: 1vw;
 }
 
 .aboutUsImageContainer {
     height: 100vh;
+    width: 35%;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 .verticalImage {
-    width: 90%;
-    height: 80%;
-    margin-left: 10%;
-    border-radius: 1.5vw;
+    width: 100%;
+    height: 100%;
 }
 
 .fifthContainerRight {
-    width: 70%;
+    width: 65%;
 }
 
 .aboutUs {
-    height: 34vh;
+    height: 70vh;
+   display: flex;
+}
+
+.profilePicture{
+    height: 50%;
+    width: auto;
+    border-radius: 50%;
+    border: 2px solid;
 }
