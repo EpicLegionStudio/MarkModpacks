@@ -55,9 +55,10 @@
 .profileDetailsContainer {
     display: flex;
     flex-wrap: wrap;
-    height: 40vh;
+    height: 60vh;
     align-items: center;
     justify-content: center;
+    margin-top: 10vh;
 }
 
 .profilePicture {
@@ -75,8 +76,6 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    
-    /* background-color: blue; */
 }
 
 .profileName {
@@ -86,7 +85,6 @@
     font-size: 3.25vw;
     line-height: 3vw;
     font-family: "blockFont", sans-serif;
-    
 }
 
 .profileRole {
@@ -104,4 +102,38 @@
     text-align: left;
     padding-top: 1.5vw;
     font-size: 0.75;
+}
+
+.profilePaginationContainer {
+    width: 75%;
+    height: 10vh;
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    gap: 0.5vw;
+}
+
+#profilePicture1 {
+    height: 4vw;
+    border-radius: 50%;
+}
+
+#profilePicture2 {
+    height: 4vw;
+    border-radius: 50%;
+}
+
+#profilePicture3 {
+    height: 4vw;
+    border-radius: 50%;
+}
+
+#profilePicture4 {
+    height: 4vw;
+    border-radius: 50%;
+}
+
+#profilePicture5 {
+    height: 4vw;
+    border-radius: 50%;
 }
