@@ -52,13 +52,21 @@
     padding: 0px;
 }
 
+.profileDetailsContainer {
+    display: flex;
+    flex-wrap: wrap;
+    height: 40vh;
+    align-items: center;
+    justify-content: center;
+}
+
 .profilePicture {
-    width: 25%;
-    height: 25%;
-    height: auto;
+    width: 15vw;
+    height: 15vw;
+    object-fit: contain;
     border-radius: 50%;
     border: 2px solid;
-    margin: 0vw 2vw 0vw 4vw;
+    margin: 2vw;
 }
 
 .profileDetails {
@@ -68,9 +76,4 @@
     align-items: center;
     justify-content: center;
     background-color: blue;
-}
-.profileDetailsContainer {
-    display: flex;
-    flex-wrap: wrap;
-    height: 40vh;
 }
