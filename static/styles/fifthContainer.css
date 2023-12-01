@@ -1,61 +1,21 @@
 .fifthContainer {
     width: 100%;
     height: 100vh;
-    top: 0;
-    background-color: hsl(220, 1%, 57%);
-    flex-wrap: wrap;
-    display: flex;
-    justify-content: center;
-    align-content: center;
+    background-color: rgb(244, 239, 236);
 }
 
-.fifthContainerBox {
-    color: hsl(0, 0%, 0%);
-    width: 97vw;
-    height: 97vh;
-    padding: 20px;
-    background-color: rgb(239, 239, 239);
-    border-radius: 2.5vw;
-    font-size: 2.5vw;
-    flex-wrap: wrap;
-    z-index: 0;
+.aboutUsContainer{
+    height: 27.5vh;
+    background-color: rgb(11, 31, 50);
+    display:flex;
+    justify-content: end;
+    align-items: center;
 }
 
-.titleBox2 {
-    border-radius: 1.5vw;
-    display: flex;
-    text-align: center;
-    width: 100%;
-    height: 20%;
-    margin-top: 15px;
-    padding: 1vw;
+.aboutUs{
+    font-family: "krona one", sans-serif;
+    color: rgb(244, 239, 236);
+    font-size: 3.5vw;
+   
 }
 
-.modpackTitle {
-    align-self: center;
-    font-family: "blockFont";
-    font-size: 2vw;
-    padding: 1vw;
-    line-height: 2.5vw;
-    color: hsl(216, 43%, 36%);
-}
-
-.fifthContainerBox img {
-    align-self: center;
-    width: 8vw;
-    height: 8vw;
-    border-radius: 1vw;
-    border: 3px solid #000000;
-}
-
-.fifthContainerDescription {
-    position: relative;
-    font-family: sans-serif;
-    text-indent: 3.5vw;
-    color: rgb(0, 0, 0);
-    font-size: 1.75vw;
-    text-align: left;
-    display: flex;
-    justify-content: center;
-    padding: 1.5vw;
-}
