@@ -13,7 +13,6 @@
     align-items: center;
     text-align: center;
     border-bottom: solid 3px rgb(11, 31, 50);
-    ;
 }
 
 .aboutUsTitle {
@@ -44,12 +43,25 @@
 
 .aboutUs {
     height: 70vh;
-   display: flex;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+   
 }
 
-.profilePicture{
-    height: 45%;
+.profilePicture {
+    height: 85%;
     width: auto;
     border-radius: 50%;
     border: 2px solid;
+}
+
+.profileDetailsContainer {
+    display: flex;
+    flex-wrap: wrap;
+    background-color: bisque;
+   
+    height: 40vh;
+    
 }
