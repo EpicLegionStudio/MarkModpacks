@@ -12,6 +12,15 @@
     justify-content: center;
     align-items: center;
     text-align: center;
+    position: relative;
+}
+
+.aboutUsContainer::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 10%;
+    width: 80%;
     border-bottom: solid 3px rgb(11, 31, 50);
 }
 
@@ -122,27 +131,7 @@
     gap: 0.5vw;
 }
 
-#profilePicture1 {
-    height: 3.5vw;
-    border-radius: 50%;
-}
-
-#profilePicture2 {
-    height: 3.5vw;
-    border-radius: 50%;
-}
-
-#profilePicture3 {
-    height: 3.5vw;
-    border-radius: 50%;
-}
-
-#profilePicture4 {
-    height: 3.5vw;
-    border-radius: 50%;
-}
-
-#profilePicture5 {
+#profilePicture1, #profilePicture2, #profilePicture3, #profilePicture4, #profilePicture5 {
     height: 3.5vw;
     border-radius: 50%;
 }
