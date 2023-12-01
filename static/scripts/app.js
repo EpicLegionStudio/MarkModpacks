@@ -12,9 +12,9 @@ function SmoothScroll(target, speed, smooth) {
             || document.body.parentNode
             || document.body)
 
-    var moving = false
-    var pos = target.scrollTop
-    var frame = target === document.body
+    let moving = false
+    let pos = target.scrollTop
+    let frame = target === document.body
         && document.documentElement
         ? document.documentElement
         : target
@@ -25,7 +25,7 @@ function SmoothScroll(target, speed, smooth) {
     function scrolled(e) {
         e.preventDefault();
 
-        var delta = normalizeWheelDelta(e)
+        let delta = normalizeWheelDelta(e)
 
         pos += -delta * speed
         pos = Math.max(0, Math.min(pos, target.scrollHeight - frame.clientHeight)) // limit scrolling
@@ -46,7 +46,7 @@ function SmoothScroll(target, speed, smooth) {
     function update() {
         moving = true
 
-        var delta = (pos - target.scrollTop) / smooth
+        let delta = (pos - target.scrollTop) / smooth
 
         target.scrollTop += delta
 
@@ -56,7 +56,7 @@ function SmoothScroll(target, speed, smooth) {
             moving = false
     }
 
-    var requestFrame = function () {
+    let requestFrame = function () {
         return (
             window.requestAnimationFrame ||
             window.webkitRequestAnimationFrame ||
@@ -75,14 +75,14 @@ window.onload = init;
 
 let selectedOption = 0;
 
-var DLDownloadsText;
-var DLVersionsText;
-var BPDownloadsText;
-var RINDownloadsText;
-var RINVersionsText;
-var WILDDownloadsText;
-var WILDVersionsText;
-var EGDownloadsText;
+let DLDownloadsText;
+let DLVersionsText;
+let BPDownloadsText;
+let RINDownloadsText;
+let RINVersionsText;
+let WILDDownloadsText;
+let WILDVersionsText;
+let EGDownloadsText;
 
 // Fetch appropriate data
 function fetchModpackData() {
@@ -118,9 +118,9 @@ function fetchModpackData() {
 }
 
 document.addEventListener('DOMContentLoaded', function () {
-    var mainTitle = document.querySelector('.mainTitle');
-    var mainTitle2 = document.querySelector('.mainTitle2');
-    var mainTitle3 = document.querySelector('.mainTitle3');
+    let mainTitle = document.querySelector('.mainTitle');
+    let mainTitle2 = document.querySelector('.mainTitle2');
+    let mainTitle3 = document.querySelector('.mainTitle3');
     mainTitle.classList.add('reveal');
     mainTitle2.classList.add('reveal');
     mainTitle3.classList.add('reveal');
@@ -144,7 +144,7 @@ window.addEventListener('load', function () {
     }
 });
 
-var handleFirstContainer = function (e) {
+let handleFirstContainer = function (e) {
     // if (window.scrollY == 0 && e.deltaY > 0) {
     //     e.preventDefault();
     //     homePage.style.transform = "scale(10)";
@@ -152,8 +152,8 @@ var handleFirstContainer = function (e) {
     // }
 };
 
-var handleSecondContainer = function (e) {
-    var secondContainerCutoff = firstContainer.offsetHeight;
+let handleSecondContainer = function (e) {
+    let secondContainerCutoff = firstContainer.offsetHeight;
     e.preventDefault();
     if (window.scrollY - secondContainerCutoff < 0.3 && window.getComputedStyle(homePage).opacity == 0 && e.deltaY < 0) {
         window.scrollTo(0, secondContainerCutoff);
@@ -167,18 +167,18 @@ var handleSecondContainer = function (e) {
     }
 }
 
-var inCollapseTransition = false;
-var inExpandTransition = false;
+let inCollapseTransition = false;
+let inExpandTransition = false;
 
 window.addEventListener('scroll', function () {
-    var scrollPosition = window.scrollY;
-    var banner = document.getElementById('banner');
-    var bannerHeight = banner.offsetHeight;
+    let scrollPosition = window.scrollY;
+    let banner = document.getElementById('banner');
+    let bannerHeight = banner.offsetHeight;
 
-    var midTextContainer = document.querySelector('.midTextContainer');
-    var secondContainerNav = document.querySelector('.secondContainerNavContainer');
-    var midText = document.getElementById('MidText');
-    var midText2 = document.getElementById('MidText2');
+    let midTextContainer = document.querySelector('.midTextContainer');
+    let secondContainerNav = document.querySelector('.secondContainerNavContainer');
+    let midText = document.getElementById('MidText');
+    let midText2 = document.getElementById('MidText2');
 
     if (scrollPosition >= bannerHeight * 3.5) {
         if (midTextContainer.style.position !== 'absolute') {
@@ -194,10 +194,10 @@ window.addEventListener('scroll', function () {
             secondContainerNav.style.position = 'fixed';
             // if (scrollPosition >= bannerHeight * 3.75) {
             //     secondContainer.children[1].children[0].style.display = 'none';
-            //     var spaceContainer = secondContainer.children[1].children[1];
+            //     let spaceContainer = secondContainer.children[1].children[1];
             //     spaceContainer.style.display = 'flex';
-            //     var scale = 1 + 5 * (scrollPosition - bannerHeight * 3.75) / (bannerHeight * 3.75);
-            //     var translation = -75 * (scrollPosition - bannerHeight * 3.75) / (bannerHeight * 3.75);
+            //     let scale = 1 + 5 * (scrollPosition - bannerHeight * 3.75) / (bannerHeight * 3.75);
+            //     let translation = -75 * (scrollPosition - bannerHeight * 3.75) / (bannerHeight * 3.75);
             //     secondContainer.style.transform = `scale(${scale}) translateX(${translation}%)`;
             // } else {
             //     secondContainer.children[1].children[0].style.display = 'flex';
@@ -218,9 +218,9 @@ window.addEventListener('scroll', function () {
             midText.style.transform = 'translateY(0)';
         } else {
             midText.style.transform = 'translateY(-50%)';
-            var text = midText.textContent.split('');
-            var n = Math.floor((scrollPosition - bannerHeight) / bannerHeight * (text.length + 1));
-            for (var i = 0; i < text.length; i++) {
+            let text = midText.textContent.split('');
+            let n = Math.floor((scrollPosition - bannerHeight) / bannerHeight * (text.length + 1));
+            for (let i = 0; i < text.length; i++) {
                 if (i < n) {
                     text[i] = '<span class="highlight">' + text[i] + '</span>';
                 }
@@ -233,9 +233,9 @@ window.addEventListener('scroll', function () {
                     midText2.style.transform = 'translateY(0)';
                 } else {
                     midText2.style.transform = 'translateY(-150%)';
-                    var text2 = midText2.textContent.split('');
+                    let text2 = midText2.textContent.split('');
                     n = Math.floor((scrollPosition - bannerHeight * 2.5) / bannerHeight * (text2.length + 1));
-                    for (var i = 0; i < text2.length; i++) {
+                    for (let i = 0; i < text2.length; i++) {
                         if (i < n) {
                             text2[i] = '<span class="highlight">' + text2[i] + '</span>';
                         }
@@ -435,8 +435,8 @@ function changeTextEG() {
     updateDownloadButton("https://www.curseforge.com/minecraft/modpacks/epic-yeeto");
 }
 
-var imageIndex = 0;
-var imageGallery = document.getElementById('ImageGallery');
+let imageIndex = 0;
+let imageGallery = document.getElementById('ImageGallery');
 
 function changeSelectedImage() {
     hoveredMini = document.querySelector(".miniImage:hover");
@@ -472,10 +472,10 @@ function changeSelectedImage() {
     imageIndex = hoveredMini.id.split("i")[1] - 1;
     showNextImage();
 
-    var border = document.querySelector('.border');
-    var leftPos = hoveredMini.offsetLeft;
+    let border = document.querySelector('.border');
+    let leftPos = hoveredMini.offsetLeft;
     border.style.left = leftPos + 'px';
-    var bigBorder = document.querySelector('.big-border');
+    let bigBorder = document.querySelector('.big-border');
     bigBorder.style.left = leftPos * 1.5 + 'px';
 }
 
@@ -483,17 +483,17 @@ pagination = document.querySelectorAll('.pagination');
 
 for (let i = 0; i < pagination.length; i++) {
     pagination[i].addEventListener('mouseleave', function () {
-        var selectedImage = document.querySelectorAll('.imageSelected')[i];
-        var leftPos = selectedImage.offsetLeft;
-        var border = document.querySelector('.border');
+        let selectedImage = document.querySelectorAll('.imageSelected')[i];
+        let leftPos = selectedImage.offsetLeft;
+        let border = document.querySelector('.border');
         border.style.left = leftPos + 'px';
     });
 }
 
 // Cursor follow thing
 imageContainer.addEventListener('mousemove', function (e) {
-    var circle;
-    var rect = imageContainer.getBoundingClientRect();
+    let circle;
+    let rect = imageContainer.getBoundingClientRect();
     if (e.clientX - rect.left < rect.width / 4) {
         circle = document.querySelector('#LeftArrowCircle');
     } else if (e.clientX - rect.left > rect.width * 3 / 4) {
@@ -505,15 +505,15 @@ imageContainer.addEventListener('mousemove', function (e) {
         circle.style.transform = 'scale(0)';
         return;
     }
-    var style = window.getComputedStyle(imageContainer);
-    var transform = style.getPropertyValue('transform');
+    let style = window.getComputedStyle(imageContainer);
+    let transform = style.getPropertyValue('transform');
 
-    var scale = 1;
+    let scale = 1;
     if (transform && transform !== 'none') {
-        var values = transform.split('(')[1].split(')')[0].split(',');
+        let values = transform.split('(')[1].split(')')[0].split(',');
         scale = values[0];
     }
-    var arrow = circle.children[0];
+    let arrow = circle.children[0];
     arrow.style.transform = 'scale(1)';
     circle.style.opacity = '1';
     circles = document.querySelectorAll('.circle');
@@ -536,8 +536,8 @@ imageContainer.addEventListener('mousemove', function (e) {
 });
 
 imageContainer.addEventListener('mouseleave', function (e) {
-    var circle;
-    var rect = imageContainer.getBoundingClientRect();
+    let circle;
+    let rect = imageContainer.getBoundingClientRect();
     if (e.clientX - rect.left < rect.width / 4) {
         circle = document.getElementById('LeftArrowCircle');
     } else if (e.clientX - rect.left > rect.width * 3 / 4) {
@@ -547,7 +547,7 @@ imageContainer.addEventListener('mouseleave', function (e) {
     }
     circle.style.transform = 'scale(0)';
 
-    var imageGallery = document.querySelector('#ImageGallery');
+    let imageGallery = document.querySelector('#ImageGallery');
     imageGallery.classList.add('transition');
     setTimeout(function () {
         imageGallery.classList.remove('transition');
@@ -556,8 +556,8 @@ imageContainer.addEventListener('mouseleave', function (e) {
 });
 
 imageContainer.addEventListener('mouseenter', function (e) {
-    var circle;
-    var rect = imageContainer.getBoundingClientRect();
+    let circle;
+    let rect = imageContainer.getBoundingClientRect();
     if (e.clientX - rect.left < rect.width / 4) {
         circle = document.getElementById('LeftArrowCircle');
     } else if (e.clientX - rect.left > rect.width * 3 / 4) {
@@ -569,7 +569,7 @@ imageContainer.addEventListener('mouseenter', function (e) {
 });
 
 document.addEventListener('mousemove', function (e) {
-    var imageGallery = document.querySelector('#ImageGallery');
+    let imageGallery = document.querySelector('#ImageGallery');
     if (document.querySelector('.imageContainer:hover') != null) {
         imageGallery.classList.add('reset');
         imageGallery.style.transform = 'translateX(0%) translateY(0%)';
@@ -579,11 +579,11 @@ document.addEventListener('mousemove', function (e) {
         return;
     }
 
-    var xPercent = (e.clientX / window.innerWidth) * 2 - 1;
-    var yPercent = (e.clientY / window.innerHeight) * 8 - 4;
+    let xPercent = (e.clientX / window.innerWidth) * 2 - 1;
+    let yPercent = (e.clientY / window.innerHeight) * 8 - 4;
 
-    var translateX = Math.max(-20, Math.min(20, xPercent));
-    var translateY = Math.max(-15, Math.min(15, yPercent));
+    let translateX = Math.max(-20, Math.min(20, xPercent));
+    let translateY = Math.max(-15, Math.min(15, yPercent));
 
     imageGallery.style.transform = 'translateX(' + translateX + '%) translateY(' + translateY + '%)';
 });
@@ -603,8 +603,8 @@ function showNextImage() {
 
     imageIndex = hoveredMini.id.split("i")[1];
 
-    var border = document.querySelector('.border');
-    var leftPos = hoveredMini.offsetLeft;
+    let border = document.querySelector('.border');
+    let leftPos = hoveredMini.offsetLeft;
     border.style.left = leftPos + 'px';
     updateImagePositions();
 }
@@ -624,8 +624,8 @@ function showPreviousImage() {
 
     imageIndex = hoveredMini.id.split("i")[1];
 
-    var border = document.querySelector('.border');
-    var leftPos = hoveredMini.offsetLeft;
+    let border = document.querySelector('.border');
+    let leftPos = hoveredMini.offsetLeft;
     border.style.left = leftPos + 'px';
     updateImagePositions();
 }
@@ -643,11 +643,11 @@ function enlargeImage() {
 }
 
 enlargedContainer.onmousemove = function (event) {
-    var rect = this.getBoundingClientRect();
-    var x = event.clientX - rect.left;
-    var y = event.clientY - rect.top;
+    let rect = this.getBoundingClientRect();
+    let x = event.clientX - rect.left;
+    let y = event.clientY - rect.top;
 
-    var circle;
+    let circle;
     if (x < rect.width / 4) {
         circle = document.getElementById('LeftArrowCircleBig');
     } else if (x > rect.width * 3 / 4) {
@@ -668,7 +668,7 @@ enlargedContainer.onmousemove = function (event) {
     circle.style.left = x / 1 - circle.offsetWidth / 2 + 'px';
     circle.style.top = y / 1 - circle.offsetWidth / 2 + 'px';
 
-    var otherArrows = document.querySelectorAll('.arrow:not(#' + 'Big' + circle.id.substring(0, circle.id.length - 9) + ')');
+    let otherArrows = document.querySelectorAll('.arrow:not(#' + 'Big' + circle.id.substring(0, circle.id.length - 9) + ')');
     otherArrows.forEach(function (otherArrow) {
         otherArrowParent = document.getElementById(otherArrow.id.substring(3) + 'CircleBig');
         if (otherArrowParent !== null) {
@@ -706,12 +706,12 @@ function previousEnlargedImage() {
 }
 
 function updateImagePositions() {
-    var imgs = document.querySelectorAll('.big-image');
+    let imgs = document.querySelectorAll('.big-image');
     imgs.forEach(function (img) {
         img.style.transform = 'translateX(' + (-(imageIndex - 2) * 100) + '%)';
     });
-    var border = document.querySelector('.big-border');
-    var leftPos = document.getElementById('i' + imageIndex).offsetLeft;
+    let border = document.querySelector('.big-border');
+    let leftPos = document.getElementById('i' + imageIndex).offsetLeft;
     border.style.left = leftPos * 1.5 + 'px';
 }
 
@@ -723,7 +723,7 @@ function updateDownloadButton(url) {
     // document.getElementById("downloadButton").setAttribute("onclick", `window.location.href='${url}'`);
 }
 
-var delayInMilliseconds = 1500; //1.5 second
+let delayInMilliseconds = 1500; //1.5 second
 
 setTimeout(function () {
     const fader = document.querySelector('.fade');
