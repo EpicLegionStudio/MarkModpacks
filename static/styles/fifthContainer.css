@@ -95,12 +95,21 @@
     font-family: "blockFont", sans-serif;
 }
 
+#discordLogo {
+    height: 1vw;
+}
+
+#instagramLogo {
+    height: 1vw;
+    padding-left: 0.3vw;
+}
+
 .profileAbout {
     color: rgb(11, 31, 50);
     font-family: sans-serif;
     font-weight: bolder;
     text-align: left;
-    padding-top: 1.5vw;
+    padding-top: 1.75vw;
     font-size: 1vw;
 }
 
