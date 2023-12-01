@@ -157,6 +157,7 @@ const homePage = document.getElementById("banner");
 const imageContainer = document.querySelector('.imageContainer');
 const firstContainer = document.querySelector('.bannerContainer');
 const secondContainer = document.querySelector('.secondContainer');
+const fifthContainer = document.querySelector('.fifthContainer');
 
 window.addEventListener('load', function () {
     if (window.location.hash !== '' && homePage.opacity !== 0) {
@@ -775,3 +776,22 @@ const el = document.querySelector('.mainTitle3');
 setTimeout(() => {
     el.style.visibility = 'visible';
 }, 1950);
+
+fifthContainer.addEventListener('mousemove', function (e) {
+    let x = e.pageX;
+    let y = e.pageY;
+    let cursor = document.getElementById('FifthContainerCursor');
+    let radius = cursor.offsetWidth / 2;
+    cursor.style.left = x - radius + 'px';
+    cursor.style.top = y - radius + 'px';
+});
+
+fifthContainer.addEventListener('mouseleave', function() {
+    let cursor = document.getElementById('FifthContainerCursor');
+    cursor.style.opacity = '0';
+});
+
+fifthContainer.addEventListener('mouseenter', function() {
+    let cursor = document.getElementById('FifthContainerCursor');
+    cursor.style.opacity = '1';
+});

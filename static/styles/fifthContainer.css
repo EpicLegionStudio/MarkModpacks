@@ -3,6 +3,7 @@
     height: 100vh;
     background-color: rgb(244, 239, 236);
     display: flex;
+    cursor: none;
 }
 
 .aboutUsContainer {
@@ -134,4 +135,16 @@
 #profilePicture1, #profilePicture2, #profilePicture3, #profilePicture4, #profilePicture5 {
     height: 3.5vw;
     border-radius: 50%;
+}
+
+#FifthContainerCursor {
+    opacity: 0;
+    width:5vw;
+    height:5vw;
+    border-radius:50%;
+    position: absolute;
+    transition: opacity .2s linear; 
+    pointer-events: none;
+    background: white;
+    mix-blend-mode: difference;
 }
