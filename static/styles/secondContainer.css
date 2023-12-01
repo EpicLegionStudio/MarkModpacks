@@ -67,7 +67,7 @@
     width: 20%;
     bottom: 0;
     left: 0%;
-    border-bottom: 1vh solid hsl(216, 47%, 49%);
+    border-bottom: 0.5vh solid hsl(216, 47%, 49%);
     background-color: rgb(11, 31, 50);
     transition: 0.3s ease-in-out;
 }
