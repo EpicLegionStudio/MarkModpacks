@@ -75,17 +75,18 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
+    
     /* background-color: blue; */
 }
 
 .profileName {
-    width: 100%;
+    width: 26%;
     border-bottom: solid 3px rgb(11, 31, 50);
     color: rgb(11, 31, 50);
     font-size: 3.25vw;
     line-height: 3vw;
     font-family: "blockFont", sans-serif;
+    
 }
 
 .profileRole {
