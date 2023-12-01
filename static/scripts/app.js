@@ -90,7 +90,8 @@ function fetchModpackData() {
         .then(response => response.json())
         .then(data => {
             DLDownloadsText = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
-            DLVersionsText = data.game_versions.join(" · ");
+            DLVersionsText = data.game_versions.join("<br />");
+            DLVersionsText += "<br />" + data.game_versions[0];
             changeTextDL();
         });
     fetch('https://api.cfwidget.com/508176')
@@ -116,6 +117,26 @@ function fetchModpackData() {
             EGDownloadsText = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
         });
 }
+
+let versionsScrollerIndex = 0;
+function versionsScrollerFunction () {
+    let versions = document.getElementById("VersionsText");
+    versionsScrollerIndex++;
+    if (versionsScrollerIndex > 3) {
+        versions.style.transition = "none";
+        versionsScrollerIndex = 0;
+        versions.style.transform = `translateY(${-(versionsScrollerIndex)}em)`;
+        setTimeout(function () {
+            versions.style.transition = "transform 0.2s ease-in-out";
+            versionsScrollerIndex++;
+            versions.style.transform = `translateY(${-(versionsScrollerIndex)}em)`;
+        }, 0);
+    } else {
+        versions.style.transform = `translateY(${-(versionsScrollerIndex)}em)`;
+    }
+}
+
+let versionsScroller = setInterval(versionsScrollerFunction, 1000);
 
 document.addEventListener('DOMContentLoaded', function () {
     let mainTitle = document.querySelector('.mainTitle');
@@ -373,19 +394,26 @@ slider.addEventListener('mouseleave', function () {
 });
 
 function changeTextDL() {
+    document.getElementById("SliderBackground").style.left = "0%";
+    document.getElementById("VersionsText").style.transform = "translateY(0%)";
+    clearInterval(versionsScroller);
+    versionsScroller = setInterval(versionsScrollerFunction, 1000);
     selectedOption = 0;
     document.getElementById('Title')
         .innerHTML = "Dying Light";
     document.getElementById('Summary')
         .innerHTML = "Hello Pilgrim! Welcome to Villedor, a once lavish city now in ruins due to the horrific Harran virus. You are very capable of surviving in such a town, though, as you have many techniques up your alley! You are a very good parkourist, with many moves to dodge zombies and climb up buildings to escape those near-death situations. Finally, you have tons of weapons in your arsenal to craft and use; for example, pipes, hammers, sticks, machetes, and the list goes on. Now it's your turn to go out there and defeat the zombies.";
     document.getElementById("DownloadsText").textContent = "";
-    document.getElementById("VersionsText").textContent = "";
+    document.getElementById("VersionsText").textContent = " ";
     document.getElementById("DownloadsText").textContent = DLDownloadsText;
-    document.getElementById("VersionsText").textContent = DLVersionsText;
+    document.getElementById("VersionsText").innerHTML = DLVersionsText;
     updateDownloadButton("https://modrinth.com/modpack/dying-light");
 }
 
 function changeTextBP() {
+    document.getElementById("SliderBackground").style.left = "20%";
+    clearInterval(versionsScroller);
+    document.getElementById("VersionsText").style.transform = "translateY(0%)";
     selectedOption = 1;
     document.getElementById('Title')
         .innerHTML = "BruhPak 2";
@@ -398,6 +426,9 @@ function changeTextBP() {
 }
 
 function changeTextRIN() {
+    document.getElementById("SliderBackground").style.left = "40%";
+    clearInterval(versionsScroller);
+    document.getElementById("VersionsText").style.transform = "translateY(0%)";
     selectedOption = 2;
     document.getElementById('Title')
         .innerHTML = "Rinthed";
@@ -411,6 +442,9 @@ function changeTextRIN() {
 }
 
 function changeTextWILD() {
+    document.getElementById("SliderBackground").style.left = "60%";
+    clearInterval(versionsScroller);
+    document.getElementById("VersionsText").style.transform = "translateY(0%)";
     selectedOption = 3;
     document.getElementById('Title')
         .innerHTML = "WILD";
@@ -424,6 +458,9 @@ function changeTextWILD() {
 }
 
 function changeTextEG() {
+    document.getElementById("SliderBackground").style.left = "80%";
+    clearInterval(versionsScroller);
+    document.getElementById("VersionsText").style.transform = "translateY(0%)";
     selectedOption = 4;
     document.getElementById('Title')
         .innerHTML = "Epicly Galaxy";
@@ -737,4 +774,4 @@ const el = document.querySelector('.mainTitle3');
 
 setTimeout(() => {
     el.style.visibility = 'visible';
-}, 1950); 
+}, 1950);
