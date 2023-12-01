@@ -58,7 +58,6 @@ body::-webkit-scrollbar {
 .slide {
     position: absolute;
     z-index: 3;
-    background-attachment: fixed;
     height: 100%;
     width: 100%;
     display: flex;
