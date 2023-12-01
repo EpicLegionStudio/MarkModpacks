@@ -12,7 +12,7 @@ data = csv_manager.Selector()
 def home_page():
     session["userid"] = None
     session["username"] = None
-    return render_template("dummy.html", session=session)
+    return render_template("index.html", session=session)
 
 # API for interacting with CSV files
 # SECTION 1: MESSAGES
