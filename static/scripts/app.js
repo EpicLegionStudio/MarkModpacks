@@ -1,7 +1,7 @@
 function init() {
     window.scrollTo(0, 0);
     fetchModpackData();
-    new SmoothScroll(document, 120, 12)
+    new SmoothScroll(document, 80, 12)
 }
 
 // this is fucking copy pasted (by don)
@@ -153,18 +153,18 @@ let handleFirstContainer = function (e) {
 };
 
 let handleSecondContainer = function (e) {
-    let secondContainerCutoff = firstContainer.offsetHeight;
-    e.preventDefault();
-    if (window.scrollY - secondContainerCutoff < 0.3 && window.getComputedStyle(homePage).opacity == 0 && e.deltaY < 0) {
-        window.scrollTo(0, secondContainerCutoff);
-        homePage.style.transform = "scale(1)";
-        homePage.style.opacity = 1;
-        setTimeout(function () {
-            window.location.href = "#1C";
-        }, 200);
-    } else if (e.deltaY > 0) {
-        // window.location.href = "#3C"
-    }
+    // let secondContainerCutoff = firstContainer.offsetHeight;
+    // e.preventDefault();
+    // if (window.scrollY - secondContainerCutoff < 0.3 && window.getComputedStyle(homePage).opacity == 0 && e.deltaY < 0) {
+    //     window.scrollTo(0, secondContainerCutoff);
+    //     homePage.style.transform = "scale(1)";
+    //     homePage.style.opacity = 1;
+    //     setTimeout(function () {
+    //         window.location.href = "#1C";
+    //     }, 200);
+    // } else if (e.deltaY > 0) {
+    //     // window.location.href = "#3C"
+    // }
 }
 
 let inCollapseTransition = false;
@@ -737,6 +737,4 @@ const el = document.querySelector('.mainTitle3');
 
 setTimeout(() => {
     el.style.visibility = 'visible';
-
-
 }, 1950); 
