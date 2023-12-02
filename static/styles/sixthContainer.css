@@ -42,21 +42,31 @@
     align-items: end;
 }
 
+.commentPFP img {
+    height: 4vw;
+    width: 4vw;
+    border-radius: 50%;
+    margin-top: 2.5vh;
+}
+
 #commentBox {
     appearance: none;
     border: none;
     outline: none;
     width: 12vw;
-    margin: 1vw 1vw 1vw 1vw;
+    margin: 1vw 0.5vw 1vw 0.5vw;
     border-bottom: 3.5px solid rgb(11, 31, 50);
     background-color: rgb(244, 239, 236);
     padding: 0.25vw;
     font-size: 1.25vw;
     color: rgb(11, 31, 50);
 }
-.commentPFP img {
-    height: 4vw;
-    width: 4vw;
-    border-radius: 50%;
-    margin-top: 2.5vh;
+
+#sumbitButton{
+    background-color: rgb(11, 31, 50);
+    padding: 0.35vw;
+    color: rgb(244, 239, 236);
+    font-family: "blockFont", sans-serif;
+    font-size: 0.9vw;
+    margin-bottom: 0.5vw;
 }
