@@ -44,16 +44,15 @@
 
 #commentBox {
     appearance: none;
-	border: none;
-	outline: none;
+    border: none;
+    outline: none;
     width: 12vw;
     margin: 1vw 1vw 1vw 1vw;
     border-bottom: 3.5px solid rgb(11, 31, 50);
     background-color: rgb(244, 239, 236);
     padding: 0.25vw;
     font-size: 1.25vw;
-
-
+    color: rgb(11, 31, 50);
 }
 .commentPFP img {
     height: 4vw;
