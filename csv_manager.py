@@ -10,7 +10,7 @@ from typing import TypeAlias
 JSON_data: TypeAlias = str
 
 
-fieldnames_users = ["user_id","user_name","email","salt","hashed"]
+fieldnames_users = ["user_id","user_name","email","salt","hashed","pfp_id"]
 fieldnames_likes = ["message_id","user_id","effect"]
 fieldnames_messages = ["message_id","children_ids","parent_id","user_id","message_content","time"]
 
@@ -273,7 +273,9 @@ class Selector:
     def format_subtree(self, item_infos, selected_csv):
         children = eval(item_infos["children_ids"])
         amount_of_nodes = len(children)
-        item_infos["username"] = self.fetch_username(item_infos["user_id"])
+        user_infos = self.fetch_user_info(item_infos["user_id"])
+        item_infos["username"] = user_infos["username"]
+        item_infos["pfp_url"] = user_infos["pfp_url"]
         item_infos["likes_count"] = self.fetch_likes(item_infos["message_id"])
         item_infos["children_ids"]=[]
         if amount_of_nodes == 0:
@@ -285,12 +287,15 @@ class Selector:
             return item_infos
     
     # TODO: test this to make sure it doesnt have bugs 
-    def fetch_username(self, user_id:str) -> str:
+    def fetch_user_info(self, user_id:str) -> dict[str]:
         with open("data/csv/users.csv", "r") as csv_file:
             users_csv = csv.DictReader(csv_file)
             for line in users_csv:
                 if line["user_id"] == user_id:
-                    return line["user_name"]
+                    return {
+                        "username":line["user_name"], 
+                        "pfp_url":f"./static/images/PFP/image_part_{line['pfp_id']}.jpg"
+                        }
         return "."
     
     # TODO: test this to make sure it doesnt have bugs

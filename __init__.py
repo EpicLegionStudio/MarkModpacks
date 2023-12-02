@@ -62,13 +62,13 @@ def delete_like(UserId,MessageId):
 def fetch_messages():
     return mySelector.fetch_messages()
 
-@app.route("/api/likes/<MessageId>")
-def fetch_likes(MessageId):
-    return mySelector.fetch_likes(escape(MessageId))
+# @app.route("/api/likes/<MessageId>")
+# def fetch_likes(MessageId):
+#     return mySelector.fetch_likes(escape(MessageId))
 
-@app.route("/api/username/<UserId>")
-def fetch_username(UserId):
-    return mySelector.fetch_username(escape(UserId))
+# @app.route("/api/username/<UserId>")
+# def fetch_username(UserId):
+#     return mySelector.fetch_username(escape(UserId))
 
 app.run(debug=True)
 
