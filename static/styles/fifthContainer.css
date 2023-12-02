@@ -132,18 +132,22 @@
     gap: 0.5vw;
 }
 
-#profilePicture1, #profilePicture2, #profilePicture3, #profilePicture4, #profilePicture5 {
+#profilePicture1,
+#profilePicture2,
+#profilePicture3,
+#profilePicture4,
+#profilePicture5 {
     height: 3.5vw;
     border-radius: 50%;
 }
 
 #FifthContainerCursor {
     opacity: 0;
-    width:2vw;
-    height:2vw;
-    border-radius:50%;
+    width: 2vw;
+    height: 2vw;
+    border-radius: 50%;
     position: absolute;
-    transition: opacity .2s linear; 
+    transition: opacity 0.2s linear;
     pointer-events: none;
     background: white;
     mix-blend-mode: difference;
