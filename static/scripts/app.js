@@ -119,7 +119,7 @@ function fetchModpackData() {
 }
 
 let versionsScrollerIndex = 0;
-function versionsScrollerFunction () {
+function versionsScrollerFunction() {
     let versions = document.getElementById("VersionsText");
     versionsScrollerIndex++;
     if (versionsScrollerIndex > 3) {
@@ -417,7 +417,7 @@ function changeTextBP() {
     document.getElementById("VersionsText").style.transform = "translateY(0%)";
     selectedOption = 1;
     document.getElementById('Title')
-        .innerHTML = "BruhPak 2";
+        .innerHTML = "BRUHPAK 2";
     document.getElementById('Summary')
         .innerHTML = "Bruhpak2 has all the fun and silliness that players love, plus OG mods, magic, and a tech side for hardcore and veteran players. Tech-savvy people can now try automating anything with moving belts, tools powered by RF waves, computers, and even rockets and MISSLES!!! And builders, don't worry—I haven't forgotten about you! We have mods that let you make almost perfect buildings and brand-new decorations, right down to the smallest details!";
     document.getElementById("DownloadsText").textContent = "";
@@ -432,7 +432,7 @@ function changeTextRIN() {
     document.getElementById("VersionsText").style.transform = "translateY(0%)";
     selectedOption = 2;
     document.getElementById('Title')
-        .innerHTML = "Rinthed";
+        .innerHTML = "RINTHED";
     document.getElementById('Summary')
         .innerHTML = "A labyrinth of mods. Labyrinth: Something extremely complex | the rinthed pack is a complex pack with all types of mods going into it. As it shows the best forge mods Modrinth has to offer and levels up with Modrinth community. As of right now im focused on dying light but I could resume this pack so stay tuned for updates on discord and such.";
     document.getElementById("DownloadsText").textContent = "";
@@ -464,7 +464,7 @@ function changeTextEG() {
     document.getElementById("VersionsText").style.transform = "translateY(0%)";
     selectedOption = 4;
     document.getElementById('Title')
-        .innerHTML = "Epicly Galaxy";
+        .innerHTML = "EPICLY GALAXY";
     document.getElementById('Summary')
         .innerHTML = "The First, the OG, the Alpha, the Omega, Here is the first ever pack ever made by Bruh. Made years ago when Twitch still owned CurseForge. This was a passion project made with my amigo Don (who is helping out the website as well!). Although it got its last update a while ago, you should still try it as it features a ton of things (mainly spacecraft) for 1.12.2. Thank you, everyone.";
     document.getElementById("DownloadsText").textContent = "";
@@ -786,12 +786,12 @@ fifthContainer.addEventListener('mousemove', function (e) {
     cursor.style.top = y - radius + 'px';
 });
 
-fifthContainer.addEventListener('mouseleave', function() {
+fifthContainer.addEventListener('mouseleave', function () {
     let cursor = document.getElementById('FifthContainerCursor');
     cursor.style.opacity = '0';
 });
 
-fifthContainer.addEventListener('mouseenter', function() {
+fifthContainer.addEventListener('mouseenter', function () {
     let cursor = document.getElementById('FifthContainerCursor');
     cursor.style.opacity = '1';
 });
