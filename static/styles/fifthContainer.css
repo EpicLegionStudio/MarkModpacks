@@ -139,8 +139,8 @@
 
 #FifthContainerCursor {
     opacity: 0;
-    width:5vw;
-    height:5vw;
+    width:2vw;
+    height:2vw;
     border-radius:50%;
     position: absolute;
     transition: opacity .2s linear; 
