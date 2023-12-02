@@ -401,7 +401,7 @@ function changeTextDL() {
     versionsScroller = setInterval(versionsScrollerFunction, 2000);
     selectedOption = 0;
     document.getElementById('Title')
-        .innerHTML = "Dying Light";
+        .innerHTML = "DYING LIGHT";
     document.getElementById('Summary')
         .innerHTML = "Hello Pilgrim! Welcome to Villedor, a once lavish city now in ruins due to the horrific Harran virus. You are very capable of surviving in such a town, though, as you have many techniques up your alley! You are a very good parkourist, with many moves to dodge zombies and climb up buildings to escape those near-death situations. Finally, you have tons of weapons in your arsenal to craft and use; for example, pipes, hammers, sticks, machetes, and the list goes on. Now it's your turn to go out there and defeat the zombies.";
     document.getElementById("DownloadsText").textContent = "";
