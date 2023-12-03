@@ -70,7 +70,7 @@ input:-moz-placeholder {
 }
 
 #sortBy {
-    width: 73.75%;
+    width: 70.5%;
     margin-top: 1vh;
     font-size: 1vw;
     font-family: "blockFont", sans-serif;
@@ -85,8 +85,8 @@ input:-moz-placeholder {
     appearance: none;
     border: none;
     outline: none;
-    width: 65vw;
-    margin: 1vw 0.5vw 0.5vw 0.5vw;
+    width: 67vw;
+    margin: 1vw 0vw 0.5vw 0.5vw;
     border-bottom: 3.5px solid rgb(11, 31, 50);
     padding: 0.25vw;
     font-size: 1.25vw;
@@ -94,7 +94,10 @@ input:-moz-placeholder {
     font-family: sans-serif;
     font-weight: bolder;
 }
-
+#pfpcommentBox {
+    display: flex;
+    flex-direction: row;
+}
 #sumbitButton {
     background-color: rgb(11, 31, 50);
     padding: 0.35vw;
@@ -108,6 +111,6 @@ input:-moz-placeholder {
 
 form {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     margin-top: 1vh;
 }
