@@ -60,7 +60,6 @@ input:-moz-placeholder {
     display: flex;
     flex-direction: column;
     align-items: center;
-    background-color: aquamarine;
 }
 
 .typeBox {
@@ -70,10 +69,10 @@ input:-moz-placeholder {
 }
 
 #sortBy {
-    width: 58%;
+    width: 60vw;
     font-size: 1em;
     font-family: "blockFont", sans-serif;
-    margin: 0.75em;
+    margin: 0.75em 0.75em 0.75em 2em;
 }
 .commentPFP img {
     height: 4em;
@@ -115,25 +114,34 @@ form {
     display: flex;
     flex-direction: column;
     margin-top: 1vh;
+    width: 60vw;
 }
 
 #comment {
     display: flex;
     flex-direction: row;
-    width: 57vw;
+    width: 45vw;
     align-items: center;
     justify-content: center;
 }
 
 #username {
+    font-family: "blockFont", sans-serif;
     font-size: 1em;
     display: flex;
+    padding-left: 0.5em;
 }
 
 #date {
     font-size: 0.75em;
     align-self: flex-end;
+    color: rgb(117, 117, 117);
 }
 #commentParagragh {
-    font-size: 1em;
+    font-size: 0.75em;
+    color: rgb(11, 31, 50);
+    font-family: sans-serif;
+    font-weight: bolder;
+    text-align: left;
+    padding-left: 0.5em;
 }
