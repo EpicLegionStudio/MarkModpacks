@@ -1,4 +1,34 @@
 .sixthContainer {
     height: 100vh;
-    background-color: orange;
+    background-color: beige;
+}
+
+#CommentList {
+    height: 100%;
+    width: 100%;
+    padding: 1vw;
+    font-family: 'Helvetica', sans-serif;
+}
+
+#CommentList li {
+    list-style-type: none;
+    margin: 0;
+    padding: 1vw;
+    background-color: lightslategrey;
+    border-radius: 5px;
+    margin-bottom: 1vw;
+}
+
+.commentName {
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+.commentDate {
+    font-style: italic;
+    font-size: 0.8em;
+}
+
+.commentText {
+    margin-top: 0.5vw;
 }

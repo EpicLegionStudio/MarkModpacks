@@ -143,6 +143,8 @@
     height:5vw;
     border-radius:50%;
     position: absolute;
+    top: -5vw;
+    left: -5vw;
     transition: opacity .2s linear; 
     pointer-events: none;
     background: white;
