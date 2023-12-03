@@ -13,6 +13,8 @@
     <link rel="stylesheet" href="../static/styles/fifthContainer.css">
     <link rel="stylesheet" href="../static/styles/sixthContainer.css">
     <script defer src="../static/scripts/app.js"></script>
+    <!-- Please delete yummyScripts.js before merging -->
+    <!-- <script defer src="../static/scripts/yummyScript.js"></script> -->
     <link rel="icon" type="image/png" href="./static/images/officalLogo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,8 +69,8 @@
                             onclick="changeTextRIN()">Rinthed</a></li>
                     <li><a class="opt-unselect" id="2Nav4" onmouseover="hoverOption(3)"
                             onclick="changeTextWILD()">WILD</a></li>
-                    <li><a class="opt-unselect" id="2Nav5" onmouseover="hoverOption(4)" onclick="changeTextEG()">Epic
-                            Galaxy</a></li>
+                    <li><a class="opt-unselect" id="2Nav5" onmouseover="hoverOption(4)" onclick="changeTextEG()">EPIC
+                            GALAXY</a></li>
                     <li id="SliderBackground">
                     <li id="Slider">
                 </ul>
@@ -226,37 +228,28 @@
         <div id="FifthContainerCursor"></div>
     </div>
     <div class="sixthContainer" id="6C">
-        <ul id="CommentList">
-            <li class="comment">
-                <div class="commentDetails">
-                    <div class="commentName">
-                        Shining
-                    </div>
-                    <div class="commentDate">
-                        10/10/2021
-                    </div>
+        <img id="commentBanner" src="./static/images/360_F_218185587_P4zituDtWJOfClUKL6merI0BgLMIxoeC.jpg">
+        <div class="commentContainer">
+            <div class="comment">
+                <div class="commentTitle">
+                    COMMENT
                 </div>
-                <div class="commentContent">
-                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Eum odio iusto nemo, maiores obcaecati nam
-                    provident architecto, repellat impedit quibusdam non fugit, blanditiis eveniet dicta autem. Optio
-                    hic voluptate omnis.
+                <div class="numOfComments">
+                    # Comments
                 </div>
-            </li>
-            <li class="comment">
-                <div class="commentDetails">
-                    <div class="commentName">
-                        Shining
-                    </div>
-                    <div class="commentDate">
-                        10/10/2021
-                    </div>
-                </div>
-                <div class="commentContent">
-                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Eum odio iusto nemo, maiores obcaecati nam
-                    provident architecto, repellat impedit quibusdam non fugit, blanditiis eveniet dicta autem. Optio
-                    hic voluptate omnis.
-                </div>
-        </ul>
+            </div>
+        </div>
+        <div class="typeBox">
+            <div class="commentPFP">
+                <img src="./static/images/shinyPFP.gif">
+            </div>
+            <div>
+                <form>
+                    <input type="text" id="commentBox" placeholder="Comment Here">
+                    <input type="submit" id="sumbitButton" value="Comment">
+                </form>
+            </div>
+        </div>
     </div>
 </body>
 

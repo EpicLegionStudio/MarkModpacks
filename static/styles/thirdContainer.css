@@ -14,7 +14,7 @@
 
 .thirdContainerBox {
     color: hsl(0, 0%, 94%);
-    width: 30%;
+    width: 25%;
     border: 1px solid black;
     padding: 1vw;
     box-sizing: border-box;
@@ -58,7 +58,7 @@
     font-family: sans-serif;
     text-indent: 3.5vw;
     color: rgb(190, 203, 203);
-    font-size: 1.75vw;
+    font-size: 1.25vw;
     text-align: left;
     display: flex;
     justify-content: center;

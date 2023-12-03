@@ -1,3 +1,0 @@
-dummy.txt is for flask to not break down
-
-please put index.html in templates folder before build

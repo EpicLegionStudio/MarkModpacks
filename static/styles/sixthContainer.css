@@ -1,34 +1,102 @@
 .sixthContainer {
-    height: 100vh;
-    background-color: beige;
+    height: 150vh;
+    background-color: rgb(244, 239, 236);
 }
 
-#CommentList {
-    height: 100%;
+input:focus::-webkit-input-placeholder {
+    color: transparent;
+}
+input:focus::-moz-placeholder {
+    color: transparent;
+}
+input:-moz-placeholder {
+    color: transparent;
+}
+input:focus::-webkit-input-placeholder {
+    opacity: 0;
+}
+input:focus::-moz-placeholder {
+    opacity: 0;
+}
+input:-moz-placeholder {
+    opacity: 0;
+}
+#commentBanner {
     width: 100%;
-    padding: 1vw;
-    font-family: 'Helvetica', sans-serif;
+    height: 25vh;
 }
 
-#CommentList li {
-    list-style-type: none;
-    margin: 0;
-    padding: 1vw;
-    background-color: lightslategrey;
-    border-radius: 5px;
-    margin-bottom: 1vw;
+.commentContainer {
+    height: 12.5vh;
+    border-bottom: solid 2px rgb(11, 31, 50);
+    display: flex;
+    align-items: center;
 }
 
-.commentName {
-    font-weight: bold;
-    font-size: 1.2em;
+.comment {
+    margin-left: 2vw;
+    /* background-color: khaki; */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
 }
 
-.commentDate {
-    font-style: italic;
-    font-size: 0.8em;
+.commentTitle {
+    width: 71%;
+    color: rgb(11, 31, 50);
+    font-size: 2.5vw;
+    line-height: 2.5vw;
+    font-family: "krona one", sans-serif;
+    letter-spacing: -0.3vw;
 }
 
-.commentText {
-    margin-top: 0.5vw;
+.numOfComments {
+    font-family: "blockFont", sans-serif;
+    color: rgb(11, 31, 50);
+    font-size: 1.25vw;
+    margin-left: 0.5vw;
+}
+
+.typeBox {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.commentPFP img {
+    height: 4vw;
+    width: 4vw;
+    border-radius: 50%;
+}
+
+#commentBox {
+    appearance: none;
+    border: none;
+    outline: none;
+    width: 60vw;
+    margin: 1vw 0vw 0.5vw 0.5vw;
+    border-bottom: 3.5px solid rgb(11, 31, 50);
+    padding: 0.25vw;
+    font-size: 1.25vw;
+    color: rgb(11, 31, 50);
+    font-family: sans-serif;
+    font-weight: bolder;
+}
+
+#sumbitButton {
+    background-color: rgb(11, 31, 50);
+    padding: 0.35vw;
+    color: rgb(244, 239, 236);
+    font-family: "blockFont", sans-serif;
+    font-size: 0.9vw;
+    margin-bottom: 0.5vw;
+    width: 5vw;
+    align-self: flex-end;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    margin-top: 4vh;
 }
