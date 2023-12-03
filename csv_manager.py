@@ -11,7 +11,7 @@ JSON_data: TypeAlias = str
 
 
 fieldnames_users = ["user_id","user_name","email","salt","hashed","pfp_id"]
-fieldnames_likes = ["message_id","user_id","effect"]
+fieldnames_likes = ["message_id","user_id"]
 fieldnames_messages = ["message_id","children_ids","parent_id","user_id","message_content","time"]
 
 random.seed(10)
@@ -110,7 +110,7 @@ class User:
 class Like:
     def __init__(self) -> None:  
         pass
-    def create_like(self, user_id:str, message_id:str, effect:str) -> str:
+    def create_like(self, user_id:str, message_id:str) -> str:
         with open("data/csv/likes.csv", "r") as csv_file:
             likes_csv = [line for line in csv.DictReader(csv_file)]
             like_already_exist = False 
@@ -122,7 +122,7 @@ class Like:
             if not(like_already_exist):
                 with open("data/csv/likes.csv", "a", newline="") as csv_file:
                     likes_csv = csv.DictWriter(csv_file, fieldnames=fieldnames_likes)
-                    data = {"message_id":message_id,"user_id":user_id,"effect":effect}
+                    data = {"message_id":message_id,"user_id":user_id}
                     likes_csv.writerow(data)
                     return "Success: Like has been added"
             else:
