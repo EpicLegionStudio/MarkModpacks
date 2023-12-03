@@ -121,3 +121,12 @@ form {
     width: 57vw;
     align-items: center;
 }
+
+#username{
+    font-size: 1vw;
+}
+
+#commentParagragh{
+    font-size: 1vw;
+}
+
