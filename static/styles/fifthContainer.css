@@ -71,7 +71,7 @@
     margin-top: 10vh;
 }
 
-.profilePicture {
+.mainProfilePicture {
     width: 15vw;
     height: 15vw;
     object-fit: contain;
@@ -131,23 +131,33 @@
     gap: 0.5vw;
 }
 
-#profilePicture1,
-#profilePicture2,
-#profilePicture3,
-#profilePicture4,
-#profilePicture5 {
+.profilePicture {
     height: 3.5em;
     border-radius: 50%;
+    filter: brightness(0.5);
+}
+
+.profilePicture:not(hover):not(.pfpSelected) {
+    filter: brightness(0.5);
+    
+}
+
+.profilePicture:hover:not(.pfpSelected) {
+    filter: brightness(1);
+
+    transform: translate(0em, -1em);
+    transition: transform 0.4s ease-in-out;
 }
 
 .pfpSelected {
     position: relative;
+    filter: brightness(1);
 }
 
 .pfpSelected::after {
     content: "";
     position: absolute;
-    bottom: -0.3em;
+    bottom: -0.5em;
     left: 13%;
     width: 75%;
     border-bottom: solid 3px rgb(11, 31, 50);
