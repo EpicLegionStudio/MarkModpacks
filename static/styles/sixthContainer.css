@@ -153,12 +153,13 @@ form {
     display: flex;
     flex-direction: row;
     align-items: center;
+    margin-top: 0.25em;
     width: 100%;
 }
 
 #likeButton img {
     margin-left: 0.75em;
-    width: 1.35em;
+    width: 1.2em;
     height: 1.2em;
     margin-top: 0.25em;
 }
@@ -175,7 +176,7 @@ form {
     width: 100%;
 }
 #reportButton img {
-    width: 1.4em;
+    width: 1.2em;
     height: 1.2em;
     display: flex;
     align-self: flex-end;
