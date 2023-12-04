@@ -177,11 +177,12 @@ body::-webkit-scrollbar {
     top: -3.65em;
     left: 1.5em;
     font-family: "pixelFont";
-    visibility: hidden;
     align-items: center;
+    opacity: 0;
     animation:
         text-clip 1s 0s cubic-bezier(0.5, 0, 0.1, 1) both,
         left3 1s 1s cubic-bezier(0.5, 0, 0.1, 1) both;
+    transition: opacity 0.1s ease-in-out;
 }
 
 .title3Image {

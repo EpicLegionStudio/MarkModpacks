@@ -146,7 +146,9 @@
     height: 2vw;
     border-radius: 50%;
     position: absolute;
-    transition: opacity 0.2s linear;
+    top: -5vw;
+    left: -5vw;
+    transition: opacity 0.2s linear; 
     pointer-events: none;
     background: white;
     mix-blend-mode: difference;

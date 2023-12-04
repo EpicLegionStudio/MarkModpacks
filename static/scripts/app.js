@@ -761,21 +761,13 @@ function updateDownloadButton(url) {
     // document.getElementById("downloadButton").setAttribute("onclick", `window.location.href='${url}'`);
 }
 
-let delayInMilliseconds = 1500; //1.5 second
-
-setTimeout(function () {
-    const fader = document.querySelector('.fade');
-
-    setInterval(() => {
-        fader.classList.toggle('hide');
-    }, 750);
-}, delayInMilliseconds);
+let delayInMilliseconds = 750; //0.75 second
 
 const el = document.querySelector('.mainTitle3');
-
-setTimeout(() => {
-    el.style.visibility = 'visible';
-}, 1950);
+setInterval(() => {
+    const opacity = parseFloat(el.style.opacity);
+    el.style.opacity = opacity === 0 ? 1 : 0;
+}, delayInMilliseconds);
 
 fifthContainer.addEventListener('mousemove', function (e) {
     let x = e.pageX;
