@@ -144,7 +144,7 @@ form {
     flex-direction: row;
     width: 55vw;
     justify-content: center;
-    padding-bottom: 1em;
+    padding-bottom: 1.5em;
 }
 
 .commentPFP img {
@@ -234,7 +234,7 @@ form {
 }
 
 .viewReplies {
-    padding-left: 0.8em;
+    padding-left: 1em;
     font-family: sans-serif;
     font-weight: bolder;
     font-size: 0.75em;
