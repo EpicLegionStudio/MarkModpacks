@@ -73,12 +73,27 @@ input:-moz-placeholder {
     justify-content: center;
     align-items: center;
 }
+#sortBySignIn {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 60vw;
+}
 
 #sortBy {
-    width: 60vw;
-    font-size: 1em;
     font-family: "blockFont", sans-serif;
-    margin: 0.75em 0.75em 0.75em 2em;
+    width: 50%;
+    margin-left: 0.5em;
+}
+#signIn {
+    font-family: "blockFont", sans-serif;
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+}
+#signIn p {
+    align-self: flex-end;
+    margin-right: 1em;
 }
 
 .commentPFP img {
@@ -100,7 +115,6 @@ input:-moz-placeholder {
     color: rgb(11, 31, 50);
     font-family: sans-serif;
     font-weight: bolder;
-    align-self: flex-start;
 }
 
 #pfpcommentBox {
@@ -198,7 +212,6 @@ form {
 #reportButton img {
     width: 1.2em;
     height: 1.2em;
-    display: flex;
     align-self: flex-end;
     margin-right: 0.75em;
 }
