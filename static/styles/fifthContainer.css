@@ -139,14 +139,17 @@
 
 .profilePicture:not(hover):not(.pfpSelected) {
     filter: brightness(0.5);
-    
+    transition:
+        filter 0.3s ease-in-out,
+        transform 0.3s ease-in-out;
 }
 
 .profilePicture:hover:not(.pfpSelected) {
     filter: brightness(1);
-
     transform: translate(0em, -1em);
-    transition: transform 0.4s ease-in-out;
+    transition:
+        filter 0.3s ease-in-out,
+        transform 0.3s ease-in-out;
 }
 
 .pfpSelected {
