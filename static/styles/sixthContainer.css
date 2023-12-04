@@ -84,7 +84,7 @@ input:-moz-placeholder {
 #sortBy {
     font-family: "blockFont", sans-serif;
     width: 50%;
-    margin-left: 0.5em;
+    margin-left: 1em;
 }
 
 #signIn {
@@ -153,7 +153,7 @@ form {
     border-radius: 50%;
 }
 
-.commentedPFP img{
+.commentedPFP img {
     height: 4em;
     width: 4em;
     border-radius: 50%;
