@@ -173,6 +173,14 @@ form {
     margin-top: 0.25em;
 }
 
+#likeNumber {
+    font-size: 0.7em;
+    font-family: sans-serif;
+    font-weight: bolder;
+    padding-left: 0.25em;
+    color: rgb(11, 31, 50);
+}
+
 #replyButton {
     font-size: 0.7em;
     font-family: sans-serif;
