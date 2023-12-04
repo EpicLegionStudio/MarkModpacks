@@ -144,7 +144,7 @@ form {
 #comment {
     display: flex;
     flex-direction: row;
-    width: 45vw;
+    width: 55vw;
     align-items: center;
     justify-content: center;
 }
