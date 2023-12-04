@@ -122,6 +122,8 @@ let versionsScrollerIndex = 0;
 function versionsScrollerFunction() {
     let versions = document.getElementById("VersionsText");
     versionsScrollerIndex++;
+    versionsLines = versions.innerHTML.split("<br />");
+    
     if (versionsScrollerIndex > 3) {
         versions.style.transition = "none";
         versionsScrollerIndex = 0;
@@ -130,8 +132,9 @@ function versionsScrollerFunction() {
             versions.style.transition = "transform 0.2s ease-in-out";
             versionsScrollerIndex++;
             versions.style.transform = `translateY(${-(versionsScrollerIndex)}em)`;
-        }, 0);
+        }, 10);
     } else {
+        versions.style.transition = "transform 0.2s ease-in-out";
         versions.style.transform = `translateY(${-(versionsScrollerIndex)}em)`;
     }
 }
@@ -396,7 +399,11 @@ slider.addEventListener('mouseleave', function () {
 
 function changeTextDL() {
     document.getElementById("SliderBackground").style.left = "0%";
-    document.getElementById("VersionsText").style.transform = "translateY(0%)";
+    const versions = document.getElementById("VersionsText");
+    versions.style.transition = "none";
+    setTimeout(function () {
+        versions.style.transform = `translateY(0em)`;
+    }, 10);
     clearInterval(versionsScroller);
     versionsScroller = setInterval(versionsScrollerFunction, 2000);
     selectedOption = 0;
@@ -413,8 +420,12 @@ function changeTextDL() {
 
 function changeTextBP() {
     document.getElementById("SliderBackground").style.left = "20%";
+    const versions = document.getElementById("VersionsText");
+    versions.style.transition = "none";
+    setTimeout(function () {
+        versions.style.transform = `translateY(0em)`;
+    }, 10);
     clearInterval(versionsScroller);
-    document.getElementById("VersionsText").style.transform = "translateY(0%)";
     selectedOption = 1;
     document.getElementById('Title')
         .innerHTML = "BRUHPAK 2";
@@ -428,8 +439,12 @@ function changeTextBP() {
 
 function changeTextRIN() {
     document.getElementById("SliderBackground").style.left = "40%";
+    const versions = document.getElementById("VersionsText");
+    versions.style.transition = "none";
+    setTimeout(function () {
+        versions.style.transform = `translateY(0em)`;
+    }, 10);
     clearInterval(versionsScroller);
-    document.getElementById("VersionsText").style.transform = "translateY(0%)";
     selectedOption = 2;
     document.getElementById('Title')
         .innerHTML = "RINTHED";
@@ -444,8 +459,12 @@ function changeTextRIN() {
 
 function changeTextWILD() {
     document.getElementById("SliderBackground").style.left = "60%";
+    const versions = document.getElementById("VersionsText");
+    versions.style.transition = "none";
+    setTimeout(function () {
+        versions.style.transform = `translateY(0em)`;
+    }, 10);
     clearInterval(versionsScroller);
-    document.getElementById("VersionsText").style.transform = "translateY(0%)";
     selectedOption = 3;
     document.getElementById('Title')
         .innerHTML = "WILD";
@@ -460,8 +479,12 @@ function changeTextWILD() {
 
 function changeTextEG() {
     document.getElementById("SliderBackground").style.left = "80%";
+    const versions = document.getElementById("VersionsText");
+    versions.style.transition = "none";
+    setTimeout(function () {
+        versions.style.transform = `translateY(0em)`;
+    }, 10);
     clearInterval(versionsScroller);
-    document.getElementById("VersionsText").style.transform = "translateY(0%)";
     selectedOption = 4;
     document.getElementById('Title')
         .innerHTML = "EPICLY GALAXY";
