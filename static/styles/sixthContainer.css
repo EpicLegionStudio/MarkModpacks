@@ -73,6 +73,7 @@ input:-moz-placeholder {
     justify-content: center;
     align-items: center;
 }
+
 #sortBySignIn {
     display: flex;
     flex-direction: row;
@@ -85,21 +86,17 @@ input:-moz-placeholder {
     width: 50%;
     margin-left: 0.5em;
 }
+
 #signIn {
     font-family: "blockFont", sans-serif;
     display: flex;
     flex-direction: column;
     width: 50%;
 }
+
 #signIn p {
     align-self: flex-end;
     margin-right: 0.5em;
-}
-
-.commentPFP img {
-    height: 4em;
-    width: 4em;
-    border-radius: 50%;
 }
 
 #commentBox {
@@ -141,29 +138,42 @@ form {
     width: 60vw;
 }
 
-#comment {
+.comment {
     display: flex;
     flex-direction: row;
     width: 55vw;
     align-items: center;
     justify-content: center;
+    padding-bottom: 1em;
 }
 
-#username {
+.commentPFP img {
+    height: 5vw;
+    width: 5vw;
+    border-radius: 50%;
+}
+
+.commentParagraphContainer {
+    position: relative;
+    width: 50vw;
+}
+
+.username {
     font-family: "blockFont", sans-serif;
     font-size: 1.5em;
     display: flex;
     padding-left: 0.5em;
 }
 
-#date {
+.date {
     font-size: 0.7em;
     align-self: flex-end;
     color: rgb(117, 117, 117);
     padding-left: 0.25em;
     padding-bottom: 0.15em;
 }
-#commentParagragh {
+
+.commentParagraph {
     font-size: 0.85em;
     color: rgb(11, 31, 50);
     font-family: sans-serif;
@@ -172,7 +182,7 @@ form {
     padding-left: 0.75em;
 }
 
-#likeReplyReportContainer {
+.likeReplyReportContainer {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -180,14 +190,14 @@ form {
     width: 100%;
 }
 
-#likeButton img {
+.likeButton img {
     margin-left: 0.75em;
     width: 1.2em;
     height: 1.2em;
     margin-top: 0.25em;
 }
 
-#likeNumber {
+.likeNumber {
     font-size: 0.7em;
     font-family: sans-serif;
     font-weight: bolder;
@@ -195,7 +205,7 @@ form {
     color: rgb(11, 31, 50);
 }
 
-#replyButton {
+.replyButton {
     font-size: 0.7em;
     font-family: sans-serif;
     font-weight: bolder;
@@ -203,20 +213,20 @@ form {
     color: rgb(11, 31, 50);
 }
 
-#reportButton {
+.reportButton {
     display: flex;
     flex-direction: column;
     width: 100%;
 }
 
-#reportButton img {
+.reportButton img {
     width: 1.2em;
     height: 1.2em;
     align-self: flex-end;
     margin-right: 0.75em;
 }
 
-#viewReplies {
+.viewReplies {
     padding-left: 0.8em;
     font-family: sans-serif;
     font-weight: bolder;

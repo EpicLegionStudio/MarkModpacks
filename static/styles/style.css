@@ -132,8 +132,8 @@ body::-webkit-scrollbar {
     position: relative;
     top: 0em;
     left: 0.25em;
-    padding-bottom: 0em;
-    font-size: 11.25em;
+    width: 100%;
+    font-size: min(11.25em, 20vw);
     font-family: "blockFont";
     animation:
         text-clip 1s 0s cubic-bezier(0.5, 0, 0.1, 1) both,
@@ -152,7 +152,7 @@ body::-webkit-scrollbar {
     -moz-background-clip: text;
     -moz-text-fill-color: transparent;
     position: relative;
-    font-size: 3.75em;
+    font-size: min(3.75em, 7vw);
     top: -1.25em;
     left: 0.75em;
     font-family: "blockFont";
@@ -173,7 +173,7 @@ body::-webkit-scrollbar {
     -moz-background-clip: text;
     -moz-text-fill-color: transparent;
     position: relative;
-    font-size: 1.7em;
+    font-size: min(1.7em, 3vw);
     top: -3.65em;
     left: 1.5em;
     font-family: "pixelFont";
