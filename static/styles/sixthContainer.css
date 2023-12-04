@@ -142,15 +142,21 @@ form {
     display: flex;
     flex-direction: row;
     width: 55vw;
-    align-items: center;
     justify-content: center;
     padding-bottom: 1em;
 }
 
 .commentPFP img {
-    height: 5vw;
-    width: 5vw;
+    height: 5em;
+    width: 5em;
     border-radius: 50%;
+}
+
+.commentedPFP img{
+    height: 4em;
+    width: 4em;
+    border-radius: 50%;
+    margin-top: 0.5em;
 }
 
 .commentParagraphContainer {
