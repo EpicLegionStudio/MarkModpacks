@@ -6,21 +6,27 @@
 input:focus::-webkit-input-placeholder {
     color: transparent;
 }
+
 input:focus::-moz-placeholder {
     color: transparent;
 }
+
 input:-moz-placeholder {
     color: transparent;
 }
+
 input:focus::-webkit-input-placeholder {
     opacity: 0;
 }
+
 input:focus::-moz-placeholder {
     opacity: 0;
 }
+
 input:-moz-placeholder {
     opacity: 0;
 }
+
 #commentBanner {
     width: 100%;
     height: 25vh;
@@ -74,6 +80,7 @@ input:-moz-placeholder {
     font-family: "blockFont", sans-serif;
     margin: 0.75em 0.75em 0.75em 2em;
 }
+
 .commentPFP img {
     height: 4em;
     width: 4em;
@@ -95,10 +102,12 @@ input:-moz-placeholder {
     font-weight: bolder;
     align-self: flex-start;
 }
+
 #pfpcommentBox {
     display: flex;
     flex-direction: row;
 }
+
 #sumbitButton {
     background-color: rgb(11, 31, 50);
     padding: 0.35em;
@@ -169,16 +178,27 @@ form {
     font-family: sans-serif;
     font-weight: bolder;
     padding-left: 0.45em;
+    color: rgb(11, 31, 50);
 }
+
 #reportButton {
     display: flex;
     flex-direction: column;
     width: 100%;
 }
+
 #reportButton img {
     width: 1.2em;
     height: 1.2em;
     display: flex;
     align-self: flex-end;
     margin-right: 0.75em;
+}
+
+#viewReplies {
+    padding-left: 0.8em;
+    font-family: sans-serif;
+    font-weight: bolder;
+    font-size: 0.75em;
+    color: rgb(11, 31, 50);
 }
