@@ -136,13 +136,22 @@
 #profilePicture3,
 #profilePicture4,
 #profilePicture5 {
-    height: 3.5vw;
+    height: 3.5em;
     border-radius: 50%;
 }
 
-/* .pfpSelected {
-    border-bottom: 0.25em solid rgb(11, 31, 50);
-} */
+.pfpSelected {
+    position: relative;
+}
+
+.pfpSelected::after {
+    content: "";
+    position: absolute;
+    bottom: -0.3em;
+    left: 13%;
+    width: 75%;
+    border-bottom: solid 3px rgb(11, 31, 50);
+}
 
 #FifthContainerCursor {
     opacity: 0;
