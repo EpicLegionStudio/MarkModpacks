@@ -128,6 +128,7 @@ input:-moz-placeholder {
     margin-bottom: 0.5em;
     width: 5em;
     align-self: flex-end;
+    margin-top: -1.5em;
 }
 
 form {
