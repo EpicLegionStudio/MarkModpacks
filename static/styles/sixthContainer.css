@@ -6,21 +6,27 @@
 input:focus::-webkit-input-placeholder {
     color: transparent;
 }
+
 input:focus::-moz-placeholder {
     color: transparent;
 }
+
 input:-moz-placeholder {
     color: transparent;
 }
+
 input:focus::-webkit-input-placeholder {
     opacity: 0;
 }
+
 input:focus::-moz-placeholder {
     opacity: 0;
 }
+
 input:-moz-placeholder {
     opacity: 0;
 }
+
 #commentBanner {
     width: 100%;
     height: 25vh;
@@ -33,9 +39,8 @@ input:-moz-placeholder {
     align-items: center;
 }
 
-.comment {
-    margin-left: 2vw;
-    /* background-color: khaki; */
+.commentHeading {
+    margin-left: 1.5em;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -43,10 +48,9 @@ input:-moz-placeholder {
 }
 
 .commentTitle {
-    width: 71%;
     color: rgb(11, 31, 50);
-    font-size: 2.5vw;
-    line-height: 2.5vw;
+    font-size: 2.5em;
+    line-height: 1em;
     font-family: "krona one", sans-serif;
     letter-spacing: -0.3vw;
 }
@@ -54,19 +58,47 @@ input:-moz-placeholder {
 .numOfComments {
     font-family: "blockFont", sans-serif;
     color: rgb(11, 31, 50);
-    font-size: 1.25vw;
-    margin-left: 0.5vw;
+    font-size: 1.25em;
+    margin-left: 0.5em;
+}
+
+#commentSection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .typeBox {
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
+}
+#sortBySignIn {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 60vw;
+}
+
+#sortBy {
+    font-family: "blockFont", sans-serif;
+    width: 50%;
+    margin-left: 0.5em;
+}
+#signIn {
+    font-family: "blockFont", sans-serif;
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+}
+#signIn p {
+    align-self: flex-end;
+    margin-right: 0.5em;
 }
 
 .commentPFP img {
-    height: 4vw;
-    width: 4vw;
+    height: 4em;
+    width: 4em;
     border-radius: 50%;
 }
 
@@ -74,29 +106,120 @@ input:-moz-placeholder {
     appearance: none;
     border: none;
     outline: none;
-    width: 60vw;
-    margin: 1vw 0vw 0.5vw 0.5vw;
-    border-bottom: 3.5px solid rgb(11, 31, 50);
-    padding: 0.25vw;
-    font-size: 1.25vw;
+    height: 1.5em;
+    width: 100%;
+    margin: 2em 0em 0em 0.5em;
+    border-bottom: 0.1em solid rgb(11, 31, 50);
+    padding: 0.25em;
+    font-size: 1em;
     color: rgb(11, 31, 50);
     font-family: sans-serif;
     font-weight: bolder;
 }
 
+#pfpcommentBox {
+    display: flex;
+    flex-direction: row;
+}
+
 #sumbitButton {
     background-color: rgb(11, 31, 50);
-    padding: 0.35vw;
+    padding: 0.35em;
     color: rgb(244, 239, 236);
     font-family: "blockFont", sans-serif;
-    font-size: 0.9vw;
-    margin-bottom: 0.5vw;
-    width: 5vw;
+    font-size: 0.9em;
+    margin-bottom: 0.5em;
+    width: 5em;
     align-self: flex-end;
 }
 
 form {
     display: flex;
     flex-direction: column;
-    margin-top: 4vh;
+    margin-top: 1em;
+    margin-bottom: 1em;
+    width: 60vw;
+}
+
+#comment {
+    display: flex;
+    flex-direction: row;
+    width: 55vw;
+    align-items: center;
+    justify-content: center;
+}
+
+#username {
+    font-family: "blockFont", sans-serif;
+    font-size: 1.5em;
+    display: flex;
+    padding-left: 0.5em;
+}
+
+#date {
+    font-size: 0.7em;
+    align-self: flex-end;
+    color: rgb(117, 117, 117);
+    padding-left: 0.25em;
+    padding-bottom: 0.15em;
+}
+#commentParagragh {
+    font-size: 0.85em;
+    color: rgb(11, 31, 50);
+    font-family: sans-serif;
+    font-weight: bolder;
+    text-align: left;
+    padding-left: 0.75em;
+}
+
+#likeReplyReportContainer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 0.25em;
+    width: 100%;
+}
+
+#likeButton img {
+    margin-left: 0.75em;
+    width: 1.2em;
+    height: 1.2em;
+    margin-top: 0.25em;
+}
+
+#likeNumber {
+    font-size: 0.7em;
+    font-family: sans-serif;
+    font-weight: bolder;
+    padding-left: 0.25em;
+    color: rgb(11, 31, 50);
+}
+
+#replyButton {
+    font-size: 0.7em;
+    font-family: sans-serif;
+    font-weight: bolder;
+    padding-left: 0.45em;
+    color: rgb(11, 31, 50);
+}
+
+#reportButton {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+#reportButton img {
+    width: 1.2em;
+    height: 1.2em;
+    align-self: flex-end;
+    margin-right: 0.75em;
+}
+
+#viewReplies {
+    padding-left: 0.8em;
+    font-family: sans-serif;
+    font-weight: bolder;
+    font-size: 0.75em;
+    color: rgb(11, 31, 50);
 }

@@ -130,7 +130,6 @@
 
 #Versions {
     font-family: "popW", sans-serif;
-    font-weight: bolder;
     position: relative;
     color: hsl(216, 57%, 49%);
     font-size: 1.2vw;
@@ -154,7 +153,6 @@
 
 #Downloads {
     font-family: "popW", sans-serif;
-    font-weight: bolder;
     position: relative;
     color: hsl(216, 57%, 49%);
     font-size: 1.2vw;

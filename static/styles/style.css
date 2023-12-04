@@ -121,7 +121,7 @@ body::-webkit-scrollbar {
 .mainTitle {
     display: block;
     background-color: red;
-    background-image: linear-gradient(45deg, hsl(216, 57%, 49%), hsl(216, 45%, 54%));
+    background-image: linear-gradient(45deg, hsl(216, 75%, 55%), hsl(216, 57%, 32%));
     background-size: 100%;
     background-repeat: repeat;
     -webkit-background-clip: text;
@@ -130,10 +130,10 @@ body::-webkit-scrollbar {
     -moz-background-clip: text;
     -moz-text-fill-color: transparent;
     position: relative;
-    top: 2vw;
-    left: 5vw;
-    padding-bottom: 1.5vh;
-    font-size: 11.25vw;
+    top: 0em;
+    left: 0.25em;
+    padding-bottom: 0em;
+    font-size: 11.25em;
     font-family: "blockFont";
     animation:
         text-clip 1s 0s cubic-bezier(0.5, 0, 0.1, 1) both,
@@ -142,10 +142,8 @@ body::-webkit-scrollbar {
 
 .mainTitle2 {
     display: block;
-    font-size: 3.75vw;
-    color: hsl(216, 30%, 54%);
     background-color: red;
-    background-image: linear-gradient(45deg, hsl(216, 47%, 49%), hsl(216, 35%, 54%));
+    background-image: linear-gradient(45deg, hsl(216, 75%, 55%), hsl(216, 57%, 32%));
     background-size: 100%;
     background-repeat: repeat;
     -webkit-background-clip: text;
@@ -154,9 +152,9 @@ body::-webkit-scrollbar {
     -moz-background-clip: text;
     -moz-text-fill-color: transparent;
     position: relative;
-    top: -3vw;
-    left: 5vw;
-    padding-bottom: 1vh;
+    font-size: 3.75em;
+    top: -1.25em;
+    left: 0.75em;
     font-family: "blockFont";
     animation:
         text-clip 1s 0s cubic-bezier(0.5, 0, 0.1, 1) both,
@@ -165,23 +163,32 @@ body::-webkit-scrollbar {
 
 .mainTitle3 {
     display: block;
-    font-size: 1.7vw;
-    color: hsl(216, 40%, 54%);
+    background-color: red;
+    background-image: linear-gradient(45deg, hsl(216, 75%, 55%), hsl(216, 57%, 32%));
+    background-size: 100%;
+    background-repeat: repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -moz-background-clip: text;
+    -moz-text-fill-color: transparent;
     position: relative;
-    top: -4.5vw;
-    left: 4.3vw;
+    font-size: 1.7em;
+    top: -3.65em;
+    left: 1.5em;
     font-family: "pixelFont";
-    visibility: hidden;
+    align-items: center;
+    opacity: 0;
     animation:
         text-clip 1s 0s cubic-bezier(0.5, 0, 0.1, 1) both,
         left3 1s 1s cubic-bezier(0.5, 0, 0.1, 1) both;
+    transition: opacity 0.1s ease-in-out;
 }
 
 .title3Image {
-    width: 2vw;
+    width: 1.25em;
     position: relative;
-    top: 0.4vw;
-    left: 0.5%;
+    top: 0.325em;
 }
 
 .midTextContainer {
