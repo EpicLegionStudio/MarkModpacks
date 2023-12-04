@@ -34,7 +34,7 @@ input:-moz-placeholder {
 }
 
 .commentHeading {
-    margin-left: 1.5vw;
+    margin-left: 1.5em;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -43,8 +43,8 @@ input:-moz-placeholder {
 
 .commentTitle {
     color: rgb(11, 31, 50);
-    font-size: 2.5vw;
-    line-height: 2.5vw;
+    font-size: 2.5em;
+    line-height: 1em;
     font-family: "krona one", sans-serif;
     letter-spacing: -0.3vw;
 }
@@ -52,8 +52,8 @@ input:-moz-placeholder {
 .numOfComments {
     font-family: "blockFont", sans-serif;
     color: rgb(11, 31, 50);
-    font-size: 1.25vw;
-    margin-left: 0.5vw;
+    font-size: 1.25em;
+    margin-left: 0.5em;
 }
 
 #commentSection {
@@ -128,7 +128,7 @@ form {
 
 #username {
     font-family: "blockFont", sans-serif;
-    font-size: 1em;
+    font-size: 1.5em;
     display: flex;
     padding-left: 0.5em;
 }
@@ -141,10 +141,43 @@ form {
     padding-bottom: 0.15em;
 }
 #commentParagragh {
-    font-size: 0.65em;
+    font-size: 0.85em;
     color: rgb(11, 31, 50);
     font-family: sans-serif;
     font-weight: bolder;
     text-align: left;
     padding-left: 0.75em;
+}
+
+#likeReplyReportContainer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+}
+
+#likeButton img {
+    margin-left: 0.75em;
+    width: 1.35em;
+    height: 1.2em;
+    margin-top: 0.25em;
+}
+
+#replyButton {
+    font-size: 0.7em;
+    font-family: sans-serif;
+    font-weight: bolder;
+    padding-left: 0.45em;
+}
+#reportButton {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+#reportButton img {
+    width: 1.4em;
+    height: 1.2em;
+    display: flex;
+    align-self: flex-end;
+    margin-right: 0.75em;
 }
