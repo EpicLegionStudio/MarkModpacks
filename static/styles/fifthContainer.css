@@ -140,6 +140,10 @@
     border-radius: 50%;
 }
 
+.pfpSelected {
+    border-bottom: 0.25em solid rgb(11, 31, 50);
+}
+
 #FifthContainerCursor {
     opacity: 0;
     width: 2vw;
@@ -148,7 +152,7 @@
     position: absolute;
     top: -5vw;
     left: -5vw;
-    transition: opacity 0.2s linear; 
+    transition: opacity 0.2s linear;
     pointer-events: none;
     background: white;
     mix-blend-mode: difference;
