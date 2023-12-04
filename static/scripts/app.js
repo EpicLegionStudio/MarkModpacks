@@ -123,7 +123,7 @@ function versionsScrollerFunction() {
     let versions = document.getElementById("VersionsText");
     versionsScrollerIndex++;
     versionsLines = versions.innerHTML.split("<br />");
-    
+
     if (versionsScrollerIndex > 3) {
         versions.style.transition = "none";
         versionsScrollerIndex = 0;
@@ -811,3 +811,8 @@ fifthContainer.addEventListener('mouseenter', function () {
     cursor.style.opacity = '1';
 });
 
+function clickPFPTransition() {
+    const PFPTransition = document.querySelector(".profilePicture")
+    PFPTransition.style.transform = "translate(0em, -0.75em)";
+    
+}
