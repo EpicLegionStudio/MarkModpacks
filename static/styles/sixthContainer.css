@@ -127,7 +127,7 @@ input:-moz-placeholder {
     margin-bottom: 0.5em;
     width: 5em;
     align-self: flex-end;
-    margin-top: -1.5em;
+    margin-top: -1.4em;
 }
 
 .commentForm {
@@ -160,7 +160,6 @@ input:-moz-placeholder {
 
 .commentParagraphContainer {
     position: relative;
-    width: 50vw;
 }
 
 .username {
@@ -190,7 +189,7 @@ input:-moz-placeholder {
     width: 1em;
     height: 1em;
     align-self: flex-end;
-    margin-right: 1.15em;
+    margin-right: 0.55em;
 }
 
 .commentParagraph {
@@ -242,7 +241,6 @@ input:-moz-placeholder {
     width: 1.2em;
     height: 1.2em;
     align-self: flex-end;
-    margin-right: 0.75em;
 }
 
 .viewReplies {
