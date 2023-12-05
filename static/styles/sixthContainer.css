@@ -293,7 +293,6 @@ input:-moz-placeholder {
     color: rgb(244, 239, 236);
     font-family: "blockFont", sans-serif;
     font-size: 0.9em;
-
     width: 5em;
     align-self: flex-end;
     margin-top: -0.25em;
