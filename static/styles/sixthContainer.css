@@ -167,15 +167,30 @@ input:-moz-placeholder {
     font-family: "futurist", sans-serif;
     font-size: 1.25em;
     display: flex;
+    flex-direction: row;
     margin-left: 0.6em;
+    width: 100%;
+
 }
 
 .date {
     font-size: 0.7em;
-    align-self: flex-end;
     color: rgb(117, 117, 117);
+    align-self: flex-end;
     padding-left: 0.25em;
     padding-bottom: 0.15em;
+}
+
+.deleteButton {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+.deleteButton img{
+    width: 1em;
+    height: 1em;
+    align-self: flex-end;
+    margin-right: 1.15em;
 }
 
 .commentParagraph {
