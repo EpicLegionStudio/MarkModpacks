@@ -174,12 +174,12 @@
     font-weight: bolder;
     text-indent: 3.5vw;
     color: rgb(244, 239, 236);
-    font-size: 0.75vw;
+    font-size: 1vw;
     text-align: left;
     display: flex;
     justify-content: center;
     padding: 2vw 6vw 0 6vw;
-    line-height: 1vw;
+    line-height: 1.35vw;
     transform: translateY(0%);
     opacity: 1;
     transition: transform 0.2s ease-in-out;
