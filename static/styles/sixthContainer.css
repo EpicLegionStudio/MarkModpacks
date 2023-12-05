@@ -241,7 +241,13 @@ form {
     color: rgb(11, 31, 50);
 }
 
-.replyPFP img{
+.replyCommentContainer {
+    display: flex;
+    flex-direction: row;
+    margin-top: 0.5em;
+}
+
+.replyPFP img {
     height: 2.75em;
     width: 2.75em;
     border-radius: 50%;
