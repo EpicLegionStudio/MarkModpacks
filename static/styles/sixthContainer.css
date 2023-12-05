@@ -130,7 +130,7 @@ input:-moz-placeholder {
     margin-top: -1.5em;
 }
 
-form {
+.commentForm {
     display: flex;
     flex-direction: column;
     margin-top: 1em;
@@ -251,10 +251,50 @@ form {
     margin-left: 0.75em;
 }
 
-.viewMoreReplies{
+.viewMoreReplies {
     padding-left: 1em;
     font-family: sans-serif;
     font-weight: bolder;
     font-size: 0.75em;
     color: rgb(11, 31, 50);
+}
+
+.replypfpcommentBox {
+    display: flex;
+    flex-direction: row;
+}
+
+.replyForm {
+    display: flex;
+    flex-direction: column;
+    margin-top: 1em;
+
+    width: 100%;
+}
+
+.replyCommentBox {
+    appearance: none;
+    border: none;
+    outline: none;
+    height: 1.5em;
+    width: 100%;
+    margin: 0.75em 0em 0em 0.5em;
+    border-bottom: 0.1em solid rgb(11, 31, 50);
+    padding: 0.25em;
+    font-size: 1em;
+    color: rgb(11, 31, 50);
+    font-family: sans-serif;
+    font-weight: bolder;
+}
+
+.replySumbitButton {
+    background-color: rgb(11, 31, 50);
+    padding: 0.35em;
+    color: rgb(244, 239, 236);
+    font-family: "blockFont", sans-serif;
+    font-size: 0.9em;
+
+    width: 5em;
+    align-self: flex-end;
+    margin-top: -0.25em;
 }
