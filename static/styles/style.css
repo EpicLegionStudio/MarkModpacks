@@ -47,6 +47,11 @@ body::-webkit-scrollbar {
     src: url("/static/fonts/popW.ttf");
 }
 
+@font-face {
+    font-family: futurist;
+    src: url("/static/fonts/futurist-bold.otf");
+}
+
 .bannerContainer {
     background-color: hwb(220 5% 89%);
     width: 100%;
