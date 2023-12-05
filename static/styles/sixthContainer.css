@@ -231,14 +231,13 @@ input:-moz-placeholder {
 
 .reportButton {
     display: flex;
-    flex-direction: column;
     width: 100%;
+    justify-content: flex-end;
 }
 
 .reportButton img {
     width: 1.2em;
     height: 1.2em;
-    align-self: flex-end;
 }
 
 .viewReplies {
@@ -298,16 +297,11 @@ input:-moz-placeholder {
     font-weight: bolder;
 }
 
-.replyCancelSubmit {
-    display: flex;
-    flex-direction: column;
-}
-
 .replySumbitButtonRow {
     display: flex;
-    flex-direction: row;
-    align-self: flex-end;
+    justify-content: flex-end;
 }
+
 .replyCancelButton {
     border: none;
     background: none;
