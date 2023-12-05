@@ -169,7 +169,6 @@ input:-moz-placeholder {
     flex-direction: row;
     margin-left: 0.6em;
     width: 100%;
-
 }
 
 .date {
@@ -185,7 +184,7 @@ input:-moz-placeholder {
     flex-direction: column;
     width: 100%;
 }
-.deleteButton img{
+.deleteButton img {
     width: 1em;
     height: 1em;
     align-self: flex-end;
