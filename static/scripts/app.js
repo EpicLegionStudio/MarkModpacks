@@ -811,8 +811,8 @@ fifthContainer.addEventListener('mouseenter', function () {
     cursor.style.opacity = '1';
 });
 
-function clickPFPTransition() {
-    const PFPTransition = document.querySelector(".profilePicture")
-    PFPTransition.style.transform = "translate(0em, -0.75em)";
+// function clickPFPTransition() {
+//     const PFPTransition = document.querySelector(".profilePicture")
+//     PFPTransition.style.transform = "translate(0em, -0.75em)";
     
-}
+// }
