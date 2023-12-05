@@ -144,7 +144,7 @@ form {
     flex-direction: row;
     width: 55vw;
     justify-content: center;
-    padding-bottom: 1.5em;
+    padding-bottom: 1em;
 }
 
 .commentPFP img {
