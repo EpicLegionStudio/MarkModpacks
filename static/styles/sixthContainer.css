@@ -157,7 +157,6 @@ form {
     height: 4em;
     width: 4em;
     border-radius: 50%;
-    margin-top: 0.5em;
 }
 
 .commentParagraphContainer {
@@ -250,6 +249,5 @@ form {
     height: 2.75em;
     width: 2.75em;
     border-radius: 50%;
-    margin-top: 0.5em;
     margin-left: 0.75em;
 }
