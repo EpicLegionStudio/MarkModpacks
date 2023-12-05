@@ -299,6 +299,29 @@ input:-moz-placeholder {
     font-weight: bolder;
 }
 
+.replyCancelSubmit {
+    display: flex;
+    flex-direction: column;
+
+}
+
+.replySumbitButtonRow{
+    display: flex;
+    flex-direction: row;
+    align-self: flex-end;
+}
+.replyCancelButton{
+    border:none;
+    background: none;
+    padding: 0.35em;
+    color: rgb(11, 31, 50);
+    font-family: "blockFont", sans-serif;
+    font-size: 0.9em;
+    width: 5em;
+    align-self: flex-end;
+    margin-top: -0.25em;
+}
+
 .replySumbitButton {
     background-color: rgb(11, 31, 50);
     padding: 0.35em;
@@ -309,3 +332,5 @@ input:-moz-placeholder {
     align-self: flex-end;
     margin-top: -0.25em;
 }
+
+
