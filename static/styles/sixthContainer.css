@@ -251,3 +251,11 @@ form {
     border-radius: 50%;
     margin-left: 0.75em;
 }
+
+.viewMoreReplies{
+    padding-left: 1em;
+    font-family: sans-serif;
+    font-weight: bolder;
+    font-size: 0.75em;
+    color: rgb(11, 31, 50);
+}
