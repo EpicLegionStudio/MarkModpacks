@@ -294,7 +294,7 @@ class Selector:
                 if line["user_id"] == user_id:
                     return {
                         "username":line["user_name"], 
-                        "pfp_url":f"./static/images/PFP/image_part_{line['pfp_id']}.jpg"
+                        "pfp_url":f"static/images/PFP/image_part_{line['pfp_id']}.jpg"
                         }
         return "."
     

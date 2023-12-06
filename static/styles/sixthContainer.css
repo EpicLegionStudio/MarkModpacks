@@ -151,6 +151,12 @@ input:-moz-placeholder {
     border-radius: 50%;
 }
 
+.commentPFP {
+    position: relative;
+    width: 11%;
+    height: 11%;
+}
+
 .commentedPFP img {
     height: 4em;
     width: 4em;
@@ -159,6 +165,7 @@ input:-moz-placeholder {
 
 .commentParagraphContainer {
     position: relative;
+    width: 100%;
 }
 
 .username {
