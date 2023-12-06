@@ -72,7 +72,7 @@ function addMessage(message) {
         reportButton.appendChild(document.createElement("img")).setAttribute("src", "static/images/reportButton.png");
         let viewReplies = commentParagraphContainer.appendChild(document.createElement("div"));
         viewReplies.classList.add("viewReplies");
-        viewReplies.textContent = `─── view ${newReplies} replies`;
+        viewReplies.textContent = `── view ${newReplies} replies`;
         for (let i = 0; i < Math.min(5, message["children_ids"].length); i++) {
             addReply(i, newMessage, message["children_ids"][i][Object.keys(message["children_ids"][i])[0]]);
         }
