@@ -161,16 +161,14 @@ input:-moz-placeholder {
     padding-bottom: 1em;
 }
 
+.commentPFP {
+    position: relative;
+}
+
 .commentPFP img {
     height: 5em;
     width: 5em;
     border-radius: 50%;
-}
-
-.commentPFP {
-    position: relative;
-    width: 11%;
-    height: 11%;
 }
 
 .commentedPFP img {
