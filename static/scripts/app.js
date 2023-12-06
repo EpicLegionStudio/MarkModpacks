@@ -789,20 +789,29 @@ fifthContainer.addEventListener('mousemove', function (e) {
     let radius = cursor.offsetWidth / 2;
     cursor.style.left = x - radius + 'px';
     cursor.style.top = y - radius + 'px';
+    let profilePics = document.querySelectorAll('.profilePicture:hover');
+    if (profilePics.length > 0) {
+        cursor.style.scale = '0';
+    } else {
+        cursor.style.scale = '1';
+    }
 });
 
 fifthContainer.addEventListener('mouseleave', function () {
     let cursor = document.getElementById('FifthContainerCursor');
-    cursor.style.opacity = '0';
+    cursor.style.scale = '0';
 });
 
 fifthContainer.addEventListener('mouseenter', function () {
     let cursor = document.getElementById('FifthContainerCursor');
-    cursor.style.opacity = '1';
+    cursor.style.scale = '1';
 });
 
-// function clickPFPTransition() {
-//     const PFPTransition = document.querySelector(".profilePicture")
-//     PFPTransition.style.transform = "translate(0em, -0.75em)";
-    
-// }
+function clickPFPTransition(index, newPFP) {
+    let dot = document.getElementById("profilePaginationLine");
+    let oldPFP = document.querySelector(".pfpSelected");
+    oldPFP.classList.remove("pfpSelected");
+    newPFP.classList.add("pfpSelected")
+    dot.style.right = `${index * 4}em`;
+    console.log(index);
+}
