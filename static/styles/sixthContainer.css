@@ -197,6 +197,7 @@ input:-moz-placeholder {
     align-self: flex-end;
     padding-left: 0.25em;
     padding-bottom: 0.15em;
+    margin-top: 0.45em;
 }
 
 .deleteButton {
