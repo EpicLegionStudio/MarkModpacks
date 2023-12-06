@@ -151,17 +151,17 @@ input:-moz-placeholder {
     border-radius: 50%;
 }
 
-.commentPFP {
-    position: relative;
-    width: 11%;
-    height: 11%;
-}
-
 .commentedPFP img {
     height: 4em;
     width: 4em;
     border-radius: 50%;
 }
+
+.commentPFP {
+    position: relative;
+   
+}
+
 
 .commentParagraphContainer {
     position: relative;
