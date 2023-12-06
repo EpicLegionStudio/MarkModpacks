@@ -1,4 +1,4 @@
-function updateComments(sortBy = "newest", selectedElement) {
+function updateComments(sortBy = "newest", selectedElement = null) {
     fetch("http://127.0.0.1:5000/api/messages")
         .then(res => res.json())
         .then(messages => {
@@ -19,11 +19,13 @@ function updateComments(sortBy = "newest", selectedElement) {
             while (comments.length > 0) {
                 comments[0].remove();
             }
-            let sortByOptions = document.getElementById("sortByOptions").children;
-            for (let i = 0; i < sortByOptions.length; i++) {
-                sortByOptions[i].classList.remove("sortBySelected");
+            if (selectedElement !== null) {
+                let sortByOptions = document.getElementById("sortByOptions").children;
+                for (let i = 0; i < sortByOptions.length; i++) {
+                    sortByOptions[i].classList.remove("sortBySelected");
+                }
+                selectedElement.classList.add("sortBySelected");    
             }
-            selectedElement.classList.add("sortBySelected");
             messagesArray.forEach(message => {
                 addMessage(message);
             });
