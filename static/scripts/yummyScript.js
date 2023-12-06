@@ -1,17 +1,39 @@
-function updateComments() {
-    console.log("miawww")
+function updateComments(sortBy = "newest", selectedElement) {
     fetch("http://127.0.0.1:5000/api/messages")
-            .then(res => res.json())
-            .then(messages => {
-                for(key in messages){
-                    addMessage(messages[key]);
-            }});
+        .then(res => res.json())
+        .then(messages => {
+            let messagesArray = Object.entries(messages).map(([key, value]) => ({ key, ...value }));
+            messagesArray.sort((a, b) => {
+                if (sortBy === "newest") {
+                    console.log(b.time - a.time);
+                    return b.time - a.time;
+                } else if (sortBy === "oldest") {
+                    return a.time - b.time;
+                } else if (sortBy === "likes") {
+                    return b.likes_count - a.likes_count;
+                } else {
+                    return 0;
+                }
+            });
+            let comments = document.getElementById("commentSection").getElementsByClassName("comment");
+            while (comments.length > 0) {
+                comments[0].remove();
+            }
+            let sortByOptions = document.getElementById("sortByOptions").children;
+            for (let i = 0; i < sortByOptions.length; i++) {
+                sortByOptions[i].classList.remove("sortBySelected");
+            }
+            selectedElement.classList.add("sortBySelected");
+            messagesArray.forEach(message => {
+                addMessage(message);
+            });
+        });
 }
 
 
 function addMessage(message) {
     if (message["parent_id"] == "None") {
-        let date = new Date(Number(message["time"]) *1000);
+        let date = new Date(Number(message["time"]) * 1000);
         let newMessage = document.getElementById("commentSection").appendChild(document.createElement("div"));
         let newContent = message["message_content"];
         let newUsername = message["username"];
@@ -51,16 +73,14 @@ function addMessage(message) {
         let viewReplies = commentParagraphContainer.appendChild(document.createElement("div"));
         viewReplies.classList.add("viewReplies");
         viewReplies.textContent = `─── view ${newReplies} replies`;
-        console.log(message["children_ids"].length);
         for (let i = 0; i < Math.min(5, message["children_ids"].length); i++) {
-            console.log(message)
             addReply(i, newMessage, message["children_ids"][i][Object.keys(message["children_ids"][i])[0]]);
         }
     }
 }
 
 function addReply(index, parent, message, replyOfReply = false) {
-    let date = new Date(Number(message["time"]) *1000);
+    let date = new Date(Number(message["time"]) * 1000);
     let newContent = message["message_content"];
     let newUsername = message["username"];
     let newLikes = message["likes_count"];

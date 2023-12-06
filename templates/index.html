@@ -251,7 +251,20 @@
         </div>
         <div id="commentSection">
             <div id="sortBySignIn">
-                <div id="sortBy">Sort By</div>
+                <div id="sortBy">
+                    Sort By:
+                    <div id="sortByOptions">
+                        <a class="sortByOption sortBySelected" onclick="updateComments('newest', this)">
+                            Newest
+                        </a>
+                        <a class="sortByOption" onclick="updateComments('oldest', this)">
+                            Oldest
+                        </a>
+                        <a class="sortByOption" onclick="updateComments('likes', this)">
+                            Most Liked
+                        </a>
+                    </div>
+                </div>
                 <div id="signIn">
                     <p>Sign In</p>
                 </div>
