@@ -33,14 +33,11 @@
     color: rgb(223, 209, 173);
 }
 
-.menuContainer div:hover{
+.menuContainer div:hover {
     font-family: "mutantOutline", sans-serif;
 }
 
-.signOut{
+.signOut {
     display: flex;
     color: brown;
- 
-  
-
 }
