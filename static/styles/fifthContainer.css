@@ -166,11 +166,13 @@
 
 .discordLogo {
     height: 1vw;
+    width: 1vw;
 }
 
 .instagramLogo {
     height: 1vw;
-    padding-left: 0.3vw;
+    width: 1vw;
+    margin-left: 0.3vw;
 }
 
 .profileAbout {
