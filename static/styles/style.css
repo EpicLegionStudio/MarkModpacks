@@ -52,6 +52,16 @@ body::-webkit-scrollbar {
     src: url("/static/fonts/futurist-bold.otf");
 }
 
+@font-face {
+    font-family: mutantNormal;
+    src: url("/static/fonts/mutant-academy.bb.ttf");
+}
+
+@font-face {
+    font-family: mutantOutline;
+    src: url("/static/fonts/mutant-academy.dc-bb.ttf");
+}
+
 .bannerContainer {
     background-color: hwb(220 5% 89%);
     width: 100%;
@@ -136,8 +146,8 @@ body::-webkit-scrollbar {
     display: flex;
     width: 7em;
     height: 3em;
-    background-color: rgb(11, 31, 50);
-    color: rgb(54, 123, 227);
+    background-color: hwb(220 5% 89%);
+    color: rgb(223, 209, 173);
     font-family: "blockFont", sans-serif;
     font-size: 1.25em;
     border-radius: 0.75em;
@@ -170,7 +180,7 @@ body::-webkit-scrollbar {
 .mainTitle {
     display: flex;
     background-color: red;
-    background-image: linear-gradient(45deg, hsl(216, 75%, 55%), hsl(216, 52%, 55%));
+    background-image: linear-gradient(45deg, rgb(225, 200, 134), rgb(223, 209, 173));
     background-size: 100%;
     background-repeat: repeat;
     -webkit-background-clip: text;
@@ -190,7 +200,7 @@ body::-webkit-scrollbar {
 .mainTitle2 {
     display: block;
     background-color: red;
-    background-image: linear-gradient(45deg, hsl(216, 75%, 55%), hsl(216, 52%, 55%));
+    background-image: linear-gradient(45deg, rgb(225, 200, 134), rgb(223, 209, 173));
     background-size: 100%;
     background-repeat: repeat;
     -webkit-background-clip: text;
@@ -211,7 +221,8 @@ body::-webkit-scrollbar {
 .mainTitle3 {
     display: block;
     background-color: red;
-    background-image: linear-gradient(45deg, hsl(216, 75%, 55%), hsl(216, 52%, 55%));
+    background-color: red;
+    background-image: linear-gradient(45deg, rgb(225, 200, 134), rgb(223, 209, 173));
     background-size: 100%;
     background-repeat: repeat;
     -webkit-background-clip: text;
@@ -245,8 +256,7 @@ body::-webkit-scrollbar {
     top: 0;
     left: 0;
     z-index: 2;
-    background-color: rgb(12, 37, 59);
-    background-image: linear-gradient(135deg, hsl(208, 83%, 30%), hsl(208, 69%, 35%));
+    background-color: rgb(223, 209, 173);
     transition: opacity 0.3s ease-in-out;
 }
 
@@ -259,7 +269,7 @@ body::-webkit-scrollbar {
     font-family: "krona one", sans-serif;
     font-size: 3.5vw;
     font-weight: bold;
-    color: rgb(18, 63, 102);
+    color: rgb(172, 162, 137);
     transition: transform 0.3s ease-in-out;
 }
 
@@ -268,5 +278,5 @@ body::-webkit-scrollbar {
 }
 
 .highlight {
-    color: rgb(9, 31, 51);
+    color: rgb(18, 63, 102);
 }
