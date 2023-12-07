@@ -789,7 +789,7 @@ fifthContainer.addEventListener('mousemove', function (e) {
     let radius = cursor.offsetWidth / 2;
     cursor.style.left = x - radius + 'px';
     cursor.style.top = y - radius + 'px';
-    let profilePics = document.querySelectorAll('.profilePicture:hover');
+    let profilePics = document.querySelectorAll('.profilePaginationContainer:hover');
     if (profilePics.length > 0) {
         cursor.style.scale = '0';
     } else {
