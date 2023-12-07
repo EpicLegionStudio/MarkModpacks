@@ -170,7 +170,7 @@ body::-webkit-scrollbar {
 .mainTitle {
     display: flex;
     background-color: red;
-    background-image: linear-gradient(45deg, hsl(216, 75%, 55%), hsl(216, 57%, 32%));
+    background-image: linear-gradient(45deg, hsl(216, 75%, 55%), hsl(216, 52%, 55%));
     background-size: 100%;
     background-repeat: repeat;
     -webkit-background-clip: text;
@@ -190,7 +190,7 @@ body::-webkit-scrollbar {
 .mainTitle2 {
     display: block;
     background-color: red;
-    background-image: linear-gradient(45deg, hsl(216, 75%, 55%), hsl(216, 57%, 32%));
+    background-image: linear-gradient(45deg, hsl(216, 75%, 55%), hsl(216, 52%, 55%));
     background-size: 100%;
     background-repeat: repeat;
     -webkit-background-clip: text;
@@ -211,7 +211,7 @@ body::-webkit-scrollbar {
 .mainTitle3 {
     display: block;
     background-color: red;
-    background-image: linear-gradient(45deg, hsl(216, 75%, 55%), hsl(216, 57%, 32%));
+    background-image: linear-gradient(45deg, hsl(216, 75%, 55%), hsl(216, 52%, 55%));
     background-size: 100%;
     background-repeat: repeat;
     -webkit-background-clip: text;
