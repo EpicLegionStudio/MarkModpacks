@@ -147,7 +147,7 @@ body::-webkit-scrollbar {
     width: 7em;
     height: 3em;
     background-color: hwb(220 5% 89%);
-    color: bisque;
+    color: rgb(223, 209, 173);
     font-family: "blockFont", sans-serif;
     font-size: 1.25em;
     border-radius: 0.75em;
