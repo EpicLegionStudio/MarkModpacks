@@ -147,7 +147,7 @@ body::-webkit-scrollbar {
     width: 7em;
     height: 3em;
     background-color: hwb(220 5% 89%);
-    color: rgb(223, 209, 173);
+    color: bisque;
     font-family: "blockFont", sans-serif;
     font-size: 1.25em;
     border-radius: 0.75em;
@@ -179,8 +179,8 @@ body::-webkit-scrollbar {
 
 .mainTitle {
     display: flex;
-    background-color: red;
-    background-image: linear-gradient(45deg, rgb(225, 200, 134), rgb(223, 209, 173));
+    /* background-image: linear-gradient(45deg, rgb(225, 200, 134), rgb(223, 209, 173)); */
+    background-color: bisque;
     background-size: 100%;
     background-repeat: repeat;
     -webkit-background-clip: text;
@@ -199,8 +199,8 @@ body::-webkit-scrollbar {
 
 .mainTitle2 {
     display: block;
-    background-color: red;
-    background-image: linear-gradient(45deg, rgb(225, 200, 134), rgb(223, 209, 173));
+    background-color: bisque;
+    /* background-image: linear-gradient(45deg, rgb(225, 200, 134), rgb(223, 209, 173)); */
     background-size: 100%;
     background-repeat: repeat;
     -webkit-background-clip: text;
@@ -220,9 +220,8 @@ body::-webkit-scrollbar {
 
 .mainTitle3 {
     display: block;
-    background-color: red;
-    background-color: red;
-    background-image: linear-gradient(45deg, rgb(225, 200, 134), rgb(223, 209, 173));
+    background-color: bisque;
+    /* background-image: linear-gradient(45deg, rgb(225, 200, 134), rgb(223, 209, 173)); */
     background-size: 100%;
     background-repeat: repeat;
     -webkit-background-clip: text;

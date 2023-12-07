@@ -56,7 +56,7 @@
     position: relative;
     transform: translateY(0%);
     transition: transform 0.3s ease-in-out;
-    color: rgb(223, 209, 173);
+    color: bisque;
     z-index: 1;
 }
 
@@ -76,7 +76,7 @@
     width: 20%;
     bottom: 0;
     left: 0%;
-    border-bottom: 0.5vh solid rgb(223, 209, 173);;
+    border-bottom: 0.5vh solid bisque;
     transition: 0.3s ease-in-out;
 }
 
@@ -106,8 +106,8 @@
 
 #Title {
     font-family: "mutantNormal", sans-serif;
-    background-color: red;
-    background-image: linear-gradient(45deg, rgb(225, 200, 134),rgb(223, 209, 173));
+    background-color: bisque;
+    /* background-image: linear-gradient(45deg, rgb(225, 200, 134),rgb(223, 209, 173)); */
     background-size: 100%;
     background-repeat: repeat;
     -webkit-background-clip: text;
@@ -130,7 +130,7 @@
 #Versions {
     font-family: "popW", sans-serif;
     position: relative;
-    color: rgb(223, 209, 173);
+    color: bisque;
     font-size: 1.2vw;
     line-height: 1em;
     overflow: hidden;
@@ -153,7 +153,7 @@
 #Downloads {
     font-family: "popW", sans-serif;
     position: relative;
-    color: rgb(223, 209, 173);
+    color: bisque;
     font-size: 1.2vw;
     display: flex;
     justify-content: center;
