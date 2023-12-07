@@ -69,6 +69,60 @@
     align-items: center;
     justify-content: center;
     margin-top: 10vh;
+    overflow: hidden;
+}
+
+.profile {
+    position: relative;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    box-sizing: border-box;
+    margin: 0px;
+    padding: 0px;
+    transition: left 0.5s ease-in-out;
+}
+
+#donProfileImage {
+    position: absolute;
+    left: 100vw;
+}
+
+#donProfile {
+    position: absolute;
+    left: 117vw;
+}
+
+#lifeProfileImage {
+    position: absolute;
+    left: 200vw;
+}
+
+#lifeProfile {
+    position: absolute;
+    left: 217vw;
+}
+
+#frogProfileImage {
+    position: absolute;
+    left: 300vw;
+}
+
+#frogProfile {
+    position: absolute;
+    left: 317vw;
+}
+
+#markProfileImage {
+    position: absolute;
+    left: 400vw;
+}
+
+#markProfile {
+    position: absolute;
+    left: 417vw;
 }
 
 .mainProfilePicture {
@@ -81,15 +135,21 @@
 }
 
 .profileDetails {
-    width: 55%;
+    width: 38vw;
     box-sizing: border-box;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
 }
 
+.slidingProfile {
+    display: inline-block;
+    position: relative;
+    left: 0;
+}
+
 .profileName {
-    width: 30%;
+    width: max-content;
     border-bottom: solid 3px rgb(11, 31, 50);
     color: rgb(11, 31, 50);
     font-size: 3.75vw;
@@ -104,11 +164,11 @@
     font-family: "blockFont", sans-serif;
 }
 
-#discordLogo {
+.discordLogo {
     height: 1vw;
 }
 
-#instagramLogo {
+.instagramLogo {
     height: 1vw;
     padding-left: 0.3vw;
 }

@@ -5,7 +5,6 @@ function updateComments(sortBy = "newest", selectedElement = null) {
             let messagesArray = Object.entries(messages).map(([key, value]) => ({ key, ...value }));
             messagesArray.sort((a, b) => {
                 if (sortBy === "newest") {
-                    console.log(b.time - a.time);
                     return b.time - a.time;
                 } else if (sortBy === "oldest") {
                     return a.time - b.time;
