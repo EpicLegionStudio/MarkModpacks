@@ -20,7 +20,6 @@
 }
 
 .menuContainer {
-    position: relative;
     display: flex;
     width: 30%;
     height: 100%;
@@ -36,4 +35,12 @@
 
 .menuContainer div:hover{
     font-family: "mutantOutline", sans-serif;
+}
+
+.signOut{
+    display: flex;
+    color: brown;
+ 
+  
+
 }
