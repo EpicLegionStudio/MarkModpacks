@@ -130,7 +130,7 @@
 #Versions {
     font-family: "popW", sans-serif;
     position: relative;
-    color: bisque;
+    color: rgb(223, 209, 173);
     font-size: 1.2vw;
     line-height: 1em;
     overflow: hidden;
@@ -153,7 +153,7 @@
 #Downloads {
     font-family: "popW", sans-serif;
     position: relative;
-    color: bisque;
+    color: rgb(223, 209, 173);
     font-size: 1.2vw;
     display: flex;
     justify-content: center;
