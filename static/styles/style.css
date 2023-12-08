@@ -102,7 +102,7 @@ body::-webkit-scrollbar {
 
 @keyframes left1 {
     from {
-        transform: translateX(27.5%);
+        transform: translateX(28.5%);
     }
 
     to {
