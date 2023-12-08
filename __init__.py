@@ -7,11 +7,18 @@ app = Flask(__name__)
 app.secret_key = "any random string"
 
 
-@app.route("/")
+@app.route("/fuckinghomepage")
 def home_page():
     session["userid"] = None
     session["username"] = None
     return render_template("index.html", session=session)
+
+
+@app.route("/sweetlittlesettings")
+def home_page():
+    session["userid"] = None
+    session["username"] = None
+    return render_template("profile.html", session=session)
 
 
 # API for interacting with CSV files
