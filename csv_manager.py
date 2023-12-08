@@ -4,7 +4,9 @@ import random
 import secrets
 import json
 import time
+import tempfile
 import pprint
+import os
 from typing import TypeAlias
 
 JSON_data: TypeAlias = str
@@ -17,7 +19,6 @@ FIELDNAMES_USERS = [
     "pfp_id",
     "salt",
     "hashed",
-    "pfp_id",
 ]
 FIELDNAMES_MESSAGES = [
     "message_id",
@@ -58,8 +59,8 @@ def verify_password(username: str, passwrd: str) -> tuple[bool, str]:
                 "sha256", passwrd.encode("ASCII"), salt, 500000
             )
             if hashed == generated_hash:
-                return (True, f"""Success: Good password""")
-        return (False, f"""Error: incorrect password """)
+                return (True, f"Success: Good password")
+        return (False, f"Error: incorrect password")
 
 
 # Management of the users
@@ -104,30 +105,30 @@ class User:
             return "Success: User created"
 
     def modify_username(self, user_id: str, new_username: str) -> str:
-        row = None
-        old_file = None
         with open("data/csv/users.csv", "r") as csv_file:
-            users_csv = [row for row in csv.DictReader(csv_file)]
-            old_file = users_csv
-            for index, value in enumerate(users_csv):
-                if value["user_id"] == user_id:
-                    row = index
-            if row == None:
-                return "Error: User id not found"
-
-        with open("data/csv/users.csv", "w", newline="") as csv_file:
-            users_csv = csv.DictWriter(csv_file, fieldnames=FIELDNAMES_USERS)
-            new_row = {
-                "user_id": user_id,
-                "username": new_username,
-                "email": old_file[row]["email"],
-                "salt": old_file[row]["salt"],
-                "hashed": old_file[row]["hashed"],
-            }
-            old_file[row] = new_row
-            users_csv.writeheader()
-            users_csv.writerows(old_file)
-        return "Success: User name changed"
+            users_csv = csv.DictReader(csv_file)
+            new_file = open("data/csv/new_users.csv", "a", newline="")
+            new_csv = csv.DictWriter(new_file, fieldnames=FIELDNAMES_USERS)
+            return_message = "Fail: Could not find the user"
+            new_csv.writeheader()
+            for line in users_csv:
+                if line["user_id"] == user_id:
+                    data = {
+                        "user_id": user_id,
+                        "username": new_username,
+                        "email": line["email"],
+                        "salt": line["salt"],
+                        "hashed": line["hashed"],
+                    }
+                    new_csv.writerow(data)
+                    return_message = "Sucess: Username changed"
+                else:
+                    new_csv.writerow(line)
+            new_file.close()
+        if os.path.exists("data/csv/new_users.csv"):
+            os.remove("data/csv/users.csv")
+        os.rename("data/csv/new_users.csv", "data/csv/users.csv")
+        return return_message
 
     def modify_email(self) -> None:
         return None
