@@ -7,15 +7,15 @@ app = Flask(__name__)
 app.secret_key = "any random string"
 
 
-@app.route("/fuckinghomepage")
+@app.route("/home")
 def home_page():
     session["userid"] = None
     session["username"] = None
     return render_template("index.html", session=session)
 
 
-@app.route("/sweetlittlesettings")
-def home_page():
+@app.route("/profile")
+def profile_page():
     session["userid"] = None
     session["username"] = None
     return render_template("profile.html", session=session)
