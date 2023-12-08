@@ -109,14 +109,19 @@ class User:
             users_csv = csv.DictReader(csv_file)
             new_file = open("data/csv/new_users.csv", "a", newline="")
             new_csv = csv.DictWriter(new_file, fieldnames=FIELDNAMES_USERS)
-            return_message = "Fail: Could not find the user"
             new_csv.writeheader()
+            return_message = "Fail: Could not find the user"
             for line in users_csv:
-                if line["user_id"] == user_id:
+                if line["username"] == new_username:
+                    new_file.close()
+                    os.remove("data/csv/new_users.csv")
+                    return "Error: Username already in use"
+                elif line["user_id"] == user_id:
                     data = {
                         "user_id": user_id,
                         "username": new_username,
                         "email": line["email"],
+                        "pfp_id": line["pfp_id"],
                         "salt": line["salt"],
                         "hashed": line["hashed"],
                     }
@@ -127,11 +132,66 @@ class User:
             new_file.close()
         if os.path.exists("data/csv/new_users.csv"):
             os.remove("data/csv/users.csv")
-        os.rename("data/csv/new_users.csv", "data/csv/users.csv")
+            os.rename("data/csv/new_users.csv", "data/csv/users.csv")
         return return_message
 
-    def modify_email(self) -> None:
-        return None
+    def modify_pfp(self, user_id: str, new_pfp_id: str) -> str:
+        with open("data/csv/users.csv", "r") as csv_file:
+            users_csv = csv.DictReader(csv_file)
+            new_file = open("data/csv/new_users.csv", "a", newline="")
+            new_csv = csv.DictWriter(new_file, fieldnames=FIELDNAMES_USERS)
+            new_csv.writeheader()
+            return_message = "Fail: Could not find the user"
+            for line in users_csv:
+                if line["user_id"] == user_id:
+                    data = {
+                        "user_id": user_id,
+                        "username": line["username"],
+                        "email": line["email"],
+                        "pfp_id": new_pfp_id,
+                        "salt": line["salt"],
+                        "hashed": line["hashed"],
+                    }
+                    new_csv.writerow(data)
+                    return_message = "Sucess: Profile picture changed"
+                else:
+                    new_csv.writerow(line)
+            new_file.close()
+        if os.path.exists("data/csv/new_users.csv"):
+            os.remove("data/csv/users.csv")
+            os.rename("data/csv/new_users.csv", "data/csv/users.csv")
+        return return_message
+
+    def modify_email(self, user_id: str, new_email: str) -> str:
+        with open("data/csv/users.csv", "r") as csv_file:
+            users_csv = csv.DictReader(csv_file)
+            new_file = open("data/csv/new_users.csv", "a", newline="")
+            new_csv = csv.DictWriter(new_file, fieldnames=FIELDNAMES_USERS)
+            new_csv.writeheader()
+            return_message = "Fail: Could not find the user"
+            for line in users_csv:
+                if line["email"] == new_email:
+                    new_file.close()
+                    os.remove("data/csv/new_users.csv")
+                    return "Error: Email already in use"
+                elif line["user_id"] == user_id:
+                    data = {
+                        "user_id": user_id,
+                        "username": line["username"],
+                        "email": new_email,
+                        "pfp_id": line["pfp_id"],
+                        "salt": line["salt"],
+                        "hashed": line["hashed"],
+                    }
+                    new_csv.writerow(data)
+                    return_message = "Sucess: Email changed"
+                else:
+                    new_csv.writerow(line)
+            new_file.close()
+        if os.path.exists("data/csv/new_users.csv"):
+            os.remove("data/csv/users.csv")
+            os.rename("data/csv/new_users.csv", "data/csv/users.csv")
+        return return_message
 
     def delete_user(self, user_id):
         return None

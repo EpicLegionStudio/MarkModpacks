@@ -1,3 +1,3 @@
 import tempfile
 
-f = tempfile.mkstemp()
+f = tempfile.mkstemp(".csv")
