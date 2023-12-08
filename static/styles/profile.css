@@ -103,6 +103,7 @@
     flex-direction: column;
     width: 70%;
     align-items: center;
+    justify-content: center;
 }
 .head {
     display: flex;
@@ -118,7 +119,6 @@
     object-fit: contain;
     border-radius: 50%;
     border: 2px solid;
-    margin-top: 4em;
 }
 
 .changeProfilePicture {
