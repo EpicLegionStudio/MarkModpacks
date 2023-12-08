@@ -142,7 +142,7 @@
     font-size: 1em;
     color: rgb(117, 117, 117);
     margin-top: -0.25em;
-    padding-bottom: 1em;
+    padding-bottom: 1.2em;
 }
 
 .commentLikesRow {
@@ -150,7 +150,7 @@
     flex-direction: row;
     width: 20em;
     font-family: "blockFont", sans-serif;
-    justify-content: space-between;
+    justify-content: space-evenly;
     text-align: center;
     color: rgb(11, 31, 50);
 }
@@ -161,10 +161,18 @@
     font-size: 1.5em;
 }
 
+#commentTitle {
+    margin-top: -0.3em;
+}
+
 #likesNumber {
     font-family: "blockFont", sans-serif;
     font-weight: bolder;
     font-size: 1.5em;
+}
+
+#likesTitle {
+    margin-top: -0.3em;
 }
 
 .head {
@@ -175,6 +183,7 @@
     text-align: center;
     position: relative;
 }
+
 .head::after {
     content: "";
     position: absolute;
