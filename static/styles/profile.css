@@ -138,8 +138,8 @@
 
 .joinDate {
     display: flex;
-    font-family: "mutantNormal", sans-serif;
-    font-size: 1.5em;
-    color: rgb(117, 117, 117);
-  
+    font-family: "futurist", sans-serif;
+    font-size: 1.35em;
+    color: rgb(117, 117, 117);  
+    margin-top: -0.25em;
 }
