@@ -68,7 +68,13 @@ class User:
                 salt, hashed = generate_hash(password)
                 with open("data/csv/users.csv", "a", newline="") as csv_file:
                     users_csv = csv.DictWriter(csv_file, fieldnames=fieldnames_users)
-                    data = {"user_id":userid,"user_name":username,"email":email,"salt":salt,"hashed":hashed}
+                    data = {
+                        "user_id":userid,
+                        "user_name":username,
+                        "email":email,
+                        "salt":salt,
+                        "hashed":hashed
+                        }
                     users_csv.writerow(data)
                     return "Success: User created"
 
