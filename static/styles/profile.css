@@ -205,15 +205,14 @@
     text-align: center;
     color: rgb(11, 31, 50);
     font-family: "mutantNormal", sans-serif;
-    font-size: 2em;
 }
 
 #likesHistory img {
-    width: 1em;
-    height: 1em;
+    width: 1.5em;
+    height: 1.5em;
 }
 
 #commentsHistory img {
-    width: 1em;
-    height: 1em;
+    width: 1.5em;
+    height: 1.5em;
 }
