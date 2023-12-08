@@ -139,7 +139,47 @@
 .joinDate {
     display: flex;
     font-family: "futurist", sans-serif;
-    font-size: 1.35em;
-    color: rgb(117, 117, 117);  
+    font-size: 1em;
+    color: rgb(117, 117, 117);
     margin-top: -0.25em;
+    padding-bottom: 1em;
+}
+
+.commentLikesRow {
+    display: flex;
+    flex-direction: row;
+    width: 20em;
+    font-family: "blockFont", sans-serif;
+    justify-content: space-between;
+    text-align: center;
+    color: rgb(11, 31, 50);
+}
+
+#commentNumber {
+    font-family: "blockFont", sans-serif;
+    font-weight: bolder;
+    font-size: 1.5em;
+}
+
+#likesNumber {
+    font-family: "blockFont", sans-serif;
+    font-weight: bolder;
+    font-size: 1.5em;
+}
+
+.head {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+.head::after {
+    content: "";
+    position: absolute;
+    bottom: -5%;
+    left: 10%;
+    width: 80%;
+    border-bottom: solid 3px rgb(11, 31, 50);
 }
