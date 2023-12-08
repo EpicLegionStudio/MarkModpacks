@@ -207,3 +207,13 @@
     font-family: "mutantNormal", sans-serif;
     font-size: 2em;
 }
+
+#likesHistory img {
+    width: 1em;
+    height: 1em;
+}
+
+#commentsHistory img {
+    width: 1em;
+    height: 1em;
+}
