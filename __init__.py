@@ -41,10 +41,10 @@ def create_user(UserName,Email,Password):
     UserName,Email,Password = [Markup(i) for i in [UserName,Email,Password]]
     return myUsers.create_user(UserName,Email,Password)
 
-@app.route("/api/delete_message/<UserId>/<UserName>")
-def modify_username(UserId,UserName):
-    UserId,UserName = [Markup(i) for i in [UserId,UserName]]
-    return myUsers.modify_username(UserId,UserName)
+@app.route("/api/modify_username/<UserId>/<NewUserName>")
+def modify_username(UserId,NewUserName):
+    UserId,UserName = [Markup(i) for i in [UserId,NewUserName]]
+    return myUsers.modify_username(UserId,NewUserName)
 
 # API SECTION 3: LIKES
 @app.route("/api/delete_message/<UserId>/<MessageId>/<Effect>")
