@@ -230,7 +230,7 @@ window.addEventListener('scroll', function () {
         if (scrollPosition < bannerHeight) {
             midText.style.top = `${100 - (scrollPosition - (bannerHeight / 2)) / bannerHeight * 100}%`;
             midText.style.transform = 'translateY(0)';
-            banner.style.backgroundPositionY = `${80 - scrollPosition / bannerHeight * 50}%`;
+            banner.style.backgroundPositionY = `${80 - scrollPosition / bannerHeight * 100}%`;
         } else {
             midText.style.transform = 'translateY(-50%)';
             let text = midText.textContent.split('');
