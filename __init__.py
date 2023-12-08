@@ -22,34 +22,34 @@ def home_page():
 @app.route("/api/create_message/<UserId>/<Message>", defaults={"ParentId":"None"})
 @app.route("/api/create_message/<UserId>/<Message>/<ParentId>")
 def create_message(UserId,Message,ParentId):
-    UserId,Message,ParentId = [escape(i) for i in [UserId,Message,ParentId]]
+    UserId,Message,ParentId = [Markup(i) for i in [UserId,Message,ParentId]]
     return myMessages.create_message(UserId,Message,ParentId)
 
 @app.route("/api/modify_message/<UserId>/<MessageID>/<Message>")
 def modify_message(UserId,MessageID,Message):
-    UserId,MessageID,Message = [escape(i) for i in [UserId,MessageID,Message]]
+    UserId,MessageID,Message = [Markup(i) for i in [UserId,MessageID,Message]]
     return myMessages.modify_message(UserId,MessageID,Message)
 
 @app.route("/api/delete_message/<UserId>/<MessageID>")
 def delete_message(UserId,MessageID):
-    UserId,MessageID = [escape(i) for i in [UserId,MessageID]]
+    UserId,MessageID = [Markup(i) for i in [UserId,MessageID]]
     return myMessages.delete_message(UserId,MessageID)
 
 # API SECTION 2: USERS
 @app.route("/api/create_user/<UserName>/<Email>/<Password>")
 def create_user(UserName,Email,Password):
-    UserName,Email,Password = [escape(i) for i in [UserName,Email,Password]]
+    UserName,Email,Password = [Markup(i) for i in [UserName,Email,Password]]
     return myUsers.create_user(UserName,Email,Password)
 
 @app.route("/api/delete_message/<UserId>/<UserName>")
 def modify_username(UserId,UserName):
-    UserId,UserName = [escape(i) for i in [UserId,UserName]]
+    UserId,UserName = [Markup(i) for i in [UserId,UserName]]
     return myUsers.modify_username(UserId,UserName)
 
 # API SECTION 3: LIKES
 @app.route("/api/delete_message/<UserId>/<MessageId>/<Effect>")
 def create_like(UserId,MessageId,Effect):
-    UserId,MessageId,Effect = [escape(i) for i in [UserId,MessageId,Effect]]
+    UserId,MessageId,Effect = [Markup(i) for i in [UserId,MessageId,Effect]]
     return myLikes.create_like(UserId,MessageId,Effect)
 
 @app.route("/api/delete_message/<UserId>/<MessageId>")
@@ -64,11 +64,11 @@ def fetch_messages():
 
 # @app.route("/api/likes/<MessageId>")
 # def fetch_likes(MessageId):
-#     return mySelector.fetch_likes(escape(MessageId))
+#     return mySelector.fetch_likes(Markup(MessageId))
 
 # @app.route("/api/username/<UserId>")
 # def fetch_username(UserId):
-#     return mySelector.fetch_username(escape(UserId))
+#     return mySelector.fetch_username(Markup(UserId))
 
 app.run(debug=True)
 

@@ -9,10 +9,17 @@ from typing import TypeAlias
 
 JSON_data: TypeAlias = str
 
-
-fieldnames_users = ["user_id", "user_name", "email", "salt", "hashed", "pfp_id"]
-fieldnames_likes = ["message_id", "user_id"]
-fieldnames_messages = [
+FIELDNAMES_LIKES = ["message_id", "user_id"]
+FIELDNAMES_USERS = [
+    "user_id",
+    "username",
+    "email",
+    "pfp_id",
+    "salt",
+    "hashed",
+    "pfp_id",
+]
+FIELDNAMES_MESSAGES = [
     "message_id",
     "children_ids",
     "parent_id",
@@ -39,7 +46,7 @@ def verify_password(username: str, passwrd: str) -> tuple[bool, str]:
     with open("data/csv/users.csv", "r") as csv_file:
         users_csv = csv.DictReader(csv_file)
         current_users = [
-            [line["salt"], line["hashed"], line["user_name"]] for line in users_csv
+            [line["salt"], line["hashed"], line["username"]] for line in users_csv
         ]
         usersnames = [users[2] for users in current_users]
         if username not in usersnames:
@@ -58,7 +65,10 @@ def verify_password(username: str, passwrd: str) -> tuple[bool, str]:
 # Management of the users
 # TODO: rewrite properly +
 # TODO: verify email is an email before creating
-# TODO: verify that email is not in use before creating
+
+DEFAULT_USER_PFP = "001"
+
+
 class User:
     def __init__(self) -> None:
         pass
@@ -66,46 +76,50 @@ class User:
     def create_user(self, username: str, email: str, password: str) -> str:
         with open("data/csv/users.csv", "r") as csv_file:
             users_csv = csv.DictReader(csv_file)
-            current_users = [[line["user_id"], line["user_name"]] for line in users_csv]
-            usersnames = [users[1] for users in current_users]
-            usersids = [users[0] for users in current_users]
-            if username in usersnames:
-                return "Error: Username already exists"
-            else:
-                userid = ""
-                while (userid in usersids) or userid == "":
-                    userid = str(hex(random.randint(1, 999_999_999)))
+            for line in users_csv:
+                if line["username"] == username:
+                    return "Error: Username already in use"
+                if line["email"] == email:
+                    return "Error: Email already in use"
+        salt, hashed = generate_hash(password)
+        user_id, message_count = None, None
+        with open("data/json/variables.json", "r") as json_file:
+            variables = json.load(json_file)
+            user_id = variables["number_of_users"] + 1
+            message_count = variables["number_of_messages"]
+        with open("data/json/variables.json", "w") as json_file:
+            data = {"number_of_users": user_id, "number_of_messages": message_count}
+            json_file.write(json.dumps(data, indent=4))
+        with open("data/csv/users.csv", "a", newline="") as csv_file:
+            users_csv = csv.DictWriter(csv_file, fieldnames=FIELDNAMES_USERS)
+            data = {
+                "user_id": user_id,
+                "username": username,
+                "email": email,
+                "pfp_id": DEFAULT_USER_PFP,
+                "salt": salt,
+                "hashed": hashed,
+            }
+            users_csv.writerow(data)
+            return "Success: User created"
 
-                salt, hashed = generate_hash(password)
-                with open("data/csv/users.csv", "a", newline="") as csv_file:
-                    users_csv = csv.DictWriter(csv_file, fieldnames=fieldnames_users)
-                    data = {
-                        "user_id": userid,
-                        "user_name": username,
-                        "email": email,
-                        "salt": salt,
-                        "hashed": hashed,
-                    }
-                    users_csv.writerow(data)
-                    return "Success: User created"
-
-    def modify_username(self, userid: str, new_username: str) -> str:
+    def modify_username(self, user_id: str, new_username: str) -> str:
         row = None
         old_file = None
         with open("data/csv/users.csv", "r") as csv_file:
             users_csv = [row for row in csv.DictReader(csv_file)]
             old_file = users_csv
             for index, value in enumerate(users_csv):
-                if value["user_id"] == userid:
+                if value["user_id"] == user_id:
                     row = index
             if row == None:
                 return "Error: User id not found"
 
         with open("data/csv/users.csv", "w", newline="") as csv_file:
-            users_csv = csv.DictWriter(csv_file, fieldnames=fieldnames_users)
+            users_csv = csv.DictWriter(csv_file, fieldnames=FIELDNAMES_USERS)
             new_row = {
-                "user_id": userid,
-                "user_name": new_username,
+                "user_id": user_id,
+                "username": new_username,
                 "email": old_file[row]["email"],
                 "salt": old_file[row]["salt"],
                 "hashed": old_file[row]["hashed"],
@@ -118,7 +132,7 @@ class User:
     def modify_email(self) -> None:
         return None
 
-    def delete_user(self, userid):
+    def delete_user(self, user_id):
         return None
 
 
@@ -139,7 +153,7 @@ class Like:
 
             if not (like_already_exist):
                 with open("data/csv/likes.csv", "a", newline="") as csv_file:
-                    likes_csv = csv.DictWriter(csv_file, fieldnames=fieldnames_likes)
+                    likes_csv = csv.DictWriter(csv_file, fieldnames=FIELDNAMES_LIKES)
                     data = {"message_id": message_id, "user_id": user_id}
                     likes_csv.writerow(data)
                     return "Success: Like has been added"
@@ -160,7 +174,7 @@ class Like:
 
             if like_already_exist:
                 with open("data/csv/likes.csv", "w", newline="") as csv_file:
-                    likes_csv = csv.DictWriter(csv_file, fieldnames=fieldnames_likes)
+                    likes_csv = csv.DictWriter(csv_file, fieldnames=FIELDNAMES_LIKES)
                     likes_csv.writeheader()
                     likes_csv.writerows(old_file)
                     return "Success: Like has been deleted"
@@ -193,7 +207,7 @@ class Message:
                 children.append(message_id)
                 with open("data/csv/messages.csv", "w", newline="") as csv_file:
                     messages_csv = csv.DictWriter(
-                        csv_file, fieldnames=fieldnames_messages
+                        csv_file, fieldnames=FIELDNAMES_MESSAGES
                     )
                     new_row = {
                         "message_id": old_file[row]["message_id"],
@@ -208,7 +222,7 @@ class Message:
                     messages_csv.writerows(old_file)
 
             with open("data/csv/messages.csv", "a", newline="") as csv_file:
-                messages_csv = csv.DictWriter(csv_file, fieldnames=fieldnames_messages)
+                messages_csv = csv.DictWriter(csv_file, fieldnames=FIELDNAMES_MESSAGES)
                 data = {
                     "message_id": message_id,
                     "children_ids": "[]",
@@ -235,7 +249,7 @@ class Message:
                     row = list(messages.keys()).index(message_id)
                     with open("data/csv/messages.csv", "w", newline="") as csv_file:
                         messages_csv = csv.DictWriter(
-                            csv_file, fieldnames=fieldnames_messages
+                            csv_file, fieldnames=FIELDNAMES_MESSAGES
                         )
                         new_row = {
                             "message_id": message_id,
@@ -277,7 +291,7 @@ class Message:
 
                     with open("data/csv/messages.csv", "w", newline="") as csv_file:
                         messages_csv = csv.DictWriter(
-                            csv_file, fieldnames=fieldnames_messages
+                            csv_file, fieldnames=FIELDNAMES_MESSAGES
                         )
                         messages_csv.writeheader()
                         messages_csv.writerows(list(old_file.values()))
@@ -332,7 +346,7 @@ class Selector:
             for line in users_csv:
                 if line["user_id"] == user_id:
                     return {
-                        "username": line["user_name"],
+                        "username": line["username"],
                         "pfp_url": f"static/images/PFP/image_part_{line['pfp_id']}.jpg",
                     }
         return "."
