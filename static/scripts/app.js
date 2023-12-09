@@ -226,7 +226,7 @@ window.addEventListener('scroll', function () {
         if (scrollPosition < bannerHeight / 2) {
             banner.style.scale = 1 - ((scrollPosition / bannerHeight) / 20);
         }
-        banner.style.borderRadius = `${scrollPosition / bannerHeight * 6}vw`;
+        banner.style.borderRadius = `${scrollPosition / bannerHeight * 5}vw`;
         if (scrollPosition < bannerHeight) {
             midText.style.top = `${100 - (scrollPosition - (bannerHeight / 2)) / bannerHeight * 100}%`;
             midText.style.transform = 'translateY(0)';
