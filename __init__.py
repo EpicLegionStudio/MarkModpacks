@@ -18,14 +18,14 @@ def index_page():
 def home_page():
     session["userid"] = None
     session["username"] = None
-    return render_template("index.html", session=session)
+    return render_template("pages/home.html", session=session)
 
 
 @app.route("/profile")
 def profile_page():
     session["userid"] = None
     session["username"] = None
-    return render_template("profile.html", session=session)
+    return render_template("pages/profile.html", session=session)
 
 
 # API for interacting with CSV files
