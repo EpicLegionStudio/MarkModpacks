@@ -102,7 +102,7 @@ body::-webkit-scrollbar {
 
 @keyframes left1 {
     from {
-        transform: translateX(25%);
+        transform: translateX(35%);
     }
 
     to {
@@ -199,7 +199,7 @@ body::-webkit-scrollbar {
 
 .mainTitle2 {
     display: block;
-   background-color: red;
+    background-color: red;
     background-image: linear-gradient(45deg, rgb(223, 209, 173), rgb(212, 206, 188));
     background-size: 100%;
     background-repeat: repeat;
