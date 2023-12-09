@@ -134,17 +134,6 @@ input:-moz-placeholder {
     flex-direction: row;
 }
 
-#sumbitButton {
-    background-color: rgb(11, 31, 50);
-    padding: 0.45em;
-    color: rgb(244, 239, 236);
-    font-family: "blockFont", sans-serif;
-    font-size: 0.9em;
-    border: none;
-    width: 5em;
-    align-self: flex-end;
-}
-
 .commentForm {
     display: flex;
     flex-direction: column;
@@ -343,6 +332,14 @@ input:-moz-placeholder {
     width: 5em;
     align-self: flex-end;
     border: none;
+}
+
+.replySumbitButton:hover {
+    background-color: rgb(18, 63, 102);
+}
+
+.replySumbitButton:active {
+    background-color: rgb(11, 31, 50);
 }
 
 #CancelSubmit {
