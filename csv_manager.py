@@ -7,9 +7,6 @@ import time
 import tempfile
 import pprint
 import os
-from typing import TypeAlias
-
-JSON_data: TypeAlias = str
 
 DEFAULT_USER_PFP = "001"
 FIELDNAMES_LIKES = ["user_id", "message_id"]
@@ -202,7 +199,6 @@ class User:
 
 
 # Management of likes
-# NOTE: PLEASE RUN delete_like BEFORE create_like TO DELETE PREVIOUS REACTION
 class Like:
     def __init__(self) -> None:
         pass
@@ -368,20 +364,19 @@ class Selector:
     def __init__(self) -> None:
         pass
 
-    def fetch_messages(self) -> JSON_data:
+    def fetch_messages(self) -> dict:
         with open("data/csv/messages.csv", "r") as csv_file:
             messages_csv = csv.DictReader(csv_file)
             response = {}
-            for line_index, line_content in enumerate(messages_csv):
-                if line_content["parent_id"] == "None":
-                    response[line_index] = self.format_subtree_messages(line_content)
-            pprint.pprint(response)
-            return json.dumps(response, indent=2)
+            for idx, line in enumerate(messages_csv):
+                if line["parent_id"] == "None":
+                    response[idx] = self.format_subtree_messages(line)
+            return response
 
     def format_subtree_messages(self, line_content):
         children_ids = eval(line_content["children_ids"])
         amount_of_nodes = len(children_ids)
-        user_details = self.fetch_user_info(line_content["user_id"])
+        user_details = self.fetch_user(line_content["user_id"])
         likes_users_ids = self.fetch_likes(line_content["message_id"])
         line_content["username"] = user_details["username"]
         line_content["pfp_url"] = user_details["pfp_url"]
@@ -401,13 +396,14 @@ class Selector:
             return line_content
 
     # TODO: test this to make sure it doesnt have bugs
-    def fetch_user_info(self, user_id: str) -> dict:
+    def fetch_user(self, user_id: str) -> dict:
         with open("data/csv/users.csv", "r") as csv_file:
             users_csv = csv.DictReader(csv_file)
             for line in users_csv:
                 if line["user_id"] == user_id:
                     return {
                         "username": line["username"],
+                        "email": line["email"],
                         "pfp_url": f"static/images/PFP/image_part_{line['pfp_id']}.jpg",
                     }
         return {}
@@ -422,8 +418,28 @@ class Selector:
                 if line["message_id"] == message_id
             ]
 
-    def fetch_email(self, user_id) -> JSON_data:
-        return None
+    def fetch_user_likes(self, user_id: str) -> list:
+        with open("data/csv/likes.csv", "r") as csv_file:
+            likes_csv = csv.DictReader(csv_file)
+            return [
+                line["message_id"] for line in likes_csv if line["user_id"] == user_id
+            ]
+
+    def fetch_user_messages(self, user_id: str) -> dict:
+        with open("data/csv/messages.csv", "r") as csv_file:
+            messages_csv = csv.DictReader(csv_file)
+            return {
+                idx: line
+                for idx, line in enumerate(messages_csv)
+                if line["user_id"] == user_id
+            }
+
+    def fetch_message_by_id(self, message_id: str) -> dict:
+        with open("data/csv/messages.csv", "r") as csv_file:
+            messages_csv = csv.DictReader(csv_file)
+            return [line for line in messages_csv if line["message_id"] == message_id][
+                0
+            ]
 
 
 myMessages = Message()
