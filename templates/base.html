@@ -24,6 +24,16 @@
         rel="stylesheet">
     {% block header %}
     {% endblock %}
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+            <script>
+                alert('{{message}}')
+            </script>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    
 </head>
 
 {% block body %}

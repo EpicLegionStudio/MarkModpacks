@@ -1,6 +1,5 @@
 import csv
 import hashlib
-import random
 import secrets
 import json
 import time
@@ -17,6 +16,7 @@ FIELDNAMES_USERS = [
     "pfp_id",
     "salt",
     "hashed",
+    "session_id",
 ]
 FIELDNAMES_MESSAGES = [
     "message_id",
@@ -27,38 +27,30 @@ FIELDNAMES_MESSAGES = [
     "time",
 ]
 
-random.seed(10)
-
 # Management of passwords
 # TODO: add email login option
 
 
-def generate_hash(passwrd: str) -> tuple[bytes, bytes]:
-    password = passwrd.encode("ASCII")
+def generate_hash(password: str) -> tuple[bytes, bytes]:
+    password = password.encode("ASCII")
     salt = secrets.token_bytes(16)
     hashed = hashlib.pbkdf2_hmac("sha256", password, salt, 500000)
     return (salt, hashed)
 
 
 # TODO: RETURN USERID FOR FRONTEND TO USE
-def verify_password(username: str, passwrd: str) -> tuple[bool, str]:
+def verification(identification: str, password: str) -> tuple[bool, str]:
     with open("data/csv/users.csv", "r") as csv_file:
         users_csv = csv.DictReader(csv_file)
-        current_users = [
-            [line["salt"], line["hashed"], line["username"]] for line in users_csv
-        ]
-        usersnames = [users[2] for users in current_users]
-        if username not in usersnames:
-            return (False, f"""Error: username "{username}" does not exists""")
-        else:
-            salt = eval([x[0] for x in current_users if x[2] == username][0])
-            hashed = eval([x[1] for x in current_users if x[2] == username][0])
-            generated_hash = hashlib.pbkdf2_hmac(
-                "sha256", passwrd.encode("ASCII"), salt, 500000
-            )
-            if hashed == generated_hash:
-                return (True, f"Success: Good password")
-        return (False, f"Error: incorrect password")
+        for line in users_csv:
+            if identification in (line["username"], line["email"]):
+                salt = eval(line["salt"])
+                password = password.encode("ASCII")
+                hashed = str(hashlib.pbkdf2_hmac("sha256", password, salt, 500000))
+                if hashed == line["hashed"]:
+                    return (True, line["user_id"])
+                return (False, "Wrong password")
+        return (False, "Wrong username")
 
 
 def fetch_variables(new_users: int = 0, new_messages: int = 0) -> tuple[int, int]:
@@ -101,6 +93,7 @@ class User:
                 "pfp_id": DEFAULT_USER_PFP,
                 "salt": salt,
                 "hashed": hashed,
+                "session_id": None,
             }
             users_csv.writerow(data)
             return "Success: User created"
@@ -125,6 +118,7 @@ class User:
                         "pfp_id": line["pfp_id"],
                         "salt": line["salt"],
                         "hashed": line["hashed"],
+                        "session_id": line["session_id"],
                     }
                     new_csv.writerow(data)
                     return_message = "Sucess: Username changed"
@@ -152,6 +146,7 @@ class User:
                         "pfp_id": new_pfp_id,
                         "salt": line["salt"],
                         "hashed": line["hashed"],
+                        "session_id": line["session_id"],
                     }
                     new_csv.writerow(data)
                     return_message = "Sucess: Profile picture changed"
@@ -183,6 +178,7 @@ class User:
                         "pfp_id": line["pfp_id"],
                         "salt": line["salt"],
                         "hashed": line["hashed"],
+                        "session_id": line["session_id"],
                     }
                     new_csv.writerow(data)
                     return_message = "Sucess: Email changed"
