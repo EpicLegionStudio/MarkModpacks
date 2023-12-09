@@ -11,7 +11,8 @@ from typing import TypeAlias
 
 JSON_data: TypeAlias = str
 
-FIELDNAMES_LIKES = ["message_id", "user_id"]
+DEFAULT_USER_PFP = "001"
+FIELDNAMES_LIKES = ["user_id", "message_id"]
 FIELDNAMES_USERS = [
     "user_id",
     "username",
@@ -25,7 +26,7 @@ FIELDNAMES_MESSAGES = [
     "children_ids",
     "parent_id",
     "user_id",
-    "message_content",
+    "content",
     "time",
 ]
 
@@ -63,11 +64,21 @@ def verify_password(username: str, passwrd: str) -> tuple[bool, str]:
         return (False, f"Error: incorrect password")
 
 
+def fetch_variables(new_users: int = 0, new_messages: int = 0) -> tuple[int, int]:
+    user_count, message_count = None, None
+    with open("data/json/variables.json", "r") as json_file:
+        variables = json.load(json_file)
+        user_count = variables["number_of_users"] + new_users
+        message_count = variables["number_of_messages"] + new_messages
+    with open("data/json/variables.json", "w") as json_file:
+        data = {"number_of_users": user_count, "number_of_messages": message_count}
+        json_file.write(json.dumps(data, indent=2))
+    return (user_count, message_count)
+
+
 # Management of the users
 # TODO: rewrite properly +
 # TODO: verify email is an email before creating
-
-DEFAULT_USER_PFP = "001"
 
 
 class User:
@@ -83,14 +94,7 @@ class User:
                 if line["email"] == email:
                     return "Error: Email already in use"
         salt, hashed = generate_hash(password)
-        user_id, message_count = None, None
-        with open("data/json/variables.json", "r") as json_file:
-            variables = json.load(json_file)
-            user_id = variables["number_of_users"] + 1
-            message_count = variables["number_of_messages"]
-        with open("data/json/variables.json", "w") as json_file:
-            data = {"number_of_users": user_id, "number_of_messages": message_count}
-            json_file.write(json.dumps(data, indent=4))
+        user_id, _ = fetch_variables(new_users=1)
         with open("data/csv/users.csv", "a", newline="") as csv_file:
             users_csv = csv.DictWriter(csv_file, fieldnames=FIELDNAMES_USERS)
             data = {
@@ -204,43 +208,33 @@ class Like:
         pass
 
     def create_like(self, user_id: str, message_id: str) -> str:
-        with open("data/csv/likes.csv", "r") as csv_file:
-            likes_csv = [line for line in csv.DictReader(csv_file)]
-            like_already_exist = False
+        with open("data/csv/likes.csv", "r+", newline="") as csv_file:
+            likes_csv = csv.DictReader(csv_file)
             for line in likes_csv:
-                if (line["message_id"] == message_id) and (line["user_id"] == user_id):
-                    like_already_exist = True
-                    break
-
-            if not (like_already_exist):
-                with open("data/csv/likes.csv", "a", newline="") as csv_file:
-                    likes_csv = csv.DictWriter(csv_file, fieldnames=FIELDNAMES_LIKES)
-                    data = {"message_id": message_id, "user_id": user_id}
-                    likes_csv.writerow(data)
-                    return "Success: Like has been added"
-            else:
-                return "Error: Please delete existant data"
+                if line["message_id"] == message_id and line["user_id"] == user_id:
+                    return "Fail: Like already exists"
+            data = {"message_id": message_id, "user_id": user_id}
+            likes_csv = csv.DictWriter(csv_file, fieldnames=FIELDNAMES_LIKES)
+            likes_csv.writerow(data)
+            return "Succes: Like created"
 
     def delete_like(self, user_id: str, message_id: str) -> str:
         with open("data/csv/likes.csv", "r") as csv_file:
-            likes_csv = [line for line in csv.DictReader(csv_file)]
-            old_file = likes_csv
-            like_already_exist = False
-
-            for index, line in enumerate(likes_csv):
-                if (line["message_id"] == message_id) and (line["user_id"] == user_id):
-                    like_already_exist = True
-                    old_file.pop(index)
-                    break
-
-            if like_already_exist:
-                with open("data/csv/likes.csv", "w", newline="") as csv_file:
-                    likes_csv = csv.DictWriter(csv_file, fieldnames=FIELDNAMES_LIKES)
-                    likes_csv.writeheader()
-                    likes_csv.writerows(old_file)
-                    return "Success: Like has been deleted"
-            else:
-                return "Error: Like does not exist"
+            likes_csv = csv.DictReader(csv_file)
+            new_file = open("data/csv/new_likes.csv", "a", newline="")
+            new_csv = csv.DictWriter(new_file, fieldnames=FIELDNAMES_LIKES)
+            new_csv.writeheader()
+            return_message = "Fail: Could not find the like"
+            for line in likes_csv:
+                if line["message_id"] == message_id and line["user_id"] == user_id:
+                    return_message = "Sucess: Like deleted"
+                else:
+                    new_csv.writerow(line)
+            new_file.close()
+        if os.path.exists("data/csv/new_likes.csv"):
+            os.remove("data/csv/likes.csv")
+            os.rename("data/csv/new_likes.csv", "data/csv/likes.csv")
+        return return_message
 
 
 # Management of the messages
@@ -251,116 +245,120 @@ class Message:
     def __init__(self) -> None:
         pass
 
-    def create_message(
-        self, user_id: str, message_content: str, parent_id: str = "None"
-    ) -> str:
-        with open("data/csv/messages.csv", "r") as csv_file:
-            messages_csv = [line for line in csv.DictReader(csv_file)]
-            old_file = messages_csv
-            messages_ids = [message["message_id"] for message in messages_csv]
-            message_id = ""
-            while (message_id in messages_ids) or message_id == "":
-                message_id = str(hex(random.randint(1, 999_999_999)))
-
-            if not (parent_id == "None"):
-                row = messages_ids.index(parent_id)
-                children: list[str] = eval(messages_csv[row]["children_ids"])
-                children.append(message_id)
-                with open("data/csv/messages.csv", "w", newline="") as csv_file:
-                    messages_csv = csv.DictWriter(
-                        csv_file, fieldnames=FIELDNAMES_MESSAGES
-                    )
-                    new_row = {
-                        "message_id": old_file[row]["message_id"],
-                        "children_ids": children,
-                        "parent_id": old_file[row]["parent_id"],
-                        "user_id": old_file[row]["user_id"],
-                        "message_content": old_file[row]["message_content"],
-                        "time": old_file[row]["time"],
-                    }
-                    old_file[row] = new_row
-                    messages_csv.writeheader()
-                    messages_csv.writerows(old_file)
-
-            with open("data/csv/messages.csv", "a", newline="") as csv_file:
-                messages_csv = csv.DictWriter(csv_file, fieldnames=FIELDNAMES_MESSAGES)
-                data = {
-                    "message_id": message_id,
-                    "children_ids": "[]",
-                    "parent_id": parent_id,
-                    "user_id": user_id,
-                    "message_content": message_content,
-                    "time": time.time(),
-                }
-                messages_csv.writerow(data)
-
-        return "Sucess: New message created"
-
-    def modify_message(
-        self, user_id: str, message_id: str, message_content: str
-    ) -> str:
-        with open("data/csv/messages.csv", "r") as csv_file:
-            messages_csv = [message for message in csv.DictReader(csv_file)]
-            old_file = messages_csv
-            messages = {
-                message["message_id"]: message["user_id"] for message in messages_csv
-            }
-            if message_id in messages:
-                if messages[message_id] == user_id:
-                    row = list(messages.keys()).index(message_id)
-                    with open("data/csv/messages.csv", "w", newline="") as csv_file:
-                        messages_csv = csv.DictWriter(
-                            csv_file, fieldnames=FIELDNAMES_MESSAGES
-                        )
-                        new_row = {
-                            "message_id": message_id,
-                            "children_ids": old_file[row]["children_ids"],
-                            "parent_id": old_file[row]["parent_id"],
-                            "user_id": user_id,
-                            "message_content": message_content,
-                            "time": old_file[row]["time"],
+    def create_message(self, user_id: str, content: str, parent_id: str) -> str:
+        _, message_id = fetch_variables(new_messages=1)
+        if parent_id != "None":
+            with open("data/csv/messages.csv", "r") as csv_file:
+                messages_csv = csv.DictReader(csv_file)
+                new_file = open("data/csv/new_messages.csv", "a", newline="")
+                new_csv = csv.DictWriter(new_file, fieldnames=FIELDNAMES_MESSAGES)
+                new_csv.writeheader()
+                for line in messages_csv:
+                    if line["message_id"] == parent_id:
+                        children_ids: list = eval(line["children_ids"])
+                        children_ids.append(message_id)
+                        data = {
+                            "message_id": line["message_id"],
+                            "children_ids": children_ids,
+                            "parent_id": line["parent_id"],
+                            "user_id": line["user_id"],
+                            "content": line["content"],
+                            "time": line["time"],
                         }
-                        old_file[row] = new_row
-                        messages_csv.writeheader()
-                        messages_csv.writerows(old_file)
-                        return "Success: Message modified"
-                else:
-                    return "Error: Denied permisson"
-            else:
-                return "Error: Message does not exist"
+                        new_csv.writerow(data)
+                    else:
+                        new_csv.writerow(line)
+                new_file.close()
+            if os.path.exists("data/csv/new_messages.csv"):
+                os.remove("data/csv/messages.csv")
+                os.rename("data/csv/new_messages.csv", "data/csv/messages.csv")
 
-    def delete_message(self, user_id: str, message_id: str) -> str:
-        with open("data/csv/messages.csv", "r") as csv_file:
-            messages_csv = {
-                message["message_id"]: message for message in csv.DictReader(csv_file)
+        with open("data/csv/messages.csv", "a", newline="") as csv_file:
+            messages_csv = csv.DictWriter(csv_file, fieldnames=FIELDNAMES_MESSAGES)
+            data = {
+                "message_id": message_id,
+                "children_ids": [],
+                "parent_id": parent_id,
+                "user_id": user_id,
+                "content": content,
+                "time": time.time(),
             }
-            old_file = messages_csv
-            if message_id in messages_csv:
-                if messages_csv[message_id]["user_id"] == user_id:
-                    if not (messages_csv[message_id]["parent_id"] == "None"):
-                        parent_id = messages_csv[message_id]["parent_id"]
-                        children = eval(messages_csv[parent_id]["children_ids"])
-                        children.remove(message_id)
-                        old_file[parent_id]["children_ids"] = children
+            messages_csv.writerow(data)
+            return "Sucess: New message created"
 
-                    if not (messages_csv[message_id]["children_ids"] == "[]"):
-                        children_ids = eval(messages_csv[message_id]["children_ids"])
-                        for child_id in children_ids:
-                            del old_file[child_id]
+    def modify_message(self, message_id: str, new_content: str) -> str:
+        with open("data/csv/messages.csv", "r") as csv_file:
+            messages_csv = csv.DictReader(csv_file)
+            new_file = open("data/csv/new_messages.csv", "a", newline="")
+            new_csv = csv.DictWriter(new_file, fieldnames=FIELDNAMES_MESSAGES)
+            new_csv.writeheader()
+            return_message = "Fail: Could not find message"
+            for line in messages_csv:
+                if line["message_id"] == message_id:
+                    data = {
+                        "message_id": line["message_id"],
+                        "children_ids": line["children_ids"],
+                        "parent_id": line["parent_id"],
+                        "user_id": line["user_id"],
+                        "content": new_content,
+                        "time": line["time"],
+                    }
+                    new_csv.writerow(data)
+                    return_message = "Sucess: Message modified"
 
-                    del old_file[message_id]
-
-                    with open("data/csv/messages.csv", "w", newline="") as csv_file:
-                        messages_csv = csv.DictWriter(
-                            csv_file, fieldnames=FIELDNAMES_MESSAGES
-                        )
-                        messages_csv.writeheader()
-                        messages_csv.writerows(list(old_file.values()))
-                        return "Success: Message as been deleted"
                 else:
-                    return "Error: Denied permisson"
-            else:
-                return "Error: Message does not exist"
+                    new_csv.writerow(line)
+            new_file.close()
+        if os.path.exists("data/csv/new_messages.csv"):
+            os.remove("data/csv/messages.csv")
+            os.rename("data/csv/new_messages.csv", "data/csv/messages.csv")
+        return return_message
+
+    def delete_message(self, message_id: str) -> str:
+        parent_id = "None"
+        return_message = "Fail: Could not find message"
+        with open("data/csv/messages.csv", "r") as csv_file:
+            messages_csv = csv.DictReader(csv_file)
+            new_file = open("data/csv/new_messages.csv", "a", newline="")
+            new_csv = csv.DictWriter(new_file, fieldnames=FIELDNAMES_MESSAGES)
+            new_csv.writeheader()
+            for line in messages_csv:
+                if line["message_id"] == message_id:
+                    parent_id = line["parent_id"]
+                    return_message = "Success: Message deleted"
+                else:
+                    new_csv.writerow(line)
+            new_file.close()
+        if os.path.exists("data/csv/new_messages.csv"):
+            os.remove("data/csv/messages.csv")
+            os.rename("data/csv/new_messages.csv", "data/csv/messages.csv")
+
+        if parent_id != "None":
+            with open("data/csv/messages.csv", "r") as csv_file:
+                messages_csv = csv.DictReader(csv_file)
+                new_file = open("data/csv/new_messages.csv", "a", newline="")
+                new_csv = csv.DictWriter(new_file, fieldnames=FIELDNAMES_MESSAGES)
+                new_csv.writeheader()
+                for line in messages_csv:
+                    if line["message_id"] == parent_id:
+                        children_ids: list = eval(line["children_ids"])
+                        children_ids.remove(message_id)
+                        data = {
+                            "message_id": line["message_id"],
+                            "children_ids": children_ids,
+                            "parent_id": line["parent_id"],
+                            "user_id": line["user_id"],
+                            "content": line["content"],
+                            "time": line["time"],
+                        }
+                        new_csv.writerow(data)
+                    else:
+                        new_csv.writerow(line)
+                new_file.close()
+            if os.path.exists("data/csv/new_messages.csv"):
+                os.remove("data/csv/messages.csv")
+                os.rename("data/csv/new_messages.csv", "data/csv/messages.csv")
+        return return_message
 
 
 # Fecht data
@@ -372,36 +370,38 @@ class Selector:
 
     def fetch_messages(self) -> JSON_data:
         with open("data/csv/messages.csv", "r") as csv_file:
-            messages_csv = {
-                line["message_id"]: line for line in csv.DictReader(csv_file)
-            }
-            data = {}
-            for message_id in messages_csv:
-                if messages_csv[message_id]["parent_id"] == "None":
-                    data[message_id] = self.format_subtree(
-                        messages_csv[message_id], messages_csv
-                    )
-            return json.dumps(data, indent=2)
+            messages_csv = csv.DictReader(csv_file)
+            response = {}
+            for line_index, line_content in enumerate(messages_csv):
+                if line_content["parent_id"] == "None":
+                    response[line_index] = self.format_subtree_messages(line_content)
+            pprint.pprint(response)
+            return json.dumps(response, indent=2)
 
-    def format_subtree(self, item_infos, selected_csv):
-        children = eval(item_infos["children_ids"])
-        amount_of_nodes = len(children)
-        user_infos = self.fetch_user_info(item_infos["user_id"])
-        item_infos["username"] = user_infos["username"]
-        item_infos["pfp_url"] = user_infos["pfp_url"]
-        item_infos["likes_count"] = self.fetch_likes(item_infos["message_id"])
-        item_infos["children_ids"] = []
+    def format_subtree_messages(self, line_content):
+        children_ids = eval(line_content["children_ids"])
+        amount_of_nodes = len(children_ids)
+        user_details = self.fetch_user_info(line_content["user_id"])
+        likes_users_ids = self.fetch_likes(line_content["message_id"])
+        line_content["username"] = user_details["username"]
+        line_content["pfp_url"] = user_details["pfp_url"]
+        line_content["likes_users_ids"] = likes_users_ids
+        line_content["children_ids"] = []
         if amount_of_nodes == 0:
-            return item_infos
+            return line_content
         else:
-            for child in children:
-                item_infos["children_ids"].append(
-                    {child: self.format_subtree(selected_csv[child], selected_csv)}
-                )
-            return item_infos
+            for child_index, child_id in enumerate(children_ids):
+                with open("data/csv/messages.csv", "r") as csv_file:
+                    messages_csv = csv.DictReader(csv_file)
+                    for line in messages_csv:
+                        if line["message_id"] == str(child_id):
+                            line_content["children_ids"].append(
+                                {child_index: self.format_subtree_messages(line)}
+                            )
+            return line_content
 
     # TODO: test this to make sure it doesnt have bugs
-    def fetch_user_info(self, user_id: str) -> dict[str]:
+    def fetch_user_info(self, user_id: str) -> dict:
         with open("data/csv/users.csv", "r") as csv_file:
             users_csv = csv.DictReader(csv_file)
             for line in users_csv:
@@ -410,17 +410,17 @@ class Selector:
                         "username": line["username"],
                         "pfp_url": f"static/images/PFP/image_part_{line['pfp_id']}.jpg",
                     }
-        return "."
+        return {}
 
     # TODO: test this to make sure it doesnt have bugs
-    def fetch_likes(self, message_id: str) -> int:
+    def fetch_likes(self, message_id: str) -> list:
         with open("data/csv/likes.csv", "r") as csv_file:
             likes_csv = csv.DictReader(csv_file)
-            total_likes = 0
-            for line in likes_csv:
-                if line["message_id"] == message_id:
-                    total_likes += 1
-            return total_likes
+            return [
+                line["user_id"]
+                for line in likes_csv
+                if line["message_id"] == message_id
+            ]
 
     def fetch_email(self, user_id) -> JSON_data:
         return None

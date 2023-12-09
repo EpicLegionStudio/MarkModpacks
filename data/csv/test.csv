@@ -1,4 +1,4 @@
-message_id,children_ids,parent_id,user_id,message_content,time
+message_id,children_ids,parent_id,user_id,message_content
 a,"['f','e','d']","None",test,3
 b,"['c','g']","None",test,3
 c,"[]","b",test,3
@@ -17,4 +17,4 @@ o,"[]","k",test,3
 p,"[]","i",test,3
 q,"[]","i",test,3
 r,"[]","i",test,3
-s,"[]","i",test,3 
+s,"[]","i",test,3

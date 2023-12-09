@@ -1,10 +1,17 @@
-from flask import Flask, render_template, session, request
+from flask import Flask, render_template, session, request, redirect, url_for
 from markupsafe import Markup, escape
 from csv_manager import myUsers, myMessages, mySelector, myLikes
 import time
 
 app = Flask(__name__)
 app.secret_key = "any random string"
+
+
+@app.route("/")
+def index_page():
+    session["userid"] = None
+    session["username"] = None
+    return redirect(url_for("home_page"))
 
 
 @app.route("/home")
@@ -36,16 +43,15 @@ def create_message(UserId, Message, ParentId):
     return myMessages.create_message(UserId, Message, ParentId)
 
 
-@app.route("/api/modify_message/<UserId>/<MessageId>/<Message>")
-def modify_message(UserId, MessageId, Message):
-    UserId, MessageId, Message = [Markup(i) for i in [UserId, MessageId, Message]]
-    return myMessages.modify_message(UserId, MessageId, Message)
+@app.route("/api/modify_message/<MessageId>/<NewMessage>")
+def modify_message(MessageId, NewMessage):
+    MessageId, NewMessage = [Markup(i) for i in [MessageId, NewMessage]]
+    return myMessages.modify_message(MessageId, NewMessage)
 
 
-@app.route("/api/delete_message/<UserId>/<MessageId>")
-def delete_message(UserId, MessageId):
-    UserId, MessageID = [Markup(i) for i in [UserId, MessageID]]
-    return myMessages.delete_message(UserId, MessageID)
+@app.route("/api/delete_message/<MessageId>")
+def delete_message(MessageId):
+    return myMessages.delete_message(Markup(MessageId))
 
 
 # API SECTION 2: USERS
@@ -74,10 +80,10 @@ def modify_pfp(UserId, NewPFPId):
 
 
 # API SECTION 3: LIKES
-@app.route("/api/create_like/<UserId>/<MessageId>/<Effect>")
-def create_like(UserId, MessageId, Effect):
-    UserId, MessageId, Effect = [Markup(i) for i in [UserId, MessageId, Effect]]
-    return myLikes.create_like(UserId, MessageId, Effect)
+@app.route("/api/create_like/<UserId>/<MessageId>")
+def create_like(UserId, MessageId):
+    UserId, MessageId = [Markup(i) for i in [UserId, MessageId]]
+    return myLikes.create_like(UserId, MessageId)
 
 
 @app.route("/api/delete_like/<UserId>/<MessageId>")
