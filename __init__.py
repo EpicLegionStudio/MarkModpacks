@@ -29,6 +29,20 @@ def profile_page():
     return render_template("pages/profile.html", session=session)
 
 
+@app.route("/login")
+def login_page():
+    session["userid"] = None
+    session["username"] = None
+    return render_template("auth/login.html", session=session)
+
+
+@app.route("/register")
+def register_page():
+    session["userid"] = None
+    session["username"] = None
+    return render_template("auth/register.html", session=session)
+
+
 # API for interacting with CSV files
 # SECTION 1: MESSAGES
 # SECTION 2: USERS
@@ -119,5 +133,6 @@ def fetch_user_likes():
 def fetch_user():
     return json.dumps(mySelector.fetch_user())
 
-if __name__=="__main__":
+
+if __name__ == "__main__":
     app.run(debug=True)
