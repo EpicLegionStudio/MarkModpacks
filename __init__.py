@@ -1,6 +1,7 @@
 from flask import Flask, render_template, session, request, redirect, url_for
 from markupsafe import Markup, escape
 from csv_manager import myUsers, myMessages, mySelector, myLikes
+import pprint
 import json
 
 app = Flask(__name__)
@@ -96,7 +97,7 @@ def delete_like(UserId, MessageId):
 # FIXME possibilities
 @app.route("/api/messages/fetch")
 def fetch_messages():
-    return json.dumps(mySelector.fetch_messages())
+    return json.dumps(mySelector.fetch_messages(), indent=2)
 
 
 @app.route("/api/messages/fetch/message/<user_id>")
@@ -118,5 +119,5 @@ def fetch_user_likes():
 def fetch_user():
     return json.dumps(mySelector.fetch_user())
 
-
-app.run(debug=True)
+if __name__=="__main__":
+    app.run(debug=True)
