@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block header %}
+<link rel="stylesheet" href="/static/styles/login.css">
+<title>login</title>
+{% endblock %}
+
+{% block body %}
+<body>
+    <div class="container">
+        <div class="mainContainer">
+            <div class="leftContainer">
+                <div class="login">
+                    Sign In
+                </div>
+                <form class="replyForm" autocomplete="on" method="post" action="/login">
+                    <div class="commentBox">
+                        <input type="text" class="replyCommentBox" name="identification"
+                            placeholder="Email or Username">
+                        <input type="password" class="replyCommentBox" name="password" placeholder="Password">
+                    </div>
+                    <button>
+                        <span class="button_top"> Sign In
+                        </span>
+                    </button>
+                    <div class="signUpLink">
+                        Don't have an account? Sign up
+                    </div>
+                </form>
+            </div>
+            <div class="rightContainer">
+                <img class="verticalImage" src="/static/images/sdsdf.png">
+
+            </div>
+        </div>
+
+    </div>
+</body>
+{% endblock %}
+

@@ -11,10 +11,10 @@
                 <div class="login">
                     Sign In
                 </div>
-                <form class="replyForm">
+                <form class="replyForm" autocomplete="on" method="post" action="/login">
                     <div class="commentBox">
-                        <input type="text" class="replyCommentBox" placeholder="Email or Username">
-                        <input type="password" class="replyCommentBox" placeholder="Password">
+                        <input type="text" class="replyCommentBox" name="identification" placeholder="Email or Username">
+                        <input type="password" class="replyCommentBox" name="password" placeholder="Password">
                     </div>
                     <button>
                         <span class="button_top"> Sign In

@@ -29,18 +29,17 @@ def profile_page():
     return render_template("pages/profile.html", session=session)
 
 
-@app.route("/login")
-def login_page():
+@app.route("/auth")
+def auth_page():
     session["userid"] = None
     session["username"] = None
-    return render_template("auth/login.html", session=session)
+    return render_template("auth/auth.html", session=session)
 
 
-@app.route("/register")
-def register_page():
-    session["userid"] = None
-    session["username"] = None
-    return render_template("auth/register.html", session=session)
+
+
+
+
 
 
 # API for interacting with CSV files
