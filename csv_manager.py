@@ -16,7 +16,6 @@ FIELDNAMES_USERS = [
     "pfp_id",
     "salt",
     "hashed",
-    "session_id",
 ]
 FIELDNAMES_MESSAGES = [
     "message_id",
@@ -93,7 +92,6 @@ class User:
                 "pfp_id": DEFAULT_USER_PFP,
                 "salt": salt,
                 "hashed": hashed,
-                "session_id": None,
             }
             users_csv.writerow(data)
             return "Success: User created"
@@ -118,7 +116,6 @@ class User:
                         "pfp_id": line["pfp_id"],
                         "salt": line["salt"],
                         "hashed": line["hashed"],
-                        "session_id": line["session_id"],
                     }
                     new_csv.writerow(data)
                     return_message = "Sucess: Username changed"
@@ -146,7 +143,6 @@ class User:
                         "pfp_id": new_pfp_id,
                         "salt": line["salt"],
                         "hashed": line["hashed"],
-                        "session_id": line["session_id"],
                     }
                     new_csv.writerow(data)
                     return_message = "Sucess: Profile picture changed"
@@ -178,7 +174,6 @@ class User:
                         "pfp_id": line["pfp_id"],
                         "salt": line["salt"],
                         "hashed": line["hashed"],
-                        "session_id": line["session_id"],
                     }
                     new_csv.writerow(data)
                     return_message = "Sucess: Email changed"

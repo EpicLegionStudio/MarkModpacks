@@ -10,41 +10,36 @@ app.secret_key = "5fa6c1bb-a3ea-457a-bdd1-e89d8b75af19"
 
 @app.route("/")
 def index_page():
-    session["userid"] = None
-    session["username"] = None
+    
     return redirect(url_for("home_page"))
 
 
 @app.route("/home")
 def home_page():
-    session["userid"] = None
-    session["username"] = None
+    
     return render_template("pages/home.html", session=session)
 
 
 @app.route("/profile")
 def profile_page():
-    session["userid"] = None
-    session["username"] = None
+ 
     return render_template("pages/profile.html", session=session)
 
 
 @app.route("/auth")
 def auth_page():
-    session["userid"] = None
-    session["username"] = None
+   
     return render_template("auth/auth.html", session=session)
 
 
 @app.route("/auth/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
-        session["userid"] = None
-        session["username"] = None
         identification = request.form["identification"]
         password = request.form["password"]
         state, response = verification(identification, password)
         if state == True:
+            session["user_id"] = response 
             return redirect(url_for("profile_page"))
         else:
             flash(response)
