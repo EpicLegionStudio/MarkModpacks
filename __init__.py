@@ -36,10 +36,15 @@ def auth_page():
     return render_template("auth/auth.html", session=session)
 
 
+@app.post("/auth/login")
+def login():
+    session["userid"] = None
+    session["username"] = None
+    identification = request.form["identification"]
+    password = request.form["password"]
+    print(identification,password)
 
-
-
-
+    return redirect(url_for("auth_page"))
 
 
 # API for interacting with CSV files
