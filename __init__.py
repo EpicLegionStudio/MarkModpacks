@@ -115,23 +115,23 @@ def fetch_messages():
 
 
 @app.route("/api/messages/fetch/message/<user_id>")
-def fetch_message_by_id():
-    return json.dumps(mySelector.fetch_message_by_id())
+def fetch_message_by_id(user_id):
+    return json.dumps(mySelector.fetch_message_by_id(user_id))
 
 
 @app.route("/api/messages/fetch/user/<user_id>")
-def fetch_messages_by_user():
-    return json.dumps(mySelector.fetch_user_messages())
+def fetch_messages_by_user(user_id):
+    return json.dumps(mySelector.fetch_user_messages(user_id))
 
 
 @app.route("/api/likes/<user_id>")
-def fetch_user_likes():
-    return json.dumps(mySelector.fetch_user_likes())
+def fetch_user_likes(user_id):
+    return json.dumps(mySelector.fetch_user_likes(user_id))
 
 
 @app.route("/api/user/<user_id>")
-def fetch_user():
-    return json.dumps(mySelector.fetch_user())
+def fetch_user(user_id):
+    return json.dumps(mySelector.fetch_user(user_id))
 
 
 if __name__ == "__main__":
