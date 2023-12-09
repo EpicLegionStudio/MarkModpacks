@@ -149,4 +149,4 @@ function writeComment(event=null) {
         .then(updateComments());
 }
 
-updateComments();
+// updateComments();
