@@ -147,3 +147,9 @@ button:active .button_top {
     /* Push the button downwards when pressed */
     transform: translateY(0);
 }
+
+.signUpLink{
+    color: rgb(223, 209, 173);
+    font-family: "popW";
+    font-size: 0.85em;
+}
