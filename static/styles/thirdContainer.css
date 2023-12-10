@@ -27,8 +27,8 @@
 
 .thirdContainerBox img {
     align-self: center;
-    width: 13em;
-    height: 13em;
+    width: 12em;
+    height: 12em;
     border-radius: 50%;
     border: 3px solid rgb(11, 31, 50);
 }
