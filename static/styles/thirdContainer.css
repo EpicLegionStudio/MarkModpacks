@@ -14,8 +14,8 @@
 
 .thirdContainerBox {
     color: rgb(244, 239, 236);
-    width: 25em;
-    padding: 1.35em;
+    width: 30em;
+    padding: 1.5em;
     box-sizing: border-box;
     background-color: rgb(14, 13, 13);
     border: 1px solid rgb(45, 45, 45);
@@ -27,8 +27,8 @@
 
 .thirdContainerBox img {
     align-self: center;
-    width: 10em;
-    height: 10em;
+    width: 13em;
+    height: 13em;
     border-radius: 50%;
     border: 3px solid rgb(11, 31, 50);
 }
@@ -39,11 +39,11 @@
     line-height: 1em;
     text-indent: 3em;
     color: rgb(190, 203, 203);
-    font-size: 1.25em;
+    font-size: 1.45em;
     text-align: left;
     display: flex;
     justify-content: center;
-    padding: 1em 0.5em 1em 0.5em;
+    padding: 1.25em 0.75em 1.25em 0.75em;
 }
 
 .button3C {
@@ -51,13 +51,13 @@
     --button_radius: 0.75em;
     --button_color: rgb(223, 209, 173);
     --button_outline_color: #000000;
-    font-size: 17px;
+    font-size: 1.35em;
     font-family: "futurist", sans-serif;
     font-weight: bolder;
     border: none;
     border-radius: var(--button_radius);
     background: var(--button_outline_color);
-    width: 6em;
+    width: 6.5em;
     text-align: center;
 }
 
