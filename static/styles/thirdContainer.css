@@ -82,3 +82,12 @@ button:active .button_top {
     /* Push the button downwards when pressed */
     transform: translateY(0);
 }
+
+.thirdContainerBoxTitle p {
+    position: relative;
+    font-family: "popW", sans-serif;
+    color: rgb(190, 203, 203);
+    font-size: 1em;
+    text-align: left;
+    padding: 0.25em 0.5em 0.5em 0.25em;
+}
