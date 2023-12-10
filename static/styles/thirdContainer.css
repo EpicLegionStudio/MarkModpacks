@@ -1,6 +1,6 @@
 .thirdContainer {
     height: 100vh;
-    background-color: hsl(216, 43%, 36%);
+    background-color: rgb(14, 13, 13);
     display: flex;
     justify-content: space-evenly;
     align-items: center;
@@ -13,54 +13,72 @@
 }
 
 .thirdContainerBox {
-    color: hsl(0, 0%, 94%);
-    width: 25%;
-    border: 1px solid black;
-    padding: 1vw;
+    color: rgb(244, 239, 236);
+    width: 20em;
+    padding: 1em;
     box-sizing: border-box;
-    background-color: rgb(11, 31, 50);
-    border-radius: 1.5vw;
-    font-size: 1.5vw;
+    background-color: rgb(14, 13, 13);
+    border: 1px solid rgb(45, 45, 45);
     display: flex;
     flex-wrap: wrap;
     z-index: 0;
-}
-
-.titleBox {
-    border-radius: 1.5vw;
-    display: flex;
-    text-align: center;
-    width: 100%;
-    height: 20%;
-    padding: 1vw;
-}
-
-.modpackTitle {
-    align-self: center;
-    font-family: "blockFont";
-    font-size: 2vw;
-    line-height: 2.5vw;
-    color: hsl(216, 48%, 43%);
+    justify-content: center;
 }
 
 .thirdContainerBox img {
     align-self: center;
-    width: 8vw;
-    height: 8vw;
-    border-radius: 1vw;
-    border: 3px solid #000000;
-    margin-right: 1vw;
-
+    width: 8em;
+    height: 8em;
+    border-radius: 50%;
+    border: 3px solid rgb(11, 31, 50);
 }
 
 .thirdContainerDescription {
     position: relative;
-    font-family: sans-serif;
-    text-indent: 3.5vw;
+    font-family: "popW", sans-serif;
+    text-indent: 3.5em;
     color: rgb(190, 203, 203);
-    font-size: 1.25vw;
+    font-size: 1em;
     text-align: left;
     display: flex;
     justify-content: center;
-    padding: 1.5vw;
+    padding: 1em;
+}
+
+.button3C {
+    /* Variables */
+    --button_radius: 0.75em;
+    --button_color: rgb(223, 209, 173);
+    --button_outline_color: #000000;
+    font-size: 17px;
+    font-family: "futurist", sans-serif;
+    font-weight: bolder;
+    border: none;
+    border-radius: var(--button_radius);
+    background: var(--button_outline_color);
+    width: 6em;
+    text-align: center;
+}
+
+.button_top {
+    display: block;
+    box-sizing: border-box;
+    border: 2px solid var(--button_outline_color);
+    border-radius: var(--button_radius);
+    padding: 0.5em 1em;
+    background: var(--button_color);
+    color: var(--button_outline_color);
+    transform: translateY(-0.2em);
+    transition: transform 0.1s ease;
+    text-align: center;
+}
+
+button:hover .button_top {
+    /* Pull the button upwards when hovered */
+    transform: translateY(-0.33em);
+}
+
+button:active .button_top {
+    /* Push the button downwards when pressed */
+    transform: translateY(0);
 }
