@@ -14,8 +14,8 @@
 
 .thirdContainerBox {
     color: rgb(244, 239, 236);
-    width: 20em;
-    padding: 1em;
+    width: 25em;
+    padding: 1.35em;
     box-sizing: border-box;
     background-color: rgb(14, 13, 13);
     border: 1px solid rgb(45, 45, 45);
@@ -35,14 +35,15 @@
 
 .thirdContainerDescription {
     position: relative;
-    font-family: "popW", sans-serif;
-    text-indent: 3.5em;
+    font-family: "futurist", sans-serif;
+    line-height: 1em;
+    text-indent: 3em;
     color: rgb(190, 203, 203);
-    font-size: 1em;
+    font-size: 1.25em;
     text-align: left;
     display: flex;
     justify-content: center;
-    padding: 1em;
+    padding: 1em 0.5em 1em 0.5em;
 }
 
 .button3C {
