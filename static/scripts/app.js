@@ -1,5 +1,4 @@
 function init() {
-    window.scrollTo(0, 0);
     fetchModpackData();
     new SmoothScroll(document, 80, 12)
 }
@@ -230,7 +229,7 @@ window.addEventListener('scroll', function () {
         if (scrollPosition < bannerHeight) {
             midText.style.top = `${100 - (scrollPosition - (bannerHeight / 2)) / bannerHeight * 100}%`;
             midText.style.transform = 'translateY(0)';
-            banner.style.backgroundPositionY = `${80 - scrollPosition / bannerHeight * 100}%`;
+            banner.style.backgroundPositionY = `${80 - scrollPosition / bannerHeight * 225}%`;
         } else {
             midText.style.transform = 'translateY(-50%)';
             let text = midText.textContent.split('');

@@ -245,7 +245,7 @@
     top: -5vw;
     left: -5vw;
     scale: 1;
-    transition: scale 0.2s ease-in-out;
+    transition: scale 0.2s ease-in-out, top 0.05s linear, left 0.05s linear;
     pointer-events: none;
     background: white;
     mix-blend-mode: difference;
