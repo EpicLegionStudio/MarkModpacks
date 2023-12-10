@@ -62,6 +62,17 @@ body::-webkit-scrollbar {
     src: url("/static/fonts/mutant-academy.dc-bb.ttf");
 }
 
+@font-face {
+    font-family: coolvetica;
+    src: url("/static/fonts/coolveticaor.otf");
+}
+
+@font-face {
+    font-family: coolveticaItalics;
+    src: url("/static/fonts/coolveticait.otf");
+}
+
+
 .bannerContainer {
     background-color: hwb(220 5% 89%);
     width: 100%;

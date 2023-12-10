@@ -1,9 +1,10 @@
 .thirdContainer {
-    height: 100vh;
+    height: 700vh;
     background-color: rgb(14, 13, 13);
     display: flex;
-    justify-content: space-evenly;
+    justify-content: space-between;
     align-items: center;
+    flex-direction: column;
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -25,6 +26,21 @@
     justify-content: center;
 }
 
+#parent {
+    color: rgb(223, 209, 173);
+    font-family: "coolvetica", sans-serif;
+    margin-top: 100vh;
+    font-size: 14.5em;
+    text-align: center;
+    white-space: pre-line;
+}
+
+#parent span:hover {
+    font-family: "coolveticaItalics", sans-serif;
+    cursor: pointer;
+    white-space: pre-line;
+}
+
 .thirdContainerBox img {
     align-self: center;
     width: 12em;
@@ -38,7 +54,7 @@
     font-family: "futurist", sans-serif;
     line-height: 1em;
     text-indent: 3em;
-    color: rgb(190, 203, 203);
+    color: rgb(244, 239, 236);
     font-size: 1.45em;
     text-align: left;
     display: flex;
