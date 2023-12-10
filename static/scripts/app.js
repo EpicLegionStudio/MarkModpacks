@@ -1,6 +1,13 @@
 function init() {
     fetchModpackData();
     new SmoothScroll(document, 80, 12)
+    if (window.scrollY > document.getElementById("banner").offsetHeight * 3.5) {
+        let midTextContainer = document.querySelector('.midTextContainer');
+        midTextContainer.style.position = 'absolute';
+        midTextContainer.style.top = `${bannerHeight * 3.5}px`;
+        document.getElementById("MidText").style.transform = 'translateY(-100%)';
+        document.getElementById("MidText2").style.transform = 'translateY(-150%)';
+    }
 }
 
 // this is fucking copy pasted (by don)
@@ -225,7 +232,7 @@ window.addEventListener('scroll', function () {
         if (scrollPosition < bannerHeight / 2) {
             banner.style.scale = 1 - ((scrollPosition / bannerHeight) / 20);
         }
-        banner.style.borderRadius = `${scrollPosition / bannerHeight * 6}vw`;
+        banner.style.borderRadius = `${scrollPosition / bannerHeight * 5}vw`;
         if (scrollPosition < bannerHeight) {
             midText.style.top = `${100 - (scrollPosition - (bannerHeight / 2)) / bannerHeight * 100}%`;
             midText.style.transform = 'translateY(0)';
@@ -818,4 +825,22 @@ function clickPFPTransition(index, newPFP) {
 function changeBio(index) {
     let profile = document.querySelector(".profile");
     profile.style.left = `${-index * 100}vw`;
+}
+
+function expandSortBy() {
+    let newest = document.getElementById("sortNew");
+    let oldest = document.getElementById("sortOld");
+    let likes = document.getElementById("sortLikes");
+    let sortArrow = document.getElementById("sortArrow");
+    if (newest.style.left == "0vw") {
+        newest.style.left = "-4em";
+        oldest.style.left = "-4em";
+        likes.style.left = "-4em";
+        sortArrow.style.transform = "rotate(-90deg)";
+        return;
+    }
+    newest.style.left = "0vw";
+    oldest.style.left = "5vw";
+    likes.style.left = "10vw";
+    sortArrow.style.transform = "rotate(0deg)";
 }
