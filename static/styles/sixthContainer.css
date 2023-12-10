@@ -89,9 +89,9 @@ input:-moz-placeholder {
     position: relative;
     display: inline-block;
     background-color: rgb(244, 239, 236);
-    padding: 0.15em 1vw;
+    padding: 0.15em 0.15em;
     z-index: 4;
-    margin-left: 0.5em;
+
     cursor: pointer;
 }
 
