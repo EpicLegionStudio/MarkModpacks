@@ -99,7 +99,7 @@ input:-moz-placeholder {
     display: inline-block;
     width: 0.75em;
     height: 0.75em;
-    transform: rotate(-90deg);
+    transform: rotate(0deg);
     transition: transform 0.3s ease-in-out;
 }
 
@@ -107,6 +107,8 @@ input:-moz-placeholder {
     position: absolute;
     display: inline-block;
     cursor: pointer;
+    padding: 0.15em;
+    margin-left: 0.75em;
 }
 
 .sortByOption {

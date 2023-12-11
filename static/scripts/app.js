@@ -832,17 +832,17 @@ function expandSortBy() {
     let oldest = document.getElementById("sortOld");
     let likes = document.getElementById("sortLikes");
     let sortArrow = document.getElementById("sortArrow");
-    if (newest.style.left == "0vw") {
-        newest.style.left = "-4em";
-        oldest.style.left = "-4em";
-        likes.style.left = "-4em";
-        sortArrow.style.transform = "rotate(-90deg)";
+    if (newest.style.left == "0em") {
+        newest.style.left = "-5em";
+        oldest.style.left = "-5em";
+        likes.style.left = "-5em";
+        sortArrow.style.transform = "rotate(0deg)";
         return;
     }
-    newest.style.left = "0vw";
-    oldest.style.left = "5vw";
-    likes.style.left = "10vw";
-    sortArrow.style.transform = "rotate(0deg)";
+    newest.style.left = "0em";
+    oldest.style.left = "5em";
+    likes.style.left = "10em";
+    sortArrow.style.transform = "rotate(-90deg)";
 }
 
 
