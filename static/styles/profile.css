@@ -226,3 +226,12 @@
     text-decoration: none;
     color: rgb(233, 209, 173);
 }
+
+.username img {
+    position: relative;
+    display: inline-block;
+    left: -0.20em;
+    top: -0.75em;
+    width: 0.25em;
+    height: 0.25em;
+}
