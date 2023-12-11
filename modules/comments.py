@@ -86,7 +86,7 @@ def modify_comment():
         return "Comment modifed"
 
 
-@bp.route("/delete")
+@bp.route("/delete", methods=["POST", "GET"])
 @login_required
 def delete_comment():
     if request.method == "POST":
