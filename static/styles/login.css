@@ -49,14 +49,14 @@
 
 .mainContainer {
     display: flex;
-    
+
     width: 50em;
     height: 30em;
     background-color: rgb(11, 31, 50);
     box-shadow: 7px 7px black;
 }
 
-.mainContainer2{
+.mainContainer2 {
     display: flex;
     flex-direction: row-reverse;
     width: 50em;
@@ -93,19 +93,23 @@
     color: rgb(233, 209, 173);
     padding-left: 1.6em;
 }
+
 .replyForm {
     height: 75%;
     display: flex;
     flex-direction: column;
     justify-content: center;
     padding-left: 5em;
+
     gap: 1.5em;
 }
+
 .commentBox {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 1em;
+    width: 13.7em;
 }
 
 .replyCommentBox {
@@ -162,4 +166,21 @@ button:active .button_top {
     color: rgb(233, 209, 173);
     font-family: "popW";
     font-size: 0.85em;
+}
+
+.signUpLink:hover {
+    text-decoration: underline 2px;
+}
+
+.forgotPassword {
+    display: flex;
+    margin-left: auto;
+    color: rgb(233, 209, 173);
+    font-family: "popW";
+    font-size: 0.85em;
+    margin-top: -0.75em;
+}
+
+.forgotPassword:hover {
+    text-decoration: underline 2px;
 }
