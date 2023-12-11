@@ -56,8 +56,8 @@ def reply_comment():
                     "INSERT INTO comments (user_id,parent_id,content,creation_time) VALUES (%s,%s,%s,%s) RETURNING comment_id;",
                     child_values,
                 )
-                message_id = curs.fetchone()[0]
-                parent_values = (message_id, parent_id)
+                comment_id = curs.fetchone()[0]
+                parent_values = (comment_id, parent_id)
                 curs.execute(
                     "UPDATE comments SET children_ids = children_ids || %s WHERE comment_id = %s;",
                     parent_values,
@@ -67,17 +67,41 @@ def reply_comment():
         return "Reply created"
 
 
-@bp.route("/modify")
+@bp.route("/modify", methods=["POST", "GET"])
 @login_required
 def modify_comment():
-    print(url_for("comments.fetch_comments"))
-    return
+    if request.method == "POST":
+        conn = psycopg2.connect(DSN)
+        user_id = session["user_id"]
+        comment_id = request.form["message_id"]
+        content = request.form["content"]
+        with conn:
+            with conn.cursor() as curs:
+                values = (content, comment_id, user_id)
+                curs.execute(
+                    "UPDATE comments SET content = %s WHERE comment_id = %s AND user_id = %s;",
+                    values,
+                )
+        conn.close()
+        return "Comment modifed"
 
 
 @bp.route("/delete")
 @login_required
 def delete_comment():
-    return
+    if request.method == "POST":
+        conn = psycopg2.connect(DSN)
+        user_id = session["user_id"]
+        comment_id = request.form["message_id"]
+        with conn:
+            with conn.cursor() as curs:
+                values = (comment_id, user_id)
+                curs.execute(
+                    "DELETE FROM comments WHERE comment_id = %s AND user_id = %s;",
+                    values,
+                )
+        conn.close()
+        return "Comment deleted"
 
 
 @bp.route("/fetchall")
