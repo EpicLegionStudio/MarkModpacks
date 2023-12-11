@@ -28,17 +28,18 @@
 
 #parent {
     color: rgb(233, 209, 173);
-    font-family: "coolvetica", sans-serif;
+    font-family: "krona one", sans-serif;
     margin-top: 100vh;
-    font-size: 14.5em;
+    font-size: 7em;
     text-align: center;
     white-space: pre-line;
 }
 
 #parent span:hover {
-    font-family: "coolveticaItalics", sans-serif;
+    font-family: "krona one", sans-serif;
     cursor: pointer;
     white-space: pre-line;
+    font-style: italic;
 }
 
 .thirdContainerBox img {
