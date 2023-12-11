@@ -200,3 +200,7 @@ button:active .button_top {
     font-family: "mutantNormal", sans-serif;
     font-size: 3em;
 }
+
+.goBack a:hover{
+    font-family: "mutantOutline", sans-serif;
+}
