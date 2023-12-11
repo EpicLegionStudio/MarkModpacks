@@ -55,7 +55,7 @@
     background-color: rgb(11, 31, 51);
     font-family: "mutantNormal", sans-serif;
     font-size: 1em;
-    color: rgb(223, 209, 173);
+    color: rgb(233, 209, 173);
 }
 .leftFixed {
     position: fixed;
@@ -67,7 +67,7 @@
     background-color: rgb(11, 31, 51);
     font-family: "mutantNormal", sans-serif;
     font-size: 3em;
-    color: rgb(223, 209, 173);
+    color: rgb(233, 209, 173);
 }
 
 .menuContainer {

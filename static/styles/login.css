@@ -90,7 +90,7 @@
     height: 25%;
     font-family: "popW", sans-serif;
     font-size: 3.25em;
-    color: rgb(223, 209, 173);
+    color: rgb(233, 209, 173);
     padding-left: 1.6em;
 }
 .replyForm {
@@ -113,10 +113,10 @@
     border: none;
     outline: none;
     height: 1.5em;
-    border-bottom: 0.15em solid rgb(223, 209, 173);
+    border-bottom: 0.15em solid rgb(233, 209, 173);
     padding: 0.25em;
     font-size: 1em;
-    color: rgb(223, 209, 173);
+    color: rgb(233, 209, 173);
     background-color: rgb(11, 31, 50);
     font-family: sans-serif;
     font-weight: bolder;
@@ -125,7 +125,7 @@
 button {
     /* Variables */
     --button_radius: 0.75em;
-    --button_color: rgb(223, 209, 173);
+    --button_color: rgb(233, 209, 173);
     --button_outline_color: #000000;
     font-size: 17px;
     font-family: "futurist", sans-serif;
@@ -159,7 +159,7 @@ button:active .button_top {
 }
 
 .signUpLink {
-    color: rgb(223, 209, 173);
+    color: rgb(233, 209, 173);
     font-family: "popW";
     font-size: 0.85em;
 }

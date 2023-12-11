@@ -27,7 +27,7 @@
 }
 
 #parent {
-    color: rgb(223, 209, 173);
+    color: rgb(233, 209, 173);
     font-family: "coolvetica", sans-serif;
     margin-top: 100vh;
     font-size: 14.5em;
@@ -65,7 +65,7 @@
 .button3C {
     /* Variables */
     --button_radius: 0.75em;
-    --button_color: rgb(223, 209, 173);
+    --button_color: rgb(233, 209, 173);
     --button_outline_color: #000000;
     font-size: 1.35em;
     font-family: "futurist", sans-serif;
