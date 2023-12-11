@@ -61,6 +61,7 @@
     font-size: 1em;
     color: rgb(233, 209, 173);
 }
+
 .leftFixed {
     position: fixed;
     height: 100%;
@@ -110,6 +111,7 @@
     align-items: center;
     justify-content: center;
 }
+
 .head {
     display: flex;
     flex-direction: column;
@@ -227,9 +229,11 @@
     text-decoration: none;
     color: rgb(233, 209, 173);
 }
+
 .username {
     position: relative;
 }
+
 .username img {
     position: absolute;
     left: 100%;

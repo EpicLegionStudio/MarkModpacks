@@ -190,7 +190,7 @@ button:active .button_top {
     text-decoration: underline 2px;
 }
 
-.goBack a{
+.goBack a {
     flex-direction: column;
     padding: 0.4em;
     display: inline;
@@ -201,6 +201,6 @@ button:active .button_top {
     font-size: 3em;
 }
 
-.goBack a:hover{
+.goBack a:hover {
     font-family: "mutantOutline", sans-serif;
 }
