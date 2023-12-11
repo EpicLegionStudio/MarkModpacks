@@ -3,6 +3,11 @@
     padding: 0px;
     box-sizing: border-box;
 }
+
+*::selection {
+    background-color: rgb(64, 70, 85);
+}
+
 @font-face {
     font-family: pixelFont;
     src: url("/static/fonts/pixelFont.ttf");
