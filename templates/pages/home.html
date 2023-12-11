@@ -391,12 +391,14 @@
                 </div>
             </div>
             <div class="typeBox">
-                <form class="commentForm">
+                <form class="commentForm" method="POST" action="/api/comments/create">
                     <div id="pfpcommentBox">
                         <div class="commentPFP">
                             <img src="../static/images/shinyPFP.gif">
                         </div>
-                        <input type="text" id="commentBox" placeholder="Comment Here">
+                        <input type="text" id="commentBox" name="content" placeholder="Comment Here">
+                        <!-- PLEASE MODIFY THIS LINE WITH JS TO RETURN PARENT_ID OF MESSAGE WHEN NECESSARY -->
+                        <input type="hidden" name="parent_id" value="None">
                     </div>
                     <div id="CancelSubmit">
                         <div class="replySumbitButtonRow">
