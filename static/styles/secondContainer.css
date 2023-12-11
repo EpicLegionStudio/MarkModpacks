@@ -18,7 +18,7 @@
     width: 100%;
     height: 14.5vh;
     top: 0;
-    background-color: hwb(220 5% 89%);
+    background-color: rgb(13, 18, 28);
     overflow: hidden;
     z-index: 0;
 }
