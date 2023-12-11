@@ -72,7 +72,6 @@ body::-webkit-scrollbar {
     src: url("/static/fonts/coolveticait.otf");
 }
 
-
 .bannerContainer {
     background-color: hwb(220 5% 89%);
     width: 100%;
@@ -165,6 +164,11 @@ body::-webkit-scrollbar {
     display: flex;
     align-items: center;
     justify-content: space-evenly;
+}
+
+.profileSignIn a {
+    text-decoration: none;
+    color: rgb(233, 209, 173);
 }
 
 #ProfilePFP {

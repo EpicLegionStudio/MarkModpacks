@@ -189,3 +189,14 @@ button:active .button_top {
 .forgotPassword:hover {
     text-decoration: underline 2px;
 }
+
+.goBack a{
+    flex-direction: column;
+    padding: 0.4em 0.4em 0em 0.4em;
+    display: inline;
+    position: absolute;
+    text-decoration: none;
+    color: rgb(233, 209, 173);
+    font-family: "mutantNormal", sans-serif;
+    font-size: 3em;
+}
