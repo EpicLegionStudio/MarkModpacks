@@ -1,0 +1,6 @@
+modules/
+__pychache__/
+routes/
+.venv/
+comments.sql
+personal.sql
