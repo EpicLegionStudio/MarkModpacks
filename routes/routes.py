@@ -1,7 +1,19 @@
 from flask import Blueprint, render_template, session, request, redirect, url_for
 from markupsafe import Markup, escape
+import functools
 
 bp = Blueprint("routes", __name__)
+
+
+def login_required(view):
+    @functools.wraps(view)
+    def inner(*args, **kargs):
+        if "session_id" in session:
+            return view(*args, **kargs)
+        else:
+            return redirect(url_for("routes.auth_page"))
+
+    return inner
 
 
 @bp.route("/")
@@ -15,16 +27,13 @@ def home_page():
 
 
 @bp.route("/profile")
+@login_required
 def profile_page():
-    print(session)
     return render_template("pages/profile.html", session=session)
 
 
 @bp.route("/auth")
 def auth_page():
-    session["session_id"] = "yes"
-    session["user_id"] = 1
-    print(session)
     return render_template("pages/auth.html", session=session)
 
 
@@ -36,5 +45,4 @@ def delete_message():
 
 @bp.route("/test")
 def test_message():
-    print(session)
     return render_template("pages/test.html", session=session)
