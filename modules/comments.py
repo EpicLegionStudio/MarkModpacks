@@ -36,6 +36,7 @@ def create_comment():
                     "INSERT INTO comments(user_id,content,creation_time) VALUES (%s,%s,%s);",
                     values,
                 )
+        conn.commit()
         conn.close()
         return "Comment created"
 
@@ -82,6 +83,7 @@ def modify_comment():
                     "UPDATE comments SET content = %s WHERE comment_id = %s AND user_id = %s;",
                     values,
                 )
+        conn.commit()
         conn.close()
         return "Comment modifed"
 
@@ -100,11 +102,12 @@ def delete_comment():
                     "DELETE FROM comments WHERE comment_id = %s AND user_id = %s;",
                     values,
                 )
+        conn.commit()
         conn.close()
         return "Comment deleted"
 
 
-@bp.route("/fetchall")
+@bp.get("/all")
 def fetch_comments():
     conn = psycopg2.connect(DSN)
     response = {}
@@ -135,3 +138,6 @@ def fetch_comments():
             }
     conn.close()
     return json.dumps(response, indent=2)
+
+
+# TODO: add fetch for messages of user
