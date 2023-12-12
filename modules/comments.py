@@ -140,4 +140,20 @@ def fetch_comments():
     return json.dumps(response, indent=2)
 
 
-# TODO: add fetch for messages of user
+@bp.get("/user")
+def fetch_user_messages():
+    conn = psycopg2.connect(DSN)
+    user_id = request.form["user_id"]
+    return_val = None
+    with conn:
+        with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as curs:
+            values = user_id
+            curs.execute(
+                "SELECT * FROM comments WHERE user_id = %s;",
+                values,
+            )
+            return_val = dict(curs.fetchall())
+    conn.commit()
+    conn.close()
+    return json.dumps(return_val)
+    

@@ -17,31 +17,6 @@ def create_app():
 create_app().run(debug=True)
 
 
-# @app.route("/auth/login", methods=["GET", "POST"])
-# def login():
-#     if request.method == "POST":
-#         identification = request.form["identification"]
-#         password = request.form["password"]
-#         state, response = verification(identification, password)
-#         if state == True:
-#             session["user_id"] = response
-#             return redirect(url_for("profile_page"))
-#         else:
-#             flash(response)
-#             return redirect(url_for("auth_page"))
-
-# # API SECTION 4: FETCH DATA
-
-
-# @app.route("/api/messages/fetch/message/<user_id>")
-# def fetch_message_by_id(user_id):
-#     return json.dumps(mySelector.fetch_message_by_id(user_id))
-
-
-# @app.route("/api/messages/fetch/user/<user_id>")
-# def fetch_messages_by_user(user_id):
-#     return json.dumps(mySelector.fetch_user_messages(user_id))
-
 # @app.route("/api/user/<user_id>")
 # def fetch_user(user_id):
 #     return json.dumps(mySelector.fetch_user(user_id))

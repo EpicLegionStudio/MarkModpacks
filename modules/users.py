@@ -91,7 +91,7 @@ def modify_username():
 @bp.route("/modify/password", methods=["POST", "GET"])
 @login_required
 def modify_password():
-    pass
+    pass 
 
 
 @bp.route("/modify/pfp", methods=["POST", "GET"])
