@@ -24,7 +24,8 @@ api/messages/create \
 api/messages/reply \
 api/messages/modify \
 api/messages/delete \
-api/messages/all 
+api/messages/all \
+api/messages/user 
         
 ----------------------------------------
 meow 
