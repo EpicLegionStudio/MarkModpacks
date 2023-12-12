@@ -4,7 +4,7 @@ function init() {
     if (window.scrollY > document.getElementById("banner").offsetHeight * 3.5) {
         let midTextContainer = document.querySelector('.midTextContainer');
         midTextContainer.style.position = 'absolute';
-        midTextContainer.style.top = `${bannerHeight * 3.5}px`;
+        midTextContainer.style.top = `${document.getElementById("banner").offsetHeight * 3.5}px`;
         document.getElementById("MidText").style.transform = 'translateY(-100%)';
         document.getElementById("MidText2").style.transform = 'translateY(-150%)';
     }
@@ -853,5 +853,5 @@ parentElement.onmouseover = e => {
     e.target.innerHTML = e.target.innerText.replace(/([\w]+)/g, '<span>$1</span>');
 };
 
-document.getElementById('parent').innerHTML = 'AND THERE ARE \n MUCH MORE \n MODPACKS FOR \n YOU \nTO EXPLORE';
+document.getElementById('parent').innerHTML = 'AND THERE ARE \n MANY MORE \n MODPACKS FOR \n YOU \nTO EXPLORE';
 
