@@ -59,19 +59,20 @@ def delete_like():
         return "Like deleted"
 
 
-@bp.get("/user")
+@bp.get("/user", methods=["POST", "GET"])
 def fetch_user_likes():
-    conn = psycopg2.connect(DSN)
-    user_id = request.form["user_id"]
-    return_val = None
-    with conn:
-        with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as curs:
-            values = user_id
-            curs.execute(
-                "SELECT * FROM comments WHERE liked_by && ARRAY[%s];",
-                values,
-            )
-            return_val = dict(curs.fetchall())
-    conn.commit()
-    conn.close()
-    return json.dumps(return_val)
+    if request.method == "POST":
+        conn = psycopg2.connect(DSN)
+        user_id = request.form["user_id"]
+        return_val = None
+        with conn:
+            with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as curs:
+                values = user_id
+                curs.execute(
+                    "SELECT * FROM comments WHERE liked_by && ARRAY[%s];",
+                    values,
+                )
+                return_val = dict(curs.fetchall())
+        conn.commit()
+        conn.close()
+        return json.dumps(return_val)
