@@ -37,7 +37,6 @@
 
 #parent span:hover {
     font-family: "krona one", sans-serif;
-    cursor: pointer;
     white-space: pre-line;
     font-style: italic;
 }
