@@ -389,7 +389,6 @@ input:-moz-placeholder {
     border: none;
     cursor: pointer;
     transition: background-color 0.3s ease-in-out;
-
 }
 
 .replySubmitButton:hover {
