@@ -8,3 +8,6 @@ You may install:
 ----------------------------------------
 meow 
 hai hello hi!!! 🐈
+
+
+project is pretty much don, life, and shiny since everything is done so im going to work on other projects - frog xx
