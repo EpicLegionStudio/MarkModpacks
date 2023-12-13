@@ -8,7 +8,7 @@ bp = Blueprint("routes", __name__)
 def login_required(view):
     @functools.wraps(view)
     def inner(*args, **kargs):
-        if "session_id" in session:
+        if "logged_in" in session:
             return view(*args, **kargs)
         else:
             return redirect(url_for("routes.auth_page"))

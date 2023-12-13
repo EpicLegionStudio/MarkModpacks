@@ -28,11 +28,10 @@ def login():
                 )
                 user = curs.fetchone()
                 salt = eval(user["salt"])
-                print(salt)
                 hash = str(hashlib.pbkdf2_hmac("sha256", password, salt, 500000))
                 if hash == user["hash"]:
                     session["user_id"] = user["user_id"]
-                    session["session_id"] = 123
+                    session["logged_in"] = True
                     return_redirect = redirect(url_for("routes.profile_page"))
                 else:
                     # TODO: modify this

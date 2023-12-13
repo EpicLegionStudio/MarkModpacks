@@ -15,7 +15,7 @@ bp = Blueprint("users", __name__, url_prefix="/api/users")
 def login_required(view):
     @functools.wraps(view)
     def inner(*args, **kargs):
-        if "session_id" in session:
+        if "logged_in" in session:
             return view(*args, **kargs)
         else:
             return redirect(url_for("routes.auth_page"))
@@ -39,7 +39,6 @@ def create_user():
                     "INSERT INTO users (username, email, salt, hash) VALUES (%s,%s,%s,%s)",
                     values,
                 )
-        conn.commit()
         conn.close()
         return "User created"
 
@@ -64,7 +63,6 @@ def modify_email():
                     "UPDATE users SET email = %s WHERE user_id = %s",
                     values,
                 )
-        conn.commit()
         conn.close()
         return "Email modified"
 
@@ -83,7 +81,6 @@ def modify_username():
                     "UPDATE users SET username = %s WHERE user_id = %s",
                     values,
                 )
-        conn.commit()
         conn.close()
         return "Username modified"
 
@@ -91,7 +88,7 @@ def modify_username():
 @bp.route("/modify/password", methods=["POST", "GET"])
 @login_required
 def modify_password():
-    pass 
+    pass
 
 
 @bp.route("/modify/pfp", methods=["POST", "GET"])

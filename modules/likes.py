@@ -13,7 +13,7 @@ bp = Blueprint("likes", __name__, url_prefix="/api/likes")
 def login_required(view):
     @functools.wraps(view)
     def inner(*args, **kargs):
-        if "session_id" in session:
+        if "logged_in" in session:
             return view(*args, **kargs)
         else:
             return redirect(url_for("routes.auth_page"))
@@ -35,7 +35,6 @@ def create_like():
                     "UPDATE comments SET liked_by = liked_by || %s WHERE comment_id = %s AND NOT ARRAY[%s] && liked_by",
                     values,
                 )
-        conn.commit()
         conn.close()
         return "Like created"
 
@@ -54,7 +53,6 @@ def delete_like():
                     "UPDATE comments SET liked_by = ARRAY_REMOVE(liked_by, %s) WHERE comment_id = %s;",
                     values,
                 )
-        conn.commit()
         conn.close()
         return "Like deleted"
 
@@ -73,6 +71,5 @@ def fetch_user_likes():
                     values,
                 )
                 return_val = dict(curs.fetchall())
-        conn.commit()
         conn.close()
         return json.dumps(return_val)

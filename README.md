@@ -13,31 +13,31 @@ PAGES
 | /test     | Testing page           | working |
 
 API - LIKES
-| route            | description        | method | state   |
-|------------------|--------------------|--------|---------|
-| api/likes/create | Create like        | POST   | working |
-| api/likes/delete | Delete like        | POST   | working |
-| api/likes/user   | Fetch user's likes | GET    | working |
+| route            | description        | method | state    |
+|------------------|--------------------|--------|----------|
+| api/likes        | Create like        | POST   | working  |
+| api/likes        | Delete like        | DELETE | working  |
+| api/likes/users  | (TEMPORARY) user's | GET    | untested |
 
 API - USERS
-| route                     | description             | method | state   |
-|---------------------------|-------------------------|--------|---------|
-| api/users/register        | Create new user         | POST   | working |
-| api/users/delete          | Delete user             | POST   | pending |
-| api/users/modify/email    | Modify user's email     | POST   | working |
-| api/users/modify/username | Modify user's username  | POST   | working |
-| api/users/modify/pfp      | Modify user's pfp       | POST   | pending |
-| api/users/modify/password | Modify users's password | POST   | pending |
+| route                      | description             | method | state   |
+|----------------------------|-------------------------|--------|---------|
+| api/users                  | Create new user         | POST   | working |
+| api/users                  | Delete user             | DELETE | pending |
+| api/users/emails           | Modify user's email     | PATCH  | working |
+| api/users/usernames        | Modify user's username  | PATCH  | working |
+| api/users/profile-pictures | Modify user's pfp       | PATCH  | pending |
+| api/users/passwords        | Modify users's password | PATCH  | pending |
 
 API - COMMENTS
 | route               | description               | method | state    |
 |---------------------|---------------------------|--------|----------|
-| api/comments/create | Create comment            | POST   | working  |
-| api/comments/delete | Delete comment            | POST   | working  |
-| api/comments/modify | Modify comment content    | POST   | working  |
-| api/comments/reply  | Create reply to comment   | POST   | working  |
-| api/comments/user   | Fetch comments of an user | POST   | untested |
-| api/comments/all    | Fetch all comments        | GET    | working  |
+| api/comments        | Create comment            | POST   | working  |
+| api/comments        | Delete comment            | DELETE | working  |
+| api/comments        | Modify comment content    | PATCH  | working  |
+| api/comments/reply  | (TEMPORARY) create reply  | POST   | working  |
+| api/comments/users  | (TEMPORARY) fetch user's  | GET    | untested |
+| api/comments        | Fetch all comments        | GET    | working  |
 
 ----------------------------------------
 meow 

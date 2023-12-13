@@ -13,7 +13,7 @@ bp = Blueprint("comments", __name__, url_prefix="/api/comments")
 def login_required(view):
     @functools.wraps(view)
     def inner(*args, **kargs):
-        if "session_id" in session:
+        if "logged_in" in session:
             return view(*args, **kargs)
         else:
             return redirect(url_for("routes.auth_page"))
@@ -36,7 +36,6 @@ def create_comment():
                     "INSERT INTO comments(user_id,content,creation_time) VALUES (%s,%s,%s);",
                     values,
                 )
-        conn.commit()
         conn.close()
         return "Comment created"
 
@@ -63,7 +62,6 @@ def reply_comment():
                     "UPDATE comments SET children_ids = children_ids || %s WHERE comment_id = %s;",
                     parent_values,
                 )
-        conn.commit()
         conn.close()
         return "Reply created"
 
@@ -72,10 +70,10 @@ def reply_comment():
 @login_required
 def modify_comment():
     if request.method == "POST":
-        conn = psycopg2.connect(DSN)
         user_id = session["user_id"]
         comment_id = request.form["message_id"]
         content = request.form["content"]
+        conn = psycopg2.connect(DSN)
         with conn:
             with conn.cursor() as curs:
                 values = (content, comment_id, user_id)
@@ -83,7 +81,6 @@ def modify_comment():
                     "UPDATE comments SET content = %s WHERE comment_id = %s AND user_id = %s;",
                     values,
                 )
-        conn.commit()
         conn.close()
         return "Comment modifed"
 
@@ -92,9 +89,9 @@ def modify_comment():
 @login_required
 def delete_comment():
     if request.method == "POST":
-        conn = psycopg2.connect(DSN)
         user_id = session["user_id"]
         comment_id = request.form["message_id"]
+        conn = psycopg2.connect(DSN)
         with conn:
             with conn.cursor() as curs:
                 values = (comment_id, user_id)
@@ -102,15 +99,14 @@ def delete_comment():
                     "DELETE FROM comments WHERE comment_id = %s AND user_id = %s;",
                     values,
                 )
-        conn.commit()
         conn.close()
         return "Comment deleted"
 
 
 @bp.get("/all")
 def fetch_comments():
-    conn = psycopg2.connect(DSN)
     response = {}
+    conn = psycopg2.connect(DSN)
     with conn:
         with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as curs:
             curs.execute("SELECT * FROM comments;")
@@ -143,9 +139,9 @@ def fetch_comments():
 @bp.get("/user", methods=["POST", "GET"])
 def fetch_user_messages():
     if request.method == "POST":
-        conn = psycopg2.connect(DSN)
         user_id = request.form["user_id"]
         return_val = None
+        conn = psycopg2.connect(DSN)
         with conn:
             with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as curs:
                 values = user_id
@@ -154,6 +150,5 @@ def fetch_user_messages():
                     values,
                 )
                 return_val = dict(curs.fetchall())
-        conn.commit()
         conn.close()
         return json.dumps(return_val)
