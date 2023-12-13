@@ -294,6 +294,10 @@ input:-moz-placeholder {
     background-color: rgb(178, 178, 178);
 }
 
+.replyButton:active {
+    background-color: rgb(117, 117, 117);
+}
+
 .reportButton {
     display: flex;
     width: 100%;
