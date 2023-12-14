@@ -1,7 +1,6 @@
 let userId = "3";
 
 function updateComments(sortBy = "newest", selectedElement = null) {
-    console.log("updateComments");
     fetch("http://127.0.0.1:5000/api/messages/fetch")
         .then(res => res.json())
         .then(messages => {

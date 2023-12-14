@@ -217,12 +217,30 @@ window.addEventListener('scroll', function () {
             midTextContainer.style.position = 'absolute';
             midTextContainer.style.top = `${bannerHeight * 3.5}px`;
         }
-        if (scrollPosition >= bannerHeight * 5.5) {
-            secondContainer.style.position = 'absolute';
-            secondContainerNav.style.position = 'absolute';
-        } else {
-            secondContainer.style.position = 'fixed';
-            secondContainerNav.style.position = 'fixed';
+        if (scrollPosition >= bannerHeight * 5) {
+            let pagination = document.querySelector('.pagination');
+            // pagination.style.top = `${(scrollPosition - bannerHeight * 5) / 5}%`;
+            let imageGallery = document.getElementById('ImageGallery');
+            if (scrollPosition >= bannerHeight * 5.5) {
+                imageGallery.style.transform = `translateY(-100%)`;
+                pagination.style.transform = `translateY(200%)`;
+                let imageContainer = document.querySelector('.imageContainer');
+                if (scrollPosition >= bannerHeight * 5.75) {
+                    imageContainer.classList.add('transition3C');
+                    if (scrollPosition >= bannerHeight * 6.5) {
+                        secondContainer.style.position = 'absolute';
+                        secondContainerNav.style.position = 'absolute';
+                    } else {
+                        secondContainer.style.position = 'fixed';
+                        secondContainerNav.style.position = 'fixed';
+                    }
+                } else {
+                    imageContainer.classList.remove('transition3C');
+                }
+            } else {
+                imageGallery.style.transform = `translateY(0%)`;
+                pagination.style.transform = `translateY(0%)`;
+            }
         }
     } else {
         if (midTextContainer.style.position !== 'fixed') {
@@ -549,6 +567,12 @@ for (let i = 0; i < pagination.length; i++) {
 
 // Cursor follow thing
 imageContainer.addEventListener('mousemove', function (e) {
+    if (document.querySelectorAll('.transition3C').length > 0) {
+        document.querySelectorAll('.circle').forEach(function (circle) {
+            circle.style.transform = 'scale(0)';
+        });
+        return;
+    }
     let circle;
     let rect = imageContainer.getBoundingClientRect();
     if (e.clientX - rect.left < rect.width / 4) {
@@ -613,6 +637,12 @@ imageContainer.addEventListener('mouseleave', function (e) {
 });
 
 imageContainer.addEventListener('mouseenter', function (e) {
+    if (document.querySelectorAll('.transition3C').length > 0) {
+        document.querySelectorAll('.circle').forEach(function (circle) {
+            circle.style.transform = 'scale(0)';
+        });
+        return;
+    }
     let circle;
     let rect = imageContainer.getBoundingClientRect();
     if (e.clientX - rect.left < rect.width / 4) {
