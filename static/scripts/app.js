@@ -219,7 +219,6 @@ window.addEventListener('scroll', function () {
         }
         if (scrollPosition >= bannerHeight * 5) {
             let pagination = document.querySelector('.pagination');
-            // pagination.style.top = `${(scrollPosition - bannerHeight * 5) / 5}%`;
             let imageGallery = document.getElementById('ImageGallery');
             if (scrollPosition >= bannerHeight * 5.5) {
                 imageGallery.style.transform = `translateY(-100%)`;
@@ -227,6 +226,13 @@ window.addEventListener('scroll', function () {
                 let imageContainer = document.querySelector('.imageContainer');
                 if (scrollPosition >= bannerHeight * 5.75) {
                     imageContainer.classList.add('transition3C');
+                    let scrollPercent = (scrollPosition - bannerHeight * 5.75) / (bannerHeight * 6.5 - bannerHeight * 5.75);
+                    scrollPercent = Math.min(1, Math.max(0, scrollPercent));                
+                    imageContainer.style.width = `${50 + scrollPercent * (100 - 50)}vw`;
+                    imageContainer.style.height = `${100 + scrollPercent * (100 - 100)}vh`;
+                    imageContainer.style.left = `${0 + scrollPercent * (-50 - 0)}vw`;
+                    imageContainer.style.top = `${0 + scrollPercent * (-14.5 - 0)}vh`;
+                    imageContainer.style.borderRadius = `${1.75 - scrollPercent * (1.75 - 0)}vw`;                
                     if (scrollPosition >= bannerHeight * 6.5) {
                         secondContainer.style.position = 'absolute';
                         secondContainerNav.style.position = 'absolute';
@@ -657,6 +663,9 @@ imageContainer.addEventListener('mouseenter', function (e) {
 
 document.addEventListener('mousemove', function (e) {
     let imageGallery = document.querySelector('#ImageGallery');
+    if (document.querySelectorAll('.transition3C').length > 0) {
+        return;
+    }
     if (document.querySelector('.imageContainer:hover') != null) {
         imageGallery.classList.add('reset');
         imageGallery.style.transform = 'translateX(0%) translateY(0%)';

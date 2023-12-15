@@ -4,6 +4,7 @@
 }
 
 .secondContainer {
+    position: fixed;
     top: 14.5vh;
     width: 100%;
     height: 85.5vh;
@@ -15,6 +16,7 @@
 }
 
 .secondContainerNavContainer {
+    position: fixed;
     width: 100%;
     height: 14.5vh;
     top: 0;
@@ -208,12 +210,7 @@
     transform: translateY(0%);
     opacity: 1;
     border-radius: 1.75vw;
-    transition: transform 0.2s ease-in-out,
-        border-radius 0.3s ease-in-out,
-        top 0.3s ease-in-out,
-        left 0.3s ease-in-out,
-        width 0.3s ease-in-out,
-        height 0.3s ease-in-out;
+    transition: transform 0.2s ease-in-out;
 }
 
 .imageContainer.transition3C {
@@ -224,18 +221,13 @@
     overflow: hidden;
     cursor: none;
     position: absolute;
-    width: 100vw;
-    height: 100vh;
     transform: none;
+    /* width: 100vw;
+    height: 100vh;
     top: -14.5vh;
-    left: -50vw;
+    left: -50vw; */
     z-index: 1;
-    transition: transform 0.2s ease-in-out,
-        border-radius 0.3s ease-in-out,
-        top 0.3s ease-in-out,
-        left 0.3s ease-in-out,
-        width 0.3s ease-in-out,
-        height 0.3s ease-in-out;
+    transition: transform 0.2s ease-in-out;
 }
 
 .imageContainer:hover:not(.transition3C) {
@@ -410,26 +402,4 @@
 #ContractArrowCircleBig {
     width: 4vw;
     height: 4vw;
-}
-
-.spaceContainer {
-    position: relative;
-    display: none;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    height: 100%;
-    top: 5%;
-    scale: 0.85;
-    overflow: hidden;
-    cursor: none;
-    border-radius: 1.75vw;
-}
-
-.spaceContainer img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 1;
-    transition: opacity 0.3s ease-in-out;
 }
