@@ -172,7 +172,6 @@
 
 #Summary {
     position: relative;
-    top: 10%;
     font-family: sans-serif;
     text-indent: 3.5vw;
     color: rgb(244, 239, 236);
@@ -250,8 +249,7 @@
     height: 100%;
     scale: 1.3;
     translate: 52%;
-    transition: translate 0.3s ease-in-out,
-        transform 0.3s ease-in-out;
+    transition: translate 0.3s ease-in-out;
 }
 
 .gallery-image {

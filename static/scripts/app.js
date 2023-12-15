@@ -9,6 +9,7 @@ function init() {
         document.getElementById("MidText2").style.transform = 'translateY(-100vh)';
         document.getElementById("MidText2").style.top = '50%'
     }
+    document.querySelector('.viewMoreAndProfile').style.top = 0;
 }
 
 // this is fucking copy pasted (by don)
@@ -234,15 +235,18 @@ window.addEventListener('scroll', function () {
             let pagination = document.querySelector('.pagination');
             let imageGallery = document.getElementById('ImageGallery');
             if (scrollPosition >= bannerHeight * 5.5) {
-                imageGallery.style.transform = `translateY(-100%)`;
+                let scrollPercent = (scrollPosition - bannerHeight * 5.5) / (bannerHeight * 6 - bannerHeight * 5.5);
+                scrollPercent = Math.min(1, Math.max(0, scrollPercent));
+                imageGallery.style.transform = `translateY(-${scrollPercent * 100}%)`;
+                imageGallery.classList.add('preTransition3C')
                 pagination.style.transform = `translateY(200%)`;
                 let imageContainer = document.querySelector('.imageContainer');
                 if (scrollPosition >= bannerHeight * 5.75) {
                     imageContainer.classList.add('transition3C');
-                    let scrollPercent = (scrollPosition - bannerHeight * 5.75) / (bannerHeight * 6.5 - bannerHeight * 5.75);
+                    scrollPercent = (scrollPosition - bannerHeight * 5.75) / (bannerHeight * 6.5 - bannerHeight * 5.75);
                     scrollPercent = Math.min(1, Math.max(0, scrollPercent));
                     imageContainer.style.width = `${50 + scrollPercent * (100 - 50)}vw`;
-                    imageContainer.style.height = `${100 + scrollPercent * (100 - 100)}vh`;
+                    imageContainer.style.height = `${85.5 + scrollPercent * (100 - 85.5)}vh`;
                     imageContainer.style.left = `${0 + scrollPercent * (-50 - 0)}vw`;
                     imageContainer.style.top = `${0 + scrollPercent * (-14.5 - 0)}vh`;
                     imageContainer.style.borderRadius = `${1.75 - scrollPercent * (1.75 - 0)}vw`;
@@ -257,7 +261,8 @@ window.addEventListener('scroll', function () {
                     imageContainer.classList.remove('transition3C');
                 }
             } else {
-                imageGallery.style.transform = `translateY(0%)`;
+                // imageGallery.style.transform = `translateY(0%)`;
+                imageGallery.classList.remove('preTransition3C');
                 pagination.style.transform = `translateY(0%)`;
             }
         }
@@ -688,6 +693,10 @@ document.addEventListener('mousemove', function (e) {
         setTimeout(function () {
             imageGallery.classList.remove('reset');
         }, 300);
+        return;
+    }
+
+    if (document.querySelector('.preTransition3C') !== null) {
         return;
     }
 
