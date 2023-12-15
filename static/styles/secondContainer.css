@@ -101,6 +101,7 @@
 }
 
 #Heading {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -171,6 +172,7 @@
 
 #Summary {
     position: relative;
+    top: 10%;
     font-family: sans-serif;
     text-indent: 3.5vw;
     color: rgb(244, 239, 236);
@@ -232,22 +234,12 @@
 
 .imageContainer:hover:not(.transition3C) {
     transform: translateY(0) scale(0.9) !important;
-    transition: transform 0.2s ease-in-out,
-    border-radius 0.3s ease-in-out,
-    top 0.3s ease-in-out,
-    left 0.3s ease-in-out,
-    width 0.3s ease-in-out,
-    height 0.3s ease-in-out;
+    transition: transform 0.2s ease-in-out;
 }
 
 .imageContainer:not(:hover):not(.transition3C) {
     transform: translateY(0) scale(0.85);
-    transition: transform 0.2s ease-in-out,
-    border-radius 0.3s ease-in-out,
-    top 0.3s ease-in-out,
-    left 0.3s ease-in-out,
-    width 0.3s ease-in-out,
-    height 0.3s ease-in-out;
+    transition: transform 0.2s ease-in-out;
 }
 
 #ImageGallery {
