@@ -5,8 +5,9 @@ function init() {
         let midTextContainer = document.querySelector('.midTextContainer');
         midTextContainer.style.position = 'absolute';
         midTextContainer.style.top = `${document.getElementById("banner").offsetHeight * 3.5}px`;
-        document.getElementById("MidText").style.transform = 'translateY(-100%)';
-        document.getElementById("MidText2").style.transform = 'translateY(-150%)';
+        document.getElementById("MidText").style.transform = 'translateY(-120vh)';
+        document.getElementById("MidText2").style.transform = 'translateY(-100vh)';
+        document.getElementById("MidText2").style.top = '50%'
     }
 }
 
