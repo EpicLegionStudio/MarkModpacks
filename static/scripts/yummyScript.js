@@ -100,6 +100,7 @@ function addMessage(message) {
         replyCancelButton.classList.add("replyCancelButton");
         replyCancelButton.type = "button";
         replyCancelButton.value = "Cancel";
+        replyCancelButton.onclick = function() {hideReplyField(replySubmitButtonRow)};
         replyCancelButton.style.display = "none";
         let replySubmitButton = replySubmitButtonRow.appendChild(document.createElement("input"));
         replySubmitButton.classList.add("replySubmitButton");
@@ -191,6 +192,7 @@ function addReply(index, parent, message, replyOfReply = false) {
     replyCancelButton.classList.add("replyCancelButton");
     replyCancelButton.type = "button";
     replyCancelButton.value = "Cancel";
+    replyCancelButton.onclick = function() {hideReplyField(replySubmitButtonRow)};
     replyCancelButton.style.display = "none";
     let replySubmitButton = replySubmitButtonRow.appendChild(document.createElement("input"));
     replySubmitButton.classList.add("replySubmitButton");

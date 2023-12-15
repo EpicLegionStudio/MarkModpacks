@@ -5,9 +5,11 @@ function init() {
         let midTextContainer = document.querySelector('.midTextContainer');
         midTextContainer.style.position = 'absolute';
         midTextContainer.style.top = `${document.getElementById("banner").offsetHeight * 3.5}px`;
-        document.getElementById("MidText").style.transform = 'translateY(-100%)';
-        document.getElementById("MidText2").style.transform = 'translateY(-150%)';
+        document.getElementById("MidText").style.transform = 'translateY(-120vh)';
+        document.getElementById("MidText2").style.transform = 'translateY(-100vh)';
+        document.getElementById("MidText2").style.top = '50%'
     }
+    document.querySelector('.viewMoreAndProfile').style.top = 0;
 }
 
 // this is fucking copy pasted (by don)
@@ -210,6 +212,7 @@ window.addEventListener('scroll', function () {
     let secondContainerNav = document.querySelector('.secondContainerNavContainer');
     let midText = document.getElementById('MidText');
     let midText2 = document.getElementById('MidText2');
+    let secondContainerElements = [document.getElementById('Summary'), document.getElementById('Heading'), document.querySelector('.imageContainer')];
 
     if (scrollPosition >= bannerHeight * 3.5) {
         if (midTextContainer.style.position !== 'absolute') {
@@ -217,16 +220,36 @@ window.addEventListener('scroll', function () {
             midTextContainer.style.position = 'absolute';
             midTextContainer.style.top = `${bannerHeight * 3.5}px`;
         }
+        if (scrollPosition <= bannerHeight * 4.5) {
+            let scrollPercent = (scrollPosition - bannerHeight * 3.5) / (bannerHeight * 4.5 - bannerHeight * 3.5);
+            scrollPercent = Math.min(1, Math.max(0, scrollPercent));
+            secondContainerElements.forEach(function (element) {
+                element.style.top = `${10 - scrollPercent * (10 - 0)}%`;
+            });
+        } else {
+            secondContainerElements.forEach(function (element) {
+                element.style.top = '0%';
+            });
+        }
         if (scrollPosition >= bannerHeight * 5) {
             let pagination = document.querySelector('.pagination');
-            // pagination.style.top = `${(scrollPosition - bannerHeight * 5) / 5}%`;
             let imageGallery = document.getElementById('ImageGallery');
             if (scrollPosition >= bannerHeight * 5.5) {
-                imageGallery.style.transform = `translateY(-100%)`;
+                let scrollPercent = (scrollPosition - bannerHeight * 5.5) / (bannerHeight * 6 - bannerHeight * 5.5);
+                scrollPercent = Math.min(1, Math.max(0, scrollPercent));
+                imageGallery.style.transform = `translateY(-${scrollPercent * 100}%)`;
+                imageGallery.classList.add('preTransition3C')
                 pagination.style.transform = `translateY(200%)`;
                 let imageContainer = document.querySelector('.imageContainer');
                 if (scrollPosition >= bannerHeight * 5.75) {
                     imageContainer.classList.add('transition3C');
+                    scrollPercent = (scrollPosition - bannerHeight * 5.75) / (bannerHeight * 6.5 - bannerHeight * 5.75);
+                    scrollPercent = Math.min(1, Math.max(0, scrollPercent));
+                    imageContainer.style.width = `${50 + scrollPercent * (100 - 50)}vw`;
+                    imageContainer.style.height = `${85.5 + scrollPercent * (100 - 85.5)}vh`;
+                    imageContainer.style.left = `${0 + scrollPercent * (-50 - 0)}vw`;
+                    imageContainer.style.top = `${0 + scrollPercent * (-14.5 - 0)}vh`;
+                    imageContainer.style.borderRadius = `${1.75 - scrollPercent * (1.75 - 0)}vw`;
                     if (scrollPosition >= bannerHeight * 6.5) {
                         secondContainer.style.position = 'absolute';
                         secondContainerNav.style.position = 'absolute';
@@ -238,11 +261,15 @@ window.addEventListener('scroll', function () {
                     imageContainer.classList.remove('transition3C');
                 }
             } else {
-                imageGallery.style.transform = `translateY(0%)`;
+                // imageGallery.style.transform = `translateY(0%)`;
+                imageGallery.classList.remove('preTransition3C');
                 pagination.style.transform = `translateY(0%)`;
             }
         }
     } else {
+        secondContainerElements.forEach(function (element) {
+            element.style.top = '10%';
+        });
         if (midTextContainer.style.position !== 'fixed') {
             midTextContainer.style.position = 'fixed';
             midTextContainer.style.top = '0';
@@ -657,12 +684,19 @@ imageContainer.addEventListener('mouseenter', function (e) {
 
 document.addEventListener('mousemove', function (e) {
     let imageGallery = document.querySelector('#ImageGallery');
+    if (document.querySelectorAll('.transition3C').length > 0) {
+        return;
+    }
     if (document.querySelector('.imageContainer:hover') != null) {
         imageGallery.classList.add('reset');
         imageGallery.style.transform = 'translateX(0%) translateY(0%)';
         setTimeout(function () {
             imageGallery.classList.remove('reset');
         }, 300);
+        return;
+    }
+
+    if (document.querySelector('.preTransition3C') !== null) {
         return;
     }
 

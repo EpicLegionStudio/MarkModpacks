@@ -1,4 +1,8 @@
 {
   "number_of_users": 3,
+<<<<<<< HEAD
   "number_of_messages": 144
+=======
+  "number_of_messages": 146
+>>>>>>> f8ba9aeb00ee529fbd374d42646f902df10d2c47
 }
