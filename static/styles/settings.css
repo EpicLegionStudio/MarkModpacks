@@ -47,7 +47,7 @@
     width: 100%;
     background-color: rgb(244, 239, 236);
     display: flex;
-    height: 200vh;
+   
 }
 
 .rightContainerSettings {
@@ -223,6 +223,7 @@ option:hover {
     font-size: 1.5em;
     padding: 0.25em 1em;
     cursor: pointer;
+    margin-bottom: 1em;
 }
 
 .deleteAccount:hover {
