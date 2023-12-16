@@ -4,13 +4,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="/static/styles/profile.css">
 <link rel="stylesheet" href="/static/styles/settings.css">
+<link rel="stylesheet" href="/static/styles/inbox.css">
+
 <title>Inbox</title>
 {% endblock %}
 
 {% block body %}
 
 <body>
-    <div class="container">
+    <div class="containerSettings">
         <div class="leftContainer">
             <div class="leftFixed">
                 <div class="goBack">
@@ -32,9 +34,66 @@
                 </div>
             </div>
         </div>
-        <div class="rightContainer">
-            SETTINGS
+        <div class="rightContainerSettings">
+            <div class="CustomizeYourProfile">
+                CUSTOMIZE YOUR PROFILE
+            </div>
+            <img class="profilePicture" src="../static/images/shinyPFP.gif">
+            <div class="changeProfilePicture">
+                Change Profile Picture
+            </div>
+            <div class="username">
+                <div>Shiny0907
+                    <img class="viewIcon" src="/static/images/editIcon.png">
+                </div>
+            </div>
+            <div class="addLink">
+                 Add Link <input type="text" id="linkBox">
+                <input type="button" class="cancelButton" value="Cancel">
+                <input type="button" class="saveButton" value="Save">
+            </div>
+            <div>
+                Add Socials (Max 3)<select id="Socials1">
+                    <option value="au">None</option>
+                    <option value="ca">Discord</option>
+                    <option value="usa">Facebook</option>
+                    <option value="usa">Github</option>
+                    <option value="usa">Instagram</option>
+                    <option value="usa">Spotify</option>
+                    <option value="usa">Tiktok</option>
+                    <option value="usa">Youtube</option>
+                </select>
+                <select id="Socials2">
+                    <option value="au">None</option>
+                    <option value="ca">Discord</option>
+                    <option value="usa">Facebook</option>
+                    <option value="usa">Github</option>
+                    <option value="usa">Instagram</option>
+                    <option value="usa">Spotify</option>
+                    <option value="usa">Tiktok</option>
+                    <option value="usa">Youtube</option>
+                </select>
+                <select id="Socials3">
+                    <option value="au">None</option>
+                    <option value="ca">Discord</option>
+                    <option value="usa">Facebook</option>
+                    <option value="usa">Github</option>
+                    <option value="usa">Instagram</option>
+                    <option value="usa">Spotify</option>
+                    <option value="usa">Tiktok</option>
+                    <option value="usa">Youtube</option>
+                </select>
+            </div>
+            <div>
+            Add Bio 
+            <textarea>Text Here...</textarea>
+            </div>
+            <div class="CustomizeYourProfile">
+                CHANGE DETAILS
+            </div>
         </div>
+
+    </div>
     </div>
     </div>
 

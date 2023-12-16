@@ -1,0 +1,96 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+*::selection {
+    background-color: rgb(64, 70, 85);
+}
+
+@font-face {
+    font-family: pixelFont;
+    src: url("/static/fonts/pixelFont.ttf");
+}
+
+@font-face {
+    font-family: gameFont;
+    src: url("/static/fonts/VCR_OSD_MONO_1.001.ttf");
+}
+
+@font-face {
+    font-family: blockFont;
+    src: url("/static/fonts/Blockletter.otf");
+}
+
+@font-face {
+    font-family: popW;
+    src: url("/static/fonts/popW.ttf");
+}
+
+@font-face {
+    font-family: futurist;
+    src: url("/static/fonts/futurist-bold.otf");
+}
+
+@font-face {
+    font-family: mutantNormal;
+    src: url("/static/fonts/mutant-academy.bb.ttf");
+}
+
+@font-face {
+    font-family: mutantOutline;
+    src: url("/static/fonts/mutant-academy.dc-bb.ttf");
+}
+
+.containerSettings {
+    width: 100%;
+    background-color: rgb(244, 239, 236);
+    display: flex;
+    height: 300vh;
+}
+
+.rightContainerSettings {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 70%;
+}
+
+.CustomizeYourProfile {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    padding: 1em;
+    font-family: popW;
+    font-size: 2.5em;
+    color: rgb(11, 31, 51);
+}
+
+.repliesButton {
+    display: flex;
+    align-items: center;
+    padding: 0.25em 1em;
+    border-radius: 1em;
+    cursor: pointer;
+}
+
+textarea {
+    width: 100%;
+    height: 150px;
+    padding: 12px 20px;
+    box-sizing: border-box;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+    background-color: #f8f8f8;
+    font-size: 16px;
+    resize: none;
+  }
+
+  .addLink{
+    text-align: center;
+    padding: 0.5em 0.5em 0.75em 0.5em;
+    font-family: "blockFont", sans-serif;
+    color: rgb(11, 31, 50);
+    font-size: 1em;
+  }
