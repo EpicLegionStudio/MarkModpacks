@@ -87,7 +87,7 @@ textarea {
     resize: none;
 }
 
-.addLink{
+.addLink {
     text-align: center;
     padding: 1em;
     font-family: "blockFont", sans-serif;
@@ -186,4 +186,23 @@ textarea {
     font-family: "blockFont", sans-serif;
     color: rgb(11, 31, 50);
     font-size: 1em;
+}
+
+.deleteAccount {
+    color: brown;
+    font-family: "blockFont", sans-serif;
+    font-size: 1.5em;
+    padding: 0.25em 1em;
+    cursor: pointer;
+}
+
+.deleteAccount:hover {
+    background-color: rgb(178, 178, 178);
+    border-radius: 1em;
+}
+
+.deleteAccount:active {
+    background-color: rgb(11, 31, 50);
+    color: rgb(233, 209, 173);
+    border-radius: 1em;
 }
