@@ -76,21 +76,101 @@
 }
 
 textarea {
-    width: 100%;
+    width: 20em;
     height: 150px;
-    padding: 12px 20px;
+    padding: 12px;
     box-sizing: border-box;
     border: 2px solid #ccc;
     border-radius: 4px;
     background-color: #f8f8f8;
     font-size: 16px;
     resize: none;
-  }
+}
 
-  .addLink{
+.addLink {
     text-align: center;
-    padding: 0.5em 0.5em 0.75em 0.5em;
+    padding: 1em;
     font-family: "blockFont", sans-serif;
     color: rgb(11, 31, 50);
     font-size: 1em;
-  }
+}
+
+.cancelButton {
+    border: none;
+    background: none;
+    padding: 0.25em;
+    color: rgb(11, 31, 50);
+    font-family: "blockFont", sans-serif;
+    font-size: 0.9em;
+    width: 5em;
+    align-self: flex-end;
+}
+
+.saveButton {
+    background-color: rgb(11, 31, 50);
+    padding: 0.25em;
+    color: rgb(244, 239, 236);
+    font-family: "blockFont", sans-serif;
+    font-size: 0.9em;
+    width: 5em;
+    align-self: flex-end;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.saveButton:hover {
+    background-color: rgb(18, 63, 102);
+    transition: background-color 0.3s ease-in-out;
+}
+
+.saveButton:active {
+    background-color: rgb(11, 31, 50);
+    transition: background-color 0s ease-in-out;
+}
+
+#linkBox {
+    appearance: none;
+    border: none;
+    outline: none;
+    height: 1.5em;
+    margin: 0em 0em 0em 0.5em;
+    border-bottom: 0.15em solid rgb(11, 31, 50);
+    padding: 0.25em;
+    font-size: 1em;
+    color: rgb(11, 31, 50);
+    font-family: sans-serif;
+    font-weight: bolder;
+}
+
+.addSocials {
+    text-align: center;
+    padding: 1em;
+    padding-bottom: 0em;
+    font-family: "blockFont", sans-serif;
+    color: rgb(11, 31, 50);
+    font-size: 1em;
+}
+
+.socialsBox {
+    border: none;
+    outline: none;
+    height: 1.5em;
+    margin: 0em 0.5em 0.5em 0.5em;
+    font-size: 1em;
+    color: rgb(11, 31, 50);
+    font-family: sans-serif;
+    font-weight: bolder;
+}
+
+.socials {
+    padding-bottom: 1em;
+}
+
+.addBio {
+    text-align: center;
+    font-family: "blockFont", sans-serif;
+    color: rgb(11, 31, 50);
+    font-size: 1em;
+    text-align: left;
+}
