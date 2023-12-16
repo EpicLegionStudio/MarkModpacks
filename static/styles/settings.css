@@ -47,7 +47,7 @@
     width: 100%;
     background-color: rgb(244, 239, 236);
     display: flex;
-    height: 300vh;
+    height: 200vh;
 }
 
 .rightContainerSettings {
@@ -87,12 +87,19 @@ textarea {
     resize: none;
 }
 
-.addLink,
+.addLink{
+    text-align: center;
+    padding: 1em;
+    font-family: "blockFont", sans-serif;
+    color: rgb(11, 31, 50);
+    font-size: 1em;
+}
+
 .changeEmail,
 .verifyEmail,
 .changePassword {
     text-align: center;
-    padding: 1em;
+    padding: 0.5em;
     font-family: "blockFont", sans-serif;
     color: rgb(11, 31, 50);
     font-size: 1em;
