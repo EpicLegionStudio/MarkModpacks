@@ -60,7 +60,7 @@
     text-align: left;
     display: flex;
     justify-content: center;
-    padding: 1.25em 0.75em 1.25em 0.75em;
+    padding: 1.25em 1em 1.25em 1em;
     z-index: -1;
 }
 
