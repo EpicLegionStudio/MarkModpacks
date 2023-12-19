@@ -8,6 +8,7 @@ body {
     -ms-overflow-style: none;
     overflow-x: hidden;
     scrollbar-width: none;
+    background-color: rgb(11, 31, 50);
 }
 
 body::-webkit-scrollbar {

@@ -177,29 +177,6 @@ window.addEventListener('load', function () {
     }
 });
 
-let handleFirstContainer = function (e) {
-    // if (window.scrollY == 0 && e.deltaY > 0) {
-    //     e.preventDefault();
-    //     homePage.style.transform = "scale(10)";
-    //     homePage.style.opacity = 0;
-    // }
-};
-
-let handleSecondContainer = function (e) {
-    // let secondContainerCutoff = firstContainer.offsetHeight;
-    // e.preventDefault();
-    // if (window.scrollY - secondContainerCutoff < 0.3 && window.getComputedStyle(homePage).opacity == 0 && e.deltaY < 0) {
-    //     window.scrollTo(0, secondContainerCutoff);
-    //     homePage.style.transform = "scale(1)";
-    //     homePage.style.opacity = 1;
-    //     setTimeout(function () {
-    //         window.location.href = "#1C";
-    //     }, 200);
-    // } else if (e.deltaY > 0) {
-    //     // window.location.href = "#3C"
-    // }
-}
-
 let inCollapseTransition = false;
 let inExpandTransition = false;
 
@@ -225,11 +202,20 @@ window.addEventListener('scroll', function () {
             scrollPercent = Math.min(1, Math.max(0, scrollPercent));
             secondContainerElements.forEach(function (element) {
                 element.style.top = `${10 - scrollPercent * (10 - 0)}%`;
+                element.style.opacity = `${0 - scrollPercent * (0 - 1)}`;
             });
+            if (scrollPosition >= bannerHeight * 4) {
+                scrollPercent = (scrollPosition - bannerHeight * 4) / (bannerHeight * 4.5 - bannerHeight * 4);
+                secondContainerNav.style.top = `${-14.5 - scrollPercent * (-14.5 - 0)}vh`;
+            } else {
+                secondContainerNav.style.top = '-14.5vh';
+            }
         } else {
             secondContainerElements.forEach(function (element) {
                 element.style.top = '0%';
+                element.style.opacity = '1';
             });
+            secondContainerNav.style.top = '0vh';
         }
         if (scrollPosition >= bannerHeight * 5) {
             let pagination = document.querySelector('.pagination');
@@ -269,6 +255,7 @@ window.addEventListener('scroll', function () {
     } else {
         secondContainerElements.forEach(function (element) {
             element.style.top = '10%';
+            element.style.opacity = '0';
         });
         if (midTextContainer.style.position !== 'fixed') {
             midTextContainer.style.position = 'fixed';
