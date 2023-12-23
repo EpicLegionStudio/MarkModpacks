@@ -37,12 +37,6 @@ def auth_page():
     return render_template("pages/auth.html", session=session)
 
 
-@bp.route("/logout")
-def delete_message():
-    session.clear()
-    return render_template("pages/home.html", session=session)
-
-
 @bp.route("/test")
 def test_message():
     return render_template("pages/test.html", session=session)

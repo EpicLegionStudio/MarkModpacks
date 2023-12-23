@@ -6,38 +6,40 @@ PAGES
 | /         | redirects to home page | working |
 | /home     | home page              | working |
 | /auth     | Authentification page  | working |
-| /settings | Settings page          | pending |
-| /profile  | profile page           | working |
-| /logout   | Logs the client out    | working |
-| /inbox    | Inbox page             | pending |
+| /settings | Settings page          | --      |
+| /profile  | profile page           | working | <-- swicth verification to api ?
+| /inbox    | Inbox page             | --      |
 | /test     | Testing page           | working |
 
-API - LIKES
-| route            | description        | method | state    |
-|------------------|--------------------|--------|----------|
-| api/likes        | Create like        | POST   | working  |
-| api/likes        | Delete like        | DELETE | working  |
-| api/likes/users  | (TEMPORARY) user's | GET    | untested |
+API - AUTHENTIFICATION
+| route              | description    | method | state   |
+|--------------------|----------------|--------|---------|
+| api/v1/auth/login  | Create session | POST   | --      |
+| api/v1/auth/logout | Delete session | DELETE | --      |
 
 API - USERS
-| route                      | description             | method | state   |
-|----------------------------|-------------------------|--------|---------|
-| api/users                  | Create new user         | POST   | working |
-| api/users                  | Delete user             | DELETE | pending |
-| api/users/emails           | Modify user's email     | PATCH  | working |
-| api/users/usernames        | Modify user's username  | PATCH  | working |
-| api/users/profile-pictures | Modify user's pfp       | PATCH  | pending |
-| api/users/passwords        | Modify users's password | PATCH  | pending |
+| route                            | description             | method | state   |
+|----------------------------------|-------------------------|--------|---------|
+| api/v1/users                     | Create new user         | POST   | working |
+| api/v1/users                     | Delete user             | DELETE | --      |
+| api/v1/users/emails              | Modify user's email     | PATCH  | working |
+| api/v1/users/usernames           | Modify user's username  | PATCH  | working |
+| api/v1/users/profile-pictures    | Modify user's pfp       | PATCH  | --      |
+| api/v1/users/passwords           | Modify users's password | PATCH  | --      |
+| api/v1/users/{user-id}/likes     | Fetch likes of user     | GET    | --      |
+| api/v1/users/{user-id}/comments  | Fetch comments of user  | GET    | --      |
 
-API - COMMENTS
-| route               | description               | method | state    |
-|---------------------|---------------------------|--------|----------|
-| api/comments        | Create comment            | POST   | working  |
-| api/comments        | Delete comment            | DELETE | working  |
-| api/comments        | Modify comment content    | PATCH  | working  |
-| api/comments/reply  | (TEMPORARY) create reply  | POST   | working  |
-| api/comments/users  | (TEMPORARY) fetch user's  | GET    | untested |
-| api/comments        | Fetch all comments        | GET    | working  |
+API - Comments 
+| route                                        | description            | method | state |
+|----------------------------------------------|------------------------|--------|-------|
+| api/v1/comments                              | Create comment         | POST   | --    |
+| api/v1/comments/{comment-id}                 | Delete comment         | DELETE | --    |
+| api/v1/comments                              | Modify comment content | PATCH  | --    |
+| api/v1/comments/{parent-comment-id}          | Create reply           | POST   | --    |
+| api/v1/comments                              | Fetch comments         | GET    | --    |
+| api/v1/comments/{comment-id}/likes           | Create a like          | POST   | --    |
+| api/v1/comments/{comment-id}/likes           | Delete a like          | DELETE | --    |
+
 
 ----------------------------------------
 meow 
