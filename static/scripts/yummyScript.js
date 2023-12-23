@@ -63,6 +63,7 @@ function addMessage(message) {
         date.innerHTML = newDate;
         let moreButton = username.appendChild(document.createElement("div"));
         moreButton.classList.add("moreButton");
+        moreButton.onclick = function() {expandMoreButton(event, moreButton)};
         moreButton.appendChild(document.createElement("img")).setAttribute("src", "static/images/more.png");
         let dropdownContent = moreButton.appendChild(document.createElement("div"));
         dropdownContent.classList.add("dropdown-content");
@@ -155,6 +156,7 @@ function addReply(index, parent, message, replyOfReply = false) {
     date.innerHTML = newDate;
     let moreButton = username.appendChild(document.createElement("div"));
     moreButton.classList.add("moreButton");
+    moreButton.onclick = function() {expandMoreButton(event, moreButton)};
     moreButton.appendChild(document.createElement("img")).setAttribute("src", "static/images/more.png");
     let dropdownContent = moreButton.appendChild(document.createElement("div"));
     dropdownContent.classList.add("dropdown-content");
@@ -245,8 +247,10 @@ function showCommentButtons(parentElement) {
 function hideCommentButtons(parentElement) {
     let reportButton = parentElement.getElementsByClassName("reportButton")[0];
     let moreButton = parentElement.getElementsByClassName("moreButton")[0];
-    reportButton.style.visibility = "hidden";
-    moreButton.style.visibility = "hidden";
+    if (!moreButton.classList.contains("moreButtonExpanded")) {
+        reportButton.style.visibility = "hidden";
+        moreButton.style.visibility = "hidden";
+    }
 }
 
 function showReplyField(siblingElement) {
@@ -270,6 +274,20 @@ function hideReplyField(siblingElement) {
     replyBox.style.display = "none";
     replyCancelButton.style.display = "none";
     replySubmitButton.style.display = "none";
+}
+
+function expandMoreButton(e, moreButton) {
+    e.stopPropagation();
+    moreButton.classList.toggle("moreButtonExpanded");
+}
+
+function hideMoreButtons() {
+    let moreButtons = document.getElementsByClassName("moreButton");
+    for (let i = 0; i < moreButtons.length; i++) {
+        moreButtons[i].classList.remove("moreButtonExpanded");
+        moreButtons[i].style.visibility = "hidden";
+        moreButtons[i].parentElement.parentElement.getElementsByClassName("reportButton")[0].style.visibility = "hidden";
+    }
 }
 
 updateComments();

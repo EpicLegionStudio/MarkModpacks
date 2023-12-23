@@ -11,7 +11,7 @@
     display: flex;
     flex-wrap: wrap;
     flex-direction: row;
-    z-index: 0;
+    z-index: 1;
     background-color: rgb(11, 31, 50);
 }
 
@@ -22,7 +22,7 @@
     top: 0;
     background-color: rgb(13, 18, 28);
     overflow: hidden;
-    z-index: 0;
+    z-index: 1;
 }
 
 .secondContainerNav {
@@ -59,7 +59,7 @@
     transform: translateY(0%);
     transition: transform 0.3s ease-in-out;
     color: rgb(233, 209, 173);
-    z-index: 1;
+    z-index: 2;
 }
 
 #SliderBackground {
@@ -227,7 +227,7 @@
     height: 100vh;
     top: -14.5vh;
     left: -50vw; */
-    z-index: 1;
+    z-index: 2;
     transition: transform 0.2s ease-in-out;
 }
 

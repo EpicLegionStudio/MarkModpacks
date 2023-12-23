@@ -216,6 +216,18 @@ window.addEventListener('scroll', function () {
                 element.style.opacity = '1';
             });
             secondContainerNav.style.top = '0vh';
+            const thirdContainerElements = document.querySelectorAll('.thirdContainerBoxTitle');
+            const modifiers = [1.5, 2.5, 1.5, 2.5, 2.5, 1.75, 4.5, 3.5, 2.5];
+            if (scrollPosition <= bannerHeight * 12.5) {
+                scrollPercent = 1 - (scrollPosition - bannerHeight * 4.5) / (bannerHeight * 12.5 - bannerHeight * 4.5);
+                for (let i = 0; i < thirdContainerElements.length; i++) {
+                    thirdContainerElements[i].style.transform = `translateY(${scrollPercent * modifiers[i] * 100}%)`;
+                }
+            } else {
+                thirdContainerElements.forEach(function (element) {
+                    element.style.transform = `translateY(0%)`;
+                });
+            }
         }
         if (scrollPosition >= bannerHeight * 5) {
             let pagination = document.querySelector('.pagination');
@@ -896,8 +908,6 @@ function expandSortBy() {
     sortArrow.style.transform = "rotate(-90deg)";
 }
 
-
-
 const parentElement = document.getElementById('parent');
 
 parentElement.onmouseover = e => {
@@ -905,4 +915,3 @@ parentElement.onmouseover = e => {
 };
 
 document.getElementById('parent').innerHTML = 'AND THERE ARE \n MANY MORE \n MODPACKS FOR \n YOU \nTO EXPLORE';
-
