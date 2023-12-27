@@ -1,4 +1,7 @@
+modules/
+**/__pychache__
+routes/
 .venv/
-__pycache__/
-personal.sql
+.vscode
 comments.sql
+personal.sql

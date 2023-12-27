@@ -13,17 +13,17 @@
         <div class="leftContainer">
             <div class="leftFixed">
                 <div class="goBack">
-                    &#60; <!--"<"-->
+                    <a href="http://127.0.0.1:5000/home">&#60; <!--"<"--></a>
                 </div>
                 <div class="menuContainer">
-                    <div class="myProfile">
+                    <div class="myProfile active">
                         MY PROFILE
                     </div>
                     <div class="settings">
-                        SETTINGS
+                        <a href="http://127.0.0.1:5000/settings">SETTINGS</a>
                     </div>
                     <div class="inbox">
-                        INBOX
+                        <a href="http://127.0.0.1:5000/inbox">INBOX</a>
                     </div>
                     <div class="signOut">
                         SIGN OUT
@@ -38,7 +38,9 @@
                     Change Profile Picture
                 </div>
                 <div class="username">
-                    Shiny0907
+                    <div>Shiny0907
+                        <img class="viewIcon" src="/static/images/editIcon.png">
+                    </div>
                 </div>
                 <div class="joinDate">
                     Joined on 12/8/2023
@@ -62,7 +64,7 @@
                     </div>
                 </div>
             </div>
-            <div class="commentsAndLikesHistory">
+            <!-- <div class="commentsAndLikesHistory">
                 <div class="commentLikesRowHistory">
                     <div id="commentsHistory">
                         <img src="../static/images/comments.png">
@@ -71,7 +73,7 @@
                         <img src="../static/images/likeButton.png">
                     </div>
                 </div>
-            </div>
+            </div> -->
         </div>
     </div>
     </div>

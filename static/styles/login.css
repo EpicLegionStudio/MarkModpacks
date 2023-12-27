@@ -3,6 +3,11 @@
     padding: 0px;
     box-sizing: border-box;
 }
+
+*::selection {
+    background-color: rgb(64, 70, 85);
+}
+
 @font-face {
     font-family: pixelFont;
     src: url("/static/fonts/pixelFont.ttf");
@@ -49,14 +54,14 @@
 
 .mainContainer {
     display: flex;
-    
+
     width: 50em;
     height: 30em;
     background-color: rgb(11, 31, 50);
     box-shadow: 7px 7px black;
 }
 
-.mainContainer2{
+.mainContainer2 {
     display: flex;
     flex-direction: row-reverse;
     width: 50em;
@@ -90,22 +95,26 @@
     height: 25%;
     font-family: "popW", sans-serif;
     font-size: 3.25em;
-    color: rgb(223, 209, 173);
+    color: rgb(233, 209, 173);
     padding-left: 1.6em;
 }
+
 .replyForm {
     height: 75%;
     display: flex;
     flex-direction: column;
     justify-content: center;
     padding-left: 5em;
+
     gap: 1.5em;
 }
+
 .commentBox {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 1em;
+    width: 13.7em;
 }
 
 .replyCommentBox {
@@ -113,10 +122,10 @@
     border: none;
     outline: none;
     height: 1.5em;
-    border-bottom: 0.15em solid rgb(223, 209, 173);
+    border-bottom: 0.15em solid rgb(233, 209, 173);
     padding: 0.25em;
     font-size: 1em;
-    color: rgb(223, 209, 173);
+    color: rgb(233, 209, 173);
     background-color: rgb(11, 31, 50);
     font-family: sans-serif;
     font-weight: bolder;
@@ -125,7 +134,7 @@
 button {
     /* Variables */
     --button_radius: 0.75em;
-    --button_color: rgb(223, 209, 173);
+    --button_color: rgb(233, 209, 173);
     --button_outline_color: #000000;
     font-size: 17px;
     font-family: "futurist", sans-serif;
@@ -159,7 +168,39 @@ button:active .button_top {
 }
 
 .signUpLink {
-    color: rgb(223, 209, 173);
+    color: rgb(233, 209, 173);
     font-family: "popW";
     font-size: 0.85em;
+}
+
+.signUpLink:hover {
+    text-decoration: underline 2px;
+}
+
+.forgotPassword {
+    display: flex;
+    margin-left: auto;
+    color: rgb(233, 209, 173);
+    font-family: "popW";
+    font-size: 0.85em;
+    margin-top: -0.75em;
+}
+
+.forgotPassword:hover {
+    text-decoration: underline 2px;
+}
+
+.goBack a {
+    flex-direction: column;
+    padding: 0.4em;
+    display: inline;
+    position: absolute;
+    text-decoration: none;
+    color: rgb(233, 209, 173);
+    font-family: "mutantNormal", sans-serif;
+    font-size: 3em;
+}
+
+.goBack a:hover {
+    font-family: "mutantOutline", sans-serif;
 }

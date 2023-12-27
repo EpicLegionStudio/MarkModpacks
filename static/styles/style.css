@@ -8,6 +8,7 @@ body {
     -ms-overflow-style: none;
     overflow-x: hidden;
     scrollbar-width: none;
+    background-color: rgb(11, 31, 50);
 }
 
 body::-webkit-scrollbar {
@@ -71,7 +72,6 @@ body::-webkit-scrollbar {
     font-family: coolveticaItalics;
     src: url("/static/fonts/coolveticait.otf");
 }
-
 
 .bannerContainer {
     background-color: hwb(220 5% 89%);
@@ -146,25 +146,34 @@ body::-webkit-scrollbar {
 }
 
 .viewMoreAndProfile {
+    position: relative;
+    top: -6.5em;
     margin-left: auto;
     display: flex;
     align-items: center;
     margin-right: 2.5em;
     margin-top: -5em;
+    transition: top 1s cubic-bezier(0.5, 0, 0.1, 1);
+    transition-delay: 1s;
 }
 
 .profileTitleContainer {
     display: flex;
     width: 7em;
     height: 3em;
-    background-color: hwb(220 5% 89%);
-    color: rgb(223, 209, 173);
+    background-color: rgb(13, 18, 28);
+    color: rgb(233, 209, 173);
     font-family: "blockFont", sans-serif;
     font-size: 1.25em;
     border-radius: 0.75em;
     display: flex;
     align-items: center;
     justify-content: space-evenly;
+}
+
+.profileSignIn a {
+    text-decoration: none;
+    color: rgb(233, 209, 173);
 }
 
 #ProfilePFP {
@@ -191,7 +200,7 @@ body::-webkit-scrollbar {
 .mainTitle {
     display: flex;
     background-color: red;
-    background-image: linear-gradient(45deg, rgb(223, 209, 173), rgb(212, 206, 188));
+    background-image: linear-gradient(45deg, rgb(233, 209, 173), rgb(223, 206, 188));
     background-size: 100%;
     background-repeat: repeat;
     -webkit-background-clip: text;
@@ -211,7 +220,7 @@ body::-webkit-scrollbar {
 .mainTitle2 {
     display: block;
     background-color: red;
-    background-image: linear-gradient(45deg, rgb(223, 209, 173), rgb(212, 206, 188));
+    background-image: linear-gradient(45deg, rgb(233, 209, 173), rgb(223, 206, 188));
     background-size: 100%;
     background-repeat: repeat;
     -webkit-background-clip: text;
@@ -232,7 +241,7 @@ body::-webkit-scrollbar {
 .mainTitle3 {
     display: block;
     background-color: red;
-    background-image: linear-gradient(45deg, rgb(223, 209, 173), rgb(212, 206, 188));
+    background-image: linear-gradient(45deg, rgb(233, 209, 173), rgb(223, 206, 188));
     background-size: 100%;
     background-repeat: repeat;
     -webkit-background-clip: text;
@@ -266,7 +275,7 @@ body::-webkit-scrollbar {
     top: 0;
     left: 0;
     z-index: 2;
-    background-color: rgb(223, 209, 173);
+    background-color: rgb(233, 209, 173);
     transition: opacity 0.3s ease-in-out;
 }
 

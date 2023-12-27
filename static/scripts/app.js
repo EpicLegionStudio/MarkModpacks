@@ -4,10 +4,12 @@ function init() {
     if (window.scrollY > document.getElementById("banner").offsetHeight * 3.5) {
         let midTextContainer = document.querySelector('.midTextContainer');
         midTextContainer.style.position = 'absolute';
-        midTextContainer.style.top = `${bannerHeight * 3.5}px`;
-        document.getElementById("MidText").style.transform = 'translateY(-100%)';
-        document.getElementById("MidText2").style.transform = 'translateY(-150%)';
+        midTextContainer.style.top = `${document.getElementById("banner").offsetHeight * 3.5}px`;
+        document.getElementById("MidText").style.transform = 'translateY(-120vh)';
+        document.getElementById("MidText2").style.transform = 'translateY(-100vh)';
+        document.getElementById("MidText2").style.top = '50%'
     }
+    document.querySelector('.viewMoreAndProfile').style.top = 0;
 }
 
 // this is fucking copy pasted (by don)
@@ -175,29 +177,6 @@ window.addEventListener('load', function () {
     }
 });
 
-let handleFirstContainer = function (e) {
-    // if (window.scrollY == 0 && e.deltaY > 0) {
-    //     e.preventDefault();
-    //     homePage.style.transform = "scale(10)";
-    //     homePage.style.opacity = 0;
-    // }
-};
-
-let handleSecondContainer = function (e) {
-    // let secondContainerCutoff = firstContainer.offsetHeight;
-    // e.preventDefault();
-    // if (window.scrollY - secondContainerCutoff < 0.3 && window.getComputedStyle(homePage).opacity == 0 && e.deltaY < 0) {
-    //     window.scrollTo(0, secondContainerCutoff);
-    //     homePage.style.transform = "scale(1)";
-    //     homePage.style.opacity = 1;
-    //     setTimeout(function () {
-    //         window.location.href = "#1C";
-    //     }, 200);
-    // } else if (e.deltaY > 0) {
-    //     // window.location.href = "#3C"
-    // }
-}
-
 let inCollapseTransition = false;
 let inExpandTransition = false;
 
@@ -210,6 +189,7 @@ window.addEventListener('scroll', function () {
     let secondContainerNav = document.querySelector('.secondContainerNavContainer');
     let midText = document.getElementById('MidText');
     let midText2 = document.getElementById('MidText2');
+    let secondContainerElements = [document.getElementById('Summary'), document.getElementById('Heading'), document.querySelector('.imageContainer')];
 
     if (scrollPosition >= bannerHeight * 3.5) {
         if (midTextContainer.style.position !== 'absolute') {
@@ -217,14 +197,78 @@ window.addEventListener('scroll', function () {
             midTextContainer.style.position = 'absolute';
             midTextContainer.style.top = `${bannerHeight * 3.5}px`;
         }
-        if (scrollPosition >= bannerHeight * 5.5) {
-            secondContainer.style.position = 'absolute';
-            secondContainerNav.style.position = 'absolute';
+        if (scrollPosition <= bannerHeight * 4.5) {
+            let scrollPercent = (scrollPosition - bannerHeight * 3.5) / (bannerHeight * 4.5 - bannerHeight * 3.5);
+            scrollPercent = Math.min(1, Math.max(0, scrollPercent));
+            secondContainerElements.forEach(function (element) {
+                element.style.top = `${10 - scrollPercent * (10 - 0)}%`;
+                element.style.opacity = `${0 - scrollPercent * (0 - 1)}`;
+            });
+            if (scrollPosition >= bannerHeight * 4) {
+                scrollPercent = (scrollPosition - bannerHeight * 4) / (bannerHeight * 4.5 - bannerHeight * 4);
+                secondContainerNav.style.top = `${-14.5 - scrollPercent * (-14.5 - 0)}vh`;
+            } else {
+                secondContainerNav.style.top = '-14.5vh';
+            }
         } else {
-            secondContainer.style.position = 'fixed';
-            secondContainerNav.style.position = 'fixed';
+            secondContainerElements.forEach(function (element) {
+                element.style.top = '0%';
+                element.style.opacity = '1';
+            });
+            secondContainerNav.style.top = '0vh';
+            const thirdContainerElements = document.querySelectorAll('.thirdContainerBoxTitle');
+            const modifiers = [1.5, 2.5, 1.5, 2.5, 2.5, 1.75, 4.5, 3.5, 2.5];
+            if (scrollPosition <= bannerHeight * 12.5) {
+                scrollPercent = 1 - (scrollPosition - bannerHeight * 4.5) / (bannerHeight * 12.5 - bannerHeight * 4.5);
+                for (let i = 0; i < thirdContainerElements.length; i++) {
+                    thirdContainerElements[i].style.transform = `translateY(${scrollPercent * modifiers[i] * 100}%)`;
+                }
+            } else {
+                thirdContainerElements.forEach(function (element) {
+                    element.style.transform = `translateY(0%)`;
+                });
+            }
+        }
+        if (scrollPosition >= bannerHeight * 5) {
+            let pagination = document.querySelector('.pagination');
+            let imageGallery = document.getElementById('ImageGallery');
+            if (scrollPosition >= bannerHeight * 5.5) {
+                let scrollPercent = (scrollPosition - bannerHeight * 5.5) / (bannerHeight * 6 - bannerHeight * 5.5);
+                scrollPercent = Math.min(1, Math.max(0, scrollPercent));
+                imageGallery.style.transform = `translateY(-${scrollPercent * 100}%)`;
+                imageGallery.classList.add('preTransition3C')
+                pagination.style.transform = `translateY(200%)`;
+                let imageContainer = document.querySelector('.imageContainer');
+                if (scrollPosition >= bannerHeight * 5.75) {
+                    imageContainer.classList.add('transition3C');
+                    scrollPercent = (scrollPosition - bannerHeight * 5.75) / (bannerHeight * 6.5 - bannerHeight * 5.75);
+                    scrollPercent = Math.min(1, Math.max(0, scrollPercent));
+                    imageContainer.style.width = `${50 + scrollPercent * (100 - 50)}vw`;
+                    imageContainer.style.height = `${85.5 + scrollPercent * (100 - 85.5)}vh`;
+                    imageContainer.style.left = `${0 + scrollPercent * (-50 - 0)}vw`;
+                    imageContainer.style.top = `${0 + scrollPercent * (-14.5 - 0)}vh`;
+                    imageContainer.style.borderRadius = `${1.75 - scrollPercent * (1.75 - 0)}vw`;
+                    if (scrollPosition >= bannerHeight * 6.5) {
+                        secondContainer.style.position = 'absolute';
+                        secondContainerNav.style.position = 'absolute';
+                    } else {
+                        secondContainer.style.position = 'fixed';
+                        secondContainerNav.style.position = 'fixed';
+                    }
+                } else {
+                    imageContainer.classList.remove('transition3C');
+                }
+            } else {
+                // imageGallery.style.transform = `translateY(0%)`;
+                imageGallery.classList.remove('preTransition3C');
+                pagination.style.transform = `translateY(0%)`;
+            }
         }
     } else {
+        secondContainerElements.forEach(function (element) {
+            element.style.top = '10%';
+            element.style.opacity = '0';
+        });
         if (midTextContainer.style.position !== 'fixed') {
             midTextContainer.style.position = 'fixed';
             midTextContainer.style.top = '0';
@@ -549,6 +593,12 @@ for (let i = 0; i < pagination.length; i++) {
 
 // Cursor follow thing
 imageContainer.addEventListener('mousemove', function (e) {
+    if (document.querySelectorAll('.transition3C').length > 0) {
+        document.querySelectorAll('.circle').forEach(function (circle) {
+            circle.style.transform = 'scale(0)';
+        });
+        return;
+    }
     let circle;
     let rect = imageContainer.getBoundingClientRect();
     if (e.clientX - rect.left < rect.width / 4) {
@@ -613,6 +663,12 @@ imageContainer.addEventListener('mouseleave', function (e) {
 });
 
 imageContainer.addEventListener('mouseenter', function (e) {
+    if (document.querySelectorAll('.transition3C').length > 0) {
+        document.querySelectorAll('.circle').forEach(function (circle) {
+            circle.style.transform = 'scale(0)';
+        });
+        return;
+    }
     let circle;
     let rect = imageContainer.getBoundingClientRect();
     if (e.clientX - rect.left < rect.width / 4) {
@@ -627,12 +683,19 @@ imageContainer.addEventListener('mouseenter', function (e) {
 
 document.addEventListener('mousemove', function (e) {
     let imageGallery = document.querySelector('#ImageGallery');
+    if (document.querySelectorAll('.transition3C').length > 0) {
+        return;
+    }
     if (document.querySelector('.imageContainer:hover') != null) {
         imageGallery.classList.add('reset');
         imageGallery.style.transform = 'translateX(0%) translateY(0%)';
         setTimeout(function () {
             imageGallery.classList.remove('reset');
         }, 300);
+        return;
+    }
+
+    if (document.querySelector('.preTransition3C') !== null) {
         return;
     }
 
@@ -832,20 +895,18 @@ function expandSortBy() {
     let oldest = document.getElementById("sortOld");
     let likes = document.getElementById("sortLikes");
     let sortArrow = document.getElementById("sortArrow");
-    if (newest.style.left == "0vw") {
-        newest.style.left = "-4em";
-        oldest.style.left = "-4em";
-        likes.style.left = "-4em";
-        sortArrow.style.transform = "rotate(-90deg)";
+    if (newest.style.left == "0em") {
+        newest.style.left = "-5em";
+        oldest.style.left = "-5em";
+        likes.style.left = "-5em";
+        sortArrow.style.transform = "rotate(0deg)";
         return;
     }
-    newest.style.left = "0vw";
-    oldest.style.left = "5vw";
-    likes.style.left = "10vw";
-    sortArrow.style.transform = "rotate(0deg)";
+    newest.style.left = "0em";
+    oldest.style.left = "5em";
+    likes.style.left = "10em";
+    sortArrow.style.transform = "rotate(-90deg)";
 }
-
-
 
 const parentElement = document.getElementById('parent');
 
@@ -853,5 +914,4 @@ parentElement.onmouseover = e => {
     e.target.innerHTML = e.target.innerText.replace(/([\w]+)/g, '<span>$1</span>');
 };
 
-document.getElementById('parent').innerHTML = 'AND THERE ARE \n MUCH MORE \n MODPACKS FOR \n YOU \nTO EXPLORE';
-
+document.getElementById('parent').innerHTML = 'AND THERE ARE \n MANY MORE \n MODPACKS FOR \n YOU \nTO EXPLORE';
