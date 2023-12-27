@@ -1,0 +1,10 @@
+.mainTitle3 {
+    .fade {
+        opacity: 1;
+        transition: opacity 0.3s ease;
+
+        &.hide {
+            opacity: 0;
+        }
+    }
+}

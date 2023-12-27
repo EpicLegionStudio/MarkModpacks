@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block header %}
+<title>TESTS</title>
+{% endblock %}
+
+{% block body %}
+    <form method="post" action="api/users/register">
+        <!-- <input type="text" id="content" name="content" > -->
+        <!-- <input type="hidden" id="content" name="parent_id" value="1">  -->
+        <input type="hidden" id="message_id" name="message_id" value="4">
+        <input type="hidden" id="message_id" name="username" value="test">
+        <input type="hidden" id="message_id" name="email" value="try@gmail.com">
+        <input type="hidden" id="message_id" name="password" value="123">
+        <input type="submit" name="submit">
+    </form>
+{% endblock %}
