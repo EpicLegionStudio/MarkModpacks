@@ -24,8 +24,8 @@
     display: flex;
     flex-wrap: wrap;
     z-index: 0;
-    justify-content: center;   
-    position: relative; 
+    justify-content: center;
+    position: relative;
 }
 
 #thirdBox0 {
@@ -37,7 +37,7 @@
 #thirdBox1 {
     position: absolute;
     top: calc(120vh + 60vw);
-    left: 55vw
+    left: 55vw;
 }
 
 #thirdBox2 {
@@ -49,7 +49,7 @@
 #thirdBox3 {
     position: absolute;
     top: calc(220vh + 60vw);
-    left: 55vw
+    left: 55vw;
 }
 
 #thirdBox4 {
@@ -109,7 +109,7 @@
     width: 12vw;
     height: 12vw;
     border-radius: 50%;
-    border: 3px solid rgb(11, 31, 50);
+    border: 3px solid rgb(45, 45, 45);
 }
 
 .thirdContainerDescription {
