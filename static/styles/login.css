@@ -204,3 +204,20 @@ button:active .button_top {
 .goBack a:hover {
     font-family: "mutantOutline", sans-serif;
 }
+
+.xIcon {
+    position: relative;
+}
+
+.xIcon input {
+    display: block;
+    width: 100%;
+}
+
+.xIcon img {
+    width: 1.25em;
+    height: 1.25em;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+}
