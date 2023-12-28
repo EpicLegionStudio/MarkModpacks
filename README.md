@@ -24,7 +24,7 @@ API - USERS
 | api/v1/users                     | Delete user             | DELETE | --      |
 | api/v1/users/emails              | Modify user's email     | PATCH  | working |
 | api/v1/users/usernames           | Modify user's username  | PATCH  | working |
-| api/v1/users/profile-pictures    | Modify user's pfp       | PATCH  | --      |
+| api/v1/users/profile-pictures    | Modify user's pfp       | PATCH  | --      | 
 | api/v1/users/passwords           | Modify users's password | PATCH  | --      |
 | api/v1/users/{user-id}/likes     | Fetch likes of user     | GET    | --      |
 | api/v1/users/{user-id}/comments  | Fetch comments of user  | GET    | --      |

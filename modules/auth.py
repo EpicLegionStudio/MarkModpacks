@@ -39,7 +39,8 @@ def login():
     conn.close()
     return return_redirect
 
-@bp.delete("/logout")
+#FOR NOW THIS IS A GET REQUEST
+@bp.get("/logout")
 def logout():
     session.clear()
     return "Loged out"

@@ -1,7 +1,7 @@
 let userId = "3";
 
 function updateComments(sortBy = "newest", selectedElement = null) {
-    fetch("http://127.0.0.1:5000/api/messages/fetch")
+    fetch("http://127.0.0.1:5000/api/v1/comments")
         .then(res => res.json())
         .then(messages => {
             let messagesArray = Object.entries(messages).map(([key, value]) => ({ key, ...value }));

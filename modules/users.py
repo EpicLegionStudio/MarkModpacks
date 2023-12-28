@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, session, request, redirect, url_for
+from flask import Blueprint, render_template, session, request, redirect, url_for, flash
 from markupsafe import Markup, escape
 import psycopg2
 import psycopg2.extras
@@ -7,6 +7,9 @@ import json
 import datetime
 import hashlib
 import secrets
+from werkzeug.utils import secure_filename
+from PIL import Image
+
 
 DSN = "dbname=epiclegion user=dev password=101ca88b"
 bp = Blueprint("users", __name__, url_prefix="/api/v1/users")
@@ -39,18 +42,22 @@ def create_user():
     conn = psycopg2.connect(DSN)
     username = request.form["username"]
     email = request.form["email"]
-    password = request.form["password"].encode("ASCII")
-    salt = secrets.token_bytes(16)
-    hash = hashlib.pbkdf2_hmac("sha256", password, salt, 500000)
-    with conn:
-        with conn.cursor() as curs:
-            values = (username, email, str(salt), str(hash))
-            curs.execute(
-                "INSERT INTO users (username, email, salt, hash) VALUES (%s,%s,%s,%s)",
-                values,
-            )
-    conn.close()
-    return "User created"
+    password_1 = request.form["password_1"]
+    password_2 = request.form["password_2"]
+    if password_1==password_2:
+        salt = secrets.token_bytes(16)
+        hash = hashlib.pbkdf2_hmac("sha256", password_1.encode("ASCII"), salt, 500000)
+        with conn:
+            with conn.cursor() as curs:
+                values = (username, email, str(salt), str(hash))
+                curs.execute(
+                    "INSERT INTO users (username, email, salt, hash) VALUES (%s,%s,%s,%s);",
+                    values,
+                )
+        conn.close()
+        return "User created"
+    else:
+        return "Not good not good"
 
 
 @bp.delete("/")
@@ -69,7 +76,7 @@ def modify_email():
         with conn.cursor() as curs:
             values = (email, user_id)
             curs.execute(
-                "UPDATE users SET email = %s WHERE user_id = %s",
+                "UPDATE users SET email = %s WHERE user_id = %s;",
                 values,
             )
     conn.close()
@@ -86,7 +93,7 @@ def modify_username():
         with conn.cursor() as curs:
             values = (username, user_id)
             curs.execute(
-                "UPDATE users SET username = %s WHERE user_id = %s",
+                "UPDATE users SET username = %s WHERE user_id = %s;",
                 values,
             )
     conn.close()
@@ -98,11 +105,63 @@ def modify_username():
 def modify_password():
     pass
 
+pfp_colors = [
+    "4cc9f0",
+    "4895ef",
+    "4361ee",
+    "3f37c9",
+    "3a0ca3",
+    "480ca8",
+    "560bad",
+    "7209b7",
+    "b5179e",
+    "f72585",
+    "bbd0ff",
+    "b8c0ff",
+    "e7c6ff",
+    "e7c6ff",
+    "ffd6ff",
+    "9381ff",
+]
 
 @bp.patch("/profile-pictures")
 @login_required
 def modify_pfp():
-    pass
+    if request.form["custom"] == "true":
+        file_raw = request.files["profile_picture"]
+        path = f"data/pictures/{secure_filename(file_raw.filename)}"
+        if file_raw != "":
+            file = Image.open(file_raw)
+            out = file.resize((128,128))
+            out.save(path, optimize=True, quality=85)
+        conn = psycopg2.connect(DSN)
+        user_id = session["user_id"]
+        with conn:
+            with conn.cursor() as curs:
+                values = (path, user_id)
+                curs.execute(
+                    "UPDATE users SET pfp_path = %s WHERE user_id = %s;",
+                    values,
+                )
+        conn.close()
+        return "changed"
+
+    elif request.form["custom"] == "false":
+        if request.form["color"] in pfp_colors:
+            path = f"data/pictures/{request.form['color']}"
+            conn = psycopg2.connect(DSN)
+            user_id = session["user_id"]
+            with conn:
+                with conn.cursor() as curs:
+                    values = (path, user_id)
+                    curs.execute(
+                        "UPDATE users SET pfp_path = %s WHERE user_id = %s;",
+                        values,
+                    )
+            conn.close()
+        return "changed"
+    
+    return "fail"    
 
 
 @bp.get("/<int:user_id>/comments")

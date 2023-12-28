@@ -77,7 +77,7 @@ def create_reply(parent_id):
 @login_required
 def modify_comment():
     user_id = session["user_id"]
-    comment_id = request.form["message_id"]
+    comment_id = request.form["comment_id"]
     content = request.form["content"]
     conn = psycopg2.connect(DSN)
     with conn:
@@ -149,7 +149,7 @@ def create_like(comment_id):
         with conn.cursor() as curs:
             values = (user_id, comment_id, user_id)
             curs.execute(
-                "UPDATE comments SET liked_by = liked_by || %s WHERE comment_id = %s AND NOT ARRAY[%s] && liked_by",
+                "UPDATE comments SET liked_by = liked_by || %s WHERE comment_id = %s AND NOT ARRAY[%s] && liked_by;",
                 values,
             )
     conn.close()

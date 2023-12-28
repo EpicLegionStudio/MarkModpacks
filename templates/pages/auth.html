@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block header %}
 <link rel="stylesheet" href="/static/styles/login.css">
+<script defer src="../static/scripts/auth.js"></script>
 <title>login</title>
 {% endblock %}
 
@@ -16,7 +17,7 @@
                 <div class="login">
                     SIGN IN
                 </div>
-                <form class="replyForm" autocomplete="on" method="post" action="/api/auth/login">
+                <form class="replyForm" autocomplete="on" method="POST" action="api/v1/auth/login">
                     <div class="commentBox">
                         <input type="text" class="replyCommentBox" name="identification"
                             placeholder="Email or Username">
@@ -51,12 +52,12 @@
                 <div class="login">
                     Sign Up
                 </div>
-                <form class="replyForm" autocomplete="on" method="post" action="/login">
+                <form class="replyForm" autocomplete="on" method="POST" action="api/v1/users">
                     <div class="commentBox">
-                        <input type="text" class="replyCommentBox" name="identification" placeholder="Username">
-                        <input type="text" class="replyCommentBox" name="identification" placeholder="Email">
-                        <input type="password" class="replyCommentBox" name="password" placeholder="Password">
-                        <input type="password" class="replyCommentBox" name="password" placeholder="Confirm Password">
+                        <input type="text" class="replyCommentBox" name="username" placeholder="Username">
+                        <input type="text" class="replyCommentBox" name="email" placeholder="Email">
+                        <input type="password" class="replyCommentBox" name="password_1" placeholder="Password">
+                        <input type="password" class="replyCommentBox" name="password_2" placeholder="Confirm Password">
                     </div>
                     <button>
                         <span class="button_top"> Sign Up

@@ -1,7 +1,6 @@
-modules/
 **/__pychache__
-routes/
 .venv/
 .vscode
 comments.sql
 personal.sql
+pfp_gen.py

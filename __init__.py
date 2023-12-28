@@ -5,6 +5,8 @@ from modules import comments, users, auth
 def create_app():
     app = Flask(__name__)
     app.secret_key = "5fa6c1bb-a3ea-457a-bdd1-e89d8b75af19"
+    app.config["UPLOAD_FOLDER"] = "data/uploads"
+    app.config["MAX_CONTENT_PATH"] = 1_000_000
     app.register_blueprint(routes.bp)
     app.register_blueprint(comments.bp)
     app.register_blueprint(users.bp)

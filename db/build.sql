@@ -13,8 +13,13 @@ CREATE TABLE users (
     username VARCHAR(255) UNIQUE,
     email VARCHAR(255) UNIQUE,
     verified BOOLEAN DEFAULT FALSE,
-    pfp_url VARCHAR(255) DEFAULT 'static/images/PFP/image_part_001.jpg',
+    pfp_path VARCHAR(255) DEFAULT 'data/pictures/default_4895ef.png',
     salt VARCHAR(510),
     hash VARCHAR(510)
 );
 
+CREATE TABLE shared_profiles (
+    user_id INTEGER,
+    links VARCHAR(255)[4],
+    biography TEXT
+);

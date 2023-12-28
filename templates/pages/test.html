@@ -4,13 +4,33 @@
 {% endblock %}
 
 {% block body %}
-    <form method="post" action="api/users/register">
-        <!-- <input type="text" id="content" name="content" > -->
-        <!-- <input type="hidden" id="content" name="parent_id" value="1">  -->
+    <!-- <form method="post" action="api/users/register">
+        <input type="text" id="content" name="content" >
+        <input type="hidden" id="content" name="parent_id" value="1"> 
         <input type="hidden" id="message_id" name="message_id" value="4">
         <input type="hidden" id="message_id" name="username" value="test">
         <input type="hidden" id="message_id" name="email" value="try@gmail.com">
         <input type="hidden" id="message_id" name="password" value="123">
         <input type="submit" name="submit">
+    </form> -->
+    <form id="myForm">
+        <input type="file" id="content" name="profile_picture" accept="image/png, image/jpeg">
     </form>
+    <button id="submit_button">Send the file</button>
+    <script>
+        const sumbit_button = document.getElementById("submit_button")
+        sumbit_button.addEventListener(
+            "click",
+            async function() {
+                const myForm = new FormData(document.getElementById("myForm"))
+                myForm.append("custom", "true")
+                const url = "http://127.0.0.1:5000/api/v1/users/profile-pictures"
+                const request = await fetch(url, {
+                    method: "PATCH",
+                    body: myForm
+                })
+            }
+        )
+        
+    </script>
 {% endblock %}
