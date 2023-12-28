@@ -179,7 +179,6 @@ button:active .button_top {
 
 .forgotPassword {
     display: flex;
-    margin-left: auto;
     color: rgb(233, 209, 173);
     font-family: "popW";
     font-size: 0.85em;
