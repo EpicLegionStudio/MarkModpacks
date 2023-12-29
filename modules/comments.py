@@ -20,6 +20,7 @@ bp = Blueprint("comments", __name__, url_prefix="/api/v1/comments")
 # | api/v1/comments/{comment-id}/likes           | Create a like          | POST   | --    |
 # | api/v1/comments/{comment-id}/likes           | Delete a like          | DELETE | --    |
 
+
 def login_required(view):
     @functools.wraps(view)
     def inner(*args, **kargs):
@@ -107,15 +108,17 @@ def delete_comment(comment_id):
     return "Comment deleted"
 
 
+# TODO: ADD USER OBJECT
 @bp.get("/")
 def fetch_comments():
     response = {}
     conn = psycopg2.connect(DSN)
     with conn:
         with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as curs:
-            curs.execute("SELECT * FROM comments;")
+            curs.execute(
+                "SELECT comment_id, comments.user_id, parent_id, children_ids, content, creation_time, liked_by, username, pfp_path FROM comments INNER JOIN users ON comments.user_id = users.user_id;"
+            )
             data = curs.fetchall()
-
             def format_reply(comment):
                 children_ids = comment["children_ids"]
                 comment["creation_time"] = comment["creation_time"].isoformat()
@@ -130,7 +133,6 @@ def fetch_comments():
                                     {child_id: format_reply(dict(row))}
                                 )
                     return comment
-
             response = {
                 row["comment_id"]: format_reply(dict(row))
                 for row in data
@@ -149,7 +151,7 @@ def create_like(comment_id):
         with conn.cursor() as curs:
             values = (user_id, comment_id, user_id)
             curs.execute(
-                "UPDATE comments SET liked_by = liked_by || %s WHERE comment_id = %s AND NOT ARRAY[%s] && liked_by;",
+                "UPDATE comments SET liked_by = liked_by || ARRAY[%s] WHERE comment_id = %s AND NOT ARRAY[%s] && liked_by;",
                 values,
             )
     conn.close()

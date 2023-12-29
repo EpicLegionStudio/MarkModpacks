@@ -4,16 +4,18 @@
 {% endblock %}
 
 {% block body %}
-    <!-- <form method="post" action="api/users/register">
+    <form method="post" action="api/v1/users">
         <input type="text" id="content" name="content" >
         <input type="hidden" id="content" name="parent_id" value="1"> 
         <input type="hidden" id="message_id" name="message_id" value="4">
-        <input type="hidden" id="message_id" name="username" value="test">
-        <input type="hidden" id="message_id" name="email" value="try@gmail.com">
-        <input type="hidden" id="message_id" name="password" value="123">
+        <input type="hidden" id="message_id" name="username" value="neuro">
+        <input type="hidden" id="message_id" name="email" value="neuro@gmail.com">
+        <input type="hidden" id="message_id" name="password_1" value="123">
+        <input type="hidden" id="message_id" name="password_2" value="123">
         <input type="submit" name="submit">
-    </form> -->
-    <form id="myForm">
+    </form>
+
+    <!-- <form id="myForm">
         <input type="file" id="content" name="profile_picture" accept="image/png, image/jpeg">
     </form>
     <button id="submit_button">Send the file</button>
@@ -32,5 +34,38 @@
             }
         )
         
-    </script>
+    </script> -->
+
+    <!-- <button id="submit_button">change pass</button>
+    <script>
+        const sumbit_button = document.getElementById("submit_button")
+        sumbit_button.addEventListener(
+            "click",
+            async function () {
+                const myForm = new FormData()
+                myForm.append("password", "123")
+                myForm.append("new_password", "256")
+                const url = "http://127.0.0.1:5000/api/v1/users/passwords"
+                const request = await fetch(url, {
+                    method: "PATCH",
+                    body: myForm
+                })
+            }
+        )
+    </script> -->
+
+    <!-- <button id="submit_button">delete session</button>
+    <script>
+        const sumbit_button = document.getElementById("submit_button")
+        sumbit_button.addEventListener(
+            "click",
+            async function () {
+                const myForm = new FormData()
+                const url = "http://127.0.0.1:5000/api/v1/auth/logout"
+                const request = await fetch(url, {
+                    method: "DELETE",
+                })
+            }
+        )
+    </script> -->
 {% endblock %}

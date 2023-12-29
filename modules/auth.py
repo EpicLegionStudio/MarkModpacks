@@ -11,7 +11,7 @@ import secrets
 DSN = "dbname=epiclegion user=dev password=101ca88b"
 bp = Blueprint("auth", __name__, url_prefix="/api/v1/auth")
 
-# TODO: FIX SESSION ID 
+# TODO: FIX SESSION ID ?
 @bp.post("/login")
 def login():
     conn = psycopg2.connect(DSN)
@@ -39,8 +39,7 @@ def login():
     conn.close()
     return return_redirect
 
-#FOR NOW THIS IS A GET REQUEST
-@bp.get("/logout")
+@bp.delete("/logout")
 def logout():
     session.clear()
     return "Loged out"
