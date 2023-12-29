@@ -139,7 +139,7 @@ def fetch_comments():
                 if row["parent_id"] == None
             }
     conn.close()
-    return json.dumps(response, indent=2)
+    return response 
 
 
 @bp.post("/<int:comment_id>/likes")

@@ -252,7 +252,7 @@ def user_comments(user_id):
             )
             return_val = dict(curs.fetchall())
     conn.close()
-    return json.dumps(return_val)
+    return return_val
 
 
 @bp.get("/<int:user_id>/comments")
