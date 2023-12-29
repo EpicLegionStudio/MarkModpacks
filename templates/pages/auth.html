@@ -19,9 +19,15 @@
                 </div>
                 <form class="replyForm" autocomplete="on" method="POST" action="api/v1/auth/login">
                     <div class="commentBox">
-                        <input type="text" class="replyCommentBox" name="identification"
-                            placeholder="Email or Username">
-                        <input type="password" class="replyCommentBox" name="password" placeholder="Password">
+                        <div class="xIcon">
+                            <input type="text" class="replyCommentBox" name="identification"
+                                placeholder="Email or Username">
+                            <img src="/static/images/xIcon.png">
+                        </div>
+                        <div class="xIcon">
+                            <input type="password" class="replyCommentBox" name="password" placeholder="Password">
+                            <img src="/static/images/xIcon.png">
+                        </div>
                         <div class="forgotPassword">
                             Forgot your password?
                         </div>
@@ -54,10 +60,23 @@
                 </div>
                 <form class="replyForm" autocomplete="on" method="POST" action="api/v1/users">
                     <div class="commentBox">
-                        <input type="text" class="replyCommentBox" name="username" placeholder="Username">
-                        <input type="text" class="replyCommentBox" name="email" placeholder="Email">
-                        <input type="password" class="replyCommentBox" name="password_1" placeholder="Password">
-                        <input type="password" class="replyCommentBox" name="password_2" placeholder="Confirm Password">
+                        <div class="xIcon">
+                            <input type="text" class="replyCommentBox" name="identification" placeholder="Username">
+                            <img src="/static/images/xIcon.png">
+                        </div>
+                        <div class="xIcon">
+                            <input type="text" class="replyCommentBox" name="identification" placeholder="Email">
+                            <img src="/static/images/xIcon.png">
+                        </div>
+                        <div class="xIcon">
+                            <input type="password" class="replyCommentBox" name="password" placeholder="Password">
+                            <img src="/static/images/xIcon.png">
+                        </div>
+                        <div class="xIcon">
+                            <input type="password" class="replyCommentBox" name="password"
+                                placeholder="Confirm Password">
+                            <img src="/static/images/xIcon.png">
+                        </div>
                     </div>
                     <button>
                         <span class="button_top"> Sign Up
