@@ -92,10 +92,10 @@
     color: rgb(233, 209, 173);
     font-family: "krona one", sans-serif;
     margin-top: 100vh;
-    font-size: 8vw;
+    font-size: 6vw;
     text-align: center;
     white-space: pre-line;
-    line-height: 10vw;
+    line-height: 8vw;
 }
 
 #parent span:hover {
@@ -202,6 +202,10 @@ button:active .button_top {
 
 .optimizedForgeImg {
     background-image: url(..//images/optimizedForgeBanner.jpg);
+}
+
+.THUPImg {
+    background-image: url(..//images/TUHP.png);
 }
 
 .thirdContainerBox:hover .overlay {
