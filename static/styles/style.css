@@ -173,7 +173,7 @@ body::-webkit-scrollbar {
     color: rgb(233, 209, 173);
     font-family: "blockFont", sans-serif;
     font-size: 1.25em;
-    border-radius: 0.8em;
+    border-radius: 0.75em;
     display: flex;
     align-items: center;
     justify-content: space-evenly;
