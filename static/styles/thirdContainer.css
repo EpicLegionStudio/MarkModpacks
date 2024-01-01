@@ -234,6 +234,8 @@ button:active .button_top {
     font-style: italic;
 }
 
-.item1 img:hover, .item2 img:hover, .item3 img:hover {
+.item1 img:hover,
+.item2 img:hover,
+.item3 img:hover {
     transform: rotate(20deg);
 }
