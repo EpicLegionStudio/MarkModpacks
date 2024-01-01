@@ -908,10 +908,10 @@ function expandSortBy() {
     sortArrow.style.transform = "rotate(-90deg)";
 }
 
-const parentElement = document.querySelector('.parent');
+// const parentElement = document.querySelector('.parent');
 
-parentElement.onmouseover = e => {
-    e.target.innerHTML = e.target.innerText.replace(/([\w]+)/g, '<span>$1</span>');
-};
+// parentElement.onmouseover = e => {
+//     e.target.innerHTML = e.target.innerText.replace(/([\w]+)/g, '<span>$1</span>');
+// };
 
-document.querySelector('.parent').innerHTML = 'AND THERE ARE MANY  \n MORE MODPACKS FOR \n YOU TO EXPLORE...';
+// document.querySelector('.parent').innerHTML = 'AND THERE ARE MANY  \n MORE MODPACKS FOR \n YOU TO EXPLORE...';

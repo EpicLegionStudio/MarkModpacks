@@ -88,25 +88,6 @@
     right: 10vw;
 }
 
-.parent {
-    color: rgb(233, 209, 173);
-    font-family: "krona one", sans-serif;
-    margin-top: 100vh;
-    font-size: 6vw;
-    text-align: center;
-    white-space: pre-line;
-    line-height: 8vw;
-    position: relative;
-}
-
-.parent span:hover {
-    font-family: "krona one", sans-serif;
-    white-space: pre-line;
-    font-style: italic;
-    position: relative;
-
-}
-
 .titleBox img {
     align-self: center;
     width: 12vw;
@@ -215,12 +196,41 @@ button:active .button_top {
     bottom: 0;
     height: 0%;
 }
-.itemsParent{
+
+.item1 img {
+    position: absolute;
+    left: 2%;
+    bottom: 81%;
+    width: 1em;
+}
+
+.item2 img {
+    position: absolute;
+    right: 21.3%;
+    top: -2%;
+    width: 1em;
+}
+
+.item3 img {
+    position: absolute;
+    right: 44%;
+    bottom: 73%;
+    width: 1em;
+}
+
+.parent {
+    color: rgb(233, 209, 173);
+    font-family: "krona one", sans-serif;
+    margin-top: 100vh;
+    font-size: 6vw;
+    text-align: center;
+    white-space: pre-line;
+    line-height: 8vw;
     position: relative;
 }
 
-.item1{
-    position: absolute;
-    width: 6vw;
-    top:85%;
+.parent span:hover {
+    font-family: "krona one", sans-serif;
+    white-space: pre-line;
+    font-style: italic;
 }
