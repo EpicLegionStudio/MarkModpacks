@@ -12,7 +12,8 @@
     flex-wrap: wrap;
     flex-direction: row;
     z-index: 1;
-    background: linear-gradient(rgb(11, 31, 50), rgb(17, 47, 75));}
+    background: linear-gradient(rgb(11, 31, 50), rgb(17, 47, 75));
+}
 
 .secondContainerNavContainer {
     position: fixed;
