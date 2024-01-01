@@ -88,7 +88,7 @@
     right: 10vw;
 }
 
-#parent {
+.parent {
     color: rgb(233, 209, 173);
     font-family: "krona one", sans-serif;
     margin-top: 100vh;
@@ -96,12 +96,15 @@
     text-align: center;
     white-space: pre-line;
     line-height: 8vw;
+    position: relative;
 }
 
-#parent span:hover {
+.parent span:hover {
     font-family: "krona one", sans-serif;
     white-space: pre-line;
     font-style: italic;
+    position: relative;
+
 }
 
 .titleBox img {
@@ -212,12 +215,12 @@ button:active .button_top {
     bottom: 0;
     height: 0%;
 }
-
-#parent{
+.itemsParent{
     position: relative;
 }
 
-.items1{
+.item1{
     position: absolute;
-    z-index: 99;
+    width: 6vw;
+    top:85%;
 }
