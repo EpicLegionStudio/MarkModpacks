@@ -212,3 +212,12 @@ button:active .button_top {
     bottom: 0;
     height: 0%;
 }
+
+#parent{
+    position: relative;
+}
+
+.items1{
+    position: absolute;
+    z-index: 99;
+}
