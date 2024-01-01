@@ -907,11 +907,3 @@ function expandSortBy() {
     likes.style.left = "10em";
     sortArrow.style.transform = "rotate(-90deg)";
 }
-
-const parentElement = document.getElementById('parent');
-
-parentElement.onmouseover = e => {
-    e.target.innerHTML = e.target.innerText.replace(/([\w]+)/g, '<span>$1</span>');
-};
-
-document.getElementById('parent').innerHTML = 'AND THERE ARE \n MANY MORE \n MODPACKS FOR \n YOU \nTO EXPLORE';

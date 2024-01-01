@@ -82,7 +82,6 @@ input:-moz-placeholder {
 
 #sortBy {
     font-family: "blockFont", sans-serif;
-    width: 50%;
 }
 
 #sortByText {
@@ -141,12 +140,14 @@ input:-moz-placeholder {
     font-family: "blockFont", sans-serif;
     display: flex;
     flex-direction: column;
-    width: 50%;
+    margin-left: auto;
+    margin-right: 0.35em;
+    text-decoration: none;
 }
 
-#signIn p {
-    align-self: flex-end;
-    margin-right: 0.5em;
+#signIn a {
+    text-decoration: none;
+    color:black
 }
 
 #commentBox {

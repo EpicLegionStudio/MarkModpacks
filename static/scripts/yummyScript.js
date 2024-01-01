@@ -48,8 +48,8 @@ function addMessage(message) {
         let newDate = "&nbsp;" + (ddate.getMonth() + 1) + "/" + ddate.getDate() + "/" + ddate.getFullYear();
         newMessage.classList.add("comment");
         newMessage.classList.add(newMessageID);
-        newMessage.onmouseover = function() {showCommentButtons(newMessage)};
-        newMessage.onmouseout = function() {hideCommentButtons(newMessage)};
+        newMessage.onmouseover = function () { showCommentButtons(newMessage) };
+        newMessage.onmouseout = function () { hideCommentButtons(newMessage) };
         let commentPFP = newMessage.appendChild(document.createElement("div"));
         commentPFP.classList.add("commentedPFP");
         commentPFP.appendChild(document.createElement("img")).setAttribute("src", pfpSrc);
@@ -63,7 +63,7 @@ function addMessage(message) {
         date.innerHTML = newDate;
         let moreButton = username.appendChild(document.createElement("div"));
         moreButton.classList.add("moreButton");
-        moreButton.onclick = function() {expandMoreButton(event, moreButton)};
+        moreButton.onclick = function () { expandMoreButton(event, moreButton) };
         moreButton.appendChild(document.createElement("img")).setAttribute("src", "static/images/more.png");
         let dropdownContent = moreButton.appendChild(document.createElement("div"));
         dropdownContent.classList.add("dropdown-content");
@@ -89,7 +89,7 @@ function addMessage(message) {
         let replyButton = likeReplyReportContainer.appendChild(document.createElement("div"));
         replyButton.classList.add("replyButton");
         replyButton.textContent = "REPLY";
-        replyButton.onclick = function() {showReplyField(replyButton)};
+        replyButton.onclick = function () { showReplyField(replyButton) };
         let replyBox = likeReplyReportContainer.appendChild(document.createElement("input"));
         replyBox.classList.add("replyBox");
         replyBox.type = "text";
@@ -101,13 +101,13 @@ function addMessage(message) {
         replyCancelButton.classList.add("replyCancelButton");
         replyCancelButton.type = "button";
         replyCancelButton.value = "Cancel";
-        replyCancelButton.onclick = function() {hideReplyField(replySubmitButtonRow)};
+        replyCancelButton.onclick = function () { hideReplyField(replySubmitButtonRow) };
         replyCancelButton.style.display = "none";
         let replySubmitButton = replySubmitButtonRow.appendChild(document.createElement("input"));
         replySubmitButton.classList.add("replySubmitButton");
         replySubmitButton.type = "button";
         replySubmitButton.value = "Comment";
-        replySubmitButton.onclick = function() {writeReply(replySubmitButton)};
+        replySubmitButton.onclick = function () { writeReply(replySubmitButton) };
         replySubmitButton.style.display = "none";
         let reportButton = likeReplyReportContainer.appendChild(document.createElement("div"));
         reportButton.classList.add("reportButton");
@@ -115,7 +115,7 @@ function addMessage(message) {
         if (newReplies > 0) {
             let viewReplies = commentParagraphContainer.appendChild(document.createElement("div"));
             viewReplies.classList.add("viewReplies");
-            viewReplies.textContent = `── view ${newReplies} replies`;    
+            viewReplies.textContent = `── view ${newReplies} replies`;
         }
         for (let i = 0; i < Math.min(5, message["children_ids"].length); i++) {
             addReply(i, newMessage, message["children_ids"][i][Object.keys(message["children_ids"][i])[0]]);
@@ -141,8 +141,8 @@ function addReply(index, parent, message, replyOfReply = false) {
     let newMessageID = message["message_id"];
     newMessage.classList.add("replyCommentContainer");
     newMessage.classList.add(newMessageID);
-    newMessage.onmouseover = function() {showCommentButtons(newMessage)};
-    newMessage.onmouseout = function() {hideCommentButtons(newMessage)};
+    newMessage.onmouseover = function () { showCommentButtons(newMessage) };
+    newMessage.onmouseout = function () { hideCommentButtons(newMessage) };
     let commentPFP = newMessage.appendChild(document.createElement("div"));
     commentPFP.classList.add("replyPFP");
     commentPFP.appendChild(document.createElement("img")).setAttribute("src", pfpSrc);
@@ -156,7 +156,7 @@ function addReply(index, parent, message, replyOfReply = false) {
     date.innerHTML = newDate;
     let moreButton = username.appendChild(document.createElement("div"));
     moreButton.classList.add("moreButton");
-    moreButton.onclick = function() {expandMoreButton(event, moreButton)};
+    moreButton.onclick = function () { expandMoreButton(event, moreButton) };
     moreButton.appendChild(document.createElement("img")).setAttribute("src", "static/images/more.png");
     let dropdownContent = moreButton.appendChild(document.createElement("div"));
     dropdownContent.classList.add("dropdown-content");
@@ -182,7 +182,7 @@ function addReply(index, parent, message, replyOfReply = false) {
     let replyButton = likeReplyReportContainer.appendChild(document.createElement("div"));
     replyButton.classList.add("replyButton");
     replyButton.textContent = "REPLY";
-    replyButton.onclick = function() {showReplyField(replyButton)};
+    replyButton.onclick = function () { showReplyField(replyButton) };
     let replyBox = likeReplyReportContainer.appendChild(document.createElement("input"));
     replyBox.classList.add("replyBox");
     replyBox.type = "text";
@@ -194,13 +194,13 @@ function addReply(index, parent, message, replyOfReply = false) {
     replyCancelButton.classList.add("replyCancelButton");
     replyCancelButton.type = "button";
     replyCancelButton.value = "Cancel";
-    replyCancelButton.onclick = function() {hideReplyField(replySubmitButtonRow)};
+    replyCancelButton.onclick = function () { hideReplyField(replySubmitButtonRow) };
     replyCancelButton.style.display = "none";
     let replySubmitButton = replySubmitButtonRow.appendChild(document.createElement("input"));
     replySubmitButton.classList.add("replySubmitButton");
     replySubmitButton.type = "button";
     replySubmitButton.value = "Comment";
-    replySubmitButton.onclick = function() {writeReply(replySubmitButton)};
+    replySubmitButton.onclick = function () { writeReply(replySubmitButton) };
     replySubmitButton.style.display = "none";
     let reportButton = likeReplyReportContainer.appendChild(document.createElement("div"));
     reportButton.classList.add("reportButton");

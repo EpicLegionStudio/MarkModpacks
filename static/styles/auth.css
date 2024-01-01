@@ -54,10 +54,9 @@
 
 .mainContainer {
     display: flex;
-
     width: 50em;
     height: 30em;
-    background-color: rgb(11, 31, 50);
+    background: linear-gradient(rgb(11, 31, 50), rgb(17, 47, 75));
     box-shadow: 7px 7px black;
 }
 
@@ -66,7 +65,7 @@
     flex-direction: row-reverse;
     width: 50em;
     height: 30em;
-    background-color: rgb(11, 31, 50);
+    background: linear-gradient(rgb(11, 31, 50), rgb(17, 47, 75));
     box-shadow: 7px 7px black;
 }
 
@@ -105,7 +104,6 @@
     flex-direction: column;
     justify-content: center;
     padding-left: 5em;
-
     gap: 1.5em;
 }
 
@@ -114,7 +112,7 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 1em;
-    width: 13.7em;
+    width: 13.75em;
 }
 
 .replyCommentBox {
@@ -123,12 +121,13 @@
     outline: none;
     height: 1.5em;
     border-bottom: 0.15em solid rgb(233, 209, 173);
-    padding: 0.25em;
+    padding: 0.25em 0em 0.25em 0.25em;
     font-size: 1em;
     color: rgb(233, 209, 173);
-    background-color: rgb(11, 31, 50);
+    background-color: transparent;
     font-family: sans-serif;
     font-weight: bolder;
+    width: 12.5em;
 }
 
 button {
@@ -203,4 +202,24 @@ button:active .button_top {
 
 .goBack a:hover {
     font-family: "mutantOutline", sans-serif;
+}
+
+.xIcon {
+    width: 1.35em;
+    height: 1.35em;
+    position: absolute;
+    bottom: -0em;
+    right: -1.35em;
+    border-bottom: 0.15em solid rgb(233, 209, 173);
+}
+.eyeIcon {
+    height: 1.35em;
+    position: absolute;
+    bottom: -0em;
+    right: -3em;
+}
+.xIconRow {
+    position: relative;
+    display: flex;
+    width: 12.5em;
 }
