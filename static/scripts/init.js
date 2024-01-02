@@ -10,8 +10,8 @@ function init() {
         document.getElementById("MidText2").style.transform = "translateY(-100vh)";
         document.getElementById("MidText2").style.top = "50%";
     }
-    let mainTitle = document.querySelector(".mainTitle");
-    let mainTitle2 = document.querySelector(".mainTitle2");
+    let mainTitle = document.querySelector(".main-title");
+    let mainTitle2 = document.querySelector(".sub-title");
     let mainTitle3 = document.querySelector(".mainTitle3");
     mainTitle.classList.add("reveal");
     mainTitle2.classList.add("reveal");
