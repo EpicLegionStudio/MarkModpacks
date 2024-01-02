@@ -220,6 +220,7 @@ button:active .button_top {
   right: 0;
   cursor: pointer;
   width: 0.85em;
+  transition: 0.3s;
 }
 
 .input-icons.hide {
