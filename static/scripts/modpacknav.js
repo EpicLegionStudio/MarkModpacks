@@ -77,6 +77,7 @@ function versionsScrollerFunction() {
 }
 
 let versionsScroller = setInterval(versionsScrollerFunction, 2000);
+const enlargedImageContainer = document.getElementById("EnlargedImageContainer");
 
 function changeTextDL() {
     document.getElementById("SliderBackground").style.left = "0%";
@@ -98,6 +99,7 @@ function changeTextDL() {
     document.getElementById("VersionsText").innerHTML = DLVersionsText;
     for (let i = 0; i < 5; i++) {
         imageGallery.children[i].src = `../static/images/DL${i + 1}.png`;
+        enlargedImageContainer.children[i].src = `../static/images/DL${i + 1}.png`;
         pagination.forEach(pagination => pagination.children[i].children[0].src = `../static/images/DL${i + 1}.png`);
     }
     updateDownloadButton("https://modrinth.com/modpack/dying-light");
@@ -121,6 +123,7 @@ function changeTextBP() {
     document.getElementById("DownloadsText").textContent = BPDownloadsText;
     for (let i = 0; i < 5; i++) {
         imageGallery.children[i].src = `../static/images/BP${i + 1}.png`;
+        enlargedImageContainer.children[i].src = `../static/images/BP${i + 1}.png`;
         pagination.forEach(pagination => pagination.children[i].children[0].src = `../static/images/BP${i + 1}.png`);
     }
     updateDownloadButton("https://www.curseforge.com/minecraft/modpacks/bruhpak-2");
