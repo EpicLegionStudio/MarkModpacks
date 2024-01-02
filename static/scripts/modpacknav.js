@@ -31,6 +31,7 @@ function fetchModpackData() {
       DLVersionsText = data.game_versions.join("<br />");
       DLVersionsText += "<br />" + data.game_versions[0];
       changeTextDL();
+      document.getElementById("LoadingScreen").style.display = "none";
     });
   fetch("https://api.cfwidget.com/508176")
     .then((response) => response.json())
@@ -92,7 +93,6 @@ const enlargedImageContainer = document.getElementById(
 );
 
 function setActive(clickedBtn) {
-  console.log(clickedBtn);
   const NavBtns = document.querySelectorAll(".navBtns");
   NavBtns.forEach((btn) => {
     // Unselect everyButton

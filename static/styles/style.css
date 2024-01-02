@@ -1,18 +1,18 @@
 * {
-    margin: 0px;
-    padding: 0px;
-    box-sizing: border-box;
+  margin: 0px;
+  padding: 0px;
+  box-sizing: border-box;
 }
 
 body {
-    -ms-overflow-style: none;
-    overflow-x: hidden;
-    scrollbar-width: none;
-    background-color: rgb(11, 31, 50);
+  -ms-overflow-style: none;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  background-color: rgb(11, 31, 50);
 }
 
 body::-webkit-scrollbar {
-    display: none;
+  display: none;
 }
 
 .mainTitle::selection,
@@ -21,290 +21,329 @@ body::-webkit-scrollbar {
 .title3Image,
 #Title,
 .fade {
-    user-select: none;
+  user-select: none;
 }
 
-*:not(.mainTitle, .mainTitle2, .mainTitle3, .title3Image, #Title, .fade)::selection {
-    background-color: rgb(64, 70, 85);
-}
-
-@font-face {
-    font-family: pixelFont;
-    src: url("/static/fonts/pixelFont.ttf");
-}
-
-@font-face {
-    font-family: gameFont;
-    src: url("/static/fonts/VCR_OSD_MONO_1.001.ttf");
+*:not(
+    .mainTitle,
+    .mainTitle2,
+    .mainTitle3,
+    .title3Image,
+    #Title,
+    .fade
+  )::selection {
+  background-color: rgb(64, 70, 85);
 }
 
 @font-face {
-    font-family: blockFont;
-    src: url("/static/fonts/Blockletter.otf");
+  font-family: pixelFont;
+  src: url("/static/fonts/pixelFont.ttf");
 }
 
 @font-face {
-    font-family: popW;
-    src: url("/static/fonts/popW.ttf");
+  font-family: gameFont;
+  src: url("/static/fonts/VCR_OSD_MONO_1.001.ttf");
 }
 
 @font-face {
-    font-family: futurist;
-    src: url("/static/fonts/futurist-bold.otf");
+  font-family: blockFont;
+  src: url("/static/fonts/Blockletter.otf");
 }
 
 @font-face {
-    font-family: mutantNormal;
-    src: url("/static/fonts/mutant-academy.bb.ttf");
+  font-family: popW;
+  src: url("/static/fonts/popW.ttf");
 }
 
 @font-face {
-    font-family: mutantOutline;
-    src: url("/static/fonts/mutant-academy.dc-bb.ttf");
+  font-family: futurist;
+  src: url("/static/fonts/futurist-bold.otf");
 }
 
 @font-face {
-    font-family: coolvetica;
-    src: url("/static/fonts/coolveticaor.otf");
+  font-family: mutantNormal;
+  src: url("/static/fonts/mutant-academy.bb.ttf");
 }
 
 @font-face {
-    font-family: coolveticaItalics;
-    src: url("/static/fonts/coolveticait.otf");
+  font-family: mutantOutline;
+  src: url("/static/fonts/mutant-academy.dc-bb.ttf");
+}
+
+@font-face {
+  font-family: coolvetica;
+  src: url("/static/fonts/coolveticaor.otf");
+}
+
+@font-face {
+  font-family: coolveticaItalics;
+  src: url("/static/fonts/coolveticait.otf");
+}
+
+#LoadingScreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  width: 100vw;
+  height: 100vh;
+  background-color: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  transition: opacity 0.3s ease-in-out;
+}
+
+#LoadingScreenText {
+  font-family: "blockFont", sans-serif;
+  font-size: 10vw;
+  color: rgb(233, 209, 173);
+  opacity: 1;
+  transition: opacity 0.3s ease-in-out;
 }
 
 .bannerContainer {
-    background-color: hwb(220 5% 89%);
-    width: 100%;
-    height: 100vh;
-    -webkit-flex-wrap: nowrap;
-    flex-wrap: nowrap;
+  background-color: hwb(220 5% 89%);
+  width: 100%;
+  height: 100vh;
+  -webkit-flex-wrap: nowrap;
+  flex-wrap: nowrap;
 }
 
 .slide {
-    position: absolute;
-    z-index: 3;
-    height: 100%;
-    width: 100%;
-    display: flex;
-    background-size: cover;
-    background-position-y: 80%;
-    background-position-x: center;
-    background-repeat: no-repeat;
-    flex-direction: column;
-    transform-origin: center;
-    background-image: url("/static/images/headerBackgroundNight.png");
+  position: absolute;
+  z-index: 3;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  background-size: cover;
+  background-position-y: 80%;
+  background-position-x: center;
+  background-repeat: no-repeat;
+  flex-direction: column;
+  transform-origin: center;
+  background-image: url("/static/images/headerBackgroundNight.png");
 }
 
 #TitleContainer {
-    position: relative;
-    margin-top: -1em;
+  position: relative;
+  margin-top: -1em;
 }
 
 @keyframes text-clip {
-    from {
-        clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%);
-    }
+  from {
+    clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%);
+  }
 
-    to {
-        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-    }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
 }
 
 @keyframes left1 {
-    from {
-        transform: translateX(35%);
-    }
+  from {
+    transform: translateX(35%);
+  }
 
-    to {
-        transform: none;
-    }
+  to {
+    transform: none;
+  }
 }
 
 @keyframes left2 {
-    from {
-        transform: translateX(55%);
-    }
+  from {
+    transform: translateX(55%);
+  }
 
-    to {
-        transform: none;
-    }
+  to {
+    transform: none;
+  }
 }
 
 @keyframes left3 {
-    from {
-        transform: translateX(65%);
-    }
+  from {
+    transform: translateX(65%);
+  }
 
-    to {
-        transform: none;
-    }
+  to {
+    transform: none;
+  }
 }
 .mainTitleAndProfileContainer {
-    display: flex;
-    flex-direction: row;
+  display: flex;
+  flex-direction: row;
 }
 
 .viewMoreAndProfile {
-    position: relative;
-    top: -7em;
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-    margin-right: 2.5em;
-    margin-top: -5em;
-    transition: top 1s cubic-bezier(0.5, 0, 0.1, 1);
-    transition-delay: 1s;
+  position: relative;
+  top: -7em;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  margin-right: 2.5em;
+  margin-top: -5em;
+  transition: top 1s cubic-bezier(0.5, 0, 0.1, 1);
+  transition-delay: 1s;
 }
 .viewMoreIconBackground {
-    background-color: rgb(11, 31, 50);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding-left: 1.75em;
-    border-radius: 1em;
-    height: 4.75em;
+  background-color: rgb(11, 31, 50);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 1.75em;
+  border-radius: 1em;
+  height: 4.75em;
 }
 .profileTitleContainer {
-    display: flex;
-    width: 7em;
-    height: 3.4em;
-    background-color: rgb(13, 18, 28);
-    color: rgb(233, 209, 173);
-    font-family: "blockFont", sans-serif;
-    font-size: 1.25em;
-    border-radius: 0.75em;
-    display: flex;
-    align-items: center;
-    justify-content: space-evenly;
-    margin-right: 0.2em;
+  display: flex;
+  width: 7em;
+  height: 3.4em;
+  background-color: rgb(13, 18, 28);
+  color: rgb(233, 209, 173);
+  font-family: "blockFont", sans-serif;
+  font-size: 1.25em;
+  border-radius: 0.75em;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  margin-right: 0.2em;
 }
 
 .profileSignIn a {
-    text-decoration: none;
-    color: rgb(233, 209, 173);
+  text-decoration: none;
+  color: rgb(233, 209, 173);
 }
 
 #ProfilePFP {
-    width: 2em;
-    height: 2em;
+  width: 2em;
+  height: 2em;
 }
 
 #ProfilePFP img {
-    width: 2em;
-    height: 2em;
+  width: 2em;
+  height: 2em;
 }
 
 #viewMoreIcon {
-    width: 1em;
-    height: 1em;
-    margin-right: 1.75em;
+  width: 1em;
+  height: 1em;
+  margin-right: 1.75em;
 }
 
 #viewMoreIcon img {
-    width: 1em;
-    height: 1em;
+  width: 1em;
+  height: 1em;
 }
 
 .mainTitle {
-    display: flex;
-    background-color: red;
-    background-image: linear-gradient(45deg, rgb(233, 209, 173), rgb(223, 206, 188));
-    background-size: 100%;
-    background-repeat: repeat;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    -moz-background-clip: text;
-    -moz-text-fill-color: transparent;
-    position: relative;
-    left: 0.25em;
-    font-size: min(11.25em, 20vw);
-    font-family: "blockFont";
-    animation:
-        text-clip 1s 0s cubic-bezier(0.5, 0, 0.1, 1) both,
-        left1 1s 1s cubic-bezier(0.5, 0, 0.1, 1) both;
+  display: flex;
+  background-color: red;
+  background-image: linear-gradient(
+    45deg,
+    rgb(233, 209, 173),
+    rgb(223, 206, 188)
+  );
+  background-size: 100%;
+  background-repeat: repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -moz-background-clip: text;
+  -moz-text-fill-color: transparent;
+  position: relative;
+  left: 0.25em;
+  font-size: min(11.25em, 20vw);
+  font-family: "blockFont";
+  animation: text-clip 1s 0s cubic-bezier(0.5, 0, 0.1, 1) both,
+    left1 1s 1s cubic-bezier(0.5, 0, 0.1, 1) both;
 }
 
 .mainTitle2 {
-    display: block;
-    background-color: red;
-    background-image: linear-gradient(45deg, rgb(233, 209, 173), rgb(223, 206, 188));
-    background-size: 100%;
-    background-repeat: repeat;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    -moz-background-clip: text;
-    -moz-text-fill-color: transparent;
-    position: relative;
-    font-size: min(3.75em, 7vw);
-    top: -1.2em;
-    left: 0.75em;
-    font-family: "blockFont";
-    animation:
-        text-clip 1s 0s cubic-bezier(0.5, 0, 0.1, 1) both,
-        left2 1s 1s cubic-bezier(0.5, 0, 0.1, 1) both;
+  display: block;
+  background-color: red;
+  background-image: linear-gradient(
+    45deg,
+    rgb(233, 209, 173),
+    rgb(223, 206, 188)
+  );
+  background-size: 100%;
+  background-repeat: repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -moz-background-clip: text;
+  -moz-text-fill-color: transparent;
+  position: relative;
+  font-size: min(3.75em, 7vw);
+  top: -1.2em;
+  left: 0.75em;
+  font-family: "blockFont";
+  animation: text-clip 1s 0s cubic-bezier(0.5, 0, 0.1, 1) both,
+    left2 1s 1s cubic-bezier(0.5, 0, 0.1, 1) both;
 }
 
 .mainTitle3 {
-    display: block;
-    background-color: red;
-    background-image: linear-gradient(45deg, rgb(233, 209, 173), rgb(223, 206, 188));
-    background-size: 100%;
-    background-repeat: repeat;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    -moz-background-clip: text;
-    -moz-text-fill-color: transparent;
-    position: relative;
-    font-size: min(1.7em, 3vw);
-    top: -3.5em;
-    left: 1.5em;
-    font-family: "pixelFont";
-    align-items: center;
-    opacity: 0;
-    animation:
-        text-clip 1s 0s cubic-bezier(0.5, 0, 0.1, 1) both,
-        left3 1s 1s cubic-bezier(0.5, 0, 0.1, 1) both;
-    transition: opacity 0.1s ease-in-out;
+  display: block;
+  background-color: red;
+  background-image: linear-gradient(
+    45deg,
+    rgb(233, 209, 173),
+    rgb(223, 206, 188)
+  );
+  background-size: 100%;
+  background-repeat: repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -moz-background-clip: text;
+  -moz-text-fill-color: transparent;
+  position: relative;
+  font-size: min(1.7em, 3vw);
+  top: -3.5em;
+  left: 1.5em;
+  font-family: "pixelFont";
+  align-items: center;
+  opacity: 0;
+  animation: text-clip 1s 0s cubic-bezier(0.5, 0, 0.1, 1) both,
+    left3 1s 1s cubic-bezier(0.5, 0, 0.1, 1) both;
+  transition: opacity 0.1s ease-in-out;
 }
 
 .title3Image {
-    width: 1.25em;
-    position: relative;
-    top: 0.325em;
+  width: 1.25em;
+  position: relative;
+  top: 0.325em;
 }
 
 .midTextContainer {
-    position: fixed;
-    height: 100vh;
-    width: 100vw;
-    top: 0;
-    left: 0;
-    z-index: 2;
-    background-color: rgb(233, 209, 173);
-    transition: opacity 0.3s ease-in-out;
+  position: fixed;
+  height: 100vh;
+  width: 100vw;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  background-color: rgb(233, 209, 173);
+  transition: opacity 0.3s ease-in-out;
 }
 
 #MidText,
 #MidText2 {
-    position: relative;
-    left: 10%;
-    top: 50%;
-    max-width: 65%;
-    font-family: "krona one", sans-serif;
-    font-size: 3.5vw;
-    font-weight: bold;
-    color: rgb(172, 162, 137);
-    transition: transform 0.3s ease-in-out;
+  position: relative;
+  left: 10%;
+  top: 50%;
+  max-width: 65%;
+  font-family: "krona one", sans-serif;
+  font-size: 3.5vw;
+  font-weight: bold;
+  color: rgb(172, 162, 137);
+  transition: transform 0.3s ease-in-out;
 }
 
 #MidText2 {
-    top: 100vh;
+  top: 100vh;
 }
 
 .highlight {
-    color: rgb(11, 31, 50);
+  color: rgb(11, 31, 50);
 }
