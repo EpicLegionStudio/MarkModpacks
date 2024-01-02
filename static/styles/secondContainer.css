@@ -140,7 +140,7 @@
     justify-content: center;
     translate: 0%, 0em;
     opacity: 1;
-    margin-top: -0.5em;
+    margin-top: -0.7em;
 }
 
 #VersionsText {
@@ -179,8 +179,8 @@
     text-align: left;
     display: flex;
     justify-content: center;
-    padding: 2vw 6vw 0 6vw;
-    line-height: 1.35vw;
+    padding: 2.35vw 6vw 0 6vw;
+    line-height: 1.25vw;
     transform: translateY(0%);
     opacity: 1;
     transition: transform 0.2s ease-in-out;
