@@ -64,9 +64,9 @@ window.addEventListener("scroll", function () {
                     scrollPercent = (scrollPosition - bannerHeight * 5.75) / (bannerHeight * 6.5 - bannerHeight * 5.75);
                     scrollPercent = Math.min(1, Math.max(0, scrollPercent));
                     imageContainer.style.width = `${50 + scrollPercent * (100 - 50)}vw`;
-                    imageContainer.style.height = `${85.5 + scrollPercent * (100 - 85.5)}vh`;
+                    imageContainer.style.height = `${87.5 + scrollPercent * (100 - 87.5)}vh`;
                     imageContainer.style.left = `${0 + scrollPercent * (-50 - 0)}vw`;
-                    imageContainer.style.top = `${0 + scrollPercent * (-14.5 - 0)}vh`;
+                    imageContainer.style.top = `${0 + scrollPercent * (-12.5 - 0)}vh`;
                     imageContainer.style.borderRadius = `${1.75 - scrollPercent * (1.75 - 0)}vw`;
                     if (scrollPosition >= bannerHeight * 6.5) {
                         secondContainer.style.position = "absolute";
