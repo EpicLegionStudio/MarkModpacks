@@ -1,0 +1,133 @@
+const firstContainer = document.querySelector('.bannerContainer');
+const secondContainer = document.querySelector('.secondContainer');
+
+window.addEventListener('scroll', function () {
+    let scrollPosition = window.scrollY;
+    let banner = document.getElementById('banner');
+    let bannerHeight = banner.offsetHeight;
+
+    let midTextContainer = document.querySelector('.midTextContainer');
+    let secondContainerNav = document.querySelector('.secondContainerNavContainer');
+    let midText = document.getElementById('MidText');
+    let midText2 = document.getElementById('MidText2');
+    let secondContainerElements = [document.getElementById('Summary'), document.getElementById('Heading'), imageContainer];
+
+    if (scrollPosition >= bannerHeight * 3.5) {
+        if (midTextContainer.style.position !== 'absolute') {
+            midText2.style.transform = 'translateY(-100vh)';
+            midTextContainer.style.position = 'absolute';
+            midTextContainer.style.top = `${bannerHeight * 3.5}px`;
+        }
+        if (scrollPosition <= bannerHeight * 4.5) {
+            let scrollPercent = (scrollPosition - bannerHeight * 3.5) / (bannerHeight * 4.5 - bannerHeight * 3.5);
+            scrollPercent = Math.min(1, Math.max(0, scrollPercent));
+            secondContainerElements.forEach(function (element) {
+                element.style.top = `${10 - scrollPercent * (10 - 0)}%`;
+                element.style.opacity = `${0 - scrollPercent * (0 - 1)}`;
+            });
+            if (scrollPosition >= bannerHeight * 4) {
+                scrollPercent = (scrollPosition - bannerHeight * 4) / (bannerHeight * 4.5 - bannerHeight * 4);
+                secondContainerNav.style.top = `${-14.5 - scrollPercent * (-14.5 - 0)}vh`;
+            } else {
+                secondContainerNav.style.top = '-14.5vh';
+            }
+        } else {
+            secondContainerElements.forEach(function (element) {
+                element.style.top = '0%';
+                element.style.opacity = '1';
+            });
+            secondContainerNav.style.top = '0vh';
+            const thirdContainerElements = document.querySelectorAll('.thirdContainerBoxTitle');
+            const modifiers = [1.5, 2.5, 1.5, 2.5, 2.5, 1.75, 4.5, 3.5, 2.5];
+            if (scrollPosition <= bannerHeight * 12.5) {
+                let scrollPercent = 1 - (scrollPosition - bannerHeight * 4.5) / (bannerHeight * 12.5 - bannerHeight * 4.5);
+                for (let i = 0; i < thirdContainerElements.length; i++) {
+                    thirdContainerElements[i].style.transform = `translateY(${scrollPercent * modifiers[i] * 100}%)`;
+                }
+            } else {
+                thirdContainerElements.forEach(function (element) {
+                    element.style.transform = `translateY(0%)`;
+                });
+            }
+        }
+        if (scrollPosition >= bannerHeight * 5) {
+            let pagination = document.querySelector('.pagination');
+            let imageGallery = document.getElementById('ImageGallery');
+            if (scrollPosition >= bannerHeight * 5.5) {
+                let scrollPercent = (scrollPosition - bannerHeight * 5.5) / (bannerHeight * 6 - bannerHeight * 5.5);
+                scrollPercent = Math.min(1, Math.max(0, scrollPercent));
+                imageGallery.style.transform = `translateY(-${scrollPercent * 100}%)`;
+                imageGallery.classList.add('preTransition3C')
+                pagination.style.transform = `translateY(200%)`;
+                if (scrollPosition >= bannerHeight * 5.75) {
+                    imageContainer.classList.add('transition3C');
+                    scrollPercent = (scrollPosition - bannerHeight * 5.75) / (bannerHeight * 6.5 - bannerHeight * 5.75);
+                    scrollPercent = Math.min(1, Math.max(0, scrollPercent));
+                    imageContainer.style.width = `${50 + scrollPercent * (100 - 50)}vw`;
+                    imageContainer.style.height = `${85.5 + scrollPercent * (100 - 85.5)}vh`;
+                    imageContainer.style.left = `${0 + scrollPercent * (-50 - 0)}vw`;
+                    imageContainer.style.top = `${0 + scrollPercent * (-14.5 - 0)}vh`;
+                    imageContainer.style.borderRadius = `${1.75 - scrollPercent * (1.75 - 0)}vw`;
+                    if (scrollPosition >= bannerHeight * 6.5) {
+                        secondContainer.style.position = 'absolute';
+                        secondContainerNav.style.position = 'absolute';
+                    } else {
+                        secondContainer.style.position = 'fixed';
+                        secondContainerNav.style.position = 'fixed';
+                    }
+                } else {
+                    imageContainer.classList.remove('transition3C');
+                }
+            } else {
+                // imageGallery.style.transform = `translateY(0%)`;
+                imageGallery.classList.remove('preTransition3C');
+                pagination.style.transform = `translateY(0%)`;
+            }
+        }
+    } else {
+        secondContainerElements.forEach(function (element) {
+            element.style.top = '10%';
+            element.style.opacity = '0';
+        });
+        if (midTextContainer.style.position !== 'fixed') {
+            midTextContainer.style.position = 'fixed';
+            midTextContainer.style.top = '0';
+        }
+        if (scrollPosition < bannerHeight / 2) {
+            banner.style.scale = 1 - ((scrollPosition / bannerHeight) / 20);
+        }
+        banner.style.borderRadius = `${scrollPosition / bannerHeight * 5}vw`;
+        if (scrollPosition < bannerHeight) {
+            midText.style.top = `${100 - (scrollPosition - (bannerHeight / 2)) / bannerHeight * 100}%`;
+            midText.style.transform = 'translateY(0)';
+            banner.style.backgroundPositionY = `${80 - scrollPosition / bannerHeight * 225}%`;
+        } else {
+            midText.style.transform = 'translateY(-50%)';
+            let text = midText.textContent.split('');
+            let n = Math.floor((scrollPosition - bannerHeight) / bannerHeight * (text.length + 1));
+            for (let i = 0; i < text.length; i++) {
+                if (i < n) {
+                    text[i] = '<span class="highlight">' + text[i] + '</span>';
+                }
+            }
+            midText.innerHTML = text.join('');
+            if (scrollPosition > bannerHeight * 2) {
+                midText.style.transform = 'translateY(-120vh)';
+                if (scrollPosition < bannerHeight * 2.5) {
+                    midText2.style.top = `${100 - (scrollPosition - bannerHeight * 2) / bannerHeight * 100}%`;
+                    midText2.style.transform = 'translateY(0)';
+                } else {
+                    midText2.style.transform = 'translateY(-150%)';
+                    let text2 = midText2.textContent.split('');
+                    n = Math.floor((scrollPosition - bannerHeight * 2.5) / bannerHeight * (text2.length + 1));
+                    for (let i = 0; i < text2.length; i++) {
+                        if (i < n) {
+                            text2[i] = '<span class="highlight">' + text2[i] + '</span>';
+                        }
+                    }
+                    midText2.innerHTML = text2.join('');
+                }
+            }
+        }
+    }
+});

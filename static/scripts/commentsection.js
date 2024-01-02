@@ -290,4 +290,22 @@ function hideMoreButtons() {
     }
 }
 
+function expandSortBy() {
+    let newest = document.getElementById("sortNew");
+    let oldest = document.getElementById("sortOld");
+    let likes = document.getElementById("sortLikes");
+    let sortArrow = document.getElementById("sortArrow");
+    if (newest.style.left == "0em") {
+        newest.style.left = "-5em";
+        oldest.style.left = "-5em";
+        likes.style.left = "-5em";
+        sortArrow.style.transform = "rotate(0deg)";
+        return;
+    }
+    newest.style.left = "0em";
+    oldest.style.left = "5em";
+    likes.style.left = "10em";
+    sortArrow.style.transform = "rotate(-90deg)";
+}
+
 updateComments();
