@@ -1,230 +1,230 @@
 * {
-  margin: 0px;
-  padding: 0px;
-  box-sizing: border-box;
+	margin: 0px;
+	padding: 0px;
+	box-sizing: border-box;
 }
 
 *::selection {
-  background-color: rgb(64, 70, 85);
+	background-color: rgb(64, 70, 85);
 }
 
 @font-face {
-  font-family: pixelFont;
-  src: url("/static/fonts/pixelFont.ttf");
+	font-family: pixelFont;
+	src: url("/static/fonts/pixelFont.ttf");
 }
 
 @font-face {
-  font-family: gameFont;
-  src: url("/static/fonts/VCR_OSD_MONO_1.001.ttf");
+	font-family: gameFont;
+	src: url("/static/fonts/VCR_OSD_MONO_1.001.ttf");
 }
 
 @font-face {
-  font-family: blockFont;
-  src: url("/static/fonts/Blockletter.otf");
+	font-family: blockFont;
+	src: url("/static/fonts/Blockletter.otf");
 }
 
 @font-face {
-  font-family: popW;
-  src: url("/static/fonts/popW.ttf");
+	font-family: popW;
+	src: url("/static/fonts/popW.ttf");
 }
 
 @font-face {
-  font-family: futurist;
-  src: url("/static/fonts/futurist-bold.otf");
+	font-family: futurist;
+	src: url("/static/fonts/futurist-bold.otf");
 }
 
 @font-face {
-  font-family: mutantNormal;
-  src: url("/static/fonts/mutant-academy.bb.ttf");
+	font-family: mutantNormal;
+	src: url("/static/fonts/mutant-academy.bb.ttf");
 }
 
 @font-face {
-  font-family: mutantOutline;
-  src: url("/static/fonts/mutant-academy.dc-bb.ttf");
+	font-family: mutantOutline;
+	src: url("/static/fonts/mutant-academy.dc-bb.ttf");
 }
 
 .container {
-  width: 100%;
-  height: 100vh;
-  background-color: rgb(244, 239, 236);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+	width: 100%;
+	height: 100vh;
+	background-color: rgb(244, 239, 236);
+	display: flex;
+	align-items: center;
+	justify-content: center;
 }
 
 .mainContainer {
-  display: flex;
-  width: 50em;
-  height: 30em;
-  background: linear-gradient(rgb(11, 31, 50), rgb(17, 47, 75));
-  box-shadow: 7px 7px black;
+	display: flex;
+	width: 50em;
+	height: 30em;
+	background: linear-gradient(rgb(11, 31, 50), rgb(17, 47, 75));
+	box-shadow: 7px 7px black;
 }
 
 .mainContainer2 {
-  display: flex;
-  flex-direction: row-reverse;
-  width: 50em;
-  height: 30em;
-  background: linear-gradient(rgb(11, 31, 50), rgb(17, 47, 75));
-  box-shadow: 7px 7px black;
+	display: flex;
+	flex-direction: row-reverse;
+	width: 50em;
+	height: 30em;
+	background: linear-gradient(rgb(11, 31, 50), rgb(17, 47, 75));
+	box-shadow: 7px 7px black;
 }
 
 .leftContainer {
-  width: 60%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
+	width: 60%;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
 }
 
 .rightContainer {
-  width: 40%;
-  height: 100%;
-  background-color: brown;
+	width: 40%;
+	height: 100%;
+	background-color: brown;
 }
 
 .verticalImage {
-  width: 100%;
-  height: 100%;
+	width: 100%;
+	height: 100%;
 }
 
 .login {
-  width: 100%;
-  display: flex;
-  align-items: flex-end;
-  height: 25%;
-  font-family: "popW", sans-serif;
-  font-size: 3.25em;
-  color: rgb(233, 209, 173);
-  padding-left: 1.6em;
+	width: 100%;
+	display: flex;
+	align-items: flex-end;
+	height: 25%;
+	font-family: "popW", sans-serif;
+	font-size: 3.25em;
+	color: rgb(233, 209, 173);
+	padding-left: 1.6em;
 }
 
 .replyForm {
-  height: 75%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-left: 5em;
-  gap: 1.5em;
+	height: 75%;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	padding-left: 5em;
+	gap: 1.5em;
 }
 
 .replyCommentBox {
-  appearance: none;
-  border: none;
-  outline: none;
-  height: 1.5em;
-  border-bottom: 0.15em solid rgb(233, 209, 173);
-  padding: 0.25em 0em 0.25em 0.25em;
-  font-size: 1em;
-  color: rgb(233, 209, 173);
-  background-color: transparent;
-  font-family: sans-serif;
-  font-weight: bolder;
-  width: 12.5em;
+	appearance: none;
+	border: none;
+	outline: none;
+	height: 1.5em;
+	border-bottom: 0.15em solid rgb(233, 209, 173);
+	padding: 0.25em 0em 0.25em 0.25em;
+	font-size: 1em;
+	color: rgb(233, 209, 173);
+	background-color: transparent;
+	font-family: sans-serif;
+	font-weight: bolder;
+	width: 12.5em;
 }
 
 button {
-  /* Variables */
-  --button_radius: 0.75em;
-  --button_color: rgb(233, 209, 173);
-  --button_outline_color: #000000;
-  font-size: 17px;
-  font-family: "futurist", sans-serif;
-  font-weight: bolder;
-  border: none;
-  border-radius: var(--button_radius);
-  background: var(--button_outline_color);
-  width: 5.5em;
+	/* Variables */
+	--button_radius: 0.75em;
+	--button_color: rgb(233, 209, 173);
+	--button_outline_color: #000000;
+	font-size: 17px;
+	font-family: "futurist", sans-serif;
+	font-weight: bolder;
+	border: none;
+	border-radius: var(--button_radius);
+	background: var(--button_outline_color);
+	width: 5.5em;
 }
 
 .button_top {
-  display: block;
-  box-sizing: border-box;
-  border: 2px solid var(--button_outline_color);
-  border-radius: var(--button_radius);
-  padding: 0.5em 1em;
-  background: var(--button_color);
-  color: var(--button_outline_color);
-  transform: translateY(-0.2em);
-  transition: transform 0.1s ease;
+	display: block;
+	box-sizing: border-box;
+	border: 2px solid var(--button_outline_color);
+	border-radius: var(--button_radius);
+	padding: 0.5em 1em;
+	background: var(--button_color);
+	color: var(--button_outline_color);
+	transform: translateY(-0.2em);
+	transition: transform 0.1s ease;
 }
 
 button:hover .button_top {
-  /* Pull the button upwards when hovered */
-  transform: translateY(-0.33em);
+	/* Pull the button upwards when hovered */
+	transform: translateY(-0.33em);
 }
 
 button:active .button_top {
-  /* Push the button downwards when pressed */
-  transform: translateY(0);
+	/* Push the button downwards when pressed */
+	transform: translateY(0);
 }
 
 .signUpLink {
-  color: rgb(233, 209, 173);
-  font-family: "popW";
-  font-size: 0.85em;
+	color: rgb(233, 209, 173);
+	font-family: "popW";
+	font-size: 0.85em;
 }
 
 .signUpLink:hover {
-  text-decoration: underline 2px;
+	text-decoration: underline 2px;
 }
 
 .forgotPassword {
-  display: flex;
-  color: rgb(233, 209, 173);
-  font-family: "popW";
-  font-size: 0.85em;
-  margin-top: -0.75em;
-  cursor: pointer;
+	display: flex;
+	color: rgb(233, 209, 173);
+	font-family: "popW";
+	font-size: 0.85em;
+	margin-top: -0.75em;
+	cursor: pointer;
 }
 
 .forgotPassword:hover {
-  text-decoration: underline 2px;
+	text-decoration: underline 2px;
 }
 
 .goBack a {
-  flex-direction: column;
-  padding: 0.4em;
-  display: inline;
-  position: absolute;
-  text-decoration: none;
-  color: rgb(233, 209, 173);
-  font-family: "mutantNormal", sans-serif;
-  font-size: 3em;
+	flex-direction: column;
+	padding: 0.4em;
+	display: inline;
+	position: absolute;
+	text-decoration: none;
+	color: rgb(233, 209, 173);
+	font-family: "mutantNormal", sans-serif;
+	font-size: 3em;
 }
 
 .goBack a:hover {
-  font-family: "mutantOutline", sans-serif;
+	font-family: "mutantOutline", sans-serif;
 }
 
 .input-container {
-  position: relative;
-  width: 15em;
-  display: flex;
-  align-items: center;
+	position: relative;
+	width: 15em;
+	display: flex;
+	align-items: center;
 }
 
 .input-container input {
-  width: 100%;
-  padding-right: 1.25em;
+	width: 100%;
+	padding-right: 1.25em;
 }
 
 .input-container.with-eye input {
-  padding-right: 1.25em;
+	padding-right: 1.25em;
 }
 
 .input-container.with-eye #eye {
-  transform: translateX(130%);
-  width: 20px;
+	transform: translateX(130%);
+	width: 20px;
 }
 
 .input-icons {
-  position: absolute;
-  right: 0;
-  cursor: pointer;
-  width: 0.85em;
-  transition: 0.3s;
+	position: absolute;
+	right: 0;
+	cursor: pointer;
+	width: 0.85em;
+	transition: 0.3s;
 }
 
 .input-icons.hide {
-  opacity: 0;
+	opacity: 0;
 }

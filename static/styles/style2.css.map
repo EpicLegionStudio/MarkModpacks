@@ -1,1 +1,10 @@
-{"version":3,"sourceRoot":"","sources":["style2.scss"],"names":[],"mappings":"AACI;EACI;EACA;;AAEA;EACI","file":"style2.css"}
+{
+	"version": 3,
+	"sourceRoot": "",
+	"sources": [
+		"style2.scss"
+	],
+	"names": [],
+	"mappings": "AACI;EACI;EACA;;AAEA;EACI",
+	"file": "style2.css"
+}
