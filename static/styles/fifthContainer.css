@@ -214,7 +214,9 @@
 .profilePictureContainer:hover > .profilePicture:not(.pfpSelected) {
   filter: brightness(1);
   transform: translate(0em, 0em);
-  transition: filter 0.3s ease-in-out, transform 0.3s ease-in-out;
+  transition:
+    filter 0.3s ease-in-out,
+    transform 0.3s ease-in-out;
   cursor: pointer;
 }
 
@@ -245,7 +247,10 @@
   top: -5vw;
   left: -5vw;
   scale: 1;
-  transition: scale 0.2s ease-in-out, top 0.05s linear, left 0.05s linear;
+  transition:
+    scale 0.2s ease-in-out,
+    top 0.05s linear,
+    left 0.05s linear;
   pointer-events: none;
   background: white;
   mix-blend-mode: difference;
