@@ -50,7 +50,7 @@
     font-family: "blockFont", sans-serif;
     float: left;
     text-decoration: none;
-    font-size: 2.75vw;
+    font-size: 2.35vw;
     width: 20%;
     display: flex;
     justify-content: center;
@@ -140,7 +140,7 @@
     justify-content: center;
     translate: 0%, 0em;
     opacity: 1;
-    margin-top: -0.7em;
+    margin-top: -0.25em;
 }
 
 #VersionsText {
@@ -173,14 +173,13 @@
 #Summary {
     position: relative;
     font-family: "futurist", sans-serif;
-    text-indent: 3.5vw;
     color: rgb(244, 239, 236);
     font-size: 1.15vw;
     text-align: left;
     display: flex;
     justify-content: center;
-    padding: 2.35vw 6vw 0 6vw;
-    line-height: 1.25vw;
+    padding: 2.5vw 6vw 0 6vw;
+    line-height: 130%;
     transform: translateY(0%);
     opacity: 1;
     transition: transform 0.2s ease-in-out;
