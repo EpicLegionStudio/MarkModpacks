@@ -147,7 +147,7 @@ body::-webkit-scrollbar {
 
 .viewMoreAndProfile {
     position: relative;
-    top: -6.5em;
+    top: -7em;
     margin-left: auto;
     display: flex;
     align-items: center;
@@ -156,11 +156,19 @@ body::-webkit-scrollbar {
     transition: top 1s cubic-bezier(0.5, 0, 0.1, 1);
     transition-delay: 1s;
 }
-
+.viewMoreIconBackground {
+    background-color: rgb(11, 31, 50);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 1.75em;
+    border-radius: 1em;
+    height: 4.75em;
+}
 .profileTitleContainer {
     display: flex;
     width: 7em;
-    height: 3em;
+    height: 3.4em;
     background-color: rgb(13, 18, 28);
     color: rgb(233, 209, 173);
     font-family: "blockFont", sans-serif;
@@ -169,6 +177,7 @@ body::-webkit-scrollbar {
     display: flex;
     align-items: center;
     justify-content: space-evenly;
+    margin-right: 0.2em;
 }
 
 .profileSignIn a {
@@ -187,14 +196,14 @@ body::-webkit-scrollbar {
 }
 
 #viewMoreIcon {
-    width: 1.5em;
-    height: 1.5em;
-    margin-right: 0.75em;
+    width: 1em;
+    height: 1em;
+    margin-right: 1.75em;
 }
 
 #viewMoreIcon img {
-    width: 1.5em;
-    height: 1.5em;
+    width: 1em;
+    height: 1em;
 }
 
 .mainTitle {

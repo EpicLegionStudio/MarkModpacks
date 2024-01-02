@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block header %}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="/static/styles/profile.css">
+<link rel="stylesheet" href="/static/styles/inbox.css">
+<title>Inbox</title>
+{% endblock %}
+
+{% block body %}
+
+<body>
+    <div class="container">
+        <div class="leftContainer">
+            <div class="leftFixed">
+                <div class="goBack">
+                    <a href="http://127.0.0.1:5000/home">&#60; <!--"<"--></a>
+                </div>
+                <div class="menuContainer">
+                    <div class="myProfile">
+                        <a href="http://127.0.0.1:5000/profile">MY PROFILE</a>
+                    </div>
+                    <div class="settings">
+                        <a href="http://127.0.0.1:5000/settings">SETTINGS</a>
+                    </div>
+                    <div class="inbox active">
+                        INBOX
+                    </div>
+                    <div class="signOut">
+                        SIGN OUT
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="rightContainerInbox">
+            <div class="inboxRepliesLikesRow">
+                <div class="inboxButton backg">
+                    <img src="/static/images/inboxIcon.png">INBOX
+                </div>
+                <div class="repliesButton backg">
+                    <img src="../static/images/comments.png">REPLIES
+                </div>
+                <div class="likesButton backg">
+                    <img src="../static/images/likeButton.png">LIKES
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+</body>
+
+<!-- </html> -->
+{% endblock %}

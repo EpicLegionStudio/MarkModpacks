@@ -12,7 +12,7 @@ function init() {
     document.querySelector('.viewMoreAndProfile').style.top = 0;
 }
 
-// this is fucking copy pasted (by don)
+// this is copy pasted (by don)
 function SmoothScroll(target, speed, smooth) {
     if (target === document)
         target = (document.scrollingElement
@@ -574,22 +574,12 @@ function changeSelectedImage() {
     showNextImage();
 
     let border = document.querySelector('.border');
-    let leftPos = hoveredMini.offsetLeft;
-    border.style.left = leftPos + 'px';
+    border.style.transform = `translateX(${100 * imageIndex}%)`;
     let bigBorder = document.querySelector('.big-border');
-    bigBorder.style.left = leftPos * 1.5 + 'px';
+    bigBorder.style.transform = `translateX(${100 * imageIndex}%)`;
 }
 
 pagination = document.querySelectorAll('.pagination');
-
-for (let i = 0; i < pagination.length; i++) {
-    pagination[i].addEventListener('mouseleave', function () {
-        let selectedImage = document.querySelectorAll('.imageSelected')[i];
-        let leftPos = selectedImage.offsetLeft;
-        let border = document.querySelector('.border');
-        border.style.left = leftPos + 'px';
-    });
-}
 
 // Cursor follow thing
 imageContainer.addEventListener('mousemove', function (e) {
@@ -722,10 +712,8 @@ function showNextImage() {
     hoveredMini.className = "miniImage imageSelected";
 
     imageIndex = hoveredMini.id.split("i")[1];
-
     let border = document.querySelector('.border');
-    let leftPos = hoveredMini.offsetLeft;
-    border.style.left = leftPos + 'px';
+    border.style.transform = `translateX(${100 * imageIndex}%)`;
     updateImagePositions();
 }
 
@@ -745,8 +733,7 @@ function showPreviousImage() {
     imageIndex = hoveredMini.id.split("i")[1];
 
     let border = document.querySelector('.border');
-    let leftPos = hoveredMini.offsetLeft;
-    border.style.left = leftPos + 'px';
+    border.style.transform = `translateX(${100 * imageIndex}%)`;
     updateImagePositions();
 }
 
@@ -831,8 +818,7 @@ function updateImagePositions() {
         img.style.transform = 'translateX(' + (-(imageIndex - 2) * 100) + '%)';
     });
     let border = document.querySelector('.big-border');
-    let leftPos = document.getElementById('i' + imageIndex).offsetLeft;
-    border.style.left = leftPos * 1.5 + 'px';
+    border.style.transform = 'translateX(' + (100 * imageIndex) + '%)';
 }
 
 function contractImage() {
@@ -907,11 +893,3 @@ function expandSortBy() {
     likes.style.left = "10em";
     sortArrow.style.transform = "rotate(-90deg)";
 }
-
-const parentElement = document.getElementById('parent');
-
-parentElement.onmouseover = e => {
-    e.target.innerHTML = e.target.innerText.replace(/([\w]+)/g, '<span>$1</span>');
-};
-
-document.getElementById('parent').innerHTML = 'AND THERE ARE \n MANY MORE \n MODPACKS FOR \n YOU \nTO EXPLORE';
