@@ -211,7 +211,8 @@ button:active .button_top {
 }
 
 .input-container.with-eye #eye {
-  transform: translateX(-130%);
+  transform: translateX(130%);
+  width: 20px;
 }
 
 .input-icons {
@@ -219,4 +220,8 @@ button:active .button_top {
   right: 0;
   cursor: pointer;
   width: 16px;
+}
+
+.input-icons.hide {
+  opacity: 0;
 }
