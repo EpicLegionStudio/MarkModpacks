@@ -172,10 +172,10 @@
 
 #Summary {
     position: relative;
-    font-family: sans-serif;
+    font-family: "futurist", sans-serif;
     text-indent: 3.5vw;
     color: rgb(244, 239, 236);
-    font-size: 1vw;
+    font-size: 1.15vw;
     text-align: left;
     display: flex;
     justify-content: center;

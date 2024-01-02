@@ -197,27 +197,6 @@ button:active .button_top {
     height: 0%;
 }
 
-.item1 img {
-    position: absolute;
-    right: 21.3%;
-    top: -2%;
-    width: 1em;
-}
-
-.item2 img {
-    position: absolute;
-    left: 2%;
-    bottom: 81%;
-    width: 1em;
-}
-
-.item3 img {
-    position: absolute;
-    right: 44%;
-    bottom: 73%;
-    width: 1em;
-}
-
 .parent {
     color: rgb(233, 209, 173);
     font-family: "krona one", sans-serif;
@@ -233,10 +212,4 @@ button:active .button_top {
     font-family: "krona one", sans-serif;
     white-space: pre-line;
     font-style: italic;
-}
-
-.item1 img:hover,
-.item2 img:hover,
-.item3 img:hover {
-    transform: rotate(20deg);
 }
