@@ -199,6 +199,8 @@ button:active .button_top {
 .input-container {
   position: relative;
   width: 15em;
+  display: flex;
+  align-items: center;
 }
 
 .input-container input {
