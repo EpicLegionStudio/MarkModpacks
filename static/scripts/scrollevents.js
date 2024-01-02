@@ -6,11 +6,11 @@ window.addEventListener('scroll', function () {
     let banner = document.getElementById('banner');
     let bannerHeight = banner.offsetHeight;
 
-    let midTextContainer = document.querySelector('.midTextContainer');
-    let secondContainerNav = document.querySelector('.secondContainerNavContainer');
-    let midText = document.getElementById('MidText');
-    let midText2 = document.getElementById('MidText2');
-    let secondContainerElements = [document.getElementById('Summary'), document.getElementById('Heading'), imageContainer];
+    const midTextContainer = document.querySelector('.midTextContainer');
+    const secondContainerNav = document.querySelector('.secondContainerNavContainer');
+    const midText = document.getElementById('MidText');
+    const midText2 = document.getElementById('MidText2');
+    const secondContainerElements = [document.getElementById('Summary'), document.getElementById('Heading'), imageContainer];
 
     if (scrollPosition >= bannerHeight * 3.5) {
         if (midTextContainer.style.position !== 'absolute') {
@@ -27,9 +27,9 @@ window.addEventListener('scroll', function () {
             });
             if (scrollPosition >= bannerHeight * 4) {
                 scrollPercent = (scrollPosition - bannerHeight * 4) / (bannerHeight * 4.5 - bannerHeight * 4);
-                secondContainerNav.style.top = `${-14.5 - scrollPercent * (-14.5 - 0)}vh`;
+                secondContainerNav.style.top = `${-12.5 - scrollPercent * (-12.5 - 0)}vh`;
             } else {
-                secondContainerNav.style.top = '-14.5vh';
+                secondContainerNav.style.top = '-12.5vh';
             }
         } else {
             secondContainerElements.forEach(function (element) {
