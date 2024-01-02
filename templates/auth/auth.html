@@ -1,99 +1,125 @@
-{% extends "base.html" %}
-{% block header %}
-<link rel="stylesheet" href="/static/styles/auth.css">
+{% extends "base.html" %} {% block header %}
+<link rel="stylesheet" href="/static/styles/auth.css" />
 <title>login</title>
-{% endblock %}
-
-{% block body %}
+{% endblock %} {% block body %}
 
 <body>
-    <div class="container">
-        <div class="mainContainer">
-            <div class="leftContainer">
-                <div class="goBack">
-                    <a href="http://127.0.0.1:5000/home">&#60; <!--"<"--></a>
-                </div>
-                <div class="login">
-                    SIGN IN
-                </div>
-                <form class="replyForm" autocomplete="on" method="post" action="auth/login">
-                    <div class="commentBox">
-                        <div class="xIconRow">
-                            <input type="text" class="replyCommentBox" name="identification"
-                                placeholder="Email or Username">
-                            <img class="xIcon" src="/static/images/xIcon.png">
-                        </div>
-                        <div class="xIconRow">
-                            <input type="password" class="replyCommentBox" name="password" placeholder="Password">
-                            <img class="xIcon" src="/static/images/xIcon.png">
-                            <img class="eyeIcon" src="/static/images/hidden.png">
-                        </div>
-                        <div class="forgotPassword">
-                            Forgot your password?
-                        </div>
-                    </div>
-                    <button>
-                        <span class="button_top"> Sign In
-                        </span>
-                    </button>
-                    <div class="signUpLink">
-                        Don't have an account? Sign up
-                    </div>
-                </form>
-            </div>
-            <div class="rightContainer">
-                <img class="verticalImage" src="/static/images/sdsdf.png">
-            </div>
+  <div class="container">
+    <div class="mainContainer">
+      <div class="leftContainer">
+        <div class="goBack">
+          <a href="http://127.0.0.1:5000/home">&#60;</a>
         </div>
+        <div class="login">SIGN IN</div>
+
+        <form
+          class="replyForm"
+          autocomplete="on"
+          method="post"
+          action="auth/login"
+        >
+          <div class="input-container">
+            <input
+              type="text"
+              class="replyCommentBox"
+              name="identification"
+              placeholder="Email or Username"
+            />
+            <img class="input-icons" src="/static/images/xIcon.png" />
+          </div>
+          <div class="input-container with-eye">
+            <input
+              type="password"
+              class="replyCommentBox"
+              name="password"
+              placeholder="Password"
+            />
+            <img class="input-icons" src="/static/images/xIcon.png" />
+            <img class="input-icons" id="eye" src="/static/images/eye.png" />
+          </div>
+
+          <div class="forgotPassword">Forgot your password?</div>
+
+          <button type="submit">
+            <span class="button_top"> Sign In </span>
+          </button>
+
+          <div class="signUpLink">Don't have an account? Sign up</div>
+        </form>
+      </div>
+
+      <div class="rightContainer">
+        <img class="verticalImage" src="/static/images/placeholder.png" />
+      </div>
     </div>
+  </div>
 </body>
 
 <body>
-    <div class="container">
-        <div class="mainContainer2">
-            <div class="leftContainer">
-                <div class="goBack">
-                    <a href="http://127.0.0.1:5000/home">&#60; <!--"<"--></a>
-                </div>
-                <div class="login">
-                    Sign Up
-                </div>
-                <form class="replyForm" autocomplete="on" method="post" action="/login">
-                    <div class="commentBox">
-                        <div class="xIconRow">
-                            <input type="text" class="replyCommentBox" name="identification" placeholder="Username">
-                            <img class="xIcon" src="/static/images/xIcon.png">
-
-                        </div>
-                        <div class="xIconRow">
-                            <input type="text" class="replyCommentBox" name="identification" placeholder="Email">
-                            <img class="xIcon" src="/static/images/xIcon.png">
-                        </div>
-                        <div class="xIconRow">
-                            <input type="password" class="replyCommentBox" name="password" placeholder="Password">
-                            <img class="xIcon" src="/static/images/xIcon.png">
-                            <img class="eyeIcon" src="/static/images/hidden.png">
-                        </div>
-                        <div class="xIconRow">
-                            <input type="password" class="replyCommentBox" name="password"
-                                placeholder="Confirm Password">
-                            <img class="xIcon" src="/static/images/xIcon.png">
-                            <img class="eyeIcon" src="/static/images/hidden.png">
-                        </div>
-                    </div>
-                    <button>
-                        <span class="button_top"> Sign Up
-                        </span>
-                    </button>
-                    <div class="signUpLink">
-                        Already have an account? Sign In
-                    </div>
-                </form>
-            </div>
-            <div class="rightContainer">
-                <img class="verticalImage" src="/static/images/sdsdf.png">
-            </div>
+  <div class="container">
+    <div class="mainContainer2">
+      <div class="leftContainer">
+        <div class="goBack">
+          <a href="http://127.0.0.1:5000/home"
+            >&#60;
+            <!--"<"--></a
+          >
         </div>
+        <div class="login">Sign Up</div>
+        <form class="replyForm" autocomplete="on" method="post" action="/login">
+          <div class="input-container">
+            <input
+              type="text"
+              class="replyCommentBox"
+              name="identification"
+              placeholder="Username"
+            />
+            <img class="input-icons" src="/static/images/xIcon.png" />
+          </div>
+
+          <div class="input-container">
+            <input
+              type="text"
+              class="replyCommentBox"
+              name="identification"
+              placeholder="Email"
+            />
+            <img class="input-icons" src="/static/images/xIcon.png" />
+          </div>
+
+          <div class="input-container with-eye">
+            <input
+              type="password"
+              class="replyCommentBox"
+              name="password"
+              placeholder="Password"
+            />
+            <img class="input-icons" src="/static/images/xIcon.png" />
+            <img class="input-icons" id="eye" src="/static/images/eye.png" />
+          </div>
+
+          <div class="input-container with-eye">
+            <input
+              type="password"
+              class="replyCommentBox"
+              name="password"
+              placeholder="Confirm Password"
+            />
+            <img class="input-icons" src="/static/images/xIcon.png" />
+            <img class="input-icons" id="eye" src="/static/images/eye.png" />
+          </div>
+
+          <button type="submit">
+            <span class="button_top"> Sign Up </span>
+          </button>
+          <div class="signUpLink">Already have an account? Sign In</div>
+        </form>
+      </div>
+
+      <div class="rightContainer">
+        <img class="verticalImage" src="/static/images/placeholder.png" />
+      </div>
     </div>
+  </div>
 </body>
 {% endblock %}
