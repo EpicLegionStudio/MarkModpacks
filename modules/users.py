@@ -272,8 +272,8 @@ def fetch_pfp(user_id):
             )
             data = curs.fetchone()
     conn.close()
-    return send_from_directory(current_app.config["UPLOAD_FOLDER"], f"{data[0]}.{data[1]}")
-
+    return send_from_directory(current_app.config["UPLOAD_FOLDER"], ".".join(data[0], data[1]))
+    
 # FIXME?
 @bp.get("/<int:user_id>/comments")
 def fetch_user_comments(user_id):
