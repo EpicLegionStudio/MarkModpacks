@@ -63,21 +63,20 @@
             <nav class="navbar2">
                 <ul id="sliderNav">
                     <li class="navBtns selected" onclick="setActive(this)">
-                        <a class="opt-select" id="2Nav1" onmouseover="hoverOption(0)" onclick="changeTextDL()">Dying Light</a>
+                        <a onmouseover="hoverOption(0)" onclick="changeDetails(dataArr[0])">Dying Light</a>
                     </li>
                     <li class="navBtns" onclick="setActive(this)">
-                        <a class="opt-unselect" id="2Nav2" onmouseover="hoverOption(1) "onclick="changeTextBP()">BruhPak 2</a>
+                        <a onmouseover="hoverOption(1) "onclick="changeDetails(dataArr[1])">BruhPak 2</a>
                     </li>
                     <li class="navBtns" onclick="setActive(this)">
-                        <a class="opt-unselect" id="2Nav3" onmouseover="hoverOption(2)" onclick="changeTextRIN()">Rinthed</a>
+                        <a onmouseover="hoverOption(2)" onclick="changeDetails(dataArr[2])">Rinthed</a>
                     </li>
                     <li class="navBtns" onclick="setActive(this)">
-                        <a class="opt-unselect" id="2Nav4" onmouseover="hoverOption(3)" onclick="changeTextWILD()">WILD</a>
+                        <a onmouseover="hoverOption(3)" onclick="changeDetails(dataArr[3])">WILD</a>
                     </li>
                     <li class="navBtns" onclick="setActive(this)">
-                        <a class="opt-unselect" id="2Nav5" onmouseover="hoverOption(4)" onclick="changeTextEG()">Epicly Galaxy</a>
+                        <a onmouseover="hoverOption(4)" onclick="changeDetails(dataArr[4])">Epicly Galaxy</a>
                     </li>
-
                     <li id="SliderBackground">
                     <li id="Slider">
                 </ul>
@@ -87,7 +86,7 @@
     <div class="secondContainer">
         <div class="leftSecondContainer">
             <div id="Heading">
-                <p id="Title"></p>
+                <h1 class="GODOWN" id="Title"></h1>
                 <span id="Versions">
                     <img id="VersionsImage" src="../static/images/checkmark.png">
                     <p id="VersionsText"></p>
@@ -96,9 +95,7 @@
                     <p id="DownloadsText"></p>
                 </span>
             </div>
-            <div id="Summary">
-                <button class="redirect" id="downloadButton" onclick="redirect()">Download</button>
-            </div>
+            <div id="Summary"></div>
         </div>
         <div class="rightSecondContainer">
             <div class="imageContainer">

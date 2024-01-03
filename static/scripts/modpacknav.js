@@ -11,56 +11,89 @@ slider.addEventListener("mouseleave", function () {
     hoverOption(selectedOption);
 });
 
-let DLDownloadsText;
-let DLVersionsText;
-let BPDownloadsText;
-let RINDownloadsText;
-let RINVersionsText;
-let WILDDownloadsText;
-let WILDVersionsText;
-let EGDownloadsText;
+const dataArr = [
+    {
+        selectedOptionIndex: 0,
+        title: "DYING LIGHT",
+        summary: `Hello Pilgrim! Welcome to Villedor, a once lavish city now in ruins due to the horrific Harran virus. You are a very good parkourist, which helps you dodge zombies and climb up buildings to escape near-death situations. You have tons of weapons in your arsenal to craft and use; for example, pipes, hammers, sticks, machetes, and the list goes on. Now it's your turn to go out there and defeat the zombies.`,
+        downloadText: null,
+        versionText: null,
+        prefix: "DL",
+    },
+
+    {
+        selectedOptionIndex: 1,
+        title: "BRUHPAK 2",
+        summary: `Bruhpak2 has all the fun and silliness that players love, plus OG mods, magic, and a tech side for hardcore and veteran players. Tech-savvy people can now try automating anything with moving belts, tools powered by RF waves, computers, and even rockets and MISSLES!!! And builders, don't worry—I haven't forgotten about you! We have mods that let you make almost perfect buildings and brand-new decorations, right down to the smallest details!`,
+        downloadText: null,
+        versionText: "1.16.5",
+        prefix: "BP",
+    },
+    {
+        selectedOptionIndex: 2,
+        title: "RINTHED",
+        summary: `A labyrinth of mods. Labyrinth: Something extremely complex | the rinthed pack is a complex pack with all types of mods going into it. As it shows the best forge mods Modrinth has to offer and levels up with Modrinth community. As of right now im focused on dying light but I could resume this pack so stay tuned for updates on discord and such.`,
+        downloadText: null,
+        versionText: null,
+        prefix: "DL",
+    },
+    {
+        selectedOptionIndex: 3,
+        title: "Wild",
+        summary: `Hello and welcome to the WILD, this modepack features the best mods from the WILD update for both Forge and Fabric! It brings tons of new things to do in this amazing update, such as custom building, QOL changes, bosses, and tons of new weapons to try out! Come and try this amazing pack. See ya there!`,
+        downloadText: null,
+        versionText: null,
+        prefix: "DL",
+    },
+    {
+        selectedOptionIndex: 4,
+        title: "EPICLY GALAXY",
+        summary: `The First, the OG, the Alpha, the Omega, Here is the first ever pack ever made by Mark. Made years ago when Twitch still owned CurseForge. This was a passion project made with my amigo Don (who is helping out the website as well!). Although it got its last update a while ago, you should still try it as it features a ton of things (mainly spacecraft) for 1.12.2. Thank you, everyone.`,
+        downloadText: null,
+        versionText: "1.12.2",
+        prefix: "DL",
+    },
+];
 
 function fetchModpackData() {
     fetch("https://api.modrinth.com/v2/project/dying-light")
         .then((response) => response.json())
         .then((data) => {
-            DLDownloadsText = data.downloads
+            dataArr[0].downloadText = data.downloads
                 .toString()
                 .replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
-            DLVersionsText = data.game_versions.join("<br />");
-            DLVersionsText += "<br />" + data.game_versions[0];
-            changeTextDL();
+
+            dataArr[0].versionText = data.game_versions.join(" <br/> ");
+            changeDetails(dataArr[0]);
             document.getElementById("LoadingScreen").style.display = "none";
         });
     fetch("https://api.cfwidget.com/508176")
         .then((response) => response.json())
         .then((data) => {
-            console.log(data.versions);
-            BPDownloadsText = data.downloads.total
+            dataArr[1].downloadText = data.downloads.total
                 .toString()
                 .replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
         });
     fetch("https://api.modrinth.com/v2/project/rinthed")
         .then((response) => response.json())
         .then((data) => {
-            RINDownloadsText = data.downloads
+            dataArr[2].downloadText = data.downloads
                 .toString()
                 .replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
-            RINVersionsText = data.game_versions.join(" · ");
+            dataArr[2].versionText = data.game_versions.join(" · ");
         });
     fetch("https://api.modrinth.com/v2/project/wild")
         .then((response) => response.json())
         .then((data) => {
-            WILDDownloadsText = data.downloads
+            dataArr[3].downloadText = data.downloads
                 .toString()
                 .replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
-            WILDVersionsText = data.game_versions.join(" · ");
+            dataArr[3].versionText = data.game_versions.join(" <br/> ");
         });
     fetch("https://api.cfwidget.com/411167")
         .then((response) => response.json())
         .then((data) => {
-            console.log(data.versions, "EG");
-            EGDownloadsText = data.downloads.total
+            dataArr[4].downloadText = data.downloads.total
                 .toString()
                 .replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
         });
@@ -68,24 +101,21 @@ function fetchModpackData() {
 
 window.addEventListener("load", fetchModpackData);
 
+let intervalStatus = true;
 let versionsScrollerIndex = 0;
 function versionsScrollerFunction() {
+    let versions = document.getElementById("VersionsText");
+    if (intervalStatus === false) return;
     versionsScrollerIndex++;
 
-    if (versionsScrollerIndex > 3) {
-        versionsTextEl.style.transition = "none";
+    if (versionsScrollerIndex >= 3) {
         versionsScrollerIndex = 0;
-        versionsTextEl.style.transform = `translateY(${-versionsScrollerIndex}em)`;
-        setTimeout(function () {
-            versionsTextEl.style.transition = "transform 0.2s ease-in-out";
-            versionsScrollerIndex++;
-            versionsTextEl.style.transform = `translateY(${-versionsScrollerIndex}em)`;
-        }, 10);
+        versions.style.transform = `translateY(${-versionsScrollerIndex}em)`;
     } else {
-        versionsTextEl.style.transition = "transform 0.2s ease-in-out";
-        versionsTextEl.style.transform = `translateY(${-versionsScrollerIndex}em)`;
+        versions.style.transform = `translateY(${-versionsScrollerIndex}em)`;
     }
 }
+setInterval(versionsScrollerFunction, 2500);
 
 const enlargedImageContainer = document.getElementById(
     "EnlargedImageContainer"
@@ -104,36 +134,56 @@ function setActive(clickedBtn) {
 
 const sliderBackgroundEl = document.getElementById("SliderBackground");
 const versionsTextEl = document.getElementById("VersionsText");
-let versionsScroller = setInterval(versionsScrollerFunction, 2000);
+const TitleEl = document.getElementById("Title");
+const SummaryEl = document.getElementById("Summary");
+const VersionContainer = document.getElementById("Versions");
+const DownloadTextEl = document.getElementById("DownloadsText");
 
-function changeDetails(
-    selectedOptionIndex,
-    title,
-    summary,
-    downloadText,
-    versionText,
-    prefix = "DL"
-) {
+function changeDetails(data) {
+    const {
+        selectedOptionIndex,
+        title,
+        summary,
+        downloadText,
+        versionText,
+        prefix = "DL",
+    } = data;
+
+    if (title === "DYING LIGHT") {
+        intervalStatus = true;
+    } else {
+        intervalStatus = false;
+        versionsTextEl.style.transform = "tranlateY(0)";
+    }
+
     selectedOption = selectedOptionIndex;
     sliderBackgroundEl.style.left = `${selectedOptionIndex * 20}%`;
 
-    versionsTextEl.style.transition = "none";
+    TitleEl.classList.add("GOUP");
+    SummaryEl.classList.add("GOUP");
+    VersionContainer.classList.add("GOUP");
 
-    setTimeout(function () {
-        versionsTextEl.style.transform = `translateY(0em)`;
-    }, 10);
-    clearInterval(versionsScroller);
+    setTimeout(() => {
+        TitleEl.classList.remove("GOUP");
+        SummaryEl.classList.remove("GOUP");
+        VersionContainer.classList.remove("GOUP");
+        TitleEl.innerHTML = title;
+        SummaryEl.innerHTML = summary;
 
-    document.getElementById("Title").innerHTML = title;
-    document.getElementById("Summary").innerHTML = summary;
+        DownloadTextEl.textContent = downloadText;
+        versionsTextEl.innerHTML = versionText;
+        TitleEl.classList.add("GODOWN");
+        SummaryEl.classList.add("GODOWN");
+        VersionContainer.classList.add("GODOWN");
+    }, 1000);
 
-    document.getElementById("DownloadsText").textContent = "";
-    versionsTextEl.textContent = "";
-    document.getElementById("DownloadsText").textContent = downloadText;
-    versionsTextEl.innerHTML = versionText;
+    setTimeout(() => {
+        TitleEl.classList.remove("GODOWN");
+        SummaryEl.classList.remove("GODOWN");
+        VersionContainer.classList.remove("GODOWN");
+    }, 2000);
 
     for (let i = 0; i < 5; i++) {
-        console.log(imageGallery.children[i]);
         imageGallery.children[i].src = `../static/images/${
             prefix + (i + 1)
         }.png`;
@@ -149,56 +199,6 @@ function changeDetails(
                 }.png`)
         );
     }
-}
 
-function changeTextDL() {
-    changeDetails(
-        0,
-        "DYING LIGHT",
-        `Hello Pilgrim! Welcome to Villedor, a once lavish city now in ruins due to the horrific Harran virus. You are a very good parkourist, which helps you dodge zombies and climb up buildings to escape near-death situations. You have tons of weapons in your arsenal to craft and use; for example, pipes, hammers, sticks, machetes, and the list goes on. Now it's your turn to go out there and defeat the zombies.`,
-        DLDownloadsText,
-        DLVersionsText,
-        "DL"
-    );
-}
-
-function changeTextBP() {
-    changeDetails(
-        1,
-        "BRUHPAK 2",
-        `Bruhpak2 has all the fun and silliness that players love, plus OG mods, magic, and a tech side for hardcore and veteran players. Tech-savvy people can now try automating anything with moving belts, tools powered by RF waves, computers, and even rockets and MISSLES!!! And builders, don't worry—I haven't forgotten about you! We have mods that let you make almost perfect buildings and brand-new decorations, right down to the smallest details!`,
-        BPDownloadsText,
-        "1.16.5",
-        "BP"
-    );
-}
-
-function changeTextRIN() {
-    changeDetails(
-        2,
-        "RINTHED",
-        `A labyrinth of mods. Labyrinth: Something extremely complex | the rinthed pack is a complex pack with all types of mods going into it. As it shows the best forge mods Modrinth has to offer and levels up with Modrinth community. As of right now im focused on dying light but I could resume this pack so stay tuned for updates on discord and such.`,
-        RINDownloadsText,
-        RINVersionsText
-    );
-}
-
-function changeTextWILD() {
-    changeDetails(
-        3,
-        "Wild",
-        `Hello and welcome to the WILD, this modepack features the best mods from the WILD update for both Forge and Fabric! It brings tons of new things to do in this amazing update, such as custom building, QOL changes, bosses, and tons of new weapons to try out! Come and try this amazing pack. See ya there!`,
-        WILDDownloadsText,
-        WILDVersionsText
-    );
-}
-
-function changeTextEG() {
-    changeDetails(
-        4,
-        "EPICLY GALAXY",
-        `The First, the OG, the Alpha, the Omega, Here is the first ever pack ever made by Mark. Made years ago when Twitch still owned CurseForge. This was a passion project made with my amigo Don (who is helping out the website as well!). Although it got its last update a while ago, you should still try it as it features a ton of things (mainly spacecraft) for 1.12.2. Thank you, everyone.`,
-        EGDownloadsText,
-        "1.12.2"
-    );
+    versionsTextEl.style.transform = `translateY(0em)`;
 }
