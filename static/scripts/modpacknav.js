@@ -198,7 +198,7 @@ function changeTextEG() {
         4,
         "EPICLY GALAXY",
         `The First, the OG, the Alpha, the Omega, Here is the first ever pack ever made by Mark. Made years ago when Twitch still owned CurseForge. This was a passion project made with my amigo Don (who is helping out the website as well!). Although it got its last update a while ago, you should still try it as it features a ton of things (mainly spacecraft) for 1.12.2. Thank you, everyone.`,
-        "1.12.2",
-        EGDownloadsText
+        EGDownloadsText,
+        "1.12.2"
     );
 }
