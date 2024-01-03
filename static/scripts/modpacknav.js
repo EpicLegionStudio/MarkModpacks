@@ -149,6 +149,7 @@ function changeDetails(data) {
         prefix = "DL",
     } = data;
 
+    // Only Have the version interval for dying light
     if (title === "DYING LIGHT") {
         intervalStatus = true;
     } else {
@@ -159,29 +160,35 @@ function changeDetails(data) {
     selectedOption = selectedOptionIndex;
     sliderBackgroundEl.style.left = `${selectedOptionIndex * 20}%`;
 
+    // Go up after click
     TitleEl.classList.add("GOUP");
     SummaryEl.classList.add("GOUP");
     VersionContainer.classList.add("GOUP");
 
     setTimeout(() => {
+        // remove go up class
         TitleEl.classList.remove("GOUP");
         SummaryEl.classList.remove("GOUP");
         VersionContainer.classList.remove("GOUP");
-        TitleEl.innerHTML = title;
-        SummaryEl.innerHTML = summary;
 
-        DownloadTextEl.textContent = downloadText;
-        versionsTextEl.innerHTML = versionText;
+        // add go down class
         TitleEl.classList.add("GODOWN");
         SummaryEl.classList.add("GODOWN");
         VersionContainer.classList.add("GODOWN");
-    }, 1000);
+
+        // Change Text
+        TitleEl.innerHTML = title;
+        SummaryEl.innerHTML = summary;
+        DownloadTextEl.textContent = downloadText;
+        versionsTextEl.innerHTML = versionText;
+    }, 600);
 
     setTimeout(() => {
+        // Remove godown class to make them come up after they have reached down
         TitleEl.classList.remove("GODOWN");
         SummaryEl.classList.remove("GODOWN");
         VersionContainer.classList.remove("GODOWN");
-    }, 2000);
+    }, 1000);
 
     for (let i = 0; i < 5; i++) {
         imageGallery.children[i].src = `../static/images/${

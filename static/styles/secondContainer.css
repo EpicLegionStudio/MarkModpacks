@@ -1,10 +1,10 @@
 .GOUP {
-    transform: translateY(-200%) !important;
+    transform: translateY(-0.9em) !important;
     opacity: 0 !important;
 }
 
 .GODOWN {
-    transform: translateY(200%) !important;
+    transform: translateY(0.9em) !important;
     opacity: 0 !important;
 }
 
@@ -140,7 +140,7 @@
 
     opacity: 1;
     transform: translateY(0);
-    transition: 0.4s;
+    transition: 0.2s;
     /* Transition in 0.4sec with no delay */
 }
 
@@ -157,7 +157,7 @@
 
     opacity: 1;
     transform: translateY(0);
-    transition: 0.4s 0.4s;
+    transition: 0.2s 0.1s;
     /* Transition in 0.4sec with 0.4sec delay */
 }
 
@@ -174,7 +174,7 @@
 
     opacity: 1;
     transform: translateY(0);
-    transition: 0.4s 0.8s;
+    transition: 0.4s 0.2s;
     /* Transition in 0.4sec with 0.8sec delay */
 }
 
