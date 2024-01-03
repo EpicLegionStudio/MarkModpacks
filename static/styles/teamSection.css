@@ -26,12 +26,12 @@
 }
 
 .aboutUsTitle {
-    font-family: "krona one", sans-serif;
+    font-family: "blockFont";
     color: rgb(11, 31, 50);
-    font-size: 7vw;
+    font-size: 10vw;
     text-align: center;
     align-self: flex-end;
-    margin-bottom: 1vw;
+    margin-bottom: -1.75vw;
 }
 
 .aboutUsImageContainer {
@@ -177,7 +177,7 @@
 
 .profileAbout {
     color: rgb(11, 31, 50);
-    font-family: sans-serif;
+    font-family: "futurist", sans-serif;
     font-weight: bolder;
     text-align: left;
     padding-top: 1.5vw;

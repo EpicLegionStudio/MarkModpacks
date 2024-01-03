@@ -112,7 +112,7 @@
     border: none;
     outline: none;
     height: 1.5em;
-    border-bottom: 0.15em solid rgb(233, 209, 173);
+    border-bottom: 1px solid rgb(233, 209, 173);
     padding: 0.25em 0em 0.25em 0.25em;
     font-size: 1em;
     color: rgb(233, 209, 173);
