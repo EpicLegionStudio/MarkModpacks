@@ -16,7 +16,6 @@ inputs.forEach((input, index) => {
 });
 passwordInputs.forEach((input, index) => {
     input.addEventListener("input", (e) => {
-        console.log(eyeBtn.index);
         if (e.target.value === "") {
             eyeBtn[index].classList.add("hide");
         }

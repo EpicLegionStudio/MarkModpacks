@@ -213,7 +213,7 @@ button:active .button_top {
 }
 
 .input-container.with-eye #eye {
-    transform: translateX(130%);
+    transform: translateX(0);
     width: 20px;
 }
 
@@ -223,8 +223,25 @@ button:active .button_top {
     cursor: pointer;
     width: 0.85em;
     transition: 0.3s;
+    transform: translateX(135%);
 }
 
 .input-icons.hide {
     opacity: 0;
+}
+
+#closeIcon {
+    display: none;
+}
+
+@media only screen and (max-width: 500px) {
+    #closeIcon {
+        display: block;
+    }
+    .input-icons {
+        transform: none;
+    }
+    .input-container.with-eye #eye {
+        transform: translateX(130%);
+    }
 }

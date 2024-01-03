@@ -103,8 +103,8 @@ window.addEventListener("load", fetchModpackData);
 
 let intervalStatus = true;
 let versionsScrollerIndex = 0;
+let versions = document.getElementById("VersionsText");
 function versionsScrollerFunction() {
-    let versions = document.getElementById("VersionsText");
     if (intervalStatus === false) return;
     versionsScrollerIndex++;
 
@@ -147,6 +147,8 @@ function changeDetails(data) {
         downloadText,
         versionText,
         prefix = "DL",
+        // If no prefix for image is defined in parameters
+        // Dying Light mod images will show
     } = data;
 
     // Only Have the version interval for dying light

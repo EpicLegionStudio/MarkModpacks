@@ -22,6 +22,7 @@
                 >
                     <div class="input-container">
                         <input
+                            required
                             id="LoginUsername"
                             type="text"
                             class="replyCommentBox"
@@ -29,7 +30,7 @@
                             autocomplete="username"
                         />
                         <img
-                            onclick="clearInput('LoginUsername', this)"
+                            onclick="clearInput(this, 'LoginUsername')"
                             class="input-icons hide"
                             id="closeIcon"
                             src="/static/images/xIcon.png"
@@ -38,6 +39,7 @@
 
                     <div class="input-container with-eye">
                         <input
+                            required
                             id="LoginPassword"
                             type="password"
                             class="replyCommentBox"
@@ -46,7 +48,7 @@
                         />
 
                         <img
-                            onclick="clearInput('LoginPassword', this)"
+                            onclick="clearInput(this, 'LoginPassword')"
                             class="input-icons hide"
                             id="closeIcon"
                             src="/static/images/xIcon.png"
@@ -77,27 +79,6 @@
             </div>
         </div>
     </div>
-
-    <script>
-        function clearInput(inputId, btn) {
-            document.getElementById(inputId).value = "";
-            btn.classList.add("hide");
-        }
-
-        function handleEye(img, inputId) {
-            console.log(document.getElementById(inputId));
-            // Check the current source
-            if (img.src.includes("eye.png")) {
-                // hide passwords
-                document.getElementById(inputId).type = "password";
-                img.src = "/static/images/closedEye.png";
-            } else {
-                // show passwords
-                document.getElementById(inputId).type = "text";
-                img.src = "/static/images/eye.png";
-            }
-        }
-    </script>
 </body>
 
 <body>
@@ -116,68 +97,86 @@
                 >
                     <div class="input-container">
                         <input
+                            required
                             type="text"
                             class="replyCommentBox"
                             placeholder="Username"
                             autocomplete="username"
+                            id="signInUsername"
                         />
                         <img
-                            class="input-icons"
+                            onclick="clearInput('signInUsername', this)"
+                            class="input-icons hide"
+                            id="closeIcon"
                             src="/static/images/xIcon.png"
                         />
                     </div>
 
                     <div class="input-container">
                         <input
+                            required
                             type="text"
                             class="replyCommentBox"
                             placeholder="Email"
                             autocomplete="email"
+                            id="signInEmail"
                         />
                         <img
-                            class="input-icons"
+                            onclick="clearInput('signInEmail', this)"
+                            class="input-icons hide"
+                            id="closeIcon"
                             src="/static/images/xIcon.png"
                         />
                     </div>
 
                     <div class="input-container with-eye">
                         <input
+                            required
                             type="password"
                             class="replyCommentBox"
                             placeholder="Password"
                             autocomplete="new-password"
+                            id="signInPassword"
                         />
                         <img
-                            class="input-icons"
+                            onclick="clearInput(this, 'signInPassword' )"
+                            class="input-icons hide"
+                            id="closeIcon"
                             src="/static/images/xIcon.png"
                         />
                         <img
-                            class="input-icons"
+                            class="input-icons hide"
                             id="eye"
                             src="/static/images/closedEye.png"
+                            onclick="handleEye(this, 'signInPassword')"
                         />
                     </div>
 
                     <div class="input-container with-eye">
                         <input
+                            required
                             type="password"
                             class="replyCommentBox"
                             placeholder="Confirm Password"
                             autocomplete="new-password"
+                            id="signInConfirmPassword"
                         />
                         <img
-                            class="input-icons"
+                            onclick="clearInput(this, 'signInConfirmPassword' )"
+                            class="input-icons hide"
+                            id="closeIcon"
                             src="/static/images/xIcon.png"
                         />
                         <img
-                            class="input-icons"
+                            class="input-icons hide"
                             id="eye"
                             src="/static/images/closedEye.png"
+                            onclick="handleEye(this, 'signInConfirmPassword')"
                         />
                     </div>
 
                     <button type="submit">
-                        <span class="button_top"> Sign Up </span>
+                        <span class="button_top">Sign Up</span>
                     </button>
                     <div class="signUpLink">
                         Already have an account? Sign In
@@ -194,5 +193,23 @@
         </div>
     </div>
 </body>
+<script>
+    function clearInput(btn, inputId) {
+        document.getElementById(inputId).value = "";
+        btn.classList.add("hide");
+    }
 
+    function handleEye(img, inputId) {
+        // Check the current source
+        if (img.src.includes("eye.png")) {
+            // hide passwords
+            document.getElementById(inputId).type = "password";
+            img.src = "/static/images/closedEye.png";
+        } else {
+            // show passwords
+            document.getElementById(inputId).type = "text";
+            img.src = "/static/images/eye.png";
+        }
+    }
+</script>
 {% endblock %}
