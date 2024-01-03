@@ -194,7 +194,7 @@ button:active .button_top {
 .parent {
     color: rgb(233, 209, 173);
     font-family: "krona one", sans-serif;
-    margin-top: 180vh;
+    margin-top: 200vh;
     /* Since we have deleted forth container which was on top of third for some reason we have to increase this titles margin  */
     font-size: 6vw;
     text-align: center;
