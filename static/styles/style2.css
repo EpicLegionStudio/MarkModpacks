@@ -1,7 +1,0 @@
-.mainTitle3 .fade {
-    opacity: 1;
-    transition: opacity 0.3s ease;
-}
-.mainTitle3 .fade.hide {
-    opacity: 0;
-} /*# sourceMappingURL=style2.css.map */

@@ -2,22 +2,12 @@
     background-color: rgb(244, 239, 236);
 }
 
-input:focus::-webkit-input-placeholder {
-    color: transparent;
-}
-
+input:focus::-webkit-input-placeholder,
 input:focus::-moz-placeholder {
     color: transparent;
 }
 
-input:-moz-placeholder {
-    color: transparent;
-}
-
-input:focus::-webkit-input-placeholder {
-    opacity: 0;
-}
-
+input:focus::-webkit-input-placeholder,
 input:focus::-moz-placeholder {
     opacity: 0;
 }

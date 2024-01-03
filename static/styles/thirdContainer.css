@@ -5,14 +5,8 @@
     justify-content: space-between;
     align-items: center;
     flex-direction: column;
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-    flex-wrap: wrap;
-    z-index: 0;
-    position: relative;
     overflow: hidden;
+    position: relative;
 }
 
 .thirdContainerBox {
@@ -200,7 +194,8 @@ button:active .button_top {
 .parent {
     color: rgb(233, 209, 173);
     font-family: "krona one", sans-serif;
-    margin-top: 100vh;
+    margin-top: 180vh;
+    /* Since we have deleted forth container which was on top of third for some reason we have to increase this titles margin  */
     font-size: 6vw;
     text-align: center;
     white-space: pre-line;
