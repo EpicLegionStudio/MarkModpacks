@@ -52,9 +52,11 @@
     float: left;
     text-decoration: none;
     width: 20%;
+    height: 12.5vh;
     display: flex;
+    align-items: center;
+    text-align: center;
     justify-content: center;
-    line-height: 12.5vh;
     position: relative;
     transform: translateY(0%);
     transition: 0.3s ease-in-out;
@@ -397,4 +399,52 @@
 #ContractArrowCircleBig {
     width: 4vw;
     height: 4vw;
+}
+
+@media only screen and (max-width: 767px) and (orientation: portrait) {
+    .navbar2 li a {
+        font-size: 4vw;
+        line-height: 1em;
+    }
+
+    .leftSecondContainer {
+        width: 100%;
+        height: 50%;
+    }
+
+    .rightSecondContainer {
+        width: 100%;
+        height: 50%;
+    }
+
+    .imageContainer {
+        width: 100%;
+        height: 100%;
+        border-radius: 3.5vw;
+    }
+
+    #Title {
+        font-size: 10vw;
+    }
+
+    #Versions {
+        font-size: 3.5vw;
+    }
+
+    #VersionsImage {
+        width: 3.5vw;
+    }
+
+    #Downloads {
+        font-size: 3.5vw;
+    }
+
+    #DownloadsImage {
+        width: 3.5vw;
+    }
+
+    #Summary {
+        font-size: 2.5vw;
+        padding: 2.5vw 6vw 0 6vw;
+    }
 }
