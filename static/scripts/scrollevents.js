@@ -55,7 +55,7 @@ window.addEventListener("scroll", function () {
             let imageGallery = document.getElementById("ImageGallery");
             if (scrollPosition >= bannerHeight * 5.5) {
                 let scrollPercent = (scrollPosition - bannerHeight * 5.5) / (bannerHeight * 6 - bannerHeight * 5.5);
-                let width = (window.innerWidth > 0) ? window.innerWidth : screen.width;
+                let width = window.innerWidth > 0 ? window.innerWidth : screen.width;
                 scrollPercent = Math.min(1, Math.max(0, scrollPercent));
                 imageGallery.style.transform = `translateY(-${scrollPercent * 100}%)`;
                 imageGallery.classList.add("preTransition3C");
@@ -68,11 +68,11 @@ window.addEventListener("scroll", function () {
                         imageContainer.style.width = `${50 + scrollPercent * (100 - 50)}vw`;
                         imageContainer.style.height = `${87.5 + scrollPercent * (100 - 87.5)}vh`;
                     } else {
-                        imageContainer.style.height = `${87.5/2 + scrollPercent * (100 - 87.5/2)}vh`;    
+                        imageContainer.style.height = `${87.5 / 2 + scrollPercent * (100 - 87.5 / 2)}vh`;
                     }
                     if (width > 767) {
                         imageContainer.style.left = `${0 + scrollPercent * (-50 - 0)}vw`;
-                        imageContainer.style.top = `${0 + scrollPercent * (-12.5 - 0)}vh`;    
+                        imageContainer.style.top = `${0 + scrollPercent * (-12.5 - 0)}vh`;
                     } else {
                         imageContainer.style.top = `${0 + scrollPercent * (-56.25 - 0)}vh`;
                     }
