@@ -436,6 +436,6 @@ html.lenis {
     transition: transform 0.07s linear;
 }
 
-:not(.hideCursor) {
+body:not(.hideCursor) {
     cursor: none;
 }
