@@ -1,6 +1,6 @@
 function init() {
     const lenis = new Lenis({
-        duration: 4,
+        duration: 2.25,
     });
 
     function raf(time) {
