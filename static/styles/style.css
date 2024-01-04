@@ -120,7 +120,7 @@ html.lenis {
     justify-content: center;
     transition: .7s cubic-bezier(0.42, 0, 1, 1);
 }
-/* I dont know about this transition so Yall can fix this */
+/* I dont know about this transition so maybe you can fix this */
 
 .loadingScreen.hideLoader{
     top: -105%;
