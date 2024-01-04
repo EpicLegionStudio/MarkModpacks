@@ -24,3 +24,10 @@ passwordInputs.forEach((input, index) => {
         }
     });
 });
+
+const fetchData = () => {
+    fetch("http://127.0.0.1:5000/api/messages/fetch")
+        .then((res) => res.json())
+        .then((data) => console.log(data));
+};
+fetchData();
