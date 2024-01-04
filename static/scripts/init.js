@@ -26,9 +26,15 @@ function init() {
     mainTitle3.classList.add("reveal");
     document.querySelector(".viewMoreAndProfile").style.top = 0;
     var scrollpos = localStorage.getItem("scrollpos");
-    if (scrollpos) lenis.scrollTo(Number(scrollpos));
+    lenis.scrollTo(Number(scrollpos));
+    document.querySelector(".loadingScreen").style.display = "flex";
+    let delayInMilliseconds = 750;
 
-    document.querySelector('.loadingScreen').style.display = 'flex';
+    const el = document.querySelector(".mainTitle3");
+    setInterval(() => {
+        const opacity = parseFloat(el.style.opacity);
+        el.style.opacity = opacity === 0 ? 1 : 0;
+    }, delayInMilliseconds);
 }
 
 window.onload = init;
@@ -46,11 +52,3 @@ window.addEventListener(
     },
     false
 );
-
-let delayInMilliseconds = 750;
-
-const el = document.querySelector(".mainTitle3");
-setInterval(() => {
-    const opacity = parseFloat(el.style.opacity);
-    el.style.opacity = opacity === 0 ? 1 : 0;
-}, delayInMilliseconds);

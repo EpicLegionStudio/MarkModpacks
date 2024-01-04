@@ -86,6 +86,8 @@ window.addEventListener("scroll", function () {
                     }
                 } else {
                     imageContainer.classList.remove("transition3C");
+                    imageContainer.style.width = "50vw";
+                    imageContainer.style.height = "87.5vh";
                 }
             } else {
                 // imageGallery.style.transform = `translateY(0%)`;
@@ -147,10 +149,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 const headingEl = document.querySelector('.parent');
 
-console.log(Array.from(headingEl.children))
 
 Array.from(headingEl.children).forEach(function (element) {
-    console.log(element)
     gsap.to(element, {
         opacity: 1,
         scrollTrigger: {
