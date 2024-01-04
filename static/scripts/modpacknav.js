@@ -59,7 +59,9 @@ function fetchModpackData() {
     fetch("https://api.modrinth.com/v2/project/dying-light")
         .then((response) => response.json())
         .then((data) => {
-            dataArr[0].downloadText = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            dataArr[0].downloadText = data.downloads
+                .toString()
+                .replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
 
             dataArr[0].versionText = data.game_versions.join(" <br/> ");
             changeDetails(dataArr[0]);
@@ -68,24 +70,32 @@ function fetchModpackData() {
     fetch("https://api.cfwidget.com/508176")
         .then((response) => response.json())
         .then((data) => {
-            dataArr[1].downloadText = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            dataArr[1].downloadText = data.downloads.total
+                .toString()
+                .replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
         });
     fetch("https://api.modrinth.com/v2/project/rinthed")
         .then((response) => response.json())
         .then((data) => {
-            dataArr[2].downloadText = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            dataArr[2].downloadText = data.downloads
+                .toString()
+                .replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
             dataArr[2].versionText = data.game_versions.join(" · ");
         });
     fetch("https://api.modrinth.com/v2/project/wild")
         .then((response) => response.json())
         .then((data) => {
-            dataArr[3].downloadText = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            dataArr[3].downloadText = data.downloads
+                .toString()
+                .replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
             dataArr[3].versionText = data.game_versions.join(" <br/> ");
         });
     fetch("https://api.cfwidget.com/411167")
         .then((response) => response.json())
         .then((data) => {
-            dataArr[4].downloadText = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            dataArr[4].downloadText = data.downloads.total
+                .toString()
+                .replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
         });
 }
 
@@ -107,7 +117,9 @@ function versionsScrollerFunction() {
 }
 setInterval(versionsScrollerFunction, 2500);
 
-const enlargedImageContainer = document.getElementById("EnlargedImageContainer");
+const enlargedImageContainer = document.getElementById(
+    "EnlargedImageContainer"
+);
 
 function setActive(clickedBtn) {
     const NavBtns = document.querySelectorAll(".navBtns");
@@ -154,36 +166,33 @@ function changeDetails(data) {
     VersionContainer.classList.add("GOUP");
 
     setTimeout(() => {
-        // remove go up class
-        TitleEl.classList.remove("GOUP");
-        SummaryEl.classList.remove("GOUP");
-        VersionContainer.classList.remove("GOUP");
-
-        // add go down class
-        TitleEl.classList.add("GODOWN");
-        SummaryEl.classList.add("GODOWN");
-        VersionContainer.classList.add("GODOWN");
-
         // Change Text
         TitleEl.innerHTML = title;
         SummaryEl.innerHTML = summary;
         DownloadTextEl.textContent = downloadText;
         versionsTextEl.innerHTML = versionText;
+
+        // remove go up class
+        TitleEl.classList.remove("GOUP");
+        SummaryEl.classList.remove("GOUP");
+        VersionContainer.classList.remove("GOUP");
     }, 600);
 
-    setTimeout(() => {
-        // Remove godown class to make them come up after they have reached down
-        TitleEl.classList.remove("GODOWN");
-        SummaryEl.classList.remove("GODOWN");
-        VersionContainer.classList.remove("GODOWN");
-    }, 1000);
-
     for (let i = 0; i < 5; i++) {
-        imageGallery.children[i].src = `../static/images/${prefix + (i + 1)}.png`;
+        imageGallery.children[i].src = `../static/images/${
+            prefix + (i + 1)
+        }.png`;
 
-        enlargedImageContainer.children[i].src = `../static/images/${prefix + (i + 1)}.png`;
+        enlargedImageContainer.children[i].src = `../static/images/${
+            prefix + (i + 1)
+        }.png`;
 
-        pagination.forEach((pagination) => (pagination.children[i].children[0].src = `../static/images/${prefix + (i + 1)}.png`));
+        pagination.forEach(
+            (pagination) =>
+                (pagination.children[i].children[0].src = `../static/images/${
+                    prefix + (i + 1)
+                }.png`)
+        );
     }
 
     versionsTextEl.style.transform = `translateY(0em)`;
