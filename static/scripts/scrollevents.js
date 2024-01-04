@@ -10,7 +10,7 @@ window.addEventListener("scroll", function () {
     const secondContainerNav = document.querySelector(".secondContainerNavContainer");
     const midText = document.getElementById("MidText");
     const midText2 = document.getElementById("MidText2");
-    const secondContainerElements = [document.getElementById("Summary"), document.getElementById("Heading"), imageContainer];
+    const secondContainerElements = [document.querySelector(".leftSecondContainer"), document.querySelector(".rightSecondContainer")];  
 
     if (scrollPosition >= bannerHeight * 3.5) {
         if (midTextContainer.style.position !== "absolute") {
@@ -104,6 +104,8 @@ window.addEventListener("scroll", function () {
         }
         if (scrollPosition < bannerHeight / 2) {
             banner.style.scale = 1 - scrollPosition / bannerHeight / 20;
+        } else {
+            banner.style.scale = 1 - 1 / 40;
         }
         banner.style.borderRadius = `${(scrollPosition / bannerHeight) * 5}vw`;
         if (scrollPosition < bannerHeight) {

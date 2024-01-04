@@ -108,7 +108,7 @@
 
 .GOUP {
     transform: translateY(-100%) !important;
-    filter: opacity(0) !important;
+    opacity: 0 !important;
 }
 
 .overflowStopper {
@@ -171,7 +171,7 @@
     line-height: 130%;
     opacity: 1;
     transform: translateY(0);
-    transition: transform 0.4s 0.2s, filter 0.4s 0.2s;
+    transition: 0.4s 0.2s;
 }
 
 #VersionsText {
