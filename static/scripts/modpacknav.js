@@ -176,7 +176,7 @@ function changeDetails(data) {
         TitleEl.classList.remove("GOUP");
         SummaryEl.classList.remove("GOUP");
         VersionContainer.classList.remove("GOUP");
-    }, 600);
+    }, 700);
 
     for (let i = 0; i < 5; i++) {
         imageGallery.children[i].src = `../static/images/${
