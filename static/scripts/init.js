@@ -26,12 +26,14 @@ function init() {
     mainTitle3.classList.add("reveal");
     document.querySelector(".viewMoreAndProfile").style.top = 0;
     var scrollpos = localStorage.getItem("scrollpos");
-    if (scrollpos) window.scrollTo(0, scrollpos);
+    if (scrollpos) lenis.scrollTo(Number(scrollpos));
+
+    document.querySelector('.loadingScreen').style.display = 'flex';
 }
 
 window.onload = init;
 
-window.onbeforeunload = function (e) {
+window.onbeforeunload = function () {
     localStorage.setItem("scrollpos", window.scrollY);
 };
 

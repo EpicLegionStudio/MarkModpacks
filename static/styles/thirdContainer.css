@@ -203,6 +203,10 @@ button:active .button_top {
     position: relative;
 }
 
+.parent span{
+    opacity: 0;
+}
+
 .parent span:hover {
     font-family: "krona one", sans-serif;
     white-space: pre-line;
