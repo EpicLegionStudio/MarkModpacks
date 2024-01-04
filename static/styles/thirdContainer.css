@@ -11,7 +11,8 @@
 
 .thirdContainerBox {
     color: rgb(244, 239, 236);
-    width: 30vw;
+    width: 25vw;
+    height: 34vw;
     padding: 1.5em;
     box-sizing: border-box;
     background-color: rgb(14, 13, 13);
@@ -195,7 +196,6 @@ button:active .button_top {
     color: rgb(233, 209, 173);
     font-family: "krona one", sans-serif;
     margin-top: 200vh;
-    /* Since we have deleted forth container which was on top of third for some reason we have to increase this titles margin  */
     font-size: 6vw;
     text-align: center;
     white-space: pre-line;
