@@ -156,6 +156,7 @@
     transform: translateY(0);
     transition: 0.2s 0.1s;
     margin-bottom: 1vw;
+    line-height: 1em;
 }
 
 #Summary {
