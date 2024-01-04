@@ -350,7 +350,7 @@ body::-webkit-scrollbar {
     position: fixed;
     top: 0;
     left: 0;
-    transform: translate(0, 0);
+    transform: translate(-2vw, -2vw);
     pointer-events: none;
     background: white;
     mix-blend-mode: difference;

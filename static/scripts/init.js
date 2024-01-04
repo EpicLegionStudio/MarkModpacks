@@ -13,13 +13,9 @@ function init() {
     if (window.scrollY > document.getElementById("banner").offsetHeight * 3.5) {
         let midTextContainer = document.querySelector(".midTextContainer");
         midTextContainer.style.position = "absolute";
-        midTextContainer.style.top = `${
-            document.getElementById("banner").offsetHeight * 3.5
-        }px`;
-        document.getElementById("MidText").style.transform =
-            "translateY(-120vh)";
-        document.getElementById("MidText2").style.transform =
-            "translateY(-100vh)";
+        midTextContainer.style.top = `${document.getElementById("banner").offsetHeight * 3.5}px`;
+        document.getElementById("MidText").style.transform = "translateY(-120vh)";
+        document.getElementById("MidText2").style.transform = "translateY(-100vh)";
         document.getElementById("MidText2").style.top = "50%";
     }
     let mainTitle = document.querySelector(".main-title");
@@ -42,15 +38,7 @@ window.onbeforeunload = function (e) {
 window.addEventListener(
     "keydown",
     (e) => {
-        if (
-            [
-                "Space",
-                "ArrowUp",
-                "ArrowDown",
-                "ArrowLeft",
-                "ArrowRight",
-            ].indexOf(e.code) > -1
-        ) {
+        if (["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].indexOf(e.code) > -1) {
             // e.preventDefault();
         }
     },
