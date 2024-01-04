@@ -108,27 +108,69 @@ html.lenis {
     src: url("/static/fonts/coolveticait.otf");
 }
 
-#LoadingScreen {
+.loadingScreen {
     position: fixed;
     top: 0;
     left: 0;
     z-index: 100;
     width: 100vw;
     height: 100vh;
-    background-color: black;
-    display: none;
+    background: linear-gradient(rgb(11, 31, 50), rgb(17, 47, 75));
+    align-items: center;
+    justify-content: center;
+    transition: .7s cubic-bezier(0.42, 0, 1, 1);
+}
+/* I dont know about this transition so Yall can fix this */
+
+.loadingScreen.hideLoader{
+    top: -105%;
+}
+
+.center{
+    display: flex;
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    transition: opacity 0.3s ease-in-out;
 }
 
-#LoadingScreenText {
+.center img{
+    width: 10vw;
+}
+
+.loaderText {
     font-family: "blockFont", sans-serif;
-    font-size: 10vw;
+    font-size: 6vw;
     color: rgb(233, 209, 173);
     opacity: 1;
-    transition: opacity 0.3s ease-in-out;
+    display: flex;
+}
+
+.loadingStatus{
+    color: rgb(233, 209, 173);    
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    font-size: 2vw;
+    width: 75%;
+    display: flex;
+    justify-content: end;
+}
+
+.loadingStatus h2{
+    font-family: "blockFont", sans-serif;
+    font-size: 4vw;
+    margin: 2vh ;
+    font-weight: 200;
+}
+
+.loadingLine{
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 1.5vh;
+    width: 75%;
+    background: rgb(233, 209, 173);
+    margin-top: 1vh;
 }
 
 .bannerContainer {
