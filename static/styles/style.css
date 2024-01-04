@@ -32,14 +32,7 @@ body::-webkit-scrollbar {
     opacity: 0;
 }
 
-*:not(
-        .main-title,
-        .sub-title,
-        .mainTitle3,
-        .mainTitle3 img,
-        #Title,
-        .fade
-    )::selection {
+*:not(.main-title, .sub-title, .mainTitle3, .mainTitle3 img, #Title, .fade)::selection {
     background-color: rgb(64, 70, 85);
 }
 
@@ -242,11 +235,7 @@ body::-webkit-scrollbar {
 .main-title {
     display: flex;
     background-color: red;
-    background-image: linear-gradient(
-        45deg,
-        rgb(233, 209, 173),
-        rgb(223, 206, 188)
-    );
+    background-image: linear-gradient(45deg, rgb(233, 209, 173), rgb(223, 206, 188));
     background-size: 100%;
     background-repeat: repeat;
     -webkit-background-clip: text;
@@ -260,18 +249,13 @@ body::-webkit-scrollbar {
     font-size: min(11.25em, 20vw);
     font-family: "blockFont";
     max-width: 80%;
-    animation: text-clip 1s 0s cubic-bezier(0.5, 0, 0.1, 1) both,
-        left1 1s 1s cubic-bezier(0.5, 0, 0.1, 1) both;
+    animation: text-clip 1s 0s cubic-bezier(0.5, 0, 0.1, 1) both, left1 1s 1s cubic-bezier(0.5, 0, 0.1, 1) both;
 }
 
 .sub-title {
     display: block;
     background-color: red;
-    background-image: linear-gradient(
-        45deg,
-        rgb(233, 209, 173),
-        rgb(223, 206, 188)
-    );
+    background-image: linear-gradient(45deg, rgb(233, 209, 173), rgb(223, 206, 188));
     background-size: 100%;
     background-repeat: repeat;
     line-height: 1em;
@@ -285,18 +269,13 @@ body::-webkit-scrollbar {
     left: 0.75em;
     font-family: "blockFont";
     max-width: 80%;
-    animation: text-clip 1s 0s cubic-bezier(0.5, 0, 0.1, 1) both,
-        left2 1s 1s cubic-bezier(0.5, 0, 0.1, 1) both;
+    animation: text-clip 1s 0s cubic-bezier(0.5, 0, 0.1, 1) both, left2 1s 1s cubic-bezier(0.5, 0, 0.1, 1) both;
 }
 
 .mainTitle3 {
     display: block;
     background-color: red;
-    background-image: linear-gradient(
-        45deg,
-        rgb(233, 209, 173),
-        rgb(223, 206, 188)
-    );
+    background-image: linear-gradient(45deg, rgb(233, 209, 173), rgb(223, 206, 188));
     background-size: 100%;
     background-repeat: repeat;
     -webkit-background-clip: text;
@@ -312,8 +291,7 @@ body::-webkit-scrollbar {
     align-items: center;
     opacity: 0;
     max-width: 80%;
-    animation: text-clip 1s 0s cubic-bezier(0.5, 0, 0.1, 1) both,
-        left3 1s 1s cubic-bezier(0.5, 0, 0.1, 1) both;
+    animation: text-clip 1s 0s cubic-bezier(0.5, 0, 0.1, 1) both, left3 1s 1s cubic-bezier(0.5, 0, 0.1, 1) both;
     transition: opacity 0.1s ease-in-out;
 }
 
