@@ -17,9 +17,15 @@ function init() {
     mainTitle2.classList.add("reveal");
     mainTitle3.classList.add("reveal");
     document.querySelector(".viewMoreAndProfile").style.top = 0;
+    var scrollpos = localStorage.getItem("scrollpos");
+    if (scrollpos) window.scrollTo(0, scrollpos);
 }
 
 window.onload = init;
+
+window.onbeforeunload = function (e) {
+    localStorage.setItem("scrollpos", window.scrollY);
+};
 
 window.addEventListener(
     "keydown",
