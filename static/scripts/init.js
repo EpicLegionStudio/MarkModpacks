@@ -30,7 +30,7 @@ function init() {
     mainTitle3.classList.add("reveal");
     document.querySelector(".viewMoreAndProfile").style.top = 0;
     var scrollpos = localStorage.getItem("scrollpos");
-    if (scrollpos) window.scrollTo(0, scrollpos);
+    if (scrollpos) window.scrollTo(scrollpos);
 }
 
 window.onload = init;
