@@ -347,7 +347,7 @@
     left: 0;
     width: 4vw;
     height: 2.25vw;
-    border: 0.2vw solid rgb(223, 206, 188);
+    border: 0.2vw solid rgb(233, 209, 173);
     transition: transform 0.3s ease-in-out;
     pointer-events: none;
 }
@@ -402,7 +402,7 @@
     top: -2.5%;
     width: 4vw;
     height: 2.25vw;
-    border: 0.2vw solid #ffffff;
+    border: 0.2vw solid rgb(233, 209, 173);
     transition: transform 0.3s ease-in-out;
     pointer-events: none;
 }
