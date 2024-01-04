@@ -190,6 +190,7 @@ body::-webkit-scrollbar {
     padding-left: 1.75em;
     border-radius: 1em;
     height: 4.75em;
+    margin-top: 2rem;
 }
 
 .profileTitleContainer {
