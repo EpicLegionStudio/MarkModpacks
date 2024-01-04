@@ -10,7 +10,7 @@ window.addEventListener("scroll", function () {
     const secondContainerNav = document.querySelector(".secondContainerNavContainer");
     const midText = document.getElementById("MidText");
     const midText2 = document.getElementById("MidText2");
-    const secondContainerElements = [document.querySelector(".leftSecondContainer"), document.querySelector(".rightSecondContainer")];  
+    const secondContainerElements = [document.querySelector(".leftSecondContainer"), document.querySelector(".rightSecondContainer")];
 
     if (scrollPosition >= bannerHeight * 3.5) {
         if (midTextContainer.style.position !== "absolute") {

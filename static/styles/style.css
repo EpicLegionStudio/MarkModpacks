@@ -332,3 +332,22 @@ body::-webkit-scrollbar {
 .highlight {
     color: rgb(11, 31, 50);
 }
+
+#circle-cursor {
+    width: 2vw;
+    height: 2vw;
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(0, 0);
+    pointer-events: none;
+    background: white;
+    mix-blend-mode: difference;
+    z-index: 50;
+    transition: transform 0.07s linear;
+}
+
+:not(.hideCursor) {
+    cursor: none;
+}

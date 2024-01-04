@@ -319,8 +319,4 @@
     .profileAbout {
         font-size: 2vw;
     }
-
-    #team-section-cursor {
-        transition: scale 0.2s ease-in-out;
-    }
 }
