@@ -133,7 +133,6 @@
     text-align: center;
     justify-content: center;
     display: flex;
-
     opacity: 1;
     transform: translateY(0);
     transition: 0.2s;
@@ -149,7 +148,6 @@
     display: flex;
     justify-content: center;
     margin-top: -0.25em;
-
     opacity: 1;
     transform: translateY(0);
     transition: 0.2s 0.1s;
@@ -165,7 +163,6 @@
     justify-content: center;
     padding: 2.5vw 6vw 0 6vw;
     line-height: 130%;
-
     opacity: 1;
     transform: translateY(0);
     transition: transform 0.4s 0.2s, filter 0.4s 0.2s;
