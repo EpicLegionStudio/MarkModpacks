@@ -112,10 +112,11 @@ window.addEventListener("scroll", function () {
         banner.style.borderRadius = `${(scrollPosition / bannerHeight) * 5}vw`;
         if (scrollPosition < bannerHeight) {
             midText.style.top = `${100 - ((scrollPosition - bannerHeight / 2) / bannerHeight) * 100}%`;
-            midText.style.transform = "translateY(0)";
+            // midText.style.transform = "translateY(0)";
             banner.style.backgroundPositionY = `${80 - (scrollPosition / bannerHeight) * 225}%`;
         } else {
             midText.style.transform = "translateY(-50%)";
+            midText2.style.transform = "translateY(100vh)";
             let text = midText.textContent.split("");
             let n = Math.floor(((scrollPosition - bannerHeight) / bannerHeight) * (text.length + 1));
             for (let i = 0; i < text.length; i++) {
@@ -128,7 +129,7 @@ window.addEventListener("scroll", function () {
                 midText.style.transform = "translateY(-120vh)";
                 if (scrollPosition < bannerHeight * 2.5) {
                     midText2.style.top = `${100 - ((scrollPosition - bannerHeight * 2) / bannerHeight) * 100}%`;
-                    midText2.style.transform = "translateY(0)";
+                    midText2.style.transform = "translateY(-150%)";
                 } else {
                     midText2.style.transform = "translateY(-150%)";
                     let text2 = midText2.textContent.split("");
@@ -146,18 +147,16 @@ window.addEventListener("scroll", function () {
 });
 
 gsap.registerPlugin(ScrollTrigger);
-const headingEl = document.querySelector('.parent');
+const headingEl = document.querySelector(".parent");
 
 Array.from(headingEl.children).forEach(function (element) {
     gsap.to(element, {
         opacity: 1,
         scrollTrigger: {
             trigger: element,
-            start: 'top 93%',
-            end: 'bottom 90%',
+            start: "top 93%",
+            end: "bottom 90%",
             scrub: true,
         },
-        }
-    );
+    });
 });
-

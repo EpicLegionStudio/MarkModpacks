@@ -397,6 +397,7 @@ html.lenis {
     left: 0;
     z-index: 2;
     background-color: rgb(233, 209, 173);
+    overflow: hidden;
     transition: opacity 0.3s ease-in-out;
 }
 
@@ -406,6 +407,7 @@ html.lenis {
     left: 10%;
     top: 50%;
     max-width: 65%;
+    transform: translateY(-50%);
     font-family: "krona one", sans-serif;
     font-size: 3.5vw;
     font-weight: bold;
