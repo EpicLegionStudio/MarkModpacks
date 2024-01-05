@@ -138,11 +138,11 @@ html.lenis {
 
 .loaderText {
     font-family: "blockFont", sans-serif;
-    font-size: 8vw;
+    font-size: 9.25vw;
     color: rgb(233, 209, 173);
     opacity: 1;
     display: flex;
-    margin-top: -1.5rem;
+    margin-top: -3.5vw;
 }
 
 .loadingStatus{
