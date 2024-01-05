@@ -1,6 +1,3 @@
-const teamSection = document.querySelector(".team-section");
-const teamSectionCursor = document.getElementById("circle-cursor");
-
 function clickPFPTransition(index, newPFP) {
     let dot = document.getElementById("profilePaginationLine");
     let oldPFP = document.querySelector(".pfpSelected");

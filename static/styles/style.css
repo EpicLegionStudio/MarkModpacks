@@ -110,17 +110,16 @@ html.lenis {
 
 .loadingScreen {
     position: fixed;
+    display: flex;
     top: 0;
-    left: 0;
     z-index: 100;
     width: 100vw;
     height: 100vh;
     background: linear-gradient(rgb(11, 31, 50), rgb(17, 47, 75));
     align-items: center;
     justify-content: center;
-    transition: .7s cubic-bezier(0.42, 0, 1, 1);
+    transition: top .7s cubic-bezier(0.42, 0, 1, 1);
 }
-/* I dont know about this transition so maybe you can fix this */
 
 .loadingScreen.hideLoader{
     top: -105%;

@@ -27,9 +27,8 @@ function init() {
     document.querySelector(".viewMoreAndProfile").style.top = 0;
     var scrollpos = localStorage.getItem("scrollpos");
     lenis.scrollTo(Number(scrollpos));
-    document.querySelector(".loadingScreen").style.display = "flex";
-    let delayInMilliseconds = 750;
 
+    let delayInMilliseconds = 750;
     const el = document.querySelector(".mainTitle3");
     setInterval(() => {
         const opacity = parseFloat(el.style.opacity);
