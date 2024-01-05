@@ -233,6 +233,12 @@ html.lenis {
     }
 }
 
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 1; }
+}
+  
 .title-profile-container {
     display: flex;
     flex-direction: row;
@@ -380,8 +386,10 @@ html.lenis {
     opacity: 0;
     max-width: 80%;
     animation: text-clip 1s 0s cubic-bezier(0.5, 0, 0.1, 1) both,
-        left3 1s 1s cubic-bezier(0.5, 0, 0.1, 1) both;
-    transition: opacity 0.1s ease-in-out;
+        left3 1s 1s cubic-bezier(0.5, 0, 0.1, 1) both,
+        blink 2s infinite
+        
+
 }
 
 .mainTitle3 img {
