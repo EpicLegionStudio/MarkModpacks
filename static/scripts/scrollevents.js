@@ -144,21 +144,16 @@ window.addEventListener("scroll", function () {
 });
 
 gsap.registerPlugin(ScrollTrigger);
-
 const headingEl = document.querySelector('.parent');
 
-console.log(Array.from(headingEl.children))
-
 Array.from(headingEl.children).forEach(function (element) {
-    console.log(element)
     gsap.to(element, {
         opacity: 1,
         scrollTrigger: {
             trigger: element,
-            start: 'top 90%',
-            end: '+=200px',
-            scrub: true, // Set scrub to 1 to ensure it follows the scroll
-            markers: true,
+            start: 'top 93%',
+            end: 'bottom 90%',
+            scrub: true,
         },
         }
     );
