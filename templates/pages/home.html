@@ -12,6 +12,8 @@
 <script defer src="../static/scripts/scrollevents.js"></script>
 <script defer src="../static/scripts/commentsection.js"></script>
 <script defer src="../static/scripts/aboutme.js"></script>
+<script defer src="../static/scripts/circlecursor.js"></script>
+
 <title>Epic Legion</title>
 {% endblock %}
 
@@ -112,7 +114,7 @@
             </div>
         </div>
         <div class="rightSecondContainer">
-            <div class="imageContainer">
+            <div class="imageContainer hideCursor">
                 <div id="ImageGallery">
                     <img src="../static/images/DL1.png" class="gallery-image">
                     <img src="../static/images/DL2.png" class="gallery-image">
@@ -490,7 +492,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="profilePaginationContainer">
+                    <div class="profilePaginationContainer hideCursor">
                         <div class="profilePictureContainer">
                             <img class="profilePicture pfpSelected" src="../static/images/shinyPFP.gif"
                                 onclick="clickPFPTransition(4, this)">
@@ -516,10 +518,9 @@
                 </div>
             </div>
         </div>
-        <div id="team-section-cursor"></div>
     </div>
-
-    <div class="sixthContainer" id="6C">
+    <div id="circle-cursor"></div>
+    <div class="sixthContainer hideCursor" id="6C">
         <img id="commentBanner" src="../static/images/360_F_218185587_P4zituDtWJOfClUKL6merI0BgLMIxoeC.jpg">
         <div class="commentContainer">
             <div class="commentHeading">

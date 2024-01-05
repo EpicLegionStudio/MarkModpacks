@@ -10,7 +10,7 @@ window.addEventListener("scroll", function () {
     const secondContainerNav = document.querySelector(".secondContainerNavContainer");
     const midText = document.getElementById("MidText");
     const midText2 = document.getElementById("MidText2");
-    const secondContainerElements = [document.querySelector(".leftSecondContainer"), document.querySelector(".rightSecondContainer")];  
+    const secondContainerElements = [document.querySelector(".leftSecondContainer"), document.querySelector(".rightSecondContainer")];
 
     if (scrollPosition >= bannerHeight * 3.5) {
         if (midTextContainer.style.position !== "absolute") {
@@ -86,6 +86,8 @@ window.addEventListener("scroll", function () {
                     }
                 } else {
                     imageContainer.classList.remove("transition3C");
+                    imageContainer.style.width = "50vw";
+                    imageContainer.style.height = "87.5vh";
                 }
             } else {
                 // imageGallery.style.transform = `translateY(0%)`;

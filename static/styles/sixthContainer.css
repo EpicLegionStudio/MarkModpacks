@@ -1,5 +1,6 @@
 .sixthContainer {
     background-color: rgb(244, 239, 236);
+    cursor: default;
 }
 
 input:focus::-webkit-input-placeholder,

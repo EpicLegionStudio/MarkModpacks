@@ -448,6 +448,7 @@
 
     #VersionsImage {
         width: 3.5vw;
+        height: 3.5vw;
     }
 
     #Downloads {
@@ -456,6 +457,7 @@
 
     #DownloadsImage {
         width: 3.5vw;
+        height: 3.5vw;
     }
 
     #Summary {
