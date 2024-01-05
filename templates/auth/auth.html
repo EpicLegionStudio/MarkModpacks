@@ -1,0 +1,271 @@
+<<<<<<< HEAD:templates/pages/auth.html
+{% extends "base.html" %}
+{% block header %}
+<link rel="stylesheet" href="/static/styles/login.css">
+<script defer src="../static/scripts/auth.js"></script>
+=======
+{% extends "base.html" %} {% block header %}
+<link rel="stylesheet" href="/static/styles/auth.css" />
+<script type="module" src="/static/scripts/authPage.js"></script>
+>>>>>>> 1f82eba360ed897e2577d3d5324cd897f98f9fe3:templates/auth/auth.html
+<title>login</title>
+
+{% endblock %} {% block body %}
+
+<body>
+    <div class="container">
+        <div class="mainContainer">
+            <div class="leftContainer">
+                <div class="goBack">
+                    <a href="http://127.0.0.1:5000/home">&#60;</a>
+                </div>
+<<<<<<< HEAD:templates/pages/auth.html
+                <div class="login">
+                    SIGN IN
+                </div>
+                <form class="replyForm" autocomplete="on" method="POST" action="api/v1/auth/login">
+                    <div class="commentBox">
+                        <div class="xIconRow">
+                            <input type="text" class="replyCommentBox" name="identification"
+                                placeholder="Email or Username">
+                            <img class="xIcon" src="/static/images/xIcon.png">
+                        </div>
+                        <div class="xIconRow">
+                            <input type="password" class="replyCommentBox" name="password" placeholder="Password">
+                            <img class="xIcon" src="/static/images/xIcon.png">
+                            <img class="eyeIcon" src="/static/images/hidden.png">
+                        </div>
+                        <div class="forgotPassword">
+                            Forgot your password?
+                        </div>
+=======
+                <div class="login">SIGN IN</div>
+
+                <form
+                    class="replyForm"
+                    autocomplete="on"
+                    method="post"
+                    action="auth/login"
+                >
+                    <div class="input-container">
+                        <input
+                            required
+                            id="LoginUsername"
+                            type="text"
+                            class="replyCommentBox"
+                            placeholder="Email or Username"
+                            autocomplete="username"
+                        />
+                        <img
+                            onclick="clearInput(this, 'LoginUsername')"
+                            class="input-icons hide"
+                            id="closeIcon"
+                            src="/static/images/xIcon.png"
+                        />
+>>>>>>> 1f82eba360ed897e2577d3d5324cd897f98f9fe3:templates/auth/auth.html
+                    </div>
+
+                    <div class="input-container with-eye">
+                        <input
+                            required
+                            id="LoginPassword"
+                            type="password"
+                            class="replyCommentBox"
+                            placeholder="Password"
+                            autocomplete="current-password"
+                        />
+
+                        <img
+                            onclick="clearInput(this, 'LoginPassword')"
+                            class="input-icons hide"
+                            id="closeIcon"
+                            src="/static/images/xIcon.png"
+                        />
+                        <img
+                            class="input-icons hide"
+                            id="eye"
+                            src="/static/images/closedEye.png"
+                            onclick="handleEye(this, 'LoginPassword')"
+                        />
+                    </div>
+
+                    <div class="forgotPassword">Forgot your password?</div>
+
+                    <button type="submit">
+                        <span class="button_top"> Sign In </span>
+                    </button>
+
+                    <div class="signUpLink">Don't have an account? Sign up</div>
+                </form>
+            </div>
+
+            <div class="rightContainer">
+                <img
+                    class="verticalImage"
+                    src="/static/images/placeholder.png"
+                />
+            </div>
+        </div>
+    </div>
+</body>
+
+<body>
+    <div class="container">
+        <div class="mainContainer2">
+            <div class="leftContainer">
+                <div class="goBack">
+                    <a href="http://127.0.0.1:5000/home">&#60;</a>
+                </div>
+<<<<<<< HEAD:templates/pages/auth.html
+                <div class="login">
+                    Sign Up
+                </div>
+                <form class="replyForm" autocomplete="on" method="POST" action="api/v1/users">
+                    <div class="commentBox">
+                        <div class="xIconRow">
+                            <input type="text" class="replyCommentBox" name="identification" placeholder="Username">
+                            <img class="xIcon" src="/static/images/xIcon.png">
+
+                        </div>
+                        <div class="xIconRow">
+                            <input type="text" class="replyCommentBox" name="identification" placeholder="Email">
+                            <img class="xIcon" src="/static/images/xIcon.png">
+                        </div>
+                        <div class="xIconRow">
+                            <input type="password" class="replyCommentBox" name="password" placeholder="Password">
+                            <img class="xIcon" src="/static/images/xIcon.png">
+                            <img class="eyeIcon" src="/static/images/hidden.png">
+                        </div>
+                        <div class="xIconRow">
+                            <input type="password" class="replyCommentBox" name="password"
+                                placeholder="Confirm Password">
+                            <img class="xIcon" src="/static/images/xIcon.png">
+                            <img class="eyeIcon" src="/static/images/hidden.png">
+                        </div>
+=======
+                <div class="login">Sign Up</div>
+                <form
+                    class="replyForm"
+                    autocomplete="on"
+                    method="post"
+                    action="/login"
+                >
+                    <div class="input-container">
+                        <input
+                            required
+                            type="text"
+                            class="replyCommentBox"
+                            placeholder="Username"
+                            autocomplete="username"
+                            id="signInUsername"
+                        />
+                        <img
+                            onclick="clearInput('signInUsername', this)"
+                            class="input-icons hide"
+                            id="closeIcon"
+                            src="/static/images/xIcon.png"
+                        />
+>>>>>>> 1f82eba360ed897e2577d3d5324cd897f98f9fe3:templates/auth/auth.html
+                    </div>
+
+                    <div class="input-container">
+                        <input
+                            required
+                            type="text"
+                            class="replyCommentBox"
+                            placeholder="Email"
+                            autocomplete="email"
+                            id="signInEmail"
+                        />
+                        <img
+                            onclick="clearInput('signInEmail', this)"
+                            class="input-icons hide"
+                            id="closeIcon"
+                            src="/static/images/xIcon.png"
+                        />
+                    </div>
+
+                    <div class="input-container with-eye">
+                        <input
+                            required
+                            type="password"
+                            class="replyCommentBox"
+                            placeholder="Password"
+                            autocomplete="new-password"
+                            id="signInPassword"
+                        />
+                        <img
+                            onclick="clearInput(this, 'signInPassword' )"
+                            class="input-icons hide"
+                            id="closeIcon"
+                            src="/static/images/xIcon.png"
+                        />
+                        <img
+                            class="input-icons hide"
+                            id="eye"
+                            src="/static/images/closedEye.png"
+                            onclick="handleEye(this, 'signInPassword')"
+                        />
+                    </div>
+
+                    <div class="input-container with-eye">
+                        <input
+                            required
+                            type="password"
+                            class="replyCommentBox"
+                            placeholder="Confirm Password"
+                            autocomplete="new-password"
+                            id="signInConfirmPassword"
+                        />
+                        <img
+                            onclick="clearInput(this, 'signInConfirmPassword' )"
+                            class="input-icons hide"
+                            id="closeIcon"
+                            src="/static/images/xIcon.png"
+                        />
+                        <img
+                            class="input-icons hide"
+                            id="eye"
+                            src="/static/images/closedEye.png"
+                            onclick="handleEye(this, 'signInConfirmPassword')"
+                        />
+                    </div>
+
+                    <button type="submit">
+                        <span class="button_top">Sign Up</span>
+                    </button>
+                    <div class="signUpLink">
+                        Already have an account? Sign In
+                    </div>
+                </form>
+            </div>
+
+            <div class="rightContainer">
+                <img
+                    class="verticalImage"
+                    src="/static/images/placeholder.png"
+                />
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+    function clearInput(btn, inputId) {
+        document.getElementById(inputId).value = "";
+        btn.classList.add("hide");
+    }
+
+    function handleEye(img, inputId) {
+        // Check the current source
+        if (img.src.includes("eye.png")) {
+            // hide passwords
+            document.getElementById(inputId).type = "password";
+            img.src = "/static/images/closedEye.png";
+        } else {
+            // show passwords
+            document.getElementById(inputId).type = "text";
+            img.src = "/static/images/eye.png";
+        }
+    }
+</script>
+{% endblock %}
