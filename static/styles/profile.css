@@ -235,7 +235,7 @@
     padding: 0em 0.5em;
 }
 
-.viewIcon img{
+.viewIcon img {
     position: absolute;
     left: 89%;
     top: 0%;
@@ -245,7 +245,7 @@
     display: none;
 }
 
-.username:hover .viewIcon img{
+.username:hover .viewIcon img {
     display: block;
     position: absolute;
     right: -7%;
@@ -255,12 +255,11 @@
     margin: 0em 0em 0em 0.1em;
 }
 
-.viewIconSettings img{
+.viewIconSettings img {
     position: absolute;
     left: 89%;
     top: 0%;
     width: 0.25em;
     height: 0.25em;
     margin: 0em 0em 0em 0.1em;
-  
 }

@@ -107,20 +107,12 @@
     gap: 1.5em;
 }
 
-.commentBox {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1em;
-    width: 13.75em;
-}
-
 .replyCommentBox {
     appearance: none;
     border: none;
     outline: none;
     height: 1.5em;
-    border-bottom: 0.15em solid rgb(233, 209, 173);
+    border-bottom: 1px solid rgb(233, 209, 173);
     padding: 0.25em 0em 0.25em 0.25em;
     font-size: 1em;
     color: rgb(233, 209, 173);
@@ -178,11 +170,11 @@ button:active .button_top {
 
 .forgotPassword {
     display: flex;
-    margin-left: auto;
     color: rgb(233, 209, 173);
     font-family: "popW";
     font-size: 0.85em;
     margin-top: -0.75em;
+    cursor: pointer;
 }
 
 .forgotPassword:hover {
@@ -204,22 +196,52 @@ button:active .button_top {
     font-family: "mutantOutline", sans-serif;
 }
 
-.xIcon {
-    width: 1.35em;
-    height: 1.35em;
-    position: absolute;
-    bottom: -0em;
-    right: -1.35em;
-    border-bottom: 0.15em solid rgb(233, 209, 173);
-}
-.eyeIcon {
-    height: 1.35em;
-    position: absolute;
-    bottom: -0em;
-    right: -3em;
-}
-.xIconRow {
+.input-container {
     position: relative;
+    width: 15em;
     display: flex;
-    width: 12.5em;
+    align-items: center;
+}
+
+.input-container input {
+    width: 100%;
+    padding-right: 1.25em;
+}
+
+.input-container.with-eye input {
+    padding-right: 1.25em;
+}
+
+.input-container.with-eye #eye {
+    transform: translateX(0);
+    width: 20px;
+}
+
+.input-icons {
+    position: absolute;
+    right: 0;
+    cursor: pointer;
+    width: 0.85em;
+    transition: 0.3s;
+    transform: translateX(135%);
+}
+
+.input-icons.hide {
+    opacity: 0;
+}
+
+#closeIcon {
+    display: none;
+}
+
+@media only screen and (max-width: 500px) {
+    #closeIcon {
+        display: block;
+    }
+    .input-icons {
+        transform: none;
+    }
+    .input-container.with-eye #eye {
+        transform: translateX(130%);
+    }
 }

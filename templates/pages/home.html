@@ -2,98 +2,119 @@
 
 {% block header %}
 <link rel="stylesheet" href="../static/styles/style.css">
-<link rel="stylesheet" href="../static/styles/style2.css">
 <link rel="stylesheet" href="../static/styles/secondContainer.css">
 <link rel="stylesheet" href="../static/styles/thirdContainer.css">
-<link rel="stylesheet" href="../static/styles/forthContainer.css">
-<link rel="stylesheet" href="../static/styles/fifthContainer.css">
+<link rel="stylesheet" href="../static/styles/teamSection.css">
 <link rel="stylesheet" href="../static/styles/sixthContainer.css">
-<script defer src="../static/scripts/app.js"></script>
+<script async src="../static/scripts/init.js" type="module"></script>
+<script defer src="../static/scripts/imageslider.js"></script>
+<script defer src="../static/scripts/modpacknav.js"></script>
+<script defer src="../static/scripts/scrollevents.js"></script>
+<script defer src="../static/scripts/commentsection.js"></script>
+<script defer src="../static/scripts/aboutme.js"></script>
+<script defer src="../static/scripts/circlecursor.js"></script>
 
-<!-- Please delete yummyScripts.js before merging -->
-<script defer src="../static/scripts/yummyScript.js"></script>
 <title>Epic Legion</title>
 {% endblock %}
 
 {% block body %}
 
 <body>
-    <div class="bannerContainer" id="1C">
+    <main class="loadingScreen">
+        <div class="center">
+            <img src="/static/images/logo transparent.png" alt="">
+            <h1 class="loaderText">Loading <div class="loadingDots"><span>.</span><span>.</span><span>.</span></div> </h1>
+            <div class="loadingStatus">
+                <h2>75%</h2>
+            </div>
+            <article class="loadingLine"><!-- Status line --></article>
+        </div>
+    </main>
+        
+    <section class="bannerContainer" id="1C">
         <div class="slide" id="banner">
-            <div id="TitleContainer">
-                <div class="mainTitleAndProfileContainer">
-                    <p class="mainTitle">
-                        EPIC LEGION
-                    </p>
-                    <div class="viewMoreAndProfile">
-                        <div class="viewMoreIconBackground">
-                            <div id="viewMoreIcon">
-                                <img src="/static/images/viewMore.png">
+            <div class="title-profile-container">
+                <h1 class="main-title">
+                    EPIC LEGION
+                </h1>
+                <div class="viewMoreAndProfile">
+                    <div class="viewMoreIconBackground">
+                        <div id="viewMoreIcon">
+                            <img src="/static/images/viewMore.png">
+                        </div>
+                        <div class="profileTitleContainer">
+                            <div class="profileSignIn">
+                                <a href="http://127.0.0.1:5000/auth">SIGN IN</a>
                             </div>
-                            <div class="profileTitleContainer">
-                                <div class="profileSignIn">
-                                    <a href="http://127.0.0.1:5000/auth">SIGN IN</a>
-                                </div>
-                                <div id="ProfilePFP">
-                                    <img src="../static/images/account_3033143(2).png">
-                                </div>
+                            <div id="ProfilePFP">
+                                <img src="../static/images/account_3033143(2).png">
                             </div>
                         </div>
                     </div>
                 </div>
-                <p class="mainTitle2">
-                    MODPACKS BY MARK
-                </p>
-                <div class="mainTitle3">
-                    <span class="fade"><img class="title3Image" src="../static/images/scrollDownButton.png">Scroll Down
-                        to Continue</span>
-                </div>
             </div>
+            <h2 class="sub-title">
+                MODPACKS BY MARK
+            </h2>
+            <h3 class="mainTitle3">
+                <span class="fade"><img src="../static/images/scrollDownButton.png">Scroll Down to Continue</span>
+            </h3>
         </div>
         <div class="midTextContainer">
             <div id="MidText">IMMERSE YOURSELF IN A WORLD OF ENDLESS MODS.</div>
             <div id="MidText2">WHERE EVERY BLOCK TELLS A STORY.</div>
         </div>
-    </div>
+    </section>
+
     <div class="blankContainer"></div>
-    <div class="secondContainerNavContainer" id="2CNav">
+    <div class="secondContainerNavContainer hideCursor">
         <div class="secondContainerNav">
             <nav class="navbar2">
                 <ul id="sliderNav">
-                    <li><a class="opt-select" id="2Nav1" onmouseover="hoverOption(0)" onclick="changeTextDL()">Dying
-                            Light</a></li>
-                    <li><a class="opt-unselect" id="2Nav2" onmouseover="hoverOption(1)" onclick="changeTextBP()">BruhPak
-                            2</a></li>
-                    <li><a class="opt-unselect" id="2Nav3" onmouseover="hoverOption(2)"
-                            onclick="changeTextRIN()">Rinthed</a></li>
-                    <li><a class="opt-unselect" id="2Nav4" onmouseover="hoverOption(3)"
-                            onclick="changeTextWILD()">WILD</a></li>
-                    <li><a class="opt-unselect" id="2Nav5" onmouseover="hoverOption(4)" onclick="changeTextEG()">Epicly
-                            Galaxy</a></li>
+                    <li class="navBtns selected" onclick="setActive(this)">
+                        <a onmouseover="hoverOption(0)" onclick="changeDetails(dataArr[0])">Dying Light</a>
+                    </li>
+                    <li class="navBtns" onclick="setActive(this)">
+                        <a onmouseover="hoverOption(1) "onclick="changeDetails(dataArr[1])">BruhPak 2</a>
+                    </li>
+                    <li class="navBtns" onclick="setActive(this)">
+                        <a onmouseover="hoverOption(2)" onclick="changeDetails(dataArr[2])">Rinthed</a>
+                    </li>
+                    <li class="navBtns" onclick="setActive(this)">
+                        <a onmouseover="hoverOption(3)" onclick="changeDetails(dataArr[3])">WILD</a>
+                    </li>
+                    <li class="navBtns" onclick="setActive(this)">
+                        <a onmouseover="hoverOption(4)" onclick="changeDetails(dataArr[4])">Epicly Galaxy</a>
+                    </li>
                     <li id="SliderBackground">
                     <li id="Slider">
                 </ul>
             </nav>
         </div>
     </div>
-    <div class="secondContainer" id="2C">
+    <div class="secondContainer">
         <div class="leftSecondContainer">
             <div id="Heading">
-                <p id="Title"></p>
-                <span id="Versions">
-                    <img id="VersionsImage" src="../static/images/checkmark.png">
-                    <p id="VersionsText"></p>
-                    <p>&nbsp</p>
-                    <img id="DownloadsImage" src="../static/images/dowload.png">
-                    <p id="DownloadsText"></p>
-                </span>
+                <div class="overflowStopper">
+                    <h1 id="Title"></h1>
+                </div>
+
+                <div class="overflowStopper">
+                    <span id="Versions" class="GOUP">
+                        <img id="VersionsImage" src="../static/images/checkmark.png">
+                        <p id="VersionsText"></p>
+                        <p>&nbsp</p>
+                        <img id="DownloadsImage" src="../static/images/dowload.png">
+                        <p id="DownloadsText"></p>
+                    </span>
+                </div>
             </div>
-            <div id="Summary">
-                <button class="redirect" id="downloadButton" onclick="redirect()">Download</button>
+            <div class="overflowStopper">
+                <p id="Summary"></p>
             </div>
         </div>
         <div class="rightSecondContainer">
-            <div class="imageContainer">
+            <div class="imageContainer hideCursor">
                 <div id="ImageGallery">
                     <img src="../static/images/DL1.png" class="gallery-image">
                     <img src="../static/images/DL2.png" class="gallery-image">
@@ -156,13 +177,7 @@
         </div>
     </div>
     </div>
-    <div class="forthContainer" id="4C">
-        <div class="bannerContainer2">
-            <div class="slide2" id="banner">
-
-            </div>
-        </div>
-    </div>
+   
 
     <div class="thirdContainer" id="3C">
         <div class="parent"><span>AND</span> <span>THERE</span> <span>ARE</span> <span>MANY</span>
@@ -172,20 +187,6 @@
 
         <div class="thirdContainerBoxTitle" id="thirdBox0">
             <div class="thirdContainerBox">
-                <div class="titleBox">
-                    <img src="/static/images/bruhShopMod.jpg" alt="Logo">
-                </div>
-                <div class="thirdContainerDescription">Bruh's shop is a unique but peaceful pack that makes trading fun
-                    and easy. It uses a simple currency for all players: collectable mine-pops. We have a mailing system
-                    for players who want to gift items or start online enterprises. This system could also be used to
-                    setup a real estate business, such as selling houses or renting out airbnbs. You can even setup a
-                    legal system!
-                </div>
-                <button class="button3C">
-                    <span class="button_top"> <a href="https://legacy.curseforge.com/minecraft/modpacks/bruhs-shops"
-                            target="_blank">Download!</a>
-                    </span>
-                </button>
                 <div class="overlay bruhShopModImg">
                 </div>
             </div>
@@ -193,17 +194,6 @@
         </div>
         <div class="thirdContainerBoxTitle" id="thirdBox1">
             <div class="thirdContainerBox">
-                <div class="titleBox">
-                    <img src="/static/images/optimizedForgeBanner.jpg" alt="Logo">
-                </div>
-                <div class="thirdContainerDescription">The title of the pack pretty much summarizes everything about it,
-                    it makes forge run faster so you can use it with mods. I made this back with the intent that other
-                    people were going use this as base for modpacks.</div>
-                <button class="button3C">
-                    <span class="button_top"> <a href="https://modrinth.com/modpack/optimized-forge"
-                            target="_blank">Download!</a>
-                    </span>
-                </button>
                 <div class="overlay optimizedForgeImg">
                 </div>
             </div>
@@ -211,21 +201,6 @@
         </div>
         <div class="thirdContainerBoxTitle" id="thirdBox2">
             <div class="thirdContainerBox">
-                <div class="titleBox">
-                    <img src="/static/images/TUHP.jpg" alt="Logo">
-                </div>
-                <div class="thirdContainerDescription">The Ultra Hard Pack, and it lives up to its name. this is an ultra
-                    hard pack that gives no mercy towards the player. But that's not all, everything and anything can
-                    kill you; even the weather. Simple things like just placing torches are now harder to do due to having to
-                    light them and zombies have become much smarter due to AI. Make sure to not be outside when
-                    it gets dark as you will not be able to see ANYTHING.
-                </div>
-                <button class="button3C">
-                    <span class="button_top"> <a
-                            href="https://legacy.curseforge.com/minecraft/modpacks/the-ultra-hard-pack"
-                            target="_blank">Download!</a>
-                    </span>
-                </button>
                 <div class="overlay THUPImg">
                 </div>
             </div>
@@ -233,20 +208,6 @@
         </div>
         <div class="thirdContainerBoxTitle" id="thirdBox3">
             <div class="thirdContainerBox">
-                <div class="titleBox">
-                    <img src="/static/images/funPack.png" alt="Logo">
-                </div>
-                <div class="thirdContainerDescription">Inspired by SSundee's videos, I made Bruhs Funpack! This modpack
-                    is chaotic, explosive, weird, wacky, dimensional, and everything in-between. Nothing in this modpack
-                    is to be taken seriously, having fun is your number one priority. There are nukes that blow away
-                    WHOLE CHUNKS! Really wacky creatures that jumpscares you, and all sorts of dimensions to explore
-                    with. Beware of Herobrine!
-                </div>
-                <button class="button3C">
-                    <span class="button_top"> <a href="https://legacy.curseforge.com/minecraft/modpacks/bruhs-shops"
-                            target="_blank">Download!</a>
-                    </span>
-                </button>
                 <div class="overlay bruhShopModImg">
                 </div>
             </div>
@@ -254,17 +215,6 @@
         </div>
         <div class="thirdContainerBoxTitle" id="thirdBox4">
             <div class="thirdContainerBox">
-                <div class="titleBox">
-                    <img src="/static/images/theUltraHardPackPFP.png" alt="Logo">
-                </div>
-                <div class="thirdContainerDescription">description description description description description
-                    description description description description description
-                </div>
-                <button class="button3C">
-                    <span class="button_top"> <a href="https://legacy.curseforge.com/minecraft/modpacks/bruhs-shops"
-                            target="_blank">Download!</a>
-                    </span>
-                </button>
                 <div class="overlay bruhShopModImg">
                 </div>
             </div>
@@ -272,17 +222,6 @@
         </div>
         <div class="thirdContainerBoxTitle" id="thirdBox5">
             <div class="thirdContainerBox">
-                <div class="titleBox">
-                    <img src="/static/images/theUltraHardPackPFP.png" alt="Logo">
-                </div>
-                <div class="thirdContainerDescription">description description description description description
-                    description description description description description description
-                </div>
-                <button class="button3C">
-                    <span class="button_top"> <a href="https://legacy.curseforge.com/minecraft/modpacks/bruhs-shops"
-                            target="_blank">Download!</a>
-                    </span>
-                </button>
                 <div class="overlay bruhShopModImg">
                 </div>
             </div>
@@ -290,16 +229,6 @@
         </div>
         <div class="thirdContainerBoxTitle" id="thirdBox6">
             <div class="thirdContainerBox">
-                <div class="titleBox">
-                    <img src="/static/images/theUltraHardPackPFP.png" alt="Logo">
-                </div>
-                <div class="thirdContainerDescription">description description description description description
-                </div>
-                <button class="button3C">
-                    <span class="button_top"> <a href="https://legacy.curseforge.com/minecraft/modpacks/bruhs-shops"
-                            target="_blank">Download!</a>
-                    </span>
-                </button>
                 <div class="overlay bruhShopModImg">
                 </div>
             </div>
@@ -307,17 +236,6 @@
         </div>
         <div class="thirdContainerBoxTitle" id="thirdBox7">
             <div class="thirdContainerBox">
-                <div class="titleBox">
-                    <img src="/static/images/theUltraHardPackPFP.png" alt="Logo">
-                </div>
-                <div class="thirdContainerDescription">description description description description description
-                    description description descriptiondescriptiondescriptiondescription
-                </div>
-                <button class="button3C">
-                    <span class="button_top"> <a href="https://legacy.curseforge.com/minecraft/modpacks/bruhs-shops"
-                            target="_blank">Download!</a>
-                    </span>
-                </button>
                 <div class="overlay bruhShopModImg">
                 </div>
             </div>
@@ -325,29 +243,18 @@
         </div>
         <div class="thirdContainerBoxTitle" id="thirdBox8">
             <div class="thirdContainerBox">
-                <div class="titleBox">
-                    <img src="/static/images/theUltraHardPackPFP.png" alt="Logo">
-                </div>
-                <div class="thirdContainerDescription"> description description description description description
-                    description description description description description description description description
-                    description description description description description description description description
-                    description description
-                </div>
-                <button class="button3C">
-                    <span class="button_top"> <a href="https://legacy.curseforge.com/minecraft/modpacks/bruhs-shops"
-                            target="_blank">Download!</a>
-                    </span>
-                </button>
                 <div class="overlay bruhShopModImg">
                 </div>
             </div>
             <p>other modpack</p>
         </div>
     </div>
-
-    <div class="fifthContainer" id="5C">
+        <!--  -->
+        <!-- _____ Team Section _____ -->
+        <!--  -->
+    <div class="team-section" id="5C">
         <div class="aboutUsImageContainer">
-            <img class="verticalImage" src="../static/images/sdsdf.png">
+            <img class="verticalImage" src="../static/images/placeholder.png">
         </div>
         <div class="fifthContainerRight">
             <div class="aboutUsContainer">
@@ -474,7 +381,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="profilePaginationContainer">
+                    <div class="profilePaginationContainer hideCursor">
                         <div class="profilePictureContainer">
                             <img class="profilePicture pfpSelected" src="../static/images/shinyPFP.gif"
                                 onclick="clickPFPTransition(4, this)">
@@ -500,10 +407,9 @@
                 </div>
             </div>
         </div>
-        <div id="FifthContainerCursor"></div>
     </div>
-
-    <div class="sixthContainer" id="6C">
+    <div id="circle-cursor"></div>
+    <div class="sixthContainer hideCursor" id="6C">
         <img id="commentBanner" src="../static/images/360_F_218185587_P4zituDtWJOfClUKL6merI0BgLMIxoeC.jpg">
         <div class="commentContainer">
             <div class="commentHeading">

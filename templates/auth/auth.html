@@ -1,13 +1,6 @@
-<<<<<<< HEAD:templates/pages/auth.html
-{% extends "base.html" %}
-{% block header %}
-<link rel="stylesheet" href="/static/styles/login.css">
-<script defer src="../static/scripts/auth.js"></script>
-=======
 {% extends "base.html" %} {% block header %}
 <link rel="stylesheet" href="/static/styles/auth.css" />
 <script type="module" src="/static/scripts/authPage.js"></script>
->>>>>>> 1f82eba360ed897e2577d3d5324cd897f98f9fe3:templates/auth/auth.html
 <title>login</title>
 
 {% endblock %} {% block body %}
@@ -19,26 +12,6 @@
                 <div class="goBack">
                     <a href="http://127.0.0.1:5000/home">&#60;</a>
                 </div>
-<<<<<<< HEAD:templates/pages/auth.html
-                <div class="login">
-                    SIGN IN
-                </div>
-                <form class="replyForm" autocomplete="on" method="POST" action="api/v1/auth/login">
-                    <div class="commentBox">
-                        <div class="xIconRow">
-                            <input type="text" class="replyCommentBox" name="identification"
-                                placeholder="Email or Username">
-                            <img class="xIcon" src="/static/images/xIcon.png">
-                        </div>
-                        <div class="xIconRow">
-                            <input type="password" class="replyCommentBox" name="password" placeholder="Password">
-                            <img class="xIcon" src="/static/images/xIcon.png">
-                            <img class="eyeIcon" src="/static/images/hidden.png">
-                        </div>
-                        <div class="forgotPassword">
-                            Forgot your password?
-                        </div>
-=======
                 <div class="login">SIGN IN</div>
 
                 <form
@@ -62,7 +35,6 @@
                             id="closeIcon"
                             src="/static/images/xIcon.png"
                         />
->>>>>>> 1f82eba360ed897e2577d3d5324cd897f98f9fe3:templates/auth/auth.html
                     </div>
 
                     <div class="input-container with-eye">
@@ -116,33 +88,6 @@
                 <div class="goBack">
                     <a href="http://127.0.0.1:5000/home">&#60;</a>
                 </div>
-<<<<<<< HEAD:templates/pages/auth.html
-                <div class="login">
-                    Sign Up
-                </div>
-                <form class="replyForm" autocomplete="on" method="POST" action="api/v1/users">
-                    <div class="commentBox">
-                        <div class="xIconRow">
-                            <input type="text" class="replyCommentBox" name="identification" placeholder="Username">
-                            <img class="xIcon" src="/static/images/xIcon.png">
-
-                        </div>
-                        <div class="xIconRow">
-                            <input type="text" class="replyCommentBox" name="identification" placeholder="Email">
-                            <img class="xIcon" src="/static/images/xIcon.png">
-                        </div>
-                        <div class="xIconRow">
-                            <input type="password" class="replyCommentBox" name="password" placeholder="Password">
-                            <img class="xIcon" src="/static/images/xIcon.png">
-                            <img class="eyeIcon" src="/static/images/hidden.png">
-                        </div>
-                        <div class="xIconRow">
-                            <input type="password" class="replyCommentBox" name="password"
-                                placeholder="Confirm Password">
-                            <img class="xIcon" src="/static/images/xIcon.png">
-                            <img class="eyeIcon" src="/static/images/hidden.png">
-                        </div>
-=======
                 <div class="login">Sign Up</div>
                 <form
                     class="replyForm"
@@ -165,7 +110,6 @@
                             id="closeIcon"
                             src="/static/images/xIcon.png"
                         />
->>>>>>> 1f82eba360ed897e2577d3d5324cd897f98f9fe3:templates/auth/auth.html
                     </div>
 
                     <div class="input-container">

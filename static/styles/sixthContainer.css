@@ -1,23 +1,14 @@
 .sixthContainer {
     background-color: rgb(244, 239, 236);
+    cursor: default;
 }
 
-input:focus::-webkit-input-placeholder {
-    color: transparent;
-}
-
+input:focus::-webkit-input-placeholder,
 input:focus::-moz-placeholder {
     color: transparent;
 }
 
-input:-moz-placeholder {
-    color: transparent;
-}
-
-input:focus::-webkit-input-placeholder {
-    opacity: 0;
-}
-
+input:focus::-webkit-input-placeholder,
 input:focus::-moz-placeholder {
     opacity: 0;
 }
@@ -147,7 +138,7 @@ input:-moz-placeholder {
 
 #signIn a {
     text-decoration: none;
-    color:black
+    color: black;
 }
 
 #commentBox {
@@ -158,11 +149,12 @@ input:-moz-placeholder {
     width: 100%;
     margin: 2em 0em 0em 0.5em;
     border-bottom: 0.15em solid rgb(11, 31, 50);
-    padding: 0.25em;
+    padding: 0.85rem 0.25rem;
     font-size: 1em;
     color: rgb(11, 31, 50);
     font-family: sans-serif;
     font-weight: bolder;
+    align-self: start;
 }
 
 .replyBox {
@@ -197,7 +189,7 @@ input:-moz-placeholder {
     flex-direction: row;
     width: 55vw;
     justify-content: center;
-    padding-bottom: 1.5em;
+    padding-bottom: 1.75em;
 }
 
 .commentPFP {
