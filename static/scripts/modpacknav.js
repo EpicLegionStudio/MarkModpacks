@@ -35,7 +35,7 @@ const dataArr = [
         summary: `A labyrinth of mods. Labyrinth: Something extremely complex | the rinthed pack is a complex pack with all types of mods going into it. As it shows the best forge mods Modrinth has to offer and levels up with Modrinth community. As of right now im focused on dying light but I could resume this pack so stay tuned for updates on discord and such.`,
         downloadText: null,
         versionText: null,
-        prefix: "DL",
+        prefix: "rinthed",
     },
     {
         selectedOptionIndex: 3,
@@ -59,33 +59,45 @@ function fetchModpackData() {
     fetch("https://api.modrinth.com/v2/project/dying-light")
         .then((response) => response.json())
         .then((data) => {
-            dataArr[0].downloadText = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            dataArr[0].downloadText = data.downloads
+                .toString()
+                .replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
 
             dataArr[0].versionText = data.game_versions.join(" <br/> ");
             changeDetails(dataArr[0]);
-            document.querySelector(".loadingScreen").classList.add('hideLoader');
+            document
+                .querySelector(".loadingScreen")
+                .classList.add("hideLoader");
         });
     fetch("https://api.cfwidget.com/508176")
         .then((response) => response.json())
         .then((data) => {
-            dataArr[1].downloadText = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            dataArr[1].downloadText = data.downloads.total
+                .toString()
+                .replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
         });
     fetch("https://api.modrinth.com/v2/project/rinthed")
         .then((response) => response.json())
         .then((data) => {
-            dataArr[2].downloadText = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            dataArr[2].downloadText = data.downloads
+                .toString()
+                .replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
             dataArr[2].versionText = data.game_versions.join(" · ");
         });
     fetch("https://api.modrinth.com/v2/project/wild")
         .then((response) => response.json())
         .then((data) => {
-            dataArr[3].downloadText = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            dataArr[3].downloadText = data.downloads
+                .toString()
+                .replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
             dataArr[3].versionText = data.game_versions.join(" <br/> ");
         });
     fetch("https://api.cfwidget.com/411167")
         .then((response) => response.json())
         .then((data) => {
-            dataArr[4].downloadText = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            dataArr[4].downloadText = data.downloads.total
+                .toString()
+                .replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
         });
 }
 
@@ -107,7 +119,9 @@ function versionsScrollerFunction() {
 }
 setInterval(versionsScrollerFunction, 2500);
 
-const enlargedImageContainer = document.getElementById("EnlargedImageContainer");
+const enlargedImageContainer = document.getElementById(
+    "EnlargedImageContainer"
+);
 
 function setActive(clickedBtn) {
     const NavBtns = document.querySelectorAll(".navBtns");
@@ -133,8 +147,6 @@ function changeDetails(data) {
         downloadText,
         versionText,
         prefix = "DL",
-        // If no prefix for image is defined in parameters
-        // Dying Light mod images will show
     } = data;
 
     // Only Have the version interval for dying light
@@ -167,11 +179,20 @@ function changeDetails(data) {
     }, 700);
 
     for (let i = 0; i < 5; i++) {
-        imageGallery.children[i].src = `../static/images/${prefix + (i + 1)}.png`;
+        imageGallery.children[i].src = `../static/images/${
+            prefix + (i + 1)
+        }.png`;
 
-        enlargedImageContainer.children[i].src = `../static/images/${prefix + (i + 1)}.png`;
+        enlargedImageContainer.children[i].src = `../static/images/${
+            prefix + (i + 1)
+        }.png`;
 
-        pagination.forEach((pagination) => (pagination.children[i].children[0].src = `../static/images/${prefix + (i + 1)}.png`));
+        pagination.forEach(
+            (pagination) =>
+                (pagination.children[i].children[0].src = `../static/images/${
+                    prefix + (i + 1)
+                }.png`)
+        );
     }
 
     versionsTextEl.style.transform = `translateY(0em)`;
