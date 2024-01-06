@@ -59,45 +59,41 @@ function fetchModpackData() {
     fetch("https://api.modrinth.com/v2/project/dying-light")
         .then((response) => response.json())
         .then((data) => {
-            dataArr[0].downloadText = data.downloads
-                .toString()
-                .replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            dataArr[0].downloadText = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
 
             dataArr[0].versionText = data.game_versions.join(" <br/> ");
             changeDetails(dataArr[0], true);
-            document
-                .querySelector(".loadingScreen")
-                .classList.add("hideLoader");
+            document.querySelector(".loadingScreen").classList.add("hideLoader");
+            let mainTitle = document.querySelector(".main-title");
+            let mainTitle2 = document.querySelector(".sub-title");
+            let mainTitle3 = document.querySelector(".mainTitle3");
+            let imageContainer = document.querySelector(".imageContainer");
+            mainTitle.classList.add("reveal");
+            mainTitle2.classList.add("reveal");
+            mainTitle3.classList.add("reveal");        
+            document.querySelector(".viewMoreAndProfile").style.top = 0;
         });
     fetch("https://api.cfwidget.com/508176")
         .then((response) => response.json())
         .then((data) => {
-            dataArr[1].downloadText = data.downloads.total
-                .toString()
-                .replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            dataArr[1].downloadText = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
         });
     fetch("https://api.modrinth.com/v2/project/rinthed")
         .then((response) => response.json())
         .then((data) => {
-            dataArr[2].downloadText = data.downloads
-                .toString()
-                .replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            dataArr[2].downloadText = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
             dataArr[2].versionText = data.game_versions.join(" · ");
         });
     fetch("https://api.modrinth.com/v2/project/wild")
         .then((response) => response.json())
         .then((data) => {
-            dataArr[3].downloadText = data.downloads
-                .toString()
-                .replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            dataArr[3].downloadText = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
             dataArr[3].versionText = data.game_versions.join(" <br/> ");
         });
     fetch("https://api.cfwidget.com/411167")
         .then((response) => response.json())
         .then((data) => {
-            dataArr[4].downloadText = data.downloads.total
-                .toString()
-                .replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            dataArr[4].downloadText = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
         });
 }
 
@@ -119,9 +115,7 @@ function versionsScrollerFunction() {
 }
 setInterval(versionsScrollerFunction, 2500);
 
-const enlargedImageContainer = document.getElementById(
-    "EnlargedImageContainer"
-);
+const enlargedImageContainer = document.getElementById("EnlargedImageContainer");
 
 function setActive(clickedBtn) {
     const NavBtns = document.querySelectorAll(".navBtns");
@@ -140,14 +134,7 @@ const VersionContainer = document.getElementById("Versions");
 const DownloadTextEl = document.getElementById("DownloadsText");
 
 function changeDetails(data, firstLoad = false) {
-    const {
-        selectedOptionIndex,
-        title,
-        summary,
-        downloadText,
-        versionText,
-        prefix = "DL",
-    } = data;
+    const { selectedOptionIndex, title, summary, downloadText, versionText, prefix = "DL" } = data;
 
     if (!firstLoad) {
         if (selectedOption === selectedOptionIndex) return;
@@ -183,20 +170,11 @@ function changeDetails(data, firstLoad = false) {
     }, 700);
 
     for (let i = 0; i < 5; i++) {
-        imageGallery.children[i].src = `../static/images/${
-            prefix + (i + 1)
-        }.png`;
+        imageGallery.children[i].src = `../static/images/${prefix + (i + 1)}.png`;
 
-        enlargedImageContainer.children[i].src = `../static/images/${
-            prefix + (i + 1)
-        }.png`;
+        enlargedImageContainer.children[i].src = `../static/images/${prefix + (i + 1)}.png`;
 
-        pagination.forEach(
-            (pagination) =>
-                (pagination.children[i].children[0].src = `../static/images/${
-                    prefix + (i + 1)
-                }.png`)
-        );
+        pagination.forEach((pagination) => (pagination.children[i].children[0].src = `../static/images/${prefix + (i + 1)}.png`));
     }
 
     versionsTextEl.style.transform = `translateY(0em)`;
