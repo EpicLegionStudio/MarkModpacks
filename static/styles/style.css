@@ -48,6 +48,7 @@ html.lenis {
     opacity: 1;
     transition: opacity 0.3s ease;
 }
+
 .mainTitle3 .fade.hide {
     opacity: 0;
 }
@@ -193,6 +194,7 @@ html.lenis {
     from {
         clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%);
     }
+
     to {
         clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
     }
@@ -202,6 +204,7 @@ html.lenis {
     from {
         transform: translateX(35%);
     }
+
     to {
         transform: none;
     }
@@ -211,6 +214,7 @@ html.lenis {
     from {
         transform: translateX(55%);
     }
+
     to {
         transform: none;
     }
@@ -220,6 +224,7 @@ html.lenis {
     from {
         transform: translateX(65%);
     }
+
     to {
         transform: none;
     }

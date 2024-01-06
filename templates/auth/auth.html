@@ -14,51 +14,22 @@
                 </div>
                 <div class="login">SIGN IN</div>
 
-                <form
-                    class="replyForm"
-                    autocomplete="on"
-                    method="post"
-                    action="auth/login"
-                >
+                <form class="replyForm" autocomplete="on" method="post" action="auth/login">
                     <div class="input-container">
-                        <input
-                            required
-                            id="LoginUsername"
-                            type="text"
-                            class="replyCommentBox"
-                            placeholder="Email or Username"
-                            autocomplete="username"
-                        />
-                        <img
-                            onclick="clearInput(this, 'LoginUsername')"
-                            class="input-icons hide"
-                            id="closeIcon"
-                            src="/static/images/xIcon.png"
-                        />
+                        <input required id="LoginUsername" type="text" class="replyCommentBox"
+                            placeholder="Email or Username" autocomplete="username" />
+                        <img onclick="clearInput(this, 'LoginUsername')" class="input-icons hide" id="closeIcon"
+                            src="/static/images/xIcon.png" />
                     </div>
 
                     <div class="input-container with-eye">
-                        <input
-                            required
-                            id="LoginPassword"
-                            type="password"
-                            class="replyCommentBox"
-                            placeholder="Password"
-                            autocomplete="current-password"
-                        />
+                        <input required id="LoginPassword" type="password" class="replyCommentBox"
+                            placeholder="Password" autocomplete="current-password" />
 
-                        <img
-                            onclick="clearInput(this, 'LoginPassword')"
-                            class="input-icons hide"
-                            id="closeIcon"
-                            src="/static/images/xIcon.png"
-                        />
-                        <img
-                            class="input-icons hide"
-                            id="eye"
-                            src="/static/images/closedEye.png"
-                            onclick="handleEye(this, 'LoginPassword')"
-                        />
+                        <img onclick="clearInput(this, 'LoginPassword')" class="input-icons hide" id="closeIcon"
+                            src="/static/images/xIcon.png" />
+                        <img class="input-icons hide" id="eye" src="/static/images/closedEye.png"
+                            onclick="handleEye(this, 'LoginPassword')" />
                     </div>
 
                     <div class="forgotPassword">Forgot your password?</div>
@@ -72,10 +43,7 @@
             </div>
 
             <div class="rightContainer">
-                <img
-                    class="verticalImage"
-                    src="/static/images/placeholder.png"
-                />
+                <img class="verticalImage" src="/static/images/placeholder.png" />
             </div>
         </div>
     </div>
@@ -89,90 +57,37 @@
                     <a href="http://127.0.0.1:5000/home">&#60;</a>
                 </div>
                 <div class="login">Sign Up</div>
-                <form
-                    class="replyForm"
-                    autocomplete="on"
-                    method="post"
-                    action="/login"
-                >
+                <form class="replyForm" autocomplete="on" method="post" action="/login">
                     <div class="input-container">
-                        <input
-                            required
-                            type="text"
-                            class="replyCommentBox"
-                            placeholder="Username"
-                            autocomplete="username"
-                            id="signInUsername"
-                        />
-                        <img
-                            onclick="clearInput('signInUsername', this)"
-                            class="input-icons hide"
-                            id="closeIcon"
-                            src="/static/images/xIcon.png"
-                        />
+                        <input required type="text" class="replyCommentBox" placeholder="Username"
+                            autocomplete="username" id="signInUsername" />
+                        <img onclick="clearInput('signInUsername', this)" class="input-icons hide" id="closeIcon"
+                            src="/static/images/xIcon.png" />
                     </div>
 
                     <div class="input-container">
-                        <input
-                            required
-                            type="text"
-                            class="replyCommentBox"
-                            placeholder="Email"
-                            autocomplete="email"
-                            id="signInEmail"
-                        />
-                        <img
-                            onclick="clearInput('signInEmail', this)"
-                            class="input-icons hide"
-                            id="closeIcon"
-                            src="/static/images/xIcon.png"
-                        />
+                        <input required type="text" class="replyCommentBox" placeholder="Email" autocomplete="email"
+                            id="signInEmail" />
+                        <img onclick="clearInput('signInEmail', this)" class="input-icons hide" id="closeIcon"
+                            src="/static/images/xIcon.png" />
                     </div>
 
                     <div class="input-container with-eye">
-                        <input
-                            required
-                            type="password"
-                            class="replyCommentBox"
-                            placeholder="Password"
-                            autocomplete="new-password"
-                            id="signInPassword"
-                        />
-                        <img
-                            onclick="clearInput(this, 'signInPassword' )"
-                            class="input-icons hide"
-                            id="closeIcon"
-                            src="/static/images/xIcon.png"
-                        />
-                        <img
-                            class="input-icons hide"
-                            id="eye"
-                            src="/static/images/closedEye.png"
-                            onclick="handleEye(this, 'signInPassword')"
-                        />
+                        <input required type="password" class="replyCommentBox" placeholder="Password"
+                            autocomplete="new-password" id="signInPassword" />
+                        <img onclick="clearInput(this, 'signInPassword' )" class="input-icons hide" id="closeIcon"
+                            src="/static/images/xIcon.png" />
+                        <img class="input-icons hide" id="eye" src="/static/images/closedEye.png"
+                            onclick="handleEye(this, 'signInPassword')" />
                     </div>
 
                     <div class="input-container with-eye">
-                        <input
-                            required
-                            type="password"
-                            class="replyCommentBox"
-                            placeholder="Confirm Password"
-                            autocomplete="new-password"
-                            id="signInConfirmPassword"
-                        />
-                        <img
-                            onclick="clearInput(this, 'signInConfirmPassword' )"
-                            class="input-icons hide"
-                            id="closeIcon"
-                            src="/static/images/xIcon.png"
-                        />
-                        <img
-                            class="input-icons hide"
-                            id="eye"
-                            src="/static/images/closedEye.png"
-                            onclick="handleEye(this, 'signInConfirmPassword')"
-                        />
+                        <input required type="password" class="replyCommentBox" placeholder="Confirm Password"
+                            autocomplete="new-password" id="signInConfirmPassword" />
+                        <img onclick="clearInput(this, 'signInConfirmPassword' )" class="input-icons hide"
+                            id="closeIcon" src="/static/images/xIcon.png" />
+                        <img class="input-icons hide" id="eye" src="/static/images/closedEye.png"
+                            onclick="handleEye(this, 'signInConfirmPassword')" />
                     </div>
 
                     <button type="submit">
@@ -185,10 +100,7 @@
             </div>
 
             <div class="rightContainer">
-                <img
-                    class="verticalImage"
-                    src="/static/images/placeholder.png"
-                />
+                <img class="verticalImage" src="/static/images/placeholder.png" />
             </div>
         </div>
     </div>
