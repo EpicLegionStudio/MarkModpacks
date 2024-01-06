@@ -9,7 +9,6 @@ function init() {
     }
 
     requestAnimationFrame(raf);
-    let imageContainer = document.querySelector(".imageContainer");
     imageContainer.classList.remove("transition3C");
     // var scrollpos = localStorage.getItem("scrollpos");
     lenis.scrollTo(0);
