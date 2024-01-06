@@ -73,6 +73,7 @@ function fetchModpackData() {
             mainTitle2.classList.add("reveal");
             mainTitle3.classList.add("reveal");
             document.querySelector(".viewMoreAndProfile").style.top = 0;
+            document.getElementById("thirdcontainer-transition").style.top = "100vh";
             let delayInMilliseconds = 750;
             const el = document.querySelector(".mainTitle3");
             setInterval(() => {

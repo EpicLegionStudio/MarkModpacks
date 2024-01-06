@@ -1,3 +1,14 @@
+#thirdcontainer-transition {
+    position: fixed;
+    width: 100vw;
+    height: 140vh;
+    top: 100vh;
+    left: 0;
+    clip-path: polygon(0 40vh, 100vw 0, 100vw 140vh, 0% 140vh);
+    background-color: rgb(14, 13, 13);
+    z-index: 4;
+}
+
 .thirdContainer {
     height: 700vh;
     background-color: rgb(14, 13, 13);

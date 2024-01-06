@@ -7,15 +7,10 @@ window.addEventListener("scroll", function () {
     let bannerHeight = banner.offsetHeight;
 
     const midTextContainer = document.querySelector(".midTextContainer");
-    const secondContainerNav = document.querySelector(
-        ".secondContainerNavContainer"
-    );
+    const secondContainerNav = document.querySelector(".secondContainerNavContainer");
     const midText = document.getElementById("MidText");
     const midText2 = document.getElementById("MidText2");
-    const secondContainerElements = [
-        document.querySelector(".leftSecondContainer"),
-        document.querySelector(".rightSecondContainer"),
-    ];
+    const secondContainerElements = [document.querySelector(".leftSecondContainer"), document.querySelector(".rightSecondContainer")];
     const pagination = document.querySelector(".pagination");
     const imageGallery = document.getElementById("ImageGallery");
 
@@ -34,19 +29,15 @@ window.addEventListener("scroll", function () {
     }
 
     if (scrollPosition < bannerHeight) {
-        midText.style.top = `${100 - ((scrollPosition - bannerHeight / 2) / bannerHeight) * 100
-            }%`;
+        midText.style.top = `${100 - ((scrollPosition - bannerHeight / 2) / bannerHeight) * 100}%`;
         // midText.style.transform = "translateY(0)";
-        banner.style.backgroundPositionY = `${80 - (scrollPosition / bannerHeight) * 225
-            }%`;
+        banner.style.backgroundPositionY = `${80 - (scrollPosition / bannerHeight) * 225}%`;
         banner.style.borderRadius = `${(scrollPosition / bannerHeight) * 5}vw`;
     } else if (scrollPosition < bannerHeight * 2) {
         midText.style.transform = "translateY(-50%)";
         midText2.style.transform = "translateY(100vh)";
         let text = midText.textContent.split("");
-        let n = Math.floor(
-            ((scrollPosition - bannerHeight) / bannerHeight) * (text.length + 1)
-        );
+        let n = Math.floor(((scrollPosition - bannerHeight) / bannerHeight) * (text.length + 1));
         for (let i = 0; i < text.length; i++) {
             if (i < n) {
                 text[i] = '<span class="highlight">' + text[i] + "</span>";
@@ -56,20 +47,15 @@ window.addEventListener("scroll", function () {
     } else if (scrollPosition < bannerHeight * 3.5) {
         midText.style.transform = "translateY(-120vh)";
         if (scrollPosition < bannerHeight * 2.5) {
-            midText2.style.top = `${100 - ((scrollPosition - bannerHeight * 2) / bannerHeight) * 100
-                }%`;
+            midText2.style.top = `${100 - ((scrollPosition - bannerHeight * 2) / bannerHeight) * 100}%`;
             midText2.style.transform = "translateY(-150%)";
         } else {
             midText2.style.transform = "translateY(-150%)";
             let text2 = midText2.textContent.split("");
-            n = Math.floor(
-                ((scrollPosition - bannerHeight * 2.5) / bannerHeight) *
-                (text2.length + 1)
-            );
+            n = Math.floor(((scrollPosition - bannerHeight * 2.5) / bannerHeight) * (text2.length + 1));
             for (let i = 0; i < text2.length; i++) {
                 if (i < n) {
-                    text2[i] =
-                        '<span class="highlight">' + text2[i] + "</span>";
+                    text2[i] = '<span class="highlight">' + text2[i] + "</span>";
                 }
             }
             midText2.innerHTML = text2.join("");
@@ -88,20 +74,15 @@ window.addEventListener("scroll", function () {
             midTextContainer.style.position = "absolute";
             midTextContainer.style.top = `${bannerHeight * 3.5}px`;
         }
-        let scrollPercent =
-            (scrollPosition - bannerHeight * 3.5) /
-            (bannerHeight * 4.5 - bannerHeight * 3.5);
+        let scrollPercent = (scrollPosition - bannerHeight * 3.5) / (bannerHeight * 4.5 - bannerHeight * 3.5);
         scrollPercent = Math.min(1, Math.max(0, scrollPercent));
         secondContainerElements.forEach(function (element) {
             element.style.top = `${10 - scrollPercent * (10 - 0)}%`;
             element.style.opacity = `${0 - scrollPercent * (0 - 1)}`;
         });
         if (scrollPosition >= bannerHeight * 4) {
-            scrollPercent =
-                (scrollPosition - bannerHeight * 4) /
-                (bannerHeight * 4.5 - bannerHeight * 4);
-            secondContainerNav.style.top = `${-12.5 - scrollPercent * (-12.5 - 0)
-                }vh`;
+            scrollPercent = (scrollPosition - bannerHeight * 4) / (bannerHeight * 4.5 - bannerHeight * 4);
+            secondContainerNav.style.top = `${-12.5 - scrollPercent * (-12.5 - 0)}vh`;
         } else {
             secondContainerNav.style.top = "-12.5vh";
         }
@@ -119,56 +100,21 @@ window.addEventListener("scroll", function () {
         imageGallery.classList.remove("preTransition3C");
         secondContainerNav.style.top = "0vh";
         pagination.style.transform = `translateY(0%)`;
+        let thirdContainerTransition = document.getElementById("thirdcontainer-transition");
+        thirdContainerTransition.style.top = "100vh";
+        thirdContainerTransition.style.display = "block";
     } else if (scrollPosition < bannerHeight * 6.5) {
         secondContainer.style.position = "fixed";
         secondContainerNav.style.position = "fixed";
-        if (scrollPosition >= bannerHeight * 5.5) {
-            let scrollPercent =
-                (scrollPosition - bannerHeight * 5.5) /
-                (bannerHeight * 6 - bannerHeight * 5.5);
-            let width =
-                window.innerWidth > 0 ? window.innerWidth : screen.width;
-            scrollPercent = Math.min(1, Math.max(0, scrollPercent));
-            imageGallery.style.transform = `translateY(-${scrollPercent * 100
-                }%)`;
-            imageGallery.classList.add("preTransition3C");
-            pagination.style.transform = `translateY(200%)`;
-            if (scrollPosition >= bannerHeight * 5.75) {
-                imageContainer.classList.add("transition3C");
-                scrollPercent =
-                    (scrollPosition - bannerHeight * 5.75) /
-                    (bannerHeight * 6.5 - bannerHeight * 5.75);
-                scrollPercent = Math.min(1, Math.max(0, scrollPercent));
-                if (width > 767) {
-                    imageContainer.style.width = `${50 + scrollPercent * (100 - 50)
-                        }vw`;
-                    imageContainer.style.height = `${87.5 + scrollPercent * (100 - 87.5)
-                        }vh`;
-                } else {
-                    imageContainer.style.height = `${87.5 / 2 + scrollPercent * (100 - 87.5 / 2)
-                        }vh`;
-                }
-                if (width > 767) {
-                    imageContainer.style.left = `${0 + scrollPercent * (-50 - 0)
-                        }vw`;
-                    imageContainer.style.top = `${0 + scrollPercent * (-12.5 - 0)
-                        }vh`;
-                } else {
-                    imageContainer.style.top = `${0 + scrollPercent * (-56.25 - 0)
-                        }vh`;
-                }
-                imageContainer.style.borderRadius = `${1.75 - scrollPercent * (1.75 - 0)
-                    }vw`;
-            } else {
-                imageContainer.classList.remove("transition3C");
-                imageContainer.style.width = "50vw";
-                imageContainer.style.height = "87.5vh";
-            }
-        } else {
-            imageGallery.classList.remove("preTransition3C");
-            pagination.style.transform = `translateY(0%)`;
-        }
+        let scrollPercent = (scrollPosition - bannerHeight * 5.5) / (bannerHeight * 6.5 - bannerHeight * 5.5);
+        scrollPercent = Math.min(1, Math.max(0, scrollPercent));
+        let thirdContainerTransition = document.getElementById("thirdcontainer-transition");
+        thirdContainerTransition.style.top = `${100 - scrollPercent * (100 - -40)}vh`;
+        thirdContainerTransition.style.display = "block";
     } else if (scrollPosition < bannerHeight * 12.5) {
+        let thirdContainerTransition = document.getElementById("thirdcontainer-transition");
+        thirdContainerTransition.style.top = "-40vh";
+        thirdContainerTransition.style.display = "none";
         secondContainer.style.position = "absolute";
         secondContainerNav.style.position = "absolute";
     }
