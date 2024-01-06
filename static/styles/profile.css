@@ -57,7 +57,7 @@
     align-items: center;
     justify-content: center;
     background-color: rgb(11, 31, 51);
-    font-family: "mutantNormal", sans-serif;
+    font-family: "blockFont", sans-serif;
     font-size: 1em;
     color: rgb(233, 209, 173);
 }
@@ -70,7 +70,7 @@
     align-items: center;
     justify-content: center;
     background-color: rgb(11, 31, 51);
-    font-family: "mutantNormal", sans-serif;
+    font-family: "blockFont", sans-serif;
     font-size: 3em;
     color: rgb(233, 209, 173);
 }
@@ -88,15 +88,20 @@
     flex-direction: column;
     padding: 0.4em;
     display: inline-block;
+    font-family: "mutantNormal", sans-serif;
+}
+
+.goBack:hover {
+    font-family: "mutantOutline", sans-serif;
 }
 
 .menuContainer .myProfile:hover,
 .settings:hover,
 .inbox:hover,
 .signOut:hover,
-.goBack:hover,
 .active {
-    font-family: "mutantOutline", sans-serif;
+    font-family: "blockFont", sans-serif;
+    color: rgb(233, 209, 173);
 }
 
 .signOut {
@@ -224,8 +229,17 @@
     height: 1.5em;
 }
 
-.menuContainer a,
 .goBack a {
+    text-decoration: none;
+    color: rgb(233, 209, 173);
+}
+
+.menuContainer a {
+    text-decoration: none;
+    color: rgb(123, 114, 100);
+}
+
+.menuContainer a:hover {
     text-decoration: none;
     color: rgb(233, 209, 173);
 }
