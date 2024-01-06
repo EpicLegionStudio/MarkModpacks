@@ -98,7 +98,6 @@
 .menuContainer .myProfile:hover,
 .settings:hover,
 .inbox:hover,
-.signOut:hover,
 .active {
     font-family: "blockFont", sans-serif;
     color: rgb(233, 209, 173);
@@ -106,6 +105,10 @@
 
 .signOut {
     display: flex;
+    color: rgb(165, 42, 42, 0.6);
+}
+
+.signOut:hover{
     color: brown;
 }
 
