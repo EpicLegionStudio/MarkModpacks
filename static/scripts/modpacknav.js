@@ -64,7 +64,7 @@ function fetchModpackData() {
                 .replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
 
             dataArr[0].versionText = data.game_versions.join(" <br/> ");
-            changeDetails(dataArr[0]);
+            changeDetails(dataArr[0], true);
             document
                 .querySelector(".loadingScreen")
                 .classList.add("hideLoader");
@@ -139,7 +139,7 @@ const SummaryEl = document.getElementById("Summary");
 const VersionContainer = document.getElementById("Versions");
 const DownloadTextEl = document.getElementById("DownloadsText");
 
-function changeDetails(data) {
+function changeDetails(data, firstLoad = false) {
     const {
         selectedOptionIndex,
         title,
@@ -148,6 +148,10 @@ function changeDetails(data) {
         versionText,
         prefix = "DL",
     } = data;
+
+    if (!firstLoad) {
+        if (selectedOption === selectedOptionIndex) return;
+    }
 
     // Only Have the version interval for dying light
     if (title === "DYING LIGHT") {
