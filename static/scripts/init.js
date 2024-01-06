@@ -9,15 +9,8 @@ function init() {
     }
 
     requestAnimationFrame(raf);
-    let mainTitle = document.querySelector(".main-title");
-    let mainTitle2 = document.querySelector(".sub-title");
-    let mainTitle3 = document.querySelector(".mainTitle3");
     let imageContainer = document.querySelector(".imageContainer");
-    mainTitle.classList.add("reveal");
-    mainTitle2.classList.add("reveal");
-    mainTitle3.classList.add("reveal");
     imageContainer.classList.remove("transition3C");
-    document.querySelector(".viewMoreAndProfile").style.top = 0;
     // var scrollpos = localStorage.getItem("scrollpos");
     lenis.scrollTo(0);
 
@@ -38,7 +31,15 @@ window.onload = init;
 window.addEventListener(
     "keydown",
     (e) => {
-        if (["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].indexOf(e.code) > -1) {
+        if (
+            [
+                "Space",
+                "ArrowUp",
+                "ArrowDown",
+                "ArrowLeft",
+                "ArrowRight",
+            ].indexOf(e.code) > -1
+        ) {
             e.preventDefault();
         }
     },
