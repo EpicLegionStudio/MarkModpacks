@@ -52,7 +52,7 @@ html.lenis {
     opacity: 0;
 }
 
-*:not(.main-title, .sub-title, .mainTitle3, .mainTitle3 img, #Title, .fade)::selection {
+
 *:not(.main-title, .sub-title, .mainTitle3, .mainTitle3 img, #Title, .fade)::selection {
     background-color: rgb(64, 70, 85);
 }
@@ -116,12 +116,12 @@ html.lenis {
     transition: top 0.7s cubic-bezier(0.42, 0, 1, 1);
 }
 
-.loadingScreen.hideLoader {
+
 .loadingScreen.hideLoader {
     top: -105%;
 }
 
-.center {
+
 .center {
     display: flex;
     align-items: center;
@@ -129,7 +129,7 @@ html.lenis {
     flex-direction: column;
 }
 
-.center img {
+
 .center img {
     width: 10vw;
 }
@@ -145,8 +145,6 @@ html.lenis {
 
 .loadingStatus {
     color: rgb(233, 209, 173);
-.loadingStatus {
-    color: rgb(233, 209, 173);
     position: absolute;
     bottom: 0;
     left: 0;
@@ -156,7 +154,7 @@ html.lenis {
     justify-content: end;
 }
 
-.loadingStatus h2 {
+
 .loadingStatus h2 {
     font-family: "blockFont", sans-serif;
     font-size: 4vw;
@@ -165,7 +163,7 @@ html.lenis {
     font-weight: 200;
 }
 
-.loadingLine {
+
 .loadingLine {
     position: absolute;
     bottom: 0;
@@ -468,7 +466,7 @@ html.lenis {
     transition: transform 0.07s linear;
 }
 
-body:not(.hideCursor) {
+body:not.hideCursor {
     cursor: none;
 }
 
