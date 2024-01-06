@@ -9,9 +9,7 @@ function init() {
     }
 
     requestAnimationFrame(raf);
-    let imageContainer = document.querySelector(".imageContainer");
     imageContainer.classList.remove("transition3C");
-    document.querySelector(".viewMoreAndProfile").style.top = 0;
 }
 
 window.onload = init;
