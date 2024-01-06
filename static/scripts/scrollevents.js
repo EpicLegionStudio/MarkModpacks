@@ -183,23 +183,6 @@ window.addEventListener("scroll", function () {
     } else if (scrollPosition < bannerHeight * 12.5) {
         secondContainer.style.position = "absolute";
         secondContainerNav.style.position = "absolute";
-        const thirdContainerElements = document.querySelectorAll(
-            ".thirdContainerBoxTitle"
-        );
-        const modifiers = [1.5, 2.5, 1.5, 2.5, 2.5, 1.75, 4.5, 3.5, 2.5];
-        let scrollPercent =
-            1 -
-            (scrollPosition - bannerHeight * 4.5) /
-                (bannerHeight * 12.5 - bannerHeight * 4.5);
-        for (let i = 0; i < thirdContainerElements.length; i++) {
-            thirdContainerElements[i].style.transform = `translateY(${
-                scrollPercent * modifiers[i] * 100
-            }%)`;
-        }
-    } else {
-        thirdContainerElements.forEach(function (element) {
-            element.style.transform = `translateY(0%)`;
-        });
     }
 });
 
