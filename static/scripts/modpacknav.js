@@ -35,7 +35,7 @@ const dataArr = [
         summary: `A labyrinth of mods. Labyrinth: Something extremely complex | the rinthed pack is a complex pack with all types of mods going into it. As it shows the best forge mods Modrinth has to offer and levels up with Modrinth community. As of right now im focused on dying light but I could resume this pack so stay tuned for updates on discord and such.`,
         downloadText: null,
         versionText: null,
-        prefix: "DL",
+        prefix: "rinthed",
     },
     {
         selectedOptionIndex: 3,
@@ -60,23 +60,35 @@ function fetchModpackData() {
         .then((response) => response.json())
         .then((data) => {
             dataArr[0].downloadText = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            dataArr[0].downloadText = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
 
             dataArr[0].versionText = data.game_versions.join(" <br/> ");
-            changeDetails(dataArr[0]);
+            changeDetails(dataArr[0], true);
             document.querySelector(".loadingScreen").classList.add("hideLoader");
-            document.querySelector(".main-title").classList.add("reveal");
-            document.querySelector(".sub-title").classList.add("reveal");
-            document.querySelector(".mainTitle3").classList.add("reveal");
+            let mainTitle = document.querySelector(".main-title");
+            let mainTitle2 = document.querySelector(".sub-title");
+            let mainTitle3 = document.querySelector(".mainTitle3");
+            mainTitle.classList.add("reveal");
+            mainTitle2.classList.add("reveal");
+            mainTitle3.classList.add("reveal");
             document.querySelector(".viewMoreAndProfile").style.top = 0;
+            let delayInMilliseconds = 750;
+            const el = document.querySelector(".mainTitle3");
+            setInterval(() => {
+                const opacity = parseFloat(el.style.opacity);
+                el.style.opacity = opacity === 0 ? 1 : 0;
+            }, delayInMilliseconds);
         });
     fetch("https://api.cfwidget.com/508176")
         .then((response) => response.json())
         .then((data) => {
             dataArr[1].downloadText = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            dataArr[1].downloadText = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
         });
     fetch("https://api.modrinth.com/v2/project/rinthed")
         .then((response) => response.json())
         .then((data) => {
+            dataArr[2].downloadText = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
             dataArr[2].downloadText = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
             dataArr[2].versionText = data.game_versions.join(" · ");
         });
@@ -84,11 +96,13 @@ function fetchModpackData() {
         .then((response) => response.json())
         .then((data) => {
             dataArr[3].downloadText = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            dataArr[3].downloadText = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
             dataArr[3].versionText = data.game_versions.join(" <br/> ");
         });
     fetch("https://api.cfwidget.com/411167")
         .then((response) => response.json())
         .then((data) => {
+            dataArr[4].downloadText = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
             dataArr[4].downloadText = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
         });
 }
@@ -129,17 +143,12 @@ const SummaryEl = document.getElementById("Summary");
 const VersionContainer = document.getElementById("Versions");
 const DownloadTextEl = document.getElementById("DownloadsText");
 
-function changeDetails(data) {
-    const {
-        selectedOptionIndex,
-        title,
-        summary,
-        downloadText,
-        versionText,
-        prefix = "DL",
-        // If no prefix for image is defined in parameters
-        // Dying Light mod images will show
-    } = data;
+function changeDetails(data, firstLoad = false) {
+    const { selectedOptionIndex, title, summary, downloadText, versionText, prefix = "DL" } = data;
+
+    if (!firstLoad) {
+        if (selectedOption === selectedOptionIndex) return;
+    }
 
     // Only Have the version interval for dying light
     if (title === "DYING LIGHT") {

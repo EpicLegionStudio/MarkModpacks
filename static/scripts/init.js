@@ -24,10 +24,6 @@ function init() {
 
 window.onload = init;
 
-// window.onbeforeunload = function () {
-//     localStorage.setItem("scrollpos", window.scrollY);
-// };
-
 window.addEventListener(
     "keydown",
     (e) => {

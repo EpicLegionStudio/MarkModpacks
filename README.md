@@ -1,5 +1,3 @@
-hi frog
-
 PAGES
 | route     | description            | state   |
 |-----------|------------------------|---------|
