@@ -3,7 +3,7 @@
 {% block header %}
 <link rel="stylesheet" href="../static/styles/style.css">
 <link rel="stylesheet" href="../static/styles/secondContainer.css">
-<link rel="stylesheet" href="../static/styles/thirdContainer.css">
+<link rel="stylesheet" href="../static/styles/otherMod.css">
 <link rel="stylesheet" href="../static/styles/teamSection.css">
 <link rel="stylesheet" href="../static/styles/sixthContainer.css">
 <script async src="../static/scripts/init.js" type="module"></script>
@@ -23,14 +23,15 @@
     <main class="loadingScreen">
         <div class="center">
             <img src="/static/images/logo transparent.png" alt="">
-            <h1 class="loaderText">Loading <div class="loadingDots"><span>.</span><span>.</span><span>.</span></div> </h1>
+            <h1 class="loaderText">Loading <div class="loadingDots"><span>.</span><span>.</span><span>.</span></div>
+            </h1>
             <div class="loadingStatus">
                 <h2>75%</h2>
             </div>
             <article class="loadingLine"><!-- Status line --></article>
         </div>
     </main>
-        
+
     <section class="bannerContainer" id="1C">
         <div class="slide" id="banner">
             <div class="title-profile-container">
@@ -75,7 +76,7 @@
                         <a onmouseover="hoverOption(0)" onclick="changeDetails(dataArr[0])">Dying Light</a>
                     </li>
                     <li class="navBtns" onclick="setActive(this)">
-                        <a onmouseover="hoverOption(1) "onclick="changeDetails(dataArr[1])">BruhPak 2</a>
+                        <a onmouseover="hoverOption(1) " onclick="changeDetails(dataArr[1])">BruhPak 2</a>
                     </li>
                     <li class="navBtns" onclick="setActive(this)">
                         <a onmouseover="hoverOption(2)" onclick="changeDetails(dataArr[2])">Rinthed</a>
@@ -177,81 +178,87 @@
         </div>
     </div>
     </div>
-   
 
-    <div class="thirdContainer" id="3C">
-        <div class="parent"><span>AND</span> <span>THERE</span> <span>ARE</span> <span>MANY</span>
+
+    <div class="otherModSection">
+        <div class="ctaHeading"><span>AND</span> <span>THERE</span> <span>ARE</span> <span>MANY</span>
             <span>MORE</span> <span>MODPACKS</span> <span>FOR</span>
             <span>YOU</span> <span>TO</span> <span>EXPLORE...</span>
         </div>
 
-        <div class="thirdContainerBoxTitle" id="thirdBox0">
-            <div class="thirdContainerBox">
-                <div class="overlay bruhShopModImg">
+        <div class="modCards">
+            <div class="modCard">
+                <div class="modImgContainer">
+                    <img src="/static/images/bruhShopMod.jpg" alt="OtherModLogo">
+                </div>
+
+                <div class="modDetails">
+                    <p>Mod Title</p>
+                    <a target="_blank" href="https://legacy.curseforge.com/minecraft/modpacks/bruhs-shops">Download!</a>
                 </div>
             </div>
-            <p>Bruh's Shop</p>
-        </div>
-        <div class="thirdContainerBoxTitle" id="thirdBox1">
-            <div class="thirdContainerBox">
-                <div class="overlay optimizedForgeImg">
+
+            <div class="modCard">
+                <div class="modImgContainer">
+                    <img src="/static/images/optimizedForgeBanner.jpg" alt="OtherModLogo">
+                </div>
+
+                <div class="modDetails">
+                    <p>Mod Title</p>
+                    <a href="https://modrinth.com/modpack/optimized-forge" target="_blank">Download!</a>
                 </div>
             </div>
-            <p>Optimized Forge</p>
-        </div>
-        <div class="thirdContainerBoxTitle" id="thirdBox2">
-            <div class="thirdContainerBox">
-                <div class="overlay THUPImg">
+
+            <div class="modCard">
+                <div class="modImgContainer">
+                    <img src="/static/images/TUHP.jpg" alt="OtherModLogo">
+                </div>
+
+                <div class="modDetails">
+                    <p>Mod Title</p>
+                    <a href="https://legacy.curseforge.com/minecraft/modpacks/the-ultra-hard-pack" target="_blank">Download!</a>
                 </div>
             </div>
-            <p>The Ultra Hard Pack</p>
-        </div>
-        <div class="thirdContainerBoxTitle" id="thirdBox3">
-            <div class="thirdContainerBox">
-                <div class="overlay bruhShopModImg">
+
+            <div class="modCard">
+                <div class="modImgContainer">
+                    <img src="/static/images/funPack.png" alt="OtherModLogo">
+                </div>
+
+                <div class="modDetails">
+                    <p>Mod Title</p>
+                    <a href="https://legacy.curseforge.com/minecraft/modpacks/bruhs-shops" target="_blank">Download!</a>
                 </div>
             </div>
-            <p>Bruh's Funpack</p>
-        </div>
-        <div class="thirdContainerBoxTitle" id="thirdBox4">
-            <div class="thirdContainerBox">
-                <div class="overlay bruhShopModImg">
+
+            <div class="modCard">
+                <div class="modImgContainer">
+                    <img src="/static/images/funPack.png" alt="OtherModLogo">
+                </div>
+
+                <div class="modDetails">
+                    <p>Mod Title</p>
+                    <a href="https://legacy.curseforge.com/minecraft/modpacks/bruhs-shops" target="_blank">Download!</a>
                 </div>
             </div>
-            <p>other modpack</p>
-        </div>
-        <div class="thirdContainerBoxTitle" id="thirdBox5">
-            <div class="thirdContainerBox">
-                <div class="overlay bruhShopModImg">
+            
+            <div class="modCard">
+                <div class="modImgContainer">
+                    <img src="/static/images/funPack.png" alt="OtherModLogo">
+                </div>
+
+                <div class="modDetails">
+                    <p>Mod Title</p>
+                    <a href="https://legacy.curseforge.com/minecraft/modpacks/bruhs-shops" target="_blank">Download!</a>
                 </div>
             </div>
-            <p>other modpack</p>
-        </div>
-        <div class="thirdContainerBoxTitle" id="thirdBox6">
-            <div class="thirdContainerBox">
-                <div class="overlay bruhShopModImg">
-                </div>
-            </div>
-            <p>other modpack</p>
-        </div>
-        <div class="thirdContainerBoxTitle" id="thirdBox7">
-            <div class="thirdContainerBox">
-                <div class="overlay bruhShopModImg">
-                </div>
-            </div>
-            <p>other modpack</p>
-        </div>
-        <div class="thirdContainerBoxTitle" id="thirdBox8">
-            <div class="thirdContainerBox">
-                <div class="overlay bruhShopModImg">
-                </div>
-            </div>
-            <p>other modpack</p>
         </div>
     </div>
-        <!--  -->
-        <!-- _____ Team Section _____ -->
-        <!--  -->
+
+    <!--  -->
+    <!-- _____ Team Section _____ -->
+    <!--  -->
+
     <div class="team-section" id="5C">
         <div class="aboutUsImageContainer">
             <img class="verticalImage" src="../static/images/placeholder.png">

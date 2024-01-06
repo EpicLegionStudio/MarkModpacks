@@ -187,7 +187,7 @@ window.addEventListener("scroll", function () {
 });
 
 gsap.registerPlugin(ScrollTrigger);
-const headingEl = document.querySelector(".parent");
+const headingEl = document.querySelector(".ctaHeading");
 
 Array.from(headingEl.children).forEach(function (element) {
     gsap.to(element, {
