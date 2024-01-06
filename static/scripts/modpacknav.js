@@ -63,7 +63,11 @@ function fetchModpackData() {
 
             dataArr[0].versionText = data.game_versions.join(" <br/> ");
             changeDetails(dataArr[0]);
-            document.querySelector(".loadingScreen").classList.add('hideLoader');
+            document.querySelector(".loadingScreen").classList.add("hideLoader");
+            document.querySelector(".main-title").classList.add("reveal");
+            document.querySelector(".sub-title").classList.add("reveal");
+            document.querySelector(".mainTitle3").classList.add("reveal");
+            document.querySelector(".viewMoreAndProfile").style.top = 0;
         });
     fetch("https://api.cfwidget.com/508176")
         .then((response) => response.json())
