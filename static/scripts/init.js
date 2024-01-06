@@ -8,6 +8,7 @@ function init() {
         requestAnimationFrame(raf);
     }
 
+
     requestAnimationFrame(raf);
     let imageContainer = document.querySelector(".imageContainer");
     imageContainer.classList.remove("transition3C");

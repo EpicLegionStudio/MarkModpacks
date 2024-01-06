@@ -64,6 +64,7 @@ function fetchModpackData() {
 
             dataArr[0].versionText = data.game_versions.join(" <br/> ");
             changeDetails(dataArr[0], true);
+            window.scrollTo(0, 0);
             document.querySelector(".loadingScreen").classList.add("hideLoader");
             let mainTitle = document.querySelector(".main-title");
             let mainTitle2 = document.querySelector(".sub-title");
