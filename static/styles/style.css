@@ -115,7 +115,7 @@ html.lenis {
     z-index: 100;
     width: 100vw;
     height: 100vh;
-    background: linear-gradient(rgb(11, 31, 50), rgb(17, 47, 75));
+    background: linear-gradient(rgb(11, 31, 50), hwb(220 5% 89%));
     align-items: center;
     justify-content: center;
     transition: top .7s cubic-bezier(0.42, 0, 1, 1);
