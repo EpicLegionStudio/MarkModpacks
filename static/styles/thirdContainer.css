@@ -157,7 +157,7 @@ button:active .button_top {
     color: rgb(244, 239, 236);
     font-size: 1.2vw;
     text-align: left;
-    padding: 0.25em 0.5em 0.5em 0.25em;
+    padding: 0.5em 0.5em 0.5em 0.25em;
 }
 
 .overlay {
