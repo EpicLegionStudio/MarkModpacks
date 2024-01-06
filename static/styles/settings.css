@@ -196,6 +196,7 @@ option:hover {
     flex-direction: column;
     gap: 0.5em;
 }
+
 .socialsContainer {
     display: flex;
     align-items: center;

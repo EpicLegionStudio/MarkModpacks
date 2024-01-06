@@ -48,11 +48,11 @@ html.lenis {
     opacity: 1;
     transition: opacity 0.3s ease;
 }
+
 .mainTitle3 .fade.hide {
     opacity: 0;
 }
 
-*:not(.main-title, .sub-title, .mainTitle3, .mainTitle3 img, #Title, .fade)::selection {
 *:not(.main-title, .sub-title, .mainTitle3, .mainTitle3 img, #Title, .fade)::selection {
     background-color: rgb(64, 70, 85);
 }
@@ -113,15 +113,12 @@ html.lenis {
     align-items: center;
     justify-content: center;
     transition: top 0.7s cubic-bezier(0.42, 0, 1, 1);
-    transition: top 0.7s cubic-bezier(0.42, 0, 1, 1);
 }
 
-.loadingScreen.hideLoader {
 .loadingScreen.hideLoader {
     top: -105%;
 }
 
-.center {
 .center {
     display: flex;
     align-items: center;
@@ -129,7 +126,6 @@ html.lenis {
     flex-direction: column;
 }
 
-.center img {
 .center img {
     width: 10vw;
 }
@@ -145,8 +141,6 @@ html.lenis {
 
 .loadingStatus {
     color: rgb(233, 209, 173);
-.loadingStatus {
-    color: rgb(233, 209, 173);
     position: absolute;
     bottom: 0;
     left: 0;
@@ -157,15 +151,12 @@ html.lenis {
 }
 
 .loadingStatus h2 {
-.loadingStatus h2 {
     font-family: "blockFont", sans-serif;
     font-size: 4vw;
-    margin: 2vh;
     margin: 2vh;
     font-weight: 200;
 }
 
-.loadingLine {
 .loadingLine {
     position: absolute;
     bottom: 0;
@@ -203,6 +194,7 @@ html.lenis {
     from {
         clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%);
     }
+
     to {
         clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
     }
@@ -212,6 +204,7 @@ html.lenis {
     from {
         transform: translateX(35%);
     }
+
     to {
         transform: none;
     }
@@ -221,6 +214,7 @@ html.lenis {
     from {
         transform: translateX(55%);
     }
+
     to {
         transform: none;
     }
@@ -230,20 +224,9 @@ html.lenis {
     from {
         transform: translateX(65%);
     }
+
     to {
         transform: none;
-    }
-}
-
-@keyframes blink {
-    0% {
-        opacity: 1;
-    }
-    50% {
-        opacity: 0;
-    }
-    100% {
-        opacity: 1;
     }
 }
 
@@ -263,7 +246,6 @@ html.lenis {
     margin-right: 2.5em;
     margin-top: -5em;
     transition: top 1s cubic-bezier(0.5, 0, 0.1, 1);
-    transition-delay: 1.6s;
     transition-delay: 1.6s;
 }
 
@@ -323,7 +305,6 @@ html.lenis {
     display: flex;
     background-color: red;
     background-image: linear-gradient(45deg, rgb(233, 209, 173), rgb(223, 206, 188));
-    background-image: linear-gradient(45deg, rgb(233, 209, 173), rgb(223, 206, 188));
     background-size: 100%;
     background-repeat: repeat;
     -webkit-background-clip: text;
@@ -344,14 +325,9 @@ html.lenis {
     animation: text-clip 1s 0.6s cubic-bezier(0.5, 0, 0.1, 1) both, left1 1s 1.6s cubic-bezier(0.5, 0, 0.1, 1) both;
 }
 
-.main-title.reveal {
-    animation: text-clip 1s 0.6s cubic-bezier(0.5, 0, 0.1, 1) both, left1 1s 1.6s cubic-bezier(0.5, 0, 0.1, 1) both;
-}
-
 .sub-title {
     display: block;
     background-color: red;
-    background-image: linear-gradient(45deg, rgb(233, 209, 173), rgb(223, 206, 188));
     background-image: linear-gradient(45deg, rgb(233, 209, 173), rgb(223, 206, 188));
     background-size: 100%;
     background-repeat: repeat;
@@ -373,14 +349,9 @@ html.lenis {
     animation: text-clip 1s 0.6s cubic-bezier(0.5, 0, 0.1, 1) both, left2 1s 1.6s cubic-bezier(0.5, 0, 0.1, 1) both;
 }
 
-.sub-title.reveal {
-    animation: text-clip 1s 0.6s cubic-bezier(0.5, 0, 0.1, 1) both, left2 1s 1.6s cubic-bezier(0.5, 0, 0.1, 1) both;
-}
-
 .mainTitle3 {
     display: block;
     background-color: red;
-    background-image: linear-gradient(45deg, rgb(233, 209, 173), rgb(223, 206, 188));
     background-image: linear-gradient(45deg, rgb(233, 209, 173), rgb(223, 206, 188));
     background-size: 100%;
     background-repeat: repeat;
@@ -397,16 +368,7 @@ html.lenis {
     align-items: center;
     opacity: 0;
     max-width: 80%;
-}
-
-.mainTitle3.reveal {
-    animation: text-clip 1s 0.6s cubic-bezier(0.5, 0, 0.1, 1) both, left3 1s 1.6s cubic-bezier(0.5, 0, 0.1, 1) both, blink 2s infinite;
-    /* merge conflict happened here */
-    /* transition: opacity 0.1s ease-in-out; */
-}
-
-.mainTitle3.reveal {
-    animation: text-clip 1s 0.6s cubic-bezier(0.5, 0, 0.1, 1) both, left3 1s 1.6s cubic-bezier(0.5, 0, 0.1, 1) both;
+    transition: opacity 0.1s ease-in-out;
 }
 
 .mainTitle3.reveal {
@@ -471,4 +433,3 @@ html.lenis {
 body:not(.hideCursor) {
     cursor: none;
 }
-

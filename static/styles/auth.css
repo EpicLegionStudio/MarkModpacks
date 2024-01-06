@@ -238,9 +238,11 @@ button:active .button_top {
     #closeIcon {
         display: block;
     }
+
     .input-icons {
         transform: none;
     }
+
     .input-container.with-eye #eye {
         transform: translateX(130%);
     }
