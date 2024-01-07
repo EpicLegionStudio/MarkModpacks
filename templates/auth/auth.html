@@ -6,174 +6,47 @@
 {% endblock %} {% block body %}
 
 <body>
-    <div class="mainContainer">
-        <!-- Login -->
-        <div class="leftContainer sign-in">
-            <div class="goBack">
-                <a href="http://127.0.0.1:5000/home">&#60;</a>
-            </div>
-            <div class="login">SIGN IN</div>
+    <main>
+        <form class="sign-in">
+            <h2>Sign In</h2>
+            <label>
+                <span>Email Address</span>
+                <input type="email" name="email" />
+            </label>
+            <label>
+                <span>Password</span>
+                <input type="password" name="password" />
+            </label>
+            <button class="submit" type="button">Sign In</button>
+            <p class="forgot-pass">Forgot Password ?</p>
+        </form>
 
-            <form
-                class="replyForm"
-                autocomplete="on"
-                method="post"
-                action="auth/login"
-            >
-                <div class="input-container">
-                    <input
-                        required
-                        id="LoginUsername"
-                        type="text"
-                        class="replyCommentBox"
-                        placeholder="Email or Username"
-                        autocomplete="username"
-                    />
-                    <img
-                        onclick="clearInput(this, 'LoginUsername')"
-                        class="input-icons hide"
-                        id="closeIcon"
-                        src="/static/images/xIcon.png"
-                    />
-                </div>
+        <div class="sub-cont">
+            <div class="img"></div>
 
-                <div class="input-container with-eye">
-                    <input
-                        required
-                        id="LoginPassword"
-                        type="password"
-                        class="replyCommentBox"
-                        placeholder="Password"
-                        autocomplete="current-password"
-                    />
-
-                    <img
-                        onclick="clearInput(this, 'LoginPassword')"
-                        class="input-icons hide"
-                        id="closeIcon"
-                        src="/static/images/xIcon.png"
-                    />
-                    <img
-                        class="input-icons hide"
-                        id="eye"
-                        src="/static/images/closedEye.png"
-                        onclick="handleEye(this, 'LoginPassword')"
-                    />
-                </div>
-
-                <a class="forgotPassword">Forgot your password?</a>
-
-                <button type="submit">
-                    <span class="button_top"> Sign In </span>
-                </button>
-
-                <a class="signUpLink">Don't have an account? Sign up</a>
+            <form class="sign-up">
+                <h2>Sign Up</h2>
+                <label>
+                    <span>Name</span>
+                    <input type="text" />
+                </label>
+                <label>
+                    <span>Email</span>
+                    <input type="email" />
+                </label>
+                <label>
+                    <span>Password</span>
+                    <input type="password" />
+                </label>
+                <label>
+                    <span>Confirm Password</span>
+                    <input type="password" />
+                </label>
+                <button type="button" class="submit">Sign Up Now</button>
+                <p class="forgot-pass">Forgot Password ?</p>
             </form>
         </div>
-
-        <!-- Sign Up -->
-        <div class="rightContainer">
-            <img class="bgImage" src="/static/images/auth1.png" />
-
-            <div class="leftContainer sign-up">
-                <div class="goBack">
-                    <a href="http://127.0.0.1:5000/home">&#60;</a>
-                </div>
-                <div class="login">SIGN UP</div>
-                <form
-                    class="replyForm"
-                    autocomplete="on"
-                    method="post"
-                    action="/login"
-                >
-                    <div class="input-container">
-                        <input
-                            required
-                            type="text"
-                            class="replyCommentBox"
-                            placeholder="Username"
-                            autocomplete="username"
-                            id="signInUsername"
-                        />
-                        <img
-                            onclick="clearInput('signInUsername', this)"
-                            class="input-icons hide"
-                            id="closeIcon"
-                            src="/static/images/xIcon.png"
-                        />
-                    </div>
-
-                    <div class="input-container">
-                        <input
-                            required
-                            type="text"
-                            class="replyCommentBox"
-                            placeholder="Email"
-                            autocomplete="email"
-                            id="signInEmail"
-                        />
-                        <img
-                            onclick="clearInput('signInEmail', this)"
-                            class="input-icons hide"
-                            id="closeIcon"
-                            src="/static/images/xIcon.png"
-                        />
-                    </div>
-
-                    <div class="input-container with-eye">
-                        <input
-                            required
-                            type="password"
-                            class="replyCommentBox"
-                            placeholder="Password"
-                            autocomplete="new-password"
-                            id="signInPassword"
-                        />
-                        <img
-                            onclick="clearInput(this, 'signInPassword' )"
-                            class="input-icons hide"
-                            id="closeIcon"
-                            src="/static/images/xIcon.png"
-                        />
-                        <img
-                            class="input-icons hide"
-                            id="eye"
-                            src="/static/images/closedEye.png"
-                            onclick="handleEye(this, 'signInPassword')"
-                        />
-                    </div>
-
-                    <div class="input-container with-eye">
-                        <input
-                            required
-                            type="password"
-                            class="replyCommentBox"
-                            placeholder="Confirm Password"
-                            autocomplete="new-password"
-                            id="signInConfirmPassword"
-                        />
-                        <img
-                            onclick="clearInput(this, 'signInConfirmPassword' )"
-                            class="input-icons hide"
-                            id="closeIcon"
-                            src="/static/images/xIcon.png"
-                        />
-                        <img
-                            class="input-icons hide"
-                            id="eye"
-                            src="/static/images/closedEye.png"
-                            onclick="handleEye(this, 'signInConfirmPassword')"
-                        />
-                    </div>
-
-                    <button type="submit">
-                        <span class="button_top">Sign Up</span>
-                    </button>
-                    <a class="signUpLink">Already have an account? Sign In</a>
-                </form>
-            </div>
-        </div>
-    </div>
+    </main>
 
     <script>
         function clearInput(btn, inputId) {
