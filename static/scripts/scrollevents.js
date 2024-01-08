@@ -160,7 +160,6 @@ Array.from(headingEl.children).forEach(function (element) {
             start: "top 93%",
             end: "bottom 72%",
             scrub: true,
-            markers: true,
         },
     });
 });
