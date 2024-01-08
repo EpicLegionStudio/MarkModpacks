@@ -52,7 +52,7 @@ body {
     justify-content: center;
 }
 
-.mainContainer {
+main {
     display: flex;
     width: 50em;
     height: 30em;
@@ -79,12 +79,12 @@ body {
     top: 0;
 }
 
-.mainContainer.switch .leftContainer.sign-up {
+main.switch .leftContainer.sign-up {
     -webkit-transform: translate3d(-640px, 0, 0);
     transform: translate3d(-640px, 0, 0);
 }
 
-.mainContainer.switch .leftContainer.sign-in {
+main.switch .leftContainer.sign-in {
     -webkit-transform: translate3d(640px, 0, 0);
     transform: translate3d(640px, 0, 0);
 }
@@ -103,7 +103,7 @@ body {
     transition: 0.8s ease-in-out;
 }
 
-.mainContainer.switch .bgImage {
+main.switch .bgImage {
     object-position: bottom left;
 }
 
@@ -177,7 +177,7 @@ button:active .button_top {
     transform: translateY(0);
 }
 
-.signUpLink {
+.switchBtn {
     color: rgb(233, 209, 173);
     font-family: "popW";
     font-size: 0.85em;
@@ -185,7 +185,7 @@ button:active .button_top {
     transition-duration: 1s ease-in-out;
 }
 
-.signUpLink:hover {
+.switchBtn:hover {
     text-decoration: underline 2px;
 }
 

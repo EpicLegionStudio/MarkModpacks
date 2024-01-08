@@ -25,8 +25,8 @@ passwordInputs.forEach((input, index) => {
     });
 });
 
-document.querySelectorAll(".signUpLink").forEach((btn) => {
+document.querySelectorAll(".switchBtn").forEach((btn) => {
     btn.addEventListener("click", function () {
-        document.querySelector(".mainContainer").classList.toggle("switch");
+        document.querySelector("main").classList.toggle("switch");
     });
 });
