@@ -255,7 +255,6 @@ html.lenis {
     display: flex;
     align-items: center;
     justify-content: right;
-    padding-left: 1.75em;
     border-radius: 1em;
     height: 4.75em;
     width: 13.5em;
@@ -315,9 +314,12 @@ html.lenis {
 }
 
 #viewMoreIcon {
-    width: 1em;
-    height: 1em;
-    margin-right: 1.75em;
+    display: flex;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    padding-right: 1.75em;
+    padding-left: 1.75em;
 }
 
 #viewMoreIcon img {

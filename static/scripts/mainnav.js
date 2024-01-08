@@ -2,7 +2,7 @@ const menuIcon = document.getElementById("viewMoreIcon");
 const menuBackground = document.querySelector(".viewMoreIconBackground");
 const titleTabs = document.querySelectorAll(".titleTab");
 
-menuBackground.onmouseenter = function () {
+menuIcon.onmouseenter = function () {
     const titleTabsWidth = document.getElementById("titleTabs").clientWidth;
     menuBackground.style.width = `calc(13.5em + ${titleTabsWidth}px)`;
     for (let i = 0; i < titleTabs.length; i++) {
