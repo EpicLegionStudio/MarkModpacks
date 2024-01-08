@@ -86,6 +86,8 @@ window.addEventListener("scroll", function () {
         } else {
             secondContainerNav.style.top = "-12.5vh";
         }
+        let thirdContainerTransition = document.getElementById("thirdcontainer-transition");
+        thirdContainerTransition.style.transform = `translateY(100%)`;
     } else if (scrollPosition < bannerHeight * 5) {
         secondContainerElements.forEach(function (element) {
             element.style.top = "0%";
@@ -101,20 +103,47 @@ window.addEventListener("scroll", function () {
         secondContainerNav.style.top = "0vh";
         pagination.style.transform = `translateY(0%)`;
         let thirdContainerTransition = document.getElementById("thirdcontainer-transition");
-        thirdContainerTransition.style.top = "100vh";
-        thirdContainerTransition.style.display = "block";
+        thirdContainerTransition.style.transform = `translateY(100%)`;
     } else if (scrollPosition < bannerHeight * 6.5) {
         secondContainer.style.position = "fixed";
         secondContainerNav.style.position = "fixed";
-        let scrollPercent = (scrollPosition - bannerHeight * 5.5) / (bannerHeight * 6.5 - bannerHeight * 5.5);
-        scrollPercent = Math.min(1, Math.max(0, scrollPercent));
-        let thirdContainerTransition = document.getElementById("thirdcontainer-transition");
-        thirdContainerTransition.style.top = `${100 - scrollPercent * (100 - -40)}vh`;
-        thirdContainerTransition.style.display = "block";
+        if (scrollPosition >= bannerHeight * 5.5) {
+            let scrollPercent = (scrollPosition - bannerHeight * 5.5) / (bannerHeight * 6 - bannerHeight * 5.5);
+            let width = window.innerWidth > 0 ? window.innerWidth : screen.width;
+            scrollPercent = Math.min(1, Math.max(0, scrollPercent));
+            let thirdContainerTransition = document.getElementById("thirdcontainer-transition");
+            thirdContainerTransition.style.transform = `translateY(${100 - scrollPercent * (100 + 10)}%)`;
+            pagination.style.transform = `translateY(200%)`;
+            if (scrollPosition >= bannerHeight * 5.75) {
+                imageContainer.classList.add("transition3C");
+                scrollPercent = (scrollPosition - bannerHeight * 5.75) / (bannerHeight * 6.5 - bannerHeight * 5.75);
+                scrollPercent = Math.min(1, Math.max(0, scrollPercent));
+                if (width > 767) {
+                    imageContainer.style.width = `${50 + scrollPercent * (100 - 50)}vw`;
+                    imageContainer.style.height = `${87.5 + scrollPercent * (100 - 87.5)}vh`;
+                } else {
+                    imageContainer.style.height = `${87.5 / 2 + scrollPercent * (100 - 87.5 / 2)}vh`;
+                }
+                if (width > 767) {
+                    imageContainer.style.left = `${0 + scrollPercent * (-50 - 0)}vw`;
+                    imageContainer.style.top = `${0 + scrollPercent * (-12.5 - 0)}vh`;
+                } else {
+                    imageContainer.style.top = `${0 + scrollPercent * (-56.25 - 0)}vh`;
+                }
+                imageContainer.style.borderRadius = `${1.75 - scrollPercent * (1.75 - 0)}vw`;
+            } else {
+                imageContainer.classList.remove("transition3C");
+                imageContainer.style.width = "50vw";
+                imageContainer.style.height = "87.5vh";
+            }
+        } else {
+            let thirdContainerTransition = document.getElementById("thirdcontainer-transition");
+            thirdContainerTransition.style.transform = `translateY(100%)`;
+            pagination.style.transform = `translateY(0%)`;
+        }
     } else if (scrollPosition < bannerHeight * 12.5) {
         let thirdContainerTransition = document.getElementById("thirdcontainer-transition");
-        thirdContainerTransition.style.top = "-40vh";
-        thirdContainerTransition.style.display = "none";
+        thirdContainerTransition.style.transform = `translateY(-10%)`;
         secondContainer.style.position = "absolute";
         secondContainerNav.style.position = "absolute";
     }

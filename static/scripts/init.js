@@ -1,20 +1,3 @@
-function init() {
-    const lenis = new Lenis({
-        duration: 2.25,
-    });
-
-    function raf(time) {
-        lenis.raf(time);
-        requestAnimationFrame(raf);
-    }
-
-    requestAnimationFrame(raf);
-    let imageContainer = document.querySelector(".imageContainer");
-    imageContainer.classList.remove("transition3C");
-}
-
-window.onload = init;
-
 window.addEventListener(
     "keydown",
     (e) => {

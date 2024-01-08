@@ -70,7 +70,9 @@ main {
     -webkit-transition: -webkit-transform 1s ease-in-out;
     transition: -webkit-transform 1s ease-in-out;
     transition: transform 1s ease-in-out;
-    transition: transform 1s ease-in-out, -webkit-transform 1s ease-in-out;
+    transition:
+        transform 1s ease-in-out,
+        -webkit-transform 1s ease-in-out;
 }
 
 .leftContainer.sign-up {
@@ -211,6 +213,10 @@ button:active .button_top {
     color: rgb(233, 209, 173);
     font-family: "mutantNormal", sans-serif;
     font-size: 3em;
+}
+
+.goBack a:hover {
+    font-family: "mutantOutline", sans-serif;
 }
 
 .input-container {
