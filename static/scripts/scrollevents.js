@@ -138,7 +138,7 @@ window.addEventListener("scroll", function () {
             }
         } else {
             let thirdContainerTransition = document.getElementById("thirdcontainer-transition");
-            thirdContainerTransition.style.transform = `translateY(100%)`;    
+            thirdContainerTransition.style.transform = `translateY(100%)`;
             pagination.style.transform = `translateY(0%)`;
         }
     } else if (scrollPosition < bannerHeight * 12.5) {

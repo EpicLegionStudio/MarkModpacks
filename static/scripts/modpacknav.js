@@ -1,3 +1,5 @@
+import { init } from "./init.js";
+
 let selectedOption = 0;
 
 function hoverOption(index) {
@@ -61,24 +63,9 @@ function fetchModpackData() {
         .then((data) => {
             dataArr[0].downloadText = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
             dataArr[0].downloadText = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
-
             dataArr[0].versionText = data.game_versions.join(" <br/> ");
             changeDetails(dataArr[0], true);
-            window.scrollTo(0, 0);
-            document.querySelector(".loadingScreen").classList.add("hideLoader");
-            let mainTitle = document.querySelector(".main-title");
-            let mainTitle2 = document.querySelector(".sub-title");
-            let mainTitle3 = document.querySelector(".mainTitle3");
-            mainTitle.classList.add("reveal");
-            mainTitle2.classList.add("reveal");
-            mainTitle3.classList.add("reveal");
-            document.querySelector(".viewMoreAndProfile").style.top = 0;
-            let delayInMilliseconds = 750;
-            const el = document.querySelector(".mainTitle3");
-            setInterval(() => {
-                const opacity = parseFloat(el.style.opacity);
-                el.style.opacity = opacity === 0 ? 1 : 0;
-            }, delayInMilliseconds);
+            init();
         });
     fetch("https://api.cfwidget.com/508176")
         .then((response) => response.json())
