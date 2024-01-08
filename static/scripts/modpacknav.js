@@ -36,18 +36,17 @@ function init() {
     document.querySelector(".viewMoreAndProfile").style.top = 0;
     document.querySelector(".secondContainer").style.position = "fixed";
     document.querySelector(".secondContainerNavContainer").style.position = "fixed";
-    var delayInMilliseconds = 750; //1 second
 
-    setTimeout(function() {
-        let delayInMilliseconds = 750;
+    setTimeout(function () {
+        // Start blinking after 1.1 sec
         const el = document.querySelector(".mainTitle3");
+
         setInterval(() => {
+            // Start blinking in 750ms
             const opacity = parseFloat(el.style.opacity);
             el.style.opacity = opacity === 0 ? 1 : 0;
-        }, delayInMilliseconds);
-        
-    }, delayInMilliseconds);
-    
+        }, 750);
+    }, 1100);
 }
 
 let selectedOption = 0;
