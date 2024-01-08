@@ -1,3 +1,5 @@
+export { init };
+
 function init() {
     window.scrollTo(0, 0);
     const lenis = new Lenis({
@@ -44,8 +46,6 @@ function init() {
         el.style.opacity = opacity === 0 ? 1 : 0;
     }, delayInMilliseconds);
 }
-
-export { init };
 
 window.addEventListener(
     "keydown",

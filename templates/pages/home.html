@@ -13,6 +13,7 @@
 <script defer src="../static/scripts/commentsection.js"></script>
 <script defer src="../static/scripts/aboutme.js"></script>
 <script defer src="../static/scripts/circlecursor.js"></script>
+<script defer src="../static/scripts/mainnav.js"></script>
 
 <title>Epic Legion</title>
 {% endblock %}
@@ -40,10 +41,15 @@
                 </h1>
                 <div class="viewMoreAndProfile">
                     <div class="viewMoreIconBackground">
+                        <div id="titleTabs" class="hideCursor">
+                            <a class="titleTab">Tab 3</a>
+                            <a class="titleTab">Tab 2</a>
+                            <a class="titleTab">Tab 1</a>    
+                        </div>
                         <div id="viewMoreIcon">
                             <img src="/static/images/viewMore.png">
                         </div>
-                        <div class="profileTitleContainer">
+                        <div class="profileTitleContainer hideCursor">
                             <div class="profileSignIn">
                                 <a href="http://127.0.0.1:5000/auth">SIGN IN</a>
                             </div>
