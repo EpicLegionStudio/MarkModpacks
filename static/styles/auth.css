@@ -53,99 +53,36 @@ body {
 }
 
 main {
-    display: flex;
-    width: 50em;
-    height: 30em;
+    overflow: hidden;
+    position: relative;
+    width: 65vw;
+    height: 550px;
+
     background: linear-gradient(rgb(11, 31, 50), rgb(17, 47, 75));
     box-shadow: 7px 7px black;
+}
+
+.formContainers {
     position: relative;
+
+    width: 40vw;
+    height: 100%;
+    -webkit-transition: -webkit-transform 1.2s ease-in-out;
+    transition: -webkit-transform 1.2s ease-in-out;
+    transition: transform 1.2s ease-in-out;
+    transition: transform 1.2s ease-in-out, -webkit-transform 1.2s ease-in-out;
 }
 
-.leftContainer {
-    overflow: hidden;
-    width: 60%;
+form {
     height: 100%;
     display: flex;
     flex-direction: column;
-    -webkit-transition: -webkit-transform 1s ease-in-out;
-    transition: -webkit-transform 1s ease-in-out;
-    transition: transform 1s ease-in-out;
-    transition:
-        transform 1s ease-in-out,
-        -webkit-transform 1s ease-in-out;
-}
-
-.leftContainer.sign-up {
-    position: absolute;
-    left: 640px;
-    top: 0;
-}
-
-main.switch .leftContainer.sign-up {
-    -webkit-transform: translate3d(-640px, 0, 0);
-    transform: translate3d(-640px, 0, 0);
-}
-
-main.switch .leftContainer.sign-in {
-    -webkit-transform: translate3d(640px, 0, 0);
-    transform: translate3d(640px, 0, 0);
-}
-
-.rightContainer {
-    width: 40%;
-    height: 100%;
-    background-color: brown;
-}
-
-.bgImage {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: bottom right;
-    transition: 0.8s ease-in-out;
-}
-
-main.switch .bgImage {
-    object-position: bottom left;
-}
-
-.login {
-    width: 100%;
-    display: flex;
-    align-items: flex-end;
-    height: 25%;
-    font-family: "popW", sans-serif;
-    font-size: 3.25em;
-    color: rgb(233, 209, 173);
-    padding-left: 1.6em;
-}
-
-.replyForm {
-    height: 75%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
     padding-left: 5em;
     gap: 1.5em;
-}
-
-.replyCommentBox {
-    appearance: none;
-    border: none;
-    outline: none;
-    height: 1.5em;
-    border-bottom: 1px solid rgb(233, 209, 173);
-    padding: 0.25em 0em 0.25em 0.25em;
-    font-size: 1em;
-    color: rgb(233, 209, 173);
-    background-color: transparent;
-    font-family: sans-serif;
-    font-weight: bolder;
-    width: 12.5em;
+    margin-top: 3rem;
 }
 
 button {
-    /* Variables */
     --button_radius: 0.75em;
     --button_color: rgb(233, 209, 173);
     --button_outline_color: #000000;
@@ -175,7 +112,6 @@ button:hover .button_top {
 }
 
 button:active .button_top {
-    /* Push the button downwards when pressed */
     transform: translateY(0);
 }
 
@@ -189,6 +125,104 @@ button:active .button_top {
 
 .switchBtn:hover {
     text-decoration: underline 2px;
+}
+
+.sub-container {
+    overflow: hidden;
+    position: absolute;
+    left: 40vw;
+    top: 0;
+    width: 65vw;
+    height: 100%;
+    padding-left: 25vw;
+    background: linear-gradient(rgb(11, 31, 50), rgb(17, 47, 75));
+
+    -webkit-transition: -webkit-transform 1.2s ease-in-out;
+    transition: -webkit-transform 1.2s ease-in-out;
+    transition: transform 1.2s ease-in-out;
+}
+
+main.switch .sub-container {
+    -webkit-transform: translate3d(-40vw, 0, 0);
+    transform: translate3d(-40vw, 0, 0);
+}
+
+.img {
+    overflow: hidden;
+    z-index: 2;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 25vw;
+    height: 100%;
+    padding-top: 360px;
+}
+
+.img:before {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 65vw;
+    height: 100%;
+    background-image: url(/static/images/auth1.png);
+    background-size: cover;
+    transition: -webkit-transform 1.2s ease-in-out;
+    transition: transform 1.2s ease-in-out, -webkit-transform 1.2s ease-in-out;
+}
+
+.img:after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+main.switch .img:before {
+    -webkit-transform: translate3d(40vw, 0, 0);
+    transform: translate3d(40vw, 0, 0);
+}
+
+.sign-in {
+    -webkit-transition-timing-function: ease-out;
+    transition-timing-function: ease-out;
+}
+
+main.switch .sign-in {
+    -webkit-transition-timing-function: ease-in-out;
+    transition-timing-function: ease-in-out;
+    -webkit-transition-duration: 1.2s;
+    transition-duration: 1.2s;
+    -webkit-transform: translate3d(40vw, 0, 0);
+    transform: translate3d(40vw, 0, 0);
+}
+
+.sign-up {
+    -webkit-transform: translate3d(-60vw, 0, 0);
+    transform: translate3d(-60vw, 0, 0);
+}
+
+main.switch .sign-up {
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+}
+
+/*  */
+/*  */
+/*  */
+
+.heading {
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    height: 25%;
+    font-family: "popW", sans-serif;
+    font-size: 3.25em;
+    color: rgb(233, 209, 173);
+    padding-left: 1.6em;
 }
 
 .forgotPassword {
@@ -206,9 +240,9 @@ button:active .button_top {
 
 .goBack a {
     flex-direction: column;
-    padding: 0.4em;
-    display: inline;
     position: absolute;
+    top: 2rem;
+    left: 2rem;
     text-decoration: none;
     color: rgb(233, 209, 173);
     font-family: "mutantNormal", sans-serif;
@@ -217,6 +251,21 @@ button:active .button_top {
 
 .goBack a:hover {
     font-family: "mutantOutline", sans-serif;
+}
+
+input {
+    appearance: none;
+    border: none;
+    outline: none;
+    height: 1.5em;
+    border-bottom: 1px solid rgb(233, 209, 173);
+    padding: 0.25em 0em 0.25em 0.25em;
+    font-size: 1em;
+    color: rgb(233, 209, 173);
+    background-color: transparent;
+    font-family: sans-serif;
+    font-weight: bolder;
+    width: 12.5em;
 }
 
 .input-container {

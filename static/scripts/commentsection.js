@@ -274,7 +274,7 @@ function showCommentButtons(parentElement) {
 function hideCommentButtons(parentElement) {
     let reportButton = parentElement.getElementsByClassName("reportButton")[0];
     let moreButton = parentElement.getElementsByClassName("moreButton")[0];
-    if (!moreButton.classList.contains("moreButtonExpanded")) {
+    if (!moreButton.classListmainains("moreButtonExpanded")) {
         reportButton.style.visibility = "hidden";
         moreButton.style.visibility = "hidden";
     }

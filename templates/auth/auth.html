@@ -7,19 +7,13 @@
 
 <body>
     <main>
-        <!-- Login -->
-        <div class="leftContainer sign-in">
+        <div class="formContainers sign-in">
             <div class="goBack">
                 <a href="http://127.0.0.1:5000/home">&#60;</a>
             </div>
-            <div class="login">SIGN IN</div>
+            <div class="heading">SIGN IN</div>
 
-            <form
-                class="replyForm"
-                autocomplete="on"
-                method="post"
-                action="auth/login"
-            >
+            <form autocomplete="on" method="post" action="auth/login">
                 <div class="input-container">
                     <input
                         required
@@ -53,12 +47,7 @@
                         id="closeIcon"
                         src="/static/images/xIcon.png"
                     />
-                    <img
-                        class="input-icons hide"
-                        id="eye"
-                        src="/static/images/closedEye.png"
-                        onclick="handleEye(this, 'LoginPassword')"
-                    />
+                    <img class="input-icons hide" id="eye" src="/static/images/closedEye.png" onclick="handleEye(this, 'LoginPassword')" />
                 </div>
 
                 <a class="forgotPassword">Forgot your password?</a>
@@ -71,21 +60,16 @@
             </form>
         </div>
 
-        <!-- Sign Up -->
-        <div class="rightContainer">
-            <img class="bgImage" src="/static/images/auth1.png" />
+        <div class="sub-container">
+            <div class="img"></div>
 
-            <div class="leftContainer sign-up">
+            <div class="formContainers sign-up">
                 <div class="goBack">
                     <a href="http://127.0.0.1:5000/home">&#60;</a>
                 </div>
-                <div class="login">SIGN UP</div>
-                <form
-                    class="replyForm"
-                    autocomplete="on"
-                    method="post"
-                    action="/login"
-                >
+
+                <div class="heading">SIGN UP</div>
+                <form autocomplete="on" method="post" action="/login">
                     <div class="input-container">
                         <input
                             required
@@ -104,14 +88,7 @@
                     </div>
 
                     <div class="input-container">
-                        <input
-                            required
-                            type="text"
-                            class="replyCommentBox"
-                            placeholder="Email"
-                            autocomplete="email"
-                            id="signInEmail"
-                        />
+                        <input required type="text" class="replyCommentBox" placeholder="Email" autocomplete="email" id="signInEmail" />
                         <img
                             onclick="clearInput('signInEmail', this)"
                             class="input-icons hide"

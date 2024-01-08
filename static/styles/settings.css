@@ -43,7 +43,7 @@
     src: url("/static/fonts/mutant-academy.dc-bb.ttf");
 }
 
-.containerSettings {
+mainainerSettings {
     width: 100%;
     background-color: rgb(244, 239, 236);
     display: flex;
