@@ -393,6 +393,7 @@ html.lenis {
     opacity: 0;
     max-width: 80%;
     transition: opacity 0.1s ease-in-out;
+    
 }
 
 .mainTitle3.reveal {

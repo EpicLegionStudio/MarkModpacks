@@ -36,13 +36,18 @@ function init() {
     document.querySelector(".viewMoreAndProfile").style.top = 0;
     document.querySelector(".secondContainer").style.position = "fixed";
     document.querySelector(".secondContainerNavContainer").style.position = "fixed";
+    var delayInMilliseconds = 750; //1 second
 
-    let delayInMilliseconds = 750;
-    const el = document.querySelector(".mainTitle3");
-    setInterval(() => {
-        const opacity = parseFloat(el.style.opacity);
-        el.style.opacity = opacity === 0 ? 1 : 0;
+    setTimeout(function() {
+        let delayInMilliseconds = 750;
+        const el = document.querySelector(".mainTitle3");
+        setInterval(() => {
+            const opacity = parseFloat(el.style.opacity);
+            el.style.opacity = opacity === 0 ? 1 : 0;
+        }, delayInMilliseconds);
+        
     }, delayInMilliseconds);
+    
 }
 
 let selectedOption = 0;
