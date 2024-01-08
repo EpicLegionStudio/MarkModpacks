@@ -24,8 +24,9 @@ passwordInputs.forEach((input, index) => {
         }
     });
 });
-document.querySelectorAll(".forgot-pass").forEach((btn) => {
+
+document.querySelectorAll(".signUpLink").forEach((btn) => {
     btn.addEventListener("click", function () {
-        document.querySelector("main").classList.toggle("switch");
+        document.querySelector(".mainContainer").classList.toggle("switch");
     });
 });
