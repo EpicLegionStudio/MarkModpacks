@@ -1,9 +1,9 @@
 const menuIcon = document.getElementById("viewMoreIcon");
 const menuBackground = document.querySelector(".viewMoreIconBackground");
 const titleTabs = document.querySelectorAll(".titleTab");
-const titleTabsWidth = document.getElementById("titleTabs").clientWidth;
 
 menuBackground.onmouseenter = function () {
+    const titleTabsWidth = document.getElementById("titleTabs").clientWidth;
     menuBackground.style.width = `calc(13.5em + ${titleTabsWidth}px)`;
     for (let i = 0; i < titleTabs.length; i++) {
         setTimeout(() => {
