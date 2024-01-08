@@ -158,8 +158,9 @@ Array.from(headingEl.children).forEach(function (element) {
         scrollTrigger: {
             trigger: element,
             start: "top 93%",
-            end: "bottom 90%",
+            end: "bottom 72%",
             scrub: true,
+            markers: true,
         },
     });
 });
