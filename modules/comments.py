@@ -115,7 +115,7 @@ def fetch_comments():
     with conn:
         with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as curs:
             curs.execute(
-                "SELECT comment_id, comments.user_id, parent_id, children_ids, content, creation_time, liked_by, username, pfp_path FROM comments INNER JOIN users ON comments.user_id = users.user_id;"
+                "SELECT comment_id, comments.user_id, parent_id, children_ids, content, creation_time, liked_by, username FROM comments INNER JOIN users ON comments.user_id = users.user_id;"
             )
             data = curs.fetchall()
             def format_reply(comment):
