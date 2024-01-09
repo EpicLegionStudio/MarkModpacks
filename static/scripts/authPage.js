@@ -48,7 +48,7 @@ signUpForm.addEventListener("submit", function (event) {
         if (res.status === 200) {
             document.querySelector("main").classList.toggle("switch");
         } else if (res.status === 500) {
-            alert("User exists! Maybe try signing in instead?")
+            alert("User exists! Maybe try signing in instead?");
         } else {
             alert("Error code" + res.status);
         }
