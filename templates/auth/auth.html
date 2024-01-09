@@ -13,22 +13,10 @@
             </div>
             <div class="heading">SIGN IN</div>
 
-            <form autocomplete="on" method="post" action="auth/login">
+            <form autocomplete="on" id="signInForm">
                 <div class="input-container">
-                    <input
-                        required
-                        id="LoginUsername"
-                        type="text"
-                        class="replyCommentBox"
-                        placeholder="Email or Username"
-                        autocomplete="username"
-                    />
-                    <img
-                        onclick="clearInput(this, 'LoginUsername')"
-                        class="input-icons hide"
-                        id="closeIcon"
-                        src="/static/images/xIcon.png"
-                    />
+                    <input required id="LoginUsername" type="text" class="replyCommentBox" placeholder="Email or Username" autocomplete="username" name="identification" />
+                    <img onclick="clearInput(this, 'LoginUsername')" class="input-icons hide" id="closeIcon" src="/static/images/xIcon.png" />
                 </div>
 
                 <div class="input-container with-eye">
@@ -39,14 +27,9 @@
                         class="replyCommentBox"
                         placeholder="Password"
                         autocomplete="current-password"
-                    />
+                        name="password" />
 
-                    <img
-                        onclick="clearInput(this, 'LoginPassword')"
-                        class="input-icons hide"
-                        id="closeIcon"
-                        src="/static/images/xIcon.png"
-                    />
+                    <img onclick="clearInput(this, 'LoginPassword')" class="input-icons hide" id="closeIcon" src="/static/images/xIcon.png" />
                     <img class="input-icons hide" id="eye" src="/static/images/closedEye.png" onclick="handleEye(this, 'LoginPassword')" />
                 </div>
 
@@ -69,32 +52,15 @@
                 </div>
 
                 <div class="heading">SIGN UP</div>
-                <form autocomplete="on" method="post" action="/login">
+                <form autocomplete="on" id="signUpForm">
                     <div class="input-container">
-                        <input
-                            required
-                            type="text"
-                            class="replyCommentBox"
-                            placeholder="Username"
-                            autocomplete="username"
-                            id="signInUsername"
-                        />
-                        <img
-                            onclick="clearInput('signInUsername', this)"
-                            class="input-icons hide"
-                            id="closeIcon"
-                            src="/static/images/xIcon.png"
-                        />
+                        <input required type="text" class="replyCommentBox" placeholder="Username" autocomplete="username" id="signInUsername" name="username"/>
+                        <img onclick="clearInput('signInUsername', this)" class="input-icons hide" id="closeIcon" src="/static/images/xIcon.png" />
                     </div>
 
                     <div class="input-container">
-                        <input required type="text" class="replyCommentBox" placeholder="Email" autocomplete="email" id="signInEmail" />
-                        <img
-                            onclick="clearInput('signInEmail', this)"
-                            class="input-icons hide"
-                            id="closeIcon"
-                            src="/static/images/xIcon.png"
-                        />
+                        <input required type="text" class="replyCommentBox" placeholder="Email" autocomplete="email" id="signInEmail" name="email"/>
+                        <img onclick="clearInput('signInEmail', this)" class="input-icons hide" id="closeIcon" src="/static/images/xIcon.png" />
                     </div>
 
                     <div class="input-container with-eye">
@@ -105,19 +71,9 @@
                             placeholder="Password"
                             autocomplete="new-password"
                             id="signInPassword"
-                        />
-                        <img
-                            onclick="clearInput(this, 'signInPassword' )"
-                            class="input-icons hide"
-                            id="closeIcon"
-                            src="/static/images/xIcon.png"
-                        />
-                        <img
-                            class="input-icons hide"
-                            id="eye"
-                            src="/static/images/closedEye.png"
-                            onclick="handleEye(this, 'signInPassword')"
-                        />
+                            name="password_1" />
+                        <img onclick="clearInput(this, 'signInPassword' )" class="input-icons hide" id="closeIcon" src="/static/images/xIcon.png" />
+                        <img class="input-icons hide" id="eye" src="/static/images/closedEye.png" onclick="handleEye(this, 'signInPassword')" />
                     </div>
 
                     <div class="input-container with-eye">
@@ -128,19 +84,17 @@
                             placeholder="Confirm Password"
                             autocomplete="new-password"
                             id="signInConfirmPassword"
-                        />
+                            name="password_2" />
                         <img
                             onclick="clearInput(this, 'signInConfirmPassword' )"
                             class="input-icons hide"
                             id="closeIcon"
-                            src="/static/images/xIcon.png"
-                        />
+                            src="/static/images/xIcon.png" />
                         <img
                             class="input-icons hide"
                             id="eye"
                             src="/static/images/closedEye.png"
-                            onclick="handleEye(this, 'signInConfirmPassword')"
-                        />
+                            onclick="handleEye(this, 'signInConfirmPassword')" />
                     </div>
 
                     <button type="submit">

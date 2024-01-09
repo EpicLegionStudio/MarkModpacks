@@ -10,7 +10,6 @@ function init() {
     }
 
     requestAnimationFrame(raf);
-    document.querySelector(".loadingScreen").classList.add("hideLoader");
     const mainTitle = document.querySelector(".main-title");
     const mainTitle2 = document.querySelector(".sub-title");
     const mainTitle3 = document.querySelector(".mainTitle3");
@@ -36,7 +35,19 @@ function init() {
     document.querySelector(".viewMoreAndProfile").style.top = 0;
     document.querySelector(".secondContainer").style.position = "fixed";
     document.querySelector(".secondContainerNavContainer").style.position = "fixed";
-
+    // const imagesToPreload = [];
+    // for (let i = 1; i <= 5; i++) {
+    //     imagesToPreload.push(`../static/images/DL${i}.png`);
+    //     imagesToPreload.push(`../static/images/BP${i}.png`);
+    //     imagesToPreload.push(`../static/images/rinthed${i}.png`);
+    //     imagesToPreload.push(`../static/images/WILD${i}.png`);
+    //     imagesToPreload.push(`../static/images/epic${i}.png`);
+    // }
+    // imagesToPreload.forEach((image) => {
+    //     const img = new Image();
+    //     img.src = image;
+    // });
+    document.querySelector(".loadingScreen").classList.add("hideLoader");
     setTimeout(function () {
         // Start blinking after 1.1 sec
         const el = document.querySelector(".mainTitle3");
