@@ -115,28 +115,52 @@ def check_password(view):
 
     return inner
 
+def password_validation(input):
+    if not type(input) == str:
+        return False
+    if not(len(input) >= 8 and len(input) <= 15):
+        return False
+    if re.search("[^!@#$()_+<>.?/\-a-zA-Z0-9]", input):
+        return False
+    return True
+
+
+def username_validation(input):
+    if not type(input) == str:
+        return False
+    if not (len(input) >= 3 and len(input) <= 15):
+        return False
+    if re.search("[^-._a-zA-Z0-9]", input):
+        return False
+    return True
+
 
 @bp.post("/")
 def create_user():
     conn = psycopg2.connect(DSN)
     username = request.form["username"]
-    email = request.form["email"]
     password_1 = request.form["password_1"]
     password_2 = request.form["password_2"]
     if password_1 == password_2:
-        salt = secrets.token_bytes(16)
-        hash = hashlib.pbkdf2_hmac("sha256", password_1.encode("ASCII"), salt, 500000)
-        with conn:
-            with conn.cursor() as curs:
-                values = (username, email, str(salt), str(hash))
-                curs.execute(
-                    "INSERT INTO users (username, email, salt, hash) VALUES (%s,%s,%s,%s) RETURNING user_id;",
-                    values,
-                )
-        conn.close()
-        return "User created"
+        if password_validation(password_1):
+            if username_validation(username):
+                salt = secrets.token_bytes(16)
+                hash = hashlib.pbkdf2_hmac("sha256", password_1.encode("ASCII"), salt, 500000)
+                with conn:
+                    with conn.cursor() as curs:
+                        values = (username, str(salt), str(hash))
+                        curs.execute(
+                            "INSERT INTO users (username, salt, hash) VALUES (%s,%s,%s) RETURNING user_id;",
+                            values,
+                        )
+                conn.close()
+                return "User created"
+            else:
+                return "Bad username"
+        else:
+            return "Bad password"
     else:
-        return "Not good not good"
+        return "Passwords do not match"
 
 
 # FIXME ?
@@ -162,21 +186,21 @@ def delete_user():
     return "bhah"
 
 
-@bp.patch("/emails")
-@login_required
-def modify_email():
-    conn = psycopg2.connect(DSN)
-    user_id = session["user_id"]
-    email = request.form["email"]
-    with conn:
-        with conn.cursor() as curs:
-            values = (email, user_id)
-            curs.execute(
-                "UPDATE users SET email = %s WHERE user_id = %s;",
-                values,
-            )
-    conn.close()
-    return "Email modified"
+# @bp.patch("/emails")
+# @login_required
+# def modify_email():
+#     conn = psycopg2.connect(DSN)
+#     user_id = session["user_id"]
+#     email = request.form["email"]
+#     with conn:
+#         with conn.cursor() as curs:
+#             values = (email, user_id)
+#             curs.execute(
+#                 "UPDATE users SET email = %s WHERE user_id = %s;",
+#                 values,
+#             )
+#     conn.close()
+#     return "Email modified"
 
 
 @bp.patch("/usernames")
@@ -273,7 +297,7 @@ def fetch_pfp(user_id):
             data = curs.fetchone()
     conn.close()
     return send_from_directory(current_app.config["UPLOAD_FOLDER"], ".".join(data))
-    
+
 # FIXME?
 @bp.get("/<int:user_id>/comments")
 def fetch_user_comments(user_id):
