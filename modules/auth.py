@@ -42,4 +42,4 @@ def login():
 @bp.delete("/logout")
 def logout():
     session.clear()
-    return "Loged out"
+    return "Logged out"

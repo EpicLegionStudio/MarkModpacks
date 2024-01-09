@@ -74,11 +74,10 @@ def create_reply(parent_id):
     return "Reply created"
 
 
-@bp.patch("/")
+@bp.patch("/<int:comment_id>")
 @login_required
-def modify_comment():
+def modify_comment(comment_id):
     user_id = session["user_id"]
-    comment_id = request.form["comment_id"]
     content = request.form["content"]
     conn = psycopg2.connect(DSN)
     with conn:

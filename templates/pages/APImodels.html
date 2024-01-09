@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block header %}
+<title>TESTS</title>
+{% endblock %}
+
+{% block body %}
+<!-- IF YOU WANT TO TRY THEM, THEYRE AT /test -->
+<form id="create-user">
+    <input type="text" name="username" value="neuro">
+    <input type="text" name="email" value="neuro@gmail.com">
+    <input type="text" name="password_1" value="123">
+    <input type="text" name="password_2" value="123">
+</form>
+<button id="submit_button_1">Create user</button>
+
+<br>
+
+<form id="create-comment">
+    <input type="text" name="content" value="message here">
+</form>
+<button id="submit_button_2">Create comment</button>
+
+<br>
+
+<button id="submit_button_3">Log out</button>
+
+<br>
+
+<form id="login">
+    <input type="text" name="identification" value="meow@gmail.com">
+    <input type="text" name="password" value="123">
+</form>
+<button id="submit_button_4">Log in</button>
+
+<script>
+    const sumbit_button_1 = document.getElementById("submit_button_1")
+        sumbit_button_1.addEventListener(
+            "click",
+            async function () {
+                const myForm = new FormData(document.getElementById("create-user"))
+                const url = "http://127.0.0.1:5000/api/v1/users"
+                const request = await fetch(url, {
+                    method: "POST",
+                    body: myForm
+                })
+                console.log(await request.text())
+            }
+        )
+    const sumbit_button_2 = document.getElementById("submit_button_2")
+        sumbit_button_2.addEventListener(
+            "click",
+            async function () {
+                const myForm = new FormData(document.getElementById("create-comment"))
+                const url = "http://127.0.0.1:5000/api/v1/comments"
+                const request = await fetch(url, {
+                    method: "POST",
+                    body: myForm
+                })
+                console.log(await request.text())
+            }
+        )
+    const sumbit_button_3 = document.getElementById("submit_button_3")
+        sumbit_button_3.addEventListener(
+            "click",
+            async function () {
+                const url = "http://127.0.0.1:5000/api/v1/auth/logout"
+                const request = await fetch(url, {
+                    method: "DELETE",
+                })
+                console.log(await request.text())
+            }
+        )
+    const sumbit_button_4 = document.getElementById("submit_button_4")
+        sumbit_button_4.addEventListener(
+            "click",
+            async function () {
+                const myForm = new FormData(document.getElementById("login"))
+                const url = "http://127.0.0.1:5000/api/v1/auth/login"
+                const request = await fetch(url, {
+                    method: "POST",
+                    body: myForm
+                })
+                console.log(await request.text())
+            }
+        )
+</script>
+{% endblock %}

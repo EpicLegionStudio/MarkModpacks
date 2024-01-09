@@ -259,7 +259,7 @@ def modify_pfp():
     return "fail"
 
 
-@bp.get("/profile-pictures/<int:user_id>")
+@bp.get("/<int:user_id>/profile-pictures")
 def fetch_pfp(user_id):
     data = None
     conn = psycopg2.connect(DSN)
@@ -307,9 +307,9 @@ def fetch_user_likes(user_id):
     return return_val
 
 
-# FIXME?
+# FIXME? might need an eval
 @bp.patch("/links")
-def modify_likes():
+def modify_links():
     user_id = session["user_id"]
     links = request.form["links"]
     conn = psycopg2.connect(DSN)
@@ -326,7 +326,7 @@ def modify_likes():
 
 
 # FIXME?
-@bp.get("/links/<int:user_id>")
+@bp.get("/<int:user_id>/links")
 def fetch_links(user_id):
     conn = psycopg2.connect(DSN)
     return_val = None
@@ -360,7 +360,7 @@ def modify_biopgraphy():
 
 
 # FIXME?
-@bp.get("/biographies/<int:user_id>")
+@bp.get("/<int:user_id>/biographies")
 def fetch_biopgraphy(user_id):
     conn = psycopg2.connect(DSN)
     return_val = None

@@ -49,4 +49,4 @@ def inbox_page():
 
 @bp.route("/test")
 def test_message():
-    return render_template("pages/test.html")
+    return render_template("pages/APImodels.html")
