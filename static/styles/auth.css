@@ -121,6 +121,7 @@ button:active .button_top {
     font-size: 0.85em;
     -webkit-transition-duration: 1s cubic-bezier(.85, .15, .15, .85);
     transition-duration: 1s cubic-bezier(.85, .15, .15, .85);
+    cursor: pointer;
 }
 
 .switchBtn:hover {
