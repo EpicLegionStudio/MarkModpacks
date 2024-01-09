@@ -1,7 +1,7 @@
-let userId = "3";
+let userId = 1; // get from api
 
 function updateComments(sortBy = "newest", selectedElement = null) {
-    fetch("http://127.0.0.1:5000/api/messages/fetch")
+    fetch("api/v1/comments")
         .then((res) => res.json())
         .then((messages) => {
             let messagesArray = Object.entries(messages).map(([key, value]) => ({
@@ -10,11 +10,17 @@ function updateComments(sortBy = "newest", selectedElement = null) {
             }));
             messagesArray.sort((a, b) => {
                 if (sortBy === "newest") {
-                    return b.time - a.time;
+                    return b.creation_time - a.creation_time;
                 } else if (sortBy === "oldest") {
-                    return a.time - b.time;
+                    return a.creation_time - b.creation_time;
                 } else if (sortBy === "likes") {
-                    return b.likes_users_ids.length - a.likes_users_ids.length;
+                    if (a.liked_by === null) {
+                        a.liked_by = [];
+                    }
+                    if (b.liked_by === null) {
+                        b.liked_by = [];
+                    }
+                    return b.liked_by.length - a.liked_by.length;
                 } else {
                     return 0;
                 }
@@ -37,16 +43,18 @@ function updateComments(sortBy = "newest", selectedElement = null) {
 }
 
 function addMessage(message) {
-    if (message["parent_id"] == "None") {
-        let ddate = new Date(Number(message["time"]) * 1000);
+    console.log(message);
+    if (message["parent_id"] == null) {
+        let ddate = new Date(message["creation_time"]);
         let newMessage = document.getElementById("commentSection").appendChild(document.createElement("div"));
-        let newMessageID = message["message_id"];
+        let newMessageID = message["comment_id"];
         let newContent = message["content"];
         let newUsername = message["username"];
         let newUserID = message["user_id"];
-        let newLikes = message["likes_count"];
+        let newLikes = 0;
+        if (message["liked_by"] !== null) newLikes = message["liked_by"].length;
         let newReplies = message["children_ids"].length;
-        let pfpSrc = message["pfp_url"];
+        let pfpSrc = `http://127.0.0.1:5000/api/v1/users/${newUserID}/profile-pictures`;
         let newDate = "&nbsp;" + (ddate.getMonth() + 1) + "/" + ddate.getDate() + "/" + ddate.getFullYear();
         newMessage.classList.add("comment");
         newMessage.classList.add(newMessageID);
@@ -138,12 +146,13 @@ function addMessage(message) {
 }
 
 function addReply(index, parent, message, replyOfReply = false) {
-    let ddate = new Date(Number(message["time"]) * 1000);
+    let ddate = new Date(message["creation_time"]);
     let newContent = message["content"];
     let newUsername = message["username"];
     let newUserID = message["user_id"];
-    let newLikes = message["likes_count"];
-    let pfpSrc = message["pfp_url"];
+    let newLikes = 0;
+    if (message["liked_by"] !== null) newLikes = message["liked_by"].length;
+    let pfpSrc = `http://127.0.0.1:5000/api/v1/users/${newUserID}/profile-pictures`;
     let newDate = "&nbsp;" + (ddate.getMonth() + 1) + "/" + ddate.getDate() + "/" + ddate.getFullYear();
     if (replyOfReply) {
         let parentUsername = parent.getElementsByClassName("username")[0];
@@ -152,7 +161,7 @@ function addReply(index, parent, message, replyOfReply = false) {
     }
     let parentParagraph = parent.getElementsByClassName("commentParagraphContainer")[0];
     let newMessage = parentParagraph.appendChild(document.createElement("div"));
-    let newMessageID = message["message_id"];
+    let newMessageID = message["comment_id"];
     newMessage.classList.add("replyCommentContainer");
     newMessage.classList.add(newMessageID);
     newMessage.onmouseover = function () {
@@ -237,20 +246,20 @@ function addReply(index, parent, message, replyOfReply = false) {
 }
 
 function writeComment() {
-    if (userId === "") {
-        alert("Please log in to comment!");
-        return;
-    }
     let commentBox = document.getElementById("commentBox");
     let comment = commentBox.value;
-    fetch("http://127.0.0.1:5000/api/messages/create/" + userId + "/" + comment).then(updateComments());
+    let form = new FormData();
+    form.append("content", comment);
+    fetch("api/v1/comments", {
+        method: "POST",
+        body: form,
+    }).then((res) => {
+        console.log(res);
+        updateComments();
+    });
 }
 
 function writeReply(submitButton) {
-    if (userId === "") {
-        alert("Please log in to comment!");
-        return;
-    }
     let likeReplyReportContainer = submitButton.parentElement.parentElement;
     let replyBox = likeReplyReportContainer.getElementsByClassName("replyBox")[0];
     let reply = replyBox.value;
@@ -274,7 +283,7 @@ function showCommentButtons(parentElement) {
 function hideCommentButtons(parentElement) {
     let reportButton = parentElement.getElementsByClassName("reportButton")[0];
     let moreButton = parentElement.getElementsByClassName("moreButton")[0];
-    if (!moreButton.classListmainains("moreButtonExpanded")) {
+    if (!moreButton.classList.contains("moreButtonExpanded")) {
         reportButton.style.visibility = "hidden";
         moreButton.style.visibility = "hidden";
     }

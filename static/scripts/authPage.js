@@ -62,6 +62,8 @@ signInForm.addEventListener("submit", function (event) {
         method: "POST",
         body: form,
     }).then((res) => {
-        console.log(res);
+        if (res.status === 200) {
+            window.location.href = "/home";
+        }
     });
 });
