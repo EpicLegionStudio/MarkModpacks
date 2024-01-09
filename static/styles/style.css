@@ -395,7 +395,6 @@ html.lenis {
     opacity: 0;
     max-width: 80%;
     transition: opacity 0.1s ease-in-out;
-    
 }
 
 .mainTitle3.reveal {
@@ -454,7 +453,28 @@ html.lenis {
     background: white;
     mix-blend-mode: difference;
     z-index: 50;
-    transition: transform 0.07s linear;
+    transition: transform 0.07s linear, width 0.2s, height 0.2s, background 0.2s;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#circle-cursor.DownloadCursor {
+    background: #f2f2f2;
+    width: 8vw;
+    height: 8vw;
+    mix-blend-mode: normal;
+    transform: scale(3) translate(-1.5vw, -1.5vw);
+}
+#circle-cursor.DownloadCursor h1 {
+    opacity: 1;
+}
+
+#circle-cursor h1 {
+    opacity: 0;
+    font-weight: 500;
+    font-size: 1vw;
+    font-family: "Krona one", sans-serif;
 }
 
 body:not(.hideCursor) {

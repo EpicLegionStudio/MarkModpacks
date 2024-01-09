@@ -145,7 +145,7 @@ button:active .button_top {
     transform: translateY(0);
 }
 
-.thirdContainerBoxTitle p {
+.thirdContainerCard p {
     position: relative;
     font-family: "popW", sans-serif;
     color: rgb(244, 239, 236);

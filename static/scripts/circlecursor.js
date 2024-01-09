@@ -1,4 +1,5 @@
 const cursor = document.getElementById("circle-cursor");
+const modCards = document.querySelectorAll(".thirdContainerCard");
 
 document.addEventListener("mousemove", function (e) {
     let x = e.clientX;
@@ -15,4 +16,13 @@ document.addEventListener("mousemove", function (e) {
     } else {
         cursor.style.transform = `translate(${x - radius}px, ${y - radius}px) scale(1)`;
     }
+});
+
+modCards.forEach((card) => {
+    card.addEventListener("mouseenter", () => {
+        cursor.classList.add("DownloadCursor");
+    });
+    card.addEventListener("mouseleave", () => {
+        cursor.classList.remove("DownloadCursor");
+    });
 });
