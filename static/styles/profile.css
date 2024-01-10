@@ -109,12 +109,14 @@ mainainer {
 }
 
 .menuContainer .signOut {
-    display: flex;
     color: rgb(165, 42, 42, 0.6);
+}
+.signOut::after {
+    background: brown !important;
 }
 
 .signOut:hover {
-    color: brown;
+    color: brown !important;
 }
 
 .rightContainer {
