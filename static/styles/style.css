@@ -257,14 +257,12 @@ html.lenis {
     justify-content: right;
     border-radius: 1em;
     height: 4.75em;
-    width: 13.5em;
     margin-top: 2rem;
     overflow: hidden;
     transition: width 0.6s cubic-bezier(0.5, 0, 0.1, 1);
 }
 
 .profileTitleContainer {
-    width: 7em;
     height: 3.4em;
     background-color: rgb(13, 18, 28);
     color: rgb(233, 209, 173);
@@ -275,6 +273,8 @@ html.lenis {
     display: flex;
     align-items: center;
     justify-content: space-evenly;
+    padding-left: 1em;
+    padding-right: 1em;
     margin-right: 0.2em;
 }
 
@@ -282,7 +282,6 @@ html.lenis {
     display: flex;
     flex-direction: row;
     position: absolute;
-    right: 13.5em;
     cursor: pointer;
     overflow: hidden;
 }
@@ -301,6 +300,7 @@ html.lenis {
 .profileSignIn a {
     text-decoration: none;
     color: rgb(233, 209, 173);
+    margin-right: .4em;
 }
 
 #ProfilePFP {
