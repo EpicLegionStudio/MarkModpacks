@@ -449,13 +449,13 @@ html.lenis {
 }
 
 #circle-cursor {
-    width: 2vw;
-    height: 2vw;
+    width: 1.75vw;
+    height: 1.75vw;
     border-radius: 50%;
     position: fixed;
     top: 0;
     left: 0;
-    transform: translate(-2vw, -2vw);
+    transform: translate(-1.75vw, -1.75vw);
     pointer-events: none;
     background: white;
     mix-blend-mode: difference;
@@ -475,7 +475,7 @@ html.lenis {
     width: 5vw;
     height: 5vw;
     mix-blend-mode: normal;
-    transform: scale(3) translate(-2vw, -2vw);
+    transform: scale(3) translate(-1.75vw, -1.75vw);
 }
 #circle-cursor.DownloadCursor h1 {
     opacity: 1;
