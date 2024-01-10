@@ -60,6 +60,7 @@ mainainer {
     background-color: rgb(11, 31, 51);
     font-family: "blockFont", sans-serif;
     font-size: 2.7em;
+    line-height: 1em;
     color: rgb(233, 209, 173);
 }
 
@@ -69,7 +70,7 @@ mainainer {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 1.25em;
+    gap: 1.5em;
     white-space: nowrap;
 }
 
