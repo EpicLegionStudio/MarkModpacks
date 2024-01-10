@@ -47,6 +47,13 @@ function init() {
     //     const img = new Image();
     //     img.src = image;
     // });
+    if (document.cookie.includes("user")) {
+        const username = document.cookie.split("user=")[1].split("|")[0];
+        const userId = document.cookie.split("user=")[1].split("|")[1];
+        document.getElementById("profileSignInUsername").innerHTML = username;
+        document.getElementById("ProfilePFP").children[0].src = `http://127.0.0.1:5000/api/v1/users/${userId}/profile-pictures`;
+        document.getElementById("selfCommentUsername").innerHTML = "Signed in as " + username;
+    }
     document.querySelector(".loadingScreen").classList.add("hideLoader");
     setTimeout(function () {
         // Start blinking after 1.1 sec
