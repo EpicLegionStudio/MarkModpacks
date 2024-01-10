@@ -14,14 +14,6 @@ window.addEventListener("scroll", function () {
     const pagination = document.querySelector(".pagination");
     const imageGallery = document.getElementById("ImageGallery");
 
-    // console.log(scrollPosition / bannerHeight);
-
-    /*
-    3.5 - 4.5: 2c elements
-    5.5 - 6.5: 3c transition
-    6.5 - 12.5: 3c elements
-    */
-
     if (scrollPosition < bannerHeight / 2) {
         banner.style.scale = 1 - scrollPosition / bannerHeight / 20;
     } else {

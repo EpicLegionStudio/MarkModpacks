@@ -50,18 +50,6 @@ mainainer {
     display: flex;
 }
 
-.leftContainer {
-    height: 100%;
-    width: 30%;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background-color: rgb(11, 31, 51);
-    font-family: "blockFont", sans-serif;
-    font-size: 1em;
-    color: rgb(233, 209, 173);
-}
-
 .leftFixed {
     position: fixed;
     height: 100%;
@@ -71,7 +59,7 @@ mainainer {
     justify-content: center;
     background-color: rgb(11, 31, 51);
     font-family: "blockFont", sans-serif;
-    font-size: 3em;
+    font-size: 2.7em;
     color: rgb(233, 209, 173);
 }
 
@@ -82,6 +70,7 @@ mainainer {
     align-items: center;
     justify-content: center;
     gap: 1.25em;
+    white-space: nowrap;
 }
 
 .goBack {
@@ -95,15 +84,31 @@ mainainer {
     font-family: "mutantOutline", sans-serif;
 }
 
-.menuContainer .myProfile:hover,
-.settings:hover,
-.inbox:hover,
+.menuContainer div:hover,
 .active {
     font-family: "blockFont", sans-serif;
     color: rgb(233, 209, 173);
 }
 
-.signOut {
+.menuContainer div::after {
+    content: "";
+    display: block;
+    width: 0;
+    height: 3px;
+    background: rgb(233, 209, 173);
+    border-radius: 2px;
+    transition: width 0.4s cubic-bezier(0.075, 0.82, 0.165, 1);
+}
+
+.menuContainer div:hover:after {
+    width: 100%;
+}
+
+.active::after {
+    width: 100% !important;
+}
+
+.menuContainer .signOut {
     display: flex;
     color: rgb(165, 42, 42, 0.6);
 }
