@@ -20,7 +20,7 @@ menuIcon.onmouseenter = function () {
 };
 
 menuBackground.onmouseleave = function () {
-    menuBackground.style.width = `calc(4.9em + ${profileTitleContainer.clientWidth}px)`;
+    menuBackground.style.width = `calc(4.5em + ${profileTitleContainer.clientWidth}px)`;
     menuBars.forEach((bar) => {
         bar.classList.remove("navArrow");
     });

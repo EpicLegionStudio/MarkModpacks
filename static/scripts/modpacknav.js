@@ -54,7 +54,7 @@ function init() {
         document.getElementById("ProfilePFP").children[0].src = `http://127.0.0.1:5000/api/v1/users/${userId}/profile-pictures`;
         document.getElementById("selfCommentUsername").innerHTML = "Signed in as " + username;
     }
-    document.querySelector(".viewMoreIconBackground").style.width = `calc(4.9em + ${document.querySelector(".profileTitleContainer").clientWidth}px)`;
+    document.querySelector(".viewMoreIconBackground").style.width = `calc(4.5em + ${document.querySelector(".profileTitleContainer").clientWidth}px)`;
     document.querySelector(".loadingScreen").classList.add("hideLoader");
     setTimeout(function () {
         // Start blinking after 1.1 sec
