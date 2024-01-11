@@ -19,13 +19,16 @@ document.addEventListener("mousemove", function (e) {
 });
 
 downloadable.forEach((card) => {
-    card.addEventListener("mouseenter", () => {
+    card.addEventListener("mouseenter", (e) => {
+        if (e.target.id == "Summary") {
+            cursor.style.background = "rgb(233, 209, 173)";
+        } else {
+            cursor.style.background = "white";
+        }
         cursor.classList.add("DownloadCursor");
     });
     card.addEventListener("mouseleave", () => {
         cursor.classList.remove("DownloadCursor");
-    });
-    card.addEventListener("mousemove", () => {
-        cursor.classList.add("DownloadCursor");
+        cursor.style.background = "white";
     });
 });

@@ -498,13 +498,12 @@ html.lenis {
     mix-blend-mode: difference;
     z-index: 50;
     transition: transform 0.07s linear, width 0.2s, height 0.2s, background 0.2s;
-
     display: flex;
     align-items: center;
     justify-content: center;
 }
 #circle-cursor.DownloadCursor {
-    background: #f2f2f2;
+    background: white;
     width: 5vw;
     height: 5vw;
     mix-blend-mode: normal;
