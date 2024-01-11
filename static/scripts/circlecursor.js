@@ -1,5 +1,5 @@
 const cursor = document.getElementById("circle-cursor");
-const modCards = document.querySelectorAll(".thirdContainerCard");
+const modCards = document.querySelectorAll(".thirdContainerBox");
 
 document.addEventListener("mousemove", function (e) {
     let x = e.clientX;
@@ -24,5 +24,8 @@ modCards.forEach((card) => {
     });
     card.addEventListener("mouseleave", () => {
         cursor.classList.remove("DownloadCursor");
+    });
+    card.addEventListener("mousemove", () => {
+        cursor.classList.add("DownloadCursor");
     });
 });
