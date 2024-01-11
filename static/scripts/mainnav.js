@@ -2,11 +2,16 @@ const menuIcon = document.getElementById("viewMoreIcon");
 const menuBackground = document.querySelector(".viewMoreIconBackground");
 const titleTabs = document.querySelectorAll(".titleTab");
 const profileTitleContainer = document.querySelector(".profileTitleContainer");
+const menuBars = Array.from(menuIcon.children);
 
 menuIcon.onmouseenter = function () {
     const titleTabsWidth = document.getElementById("titleTabs").clientWidth;
-    document.getElementById("titleTabs").style.right = `calc(4.5em + ${profileTitleContainer.clientWidth}px)`;
+    document.getElementById("titleTabs").style.right = `calc(1.75em + ${profileTitleContainer.clientWidth}px)`;
     menuBackground.style.width = `calc(4.5em + ${profileTitleContainer.clientWidth + titleTabsWidth}px)`;
+    menuBars.forEach((bar) => {
+        bar.classList.add("arrow");
+    });
+    menuIcon.style.right = `calc(${titleTabsWidth}px)`;
     for (let i = 0; i < titleTabs.length; i++) {
         setTimeout(() => {
             titleTabs[i].style.transform = "translateY(0)";
@@ -16,6 +21,10 @@ menuIcon.onmouseenter = function () {
 
 menuBackground.onmouseleave = function () {
     menuBackground.style.width = `calc(4.9em + ${profileTitleContainer.clientWidth}px)`;
+    menuBars.forEach((bar) => {
+        bar.classList.remove("arrow");
+    });
+    menuIcon.style.right = 0;
     for (let i = titleTabs.length - 1; i >= 0; i--) {
         setTimeout(() => {
             titleTabs[i].style.transform = "translateY(-100%)";
