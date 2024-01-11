@@ -123,10 +123,14 @@ window.addEventListener("scroll", function () {
                     imageContainer.style.top = `${0 + scrollPercent * (-56.25 - 0)}vh`;
                 }
                 imageContainer.style.borderRadius = `${1.75 - scrollPercent * (1.75 - 0)}vw`;
+                secondContainerElements[0].style.filter = `blur(${scrollPercent * 5}px)`;
+                secondContainerNav.style.filter = `blur(${scrollPercent * 5}px)`;
             } else {
                 imageContainer.classList.remove("transition3C");
                 imageContainer.style.width = "50vw";
                 imageContainer.style.height = "87.5vh";
+                secondContainerElements[0].style.filter = `blur(0px)`;
+                secondContainerNav.style.filter = `blur(0px)`;
             }
         } else {
             let thirdContainerTransition = document.getElementById("thirdcontainer-transition");
@@ -138,6 +142,8 @@ window.addEventListener("scroll", function () {
         thirdContainerTransition.style.transform = `translateY(-10%)`;
         secondContainer.style.position = "absolute";
         secondContainerNav.style.position = "absolute";
+        secondContainerElements[0].style.filter = `blur(5px)`;
+        secondContainerNav.style.filter = `blur(5px)`;
     }
 });
 

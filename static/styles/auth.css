@@ -98,6 +98,15 @@ button {
     width: 5.5em;
 }
 
+#errors {
+    display: flex;
+    color: rgb(137, 60, 60);
+    font-family: "popW";
+    font-size: 0.85em;
+    -webkit-transition-duration: 1s cubic-bezier(0.85, 0.15, 0.15, 0.85);
+    transition-duration: 1s cubic-bezier(0.85, 0.15, 0.15, 0.85);
+}
+
 .button_top {
     display: block;
     box-sizing: border-box;

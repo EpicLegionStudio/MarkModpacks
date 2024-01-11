@@ -80,6 +80,7 @@
                 <div class="center">
                     <div class="heading">SIGN UP</div>
                     <form autocomplete="on" id="signUpForm">
+                        <p id="errors">passwords do not match</p>
                         <div class="input-container">
                             <input
                                 required
@@ -146,7 +147,7 @@
                             />
                         </div>
 
-                        <button type="submit">
+                        <button type="submit" id="signUpSubmit">
                             <span class="button_top">Sign Up</span>
                         </button>
                         <a class="switchBtn">Already have an account? Sign In</a>

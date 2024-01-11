@@ -2,11 +2,25 @@ let imageIndex = 0;
 let imageGallery = document.getElementById("ImageGallery");
 const imageContainer = document.querySelector(".imageContainer");
 
+let imageGalleryIsAnimating = false;
+
+imageGallery.addEventListener("transitionend", function () {
+    imageGalleryIsAnimating = false;
+});
+
+imageGallery.addEventListener("transitionstart", function () {
+    imageGalleryIsAnimating = true;
+});
+
+imageGallery.addEventListener("transitioncancel", function () {
+    imageGalleryIsAnimating = false;
+});
+
 function changeSelectedImage() {
     hoveredMini = document.querySelector(".miniImage:hover");
     selectedMini = document.querySelector(".imageSelected");
 
-    if (hoveredMini === selectedMini) {
+    if (hoveredMini === selectedMini || imageGalleryIsAnimating) {
         return;
     }
 
@@ -161,6 +175,9 @@ document.addEventListener("mousemove", function (e) {
 });
 
 function showNextImage() {
+    if (imageGalleryIsAnimating) {
+        return;
+    }
     imageIndex++;
     if (imageIndex > 4) {
         imageIndex = 0;
@@ -180,6 +197,9 @@ function showNextImage() {
 }
 
 function showPreviousImage() {
+    if (imageGalleryIsAnimating) {
+        return;
+    }
     imageIndex--;
     if (imageIndex < 0) {
         imageIndex = 4;

@@ -192,6 +192,8 @@ function setActive(clickedBtn) {
     clickedBtn.classList.add("selected");
 }
 
+let modpackNavIsAnimating = false;
+
 const sliderBackgroundEl = document.getElementById("SliderBackground");
 const versionsTextEl = document.getElementById("VersionsText");
 const TitleEl = document.getElementById("Title");
@@ -199,11 +201,26 @@ const SummaryEl = document.getElementById("Summary");
 const VersionContainer = document.getElementById("Versions");
 const DownloadTextEl = document.getElementById("DownloadsText");
 
+SummaryEl.addEventListener("transitionend", () => {
+    if (document.querySelector(".GOUP") === null) {
+        modpackNavIsAnimating = false;
+    }
+});
+
+SummaryEl.addEventListener("transitionstart", () => {
+    modpackNavIsAnimating = true;
+});
+
+SummaryEl.addEventListener("transitioncancel", () => {
+    modpackNavIsAnimating = false;
+});
+
 function changeDetails(data, firstLoad = false) {
     const { selectedOptionIndex, title, summary, downloadText, versionText, prefix = "DL" } = data;
 
     if (!firstLoad) {
         if (selectedOption === selectedOptionIndex) return;
+        if (modpackNavIsAnimating) return;
     }
 
     // Only Have the version interval for dying light
