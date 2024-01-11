@@ -50,14 +50,14 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: rgb(244, 239, 236);}
+    background-color: rgb(244, 239, 236);
+}
 
 main {
     overflow: hidden;
     position: relative;
-    width: 65vw;
+    width: 60em;
     height: 550px;
-
     background: linear-gradient(rgb(11, 31, 50), rgb(17, 47, 75));
     box-shadow: 7px 7px black;
 }
@@ -69,7 +69,7 @@ main {
     justify-content: center;
     flex-direction: column;
 
-    width: 40vw;
+    width: 40em;
     height: 100%;
     -webkit-transition: -webkit-transform 1.2s cubic-bezier(0.85, 0.15, 0.15, 0.85);
     transition: -webkit-transform 1.2s cubic-bezier(0.85, 0.15, 0.15, 0.85);
@@ -143,11 +143,11 @@ button:active .button_top {
 .sub-container {
     overflow: hidden;
     position: absolute;
-    left: 40vw;
+    left: 40em;
     top: 0;
-    width: 65vw;
+    width: 60em;
     height: 100%;
-    padding-left: 25vw;
+    padding-left: 20em;
     background: linear-gradient(rgb(11, 31, 50), rgb(17, 47, 75));
 
     -webkit-transition: -webkit-transform 1.2s cubic-bezier(0.85, 0.15, 0.15, 0.85);
@@ -156,8 +156,8 @@ button:active .button_top {
 }
 
 main.switch .sub-container {
-    -webkit-transform: translate3d(-40vw, 0, 0);
-    transform: translate3d(-40vw, 0, 0);
+    -webkit-transform: translate3d(-40em, 0, 0);
+    transform: translate3d(-40em 0, 0);
 }
 
 .img {
@@ -166,9 +166,8 @@ main.switch .sub-container {
     position: absolute;
     left: 0;
     top: 0;
-    width: 25vw;
+    width: 20em;
     height: 100%;
-    padding-top: 360px;
 }
 
 .img:before {
@@ -176,7 +175,7 @@ main.switch .sub-container {
     position: absolute;
     right: 0;
     top: 0;
-    width: 65vw;
+    width: 60em;
     height: 100%;
     background-image: url(/static/images/auth1.png);
     background-size: cover;
@@ -195,8 +194,8 @@ main.switch .sub-container {
 }
 
 main.switch .img:before {
-    -webkit-transform: translate3d(40vw, 0, 0);
-    transform: translate3d(40vw, 0, 0);
+    -webkit-transform: translate3d(40em, 0, 0);
+    transform: translate3d(40em, 0, 0);
 }
 
 .sign-in {
@@ -209,13 +208,13 @@ main.switch .sign-in {
     transition-timing-function: cubic-bezier(0.85, 0.15, 0.15, 0.85);
     -webkit-transition-duration: 1.2s;
     transition-duration: 1.2s;
-    -webkit-transform: translate3d(40vw, 0, 0);
-    transform: translate3d(40vw, 0, 0);
+    -webkit-transform: translate3d(40em, 0, 0);
+    transform: translate3d(40em, 0, 0);
 }
 
 .sign-up {
-    -webkit-transform: translate3d(-60vw, 0, 0);
-    transform: translate3d(-60vw, 0, 0);
+    -webkit-transform: translate3d(-60em, 0, 0);
+    transform: translate3d(-60em, 0, 0);
 }
 
 main.switch .sign-up {
@@ -311,6 +310,7 @@ input {
     display: none;
 }
 
+/* For screen under 500px */
 @media only screen and (max-width: 500px) {
     #closeIcon {
         display: block;
