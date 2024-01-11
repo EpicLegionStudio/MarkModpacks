@@ -181,6 +181,10 @@ button:active .button_top {
     background-image: url(..//images/TUHP.png);
 }
 
+.funPackImg{
+    background-image: url(..//images/funpackImage.png);
+}
+
 .parent {
     color: rgb(233, 209, 173);
     font-family: "krona one", sans-serif;
