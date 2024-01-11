@@ -9,7 +9,7 @@ menuIcon.onmouseenter = function () {
     document.getElementById("titleTabs").style.right = `calc(1.75em + ${profileTitleContainer.clientWidth}px)`;
     menuBackground.style.width = `calc(4.5em + ${profileTitleContainer.clientWidth + titleTabsWidth}px)`;
     menuBars.forEach((bar) => {
-        bar.classList.add("arrow");
+        bar.classList.add("navArrow");
     });
     menuIcon.style.right = `calc(${titleTabsWidth}px)`;
     for (let i = 0; i < titleTabs.length; i++) {
@@ -22,7 +22,7 @@ menuIcon.onmouseenter = function () {
 menuBackground.onmouseleave = function () {
     menuBackground.style.width = `calc(4.9em + ${profileTitleContainer.clientWidth}px)`;
     menuBars.forEach((bar) => {
-        bar.classList.remove("arrow");
+        bar.classList.remove("navArrow");
     });
     menuIcon.style.right = 0;
     for (let i = titleTabs.length - 1; i >= 0; i--) {
