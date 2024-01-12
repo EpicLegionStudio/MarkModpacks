@@ -253,27 +253,32 @@ function changeDetails(data, firstLoad = false) {
         VersionContainer.classList.remove("GOUP");
     }, 700);
 
-    imageIndex = 0;
-    pagination[0].classList.add("changeModpack");
-    const activeCollection = document.querySelector(".activeCollection");
-    document.querySelector(".border").style.transform = `translateX(0)`;
-    document.querySelector(".big-border").style.transform = `translateX(0)`;
-    setTimeout(() => {
-        activeCollection.classList.remove("activeCollection");
-        document.getElementById(`${prefix}ImageGallery`).classList.add("activeCollection");
-        Array.from(document.querySelector(".imageSelected")).forEach((img) => img.classList.remove("imageSelected"));
-        document.getElementById("i0").classList.add("imageSelected");
-        document.getElementById("bi0").classList.add("imageSelected");
-        for (let i = 0; i < 5; i++) {
-            // enlargedImageContainer.children[i].src = `../static/images/${prefix + (i + 1)}.png`;
-            pagination.forEach((pagination) => (pagination.children[i].children[0].src = `../static/images/${prefix + (i + 1)}.png`));
-        }
-    }, 300);
-    setTimeout(() => {
-        pagination[0].classList.remove("changeModpack");
-        activeCollection.style.translate = "";
-    }, 1000);
-
+    if (!firstLoad) {
+        imageIndex = 0;
+        pagination[0].classList.add("changeModpack");
+        const activeCollection = document.querySelector(".activeCollection");
+        document.querySelector(".border").style.transform = `translateX(0)`;
+        document.querySelector(".big-border").style.transform = `translateX(0)`;
+        setTimeout(() => {
+            activeCollection.classList.add("inactiveSoon");
+            document.getElementById(`${prefix}ImageGallery`).classList.add("activeSoon");
+            Array.from(document.querySelector(".imageSelected")).forEach((img) => img.classList.remove("imageSelected"));
+            document.getElementById("i0").classList.add("imageSelected");
+            document.getElementById("bi0").classList.add("imageSelected");
+            for (let i = 0; i < 5; i++) {
+                // enlargedImageContainer.children[i].src = `../static/images/${prefix + (i + 1)}.png`;
+                pagination.forEach((pagination) => (pagination.children[i].children[0].src = `../static/images/${prefix + (i + 1)}.png`));
+            }
+        }, 300);
+        setTimeout(() => {
+            pagination[0].classList.remove("changeModpack");
+            activeCollection.style.translate = "";
+            document.getElementById(`${prefix}ImageGallery`).classList.remove("activeSoon");
+            document.getElementById(`${prefix}ImageGallery`).classList.add("activeCollection");
+            activeCollection.classList.remove("inactiveSoon");
+            activeCollection.classList.remove("activeCollection");
+        }, 1000);    
+    }
     versionsTextEl.style.transform = `translateY(0em)`;
 }
 
