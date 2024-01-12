@@ -50,9 +50,11 @@ mainainerSettings {
 }
 
 .rightContainerSettings {
+    position: absolute;
     display: flex;
     flex-direction: column;
     align-items: center;
+    left: 30vw;
     width: 70%;
 }
 
@@ -143,7 +145,7 @@ textarea {
     transition: background-color 0s ease-in-out;
 }
 
-#linkBox,
+.linkBox,
 #changeEmail,
 #verifyEmail,
 #changePassword {
