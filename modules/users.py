@@ -120,7 +120,7 @@ def password_validation(input):
         return False
     if not(len(input) >= 8 and len(input) <= 15):
         return False
-    if re.search("[^!@#$()_+<>.?/\-a-zA-Z0-9]", input):
+    if re.search("[^!@#$_\-+<>.?a-zA-Z0-9]", input):
         return False
     return True
 
