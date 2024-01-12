@@ -279,7 +279,7 @@
 .imageCollection.activeCollection {
     z-index: 3;
     left: 0%;
-    clip-path: inset(0 80% 0 0);
+    clip-path: inset(0 0 0 0);
     transition: translate 0.3s ease-in-out;
 }
 
