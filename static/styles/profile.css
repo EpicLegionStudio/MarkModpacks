@@ -121,9 +121,11 @@ mainainer {
 }
 
 .rightContainer {
+    position: absolute;
     display: flex;
     flex-direction: column;
     width: 70%;
+    left: 30vw;
     align-items: center;
     justify-content: center;
 }
