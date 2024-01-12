@@ -1,6 +1,6 @@
 let userId = 1; // get from api
 
-function updateComments(sortBy = "newest", selectedElement = null) {
+function updateComments(sortBy = "likes", selectedElement = null) {
     fetch("api/v1/comments")
         .then((res) => res.json())
         .then((messages) => {

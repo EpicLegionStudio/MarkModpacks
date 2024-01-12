@@ -288,6 +288,7 @@ html.lenis {
 
 .titleTab {
     position: relative;
+    text-decoration: none;
     color: rgb(233, 209, 173);
     font-family: "blockFont", sans-serif;
     margin-left: 1.75em;

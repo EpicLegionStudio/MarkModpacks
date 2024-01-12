@@ -44,7 +44,7 @@
                         <div id="titleTabs" class="hideCursor">
                             <a class="titleTab">Less Motion</a>
                             <a class="titleTab">Contact Us</a>
-                            <a class="titleTab">Settings</a>    
+                            <a class="titleTab" id="settingsTab">Settings</a>    
                         </div>
                         <div id="viewMoreIcon">
                             <span id="viewMoreTop"></span>
@@ -53,7 +53,7 @@
                         </div>
                         <div class="profileTitleContainer hideCursor">
                             <div class="profileSignIn">
-                                <a href="http://127.0.0.1:5000/auth" id="profileSignInUsername">SIGN IN</a>
+                                <a href="auth" id="profileSignInUsername">SIGN IN</a>
                             </div>
                             <div id="ProfilePFP">
                                 <img src="../static/images/account_3033143(2).png">
@@ -469,13 +469,13 @@
                         <img src="/static/images/triangleArrow.png" id="sortArrow">
                     </div>
                     <div id="sortByOptions">
-                        <a class="sortByOption sortBySelected" onclick="updateComments('newest', this)" id="sortNew">
+                        <a class="sortByOption" onclick="updateComments('newest', this)" id="sortNew">
                             Newest
                         </a>
                         <a class="sortByOption" onclick="updateComments('oldest', this)" id="sortOld">
                             Oldest
                         </a>
-                        <a class="sortByOption" onclick="updateComments('likes', this)" id="sortLikes">
+                        <a class="sortByOption sortBySelected" onclick="updateComments('likes', this)" id="sortLikes">
                             Likes
                         </a>
                     </div>

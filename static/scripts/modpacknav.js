@@ -53,6 +53,14 @@ function init() {
         document.getElementById("profileSignInUsername").innerHTML = username;
         document.getElementById("ProfilePFP").children[0].src = `http://127.0.0.1:5000/api/v1/users/${userId}/profile-pictures`;
         document.getElementById("selfCommentUsername").innerHTML = "Signed in as " + username;
+        fetch("api/v1/users/", {
+            method: "GET",
+        }).then((res) => {
+            if (res.status === 200) {
+                document.getElementById("profileSignInUsername").href = "profile";
+                document.getElementById("settingsTab").href = "settings";
+            }
+        });
     }
     document.querySelector(".leftSecondContainer").style.filter = "";
     document.querySelector(".secondContainerNavContainer").style.filter = "";
@@ -279,7 +287,7 @@ function changeDetails(data, firstLoad = false) {
             document.getElementById(`${prefix}ImageGallery`).classList.add("activeCollection");
             activeCollection.classList.remove("inactiveSoon");
             activeCollection.classList.remove("activeCollection");
-        }, 1000);    
+        }, 1000);
     }
     versionsTextEl.style.transform = `translateY(0em)`;
 }

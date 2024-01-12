@@ -4,6 +4,12 @@
     box-sizing: border-box;
 }
 
+body {
+    -ms-overflow-style: none;
+    overflow-x: hidden;
+    scrollbar-width: none;
+}
+
 *::selection {
     background-color: rgb(64, 70, 85);
 }
@@ -53,7 +59,7 @@ mainainer {
 .leftFixed {
     position: fixed;
     height: 100%;
-    width: 30%;
+    width: 30vw;
     flex-direction: column;
     align-items: center;
     justify-content: center;
