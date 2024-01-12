@@ -162,7 +162,14 @@ def create_user():
     else:
         return "Passwords do not match"
 
-
+@bp.get("/")
+def get_user_basic_informations():
+    return {
+        "user_id":session["user_id"],
+        "username":session["username"]
+    }
+    
+    
 # FIXME ?
 @bp.delete("/")
 @login_required
