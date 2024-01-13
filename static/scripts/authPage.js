@@ -120,7 +120,7 @@ signInForm.addEventListener("submit", function (event) {
     })
         .then((res) => res.json())
         .then((data) => {
-            document.cookie = `user=${data.username}|${data.user_id}; path=/home;`;
+            document.cookie = `user=${data.username}|${data.user_id}|; path=/home;`;
             window.location.href = "/home";
         });
 });

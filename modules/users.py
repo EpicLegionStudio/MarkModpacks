@@ -120,7 +120,7 @@ def password_validation(input):
         return False
     if not(len(input) >= 8 and len(input) <= 15):
         return False
-    if re.search("[^!@#$()_+<>.?/\-a-zA-Z0-9]", input):
+    if re.search("[^!@#$_\-+<>.?a-zA-Z0-9]", input):
         return False
     return True
 
@@ -162,7 +162,14 @@ def create_user():
     else:
         return "Passwords do not match"
 
-
+@bp.get("/")
+def get_user_basic_informations():
+    return {
+        "user_id":session["user_id"],
+        "username":session["username"]
+    }
+    
+    
 # FIXME ?
 @bp.delete("/")
 @login_required

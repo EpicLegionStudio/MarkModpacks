@@ -288,6 +288,7 @@ html.lenis {
 
 .titleTab {
     position: relative;
+    text-decoration: none;
     color: rgb(233, 209, 173);
     font-family: "blockFont", sans-serif;
     margin-left: 1.75em;
@@ -338,7 +339,7 @@ html.lenis {
 
 #viewMoreMiddle {
     opacity: 1;
-    transition: opacity 0s 0.4s;
+    transition: opacity 0s 0.5s;
 }
 
 #viewMoreMiddle.navArrow {
@@ -349,14 +350,14 @@ html.lenis {
     margin-top: 0.7em;
     transform: rotate(0);
     transform-origin: 100% 50%;
-    transition: margin-top 0.4s 0.4s cubic-bezier(0.5, 0, 0.1, 1), transform 0.4s cubic-bezier(0.5, 0, 0.1, 1);
+    transition: margin-top 0.5s 0.5s cubic-bezier(0.5, 0, 0.1, 1), transform 0.5s cubic-bezier(0.5, 0, 0.1, 1);
 }
 
 #viewMoreBottom {
     margin-bottom: 0.7em;
     transform: rotate(0);
     transform-origin: 100% 50%;
-    transition: margin-bottom 0.4s 0.4s cubic-bezier(0.5, 0, 0.1, 1), transform 0.4s cubic-bezier(0.5, 0, 0.1, 1);
+    transition: margin-bottom 0.5s 0.5s cubic-bezier(0.5, 0, 0.1, 1), transform 0.5s cubic-bezier(0.5, 0, 0.1, 1);
 }
 
 #viewMoreTop.navArrow {

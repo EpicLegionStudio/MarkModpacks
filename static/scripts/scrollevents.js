@@ -93,7 +93,6 @@ window.addEventListener("scroll", function () {
         imageContainer.classList.remove("transition3C");
         imageGallery.classList.remove("preTransition3C");
         secondContainerNav.style.top = "0vh";
-        pagination.style.transform = `translateY(0%)`;
         let thirdContainerTransition = document.getElementById("thirdcontainer-transition");
         thirdContainerTransition.style.transform = `translateY(100%)`;
     } else if (scrollPosition < bannerHeight * 6.5) {
@@ -105,7 +104,7 @@ window.addEventListener("scroll", function () {
             scrollPercent = Math.min(1, Math.max(0, scrollPercent));
             let thirdContainerTransition = document.getElementById("thirdcontainer-transition");
             thirdContainerTransition.style.transform = `translateY(${100 - scrollPercent * (100 + 10)}%)`;
-            pagination.style.transform = `translateY(200%)`;
+            pagination.classList.add("changeModpack");
             if (scrollPosition >= bannerHeight * 5.75) {
                 imageContainer.classList.add("transition3C");
                 scrollPercent = (scrollPosition - bannerHeight * 5.75) / (bannerHeight * 6.5 - bannerHeight * 5.75);
@@ -135,7 +134,7 @@ window.addEventListener("scroll", function () {
         } else {
             let thirdContainerTransition = document.getElementById("thirdcontainer-transition");
             thirdContainerTransition.style.transform = `translateY(100%)`;
-            pagination.style.transform = `translateY(0%)`;
+            pagination.classList.remove("changeModpack");
         }
     } else if (scrollPosition < bannerHeight * 12.5) {
         let thirdContainerTransition = document.getElementById("thirdcontainer-transition");

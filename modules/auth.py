@@ -30,6 +30,7 @@ def login():
             hash = str(hashlib.pbkdf2_hmac("sha256", password, salt, 500000))
             if hash == user["hash"]:
                 session["user_id"] = user["user_id"]
+                session["username"] = user["username"]
                 session["logged_in"] = True
                 RESTRICTED = ("salt", "hash")
                 return_val = {key:user[key] for key in user if key not in RESTRICTED}
