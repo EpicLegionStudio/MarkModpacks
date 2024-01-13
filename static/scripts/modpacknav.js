@@ -64,6 +64,7 @@ function init() {
         document.getElementById("profileSignInUsername").innerHTML = username;
         document.getElementById("ProfilePFP").children[0].src = `http://127.0.0.1:5000/api/v1/users/${userId}/profile-pictures`;
         document.getElementById("selfCommentUsername").innerHTML = "Signed in as " + username;
+        document.getElementById("commentPFPIMG").src = `http://127.0.0.1:5000/api/v1/users/${userId}/profile-pictures`;
     }
     document.querySelector(".leftSecondContainer").style.filter = "";
     document.querySelector(".secondContainerNavContainer").style.filter = "";
