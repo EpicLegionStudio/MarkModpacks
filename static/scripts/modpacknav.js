@@ -47,20 +47,23 @@ function init() {
     //     const img = new Image();
     //     img.src = image;
     // });
+    fetch("api/v1/users/", {
+        method: "GET",
+    }).then((res) => {
+        if (res.status === 200) {
+            document.getElementById("profileSignInUsername").href = "profile";
+            document.getElementById("settingsTab").href = "settings";
+        }
+        res.json().then(data => {
+            document.cookie = `user=${data.username}|${data.user_id}|;`;
+        });
+    });
     if (document.cookie.includes("user")) {
         const username = document.cookie.split("user=")[1].split("|")[0];
         const userId = document.cookie.split("user=")[1].split("|")[1];
         document.getElementById("profileSignInUsername").innerHTML = username;
         document.getElementById("ProfilePFP").children[0].src = `http://127.0.0.1:5000/api/v1/users/${userId}/profile-pictures`;
         document.getElementById("selfCommentUsername").innerHTML = "Signed in as " + username;
-        fetch("api/v1/users/", {
-            method: "GET",
-        }).then((res) => {
-            if (res.status === 200) {
-                document.getElementById("profileSignInUsername").href = "profile";
-                document.getElementById("settingsTab").href = "settings";
-            }
-        });
     }
     document.querySelector(".leftSecondContainer").style.filter = "";
     document.querySelector(".secondContainerNavContainer").style.filter = "";

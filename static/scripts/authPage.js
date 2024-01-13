@@ -117,10 +117,8 @@ signInForm.addEventListener("submit", function (event) {
     fetch("api/v1/auth/login", {
         method: "POST",
         body: form,
-    })
-        .then((res) => res.json())
-        .then((data) => {
-            document.cookie = `user=${data.username}|${data.user_id}|; path=/home;`;
-            window.location.href = "/home";
-        });
+    }).then((res) => {
+        console.log(res);
+        window.location.href = "/home";
+    });
 });

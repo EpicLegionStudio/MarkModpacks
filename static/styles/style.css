@@ -298,6 +298,30 @@ html.lenis {
     transition: transform 0.1s ease-out;
 }
 
+#settingsSignIn {
+    position: absolute;
+    background-color: rgb(13, 18, 28);
+    width: 50%;
+    height: 30%;
+    left: 40%;
+    top: 75%;
+    /* border-radius: 1em; */
+    clip-path: polygon(50% 10%, 55% 0, 60% 10%, 100% 10%, 100% 100%, 0 100%, 0 10%);
+    justify-content: center;
+    align-items: center;
+    display: none;
+}
+
+#settingsSignIn.settingsActive {
+    display: flex;
+}
+
+#settingsSignIn a {
+    text-decoration: none;
+    font-family: "blockFont", sans-serif;
+    color: rgb(233, 209, 173);
+}
+
 .profileSignIn a {
     text-decoration: none;
     color: rgb(233, 209, 173);
