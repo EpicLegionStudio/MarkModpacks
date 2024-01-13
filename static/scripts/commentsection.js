@@ -1,7 +1,4 @@
-let userId;
-if (document.cookie.includes("user")) {
-    userId = document.cookie.split("user=")[1].split("|")[1];
-}
+let userId = localStorage.getItem("user_id");
 
 function updateComments(sortBy = "likes", selectedElement = null) {
     fetch("api/v1/comments")
