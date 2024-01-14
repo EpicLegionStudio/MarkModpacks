@@ -35,6 +35,7 @@ menuBackground.onmouseleave = function () {
 
 titleTabs.forEach((link) => {
     let letters = link.textContent.split("");
+    console.log(letters);
     link.textContent = "";
     letters.forEach((letter, i) => {
         i += 1;
@@ -45,15 +46,22 @@ titleTabs.forEach((link) => {
         } else {
             delay += 0.05;
         }
+
         let letterOut = document.createElement("span");
+
         letterOut.textContent = letter;
         letterOut.style.transitionDelay = `${delay}s`;
         letterOut.classList.add("out");
-        span.append(letterOut);
         let letterIn = document.createElement("span");
         letterIn.textContent = letter;
         letterIn.style.transitionDelay = `${delay}s`;
         letterIn.classList.add("in");
+
+        if (letter === " ") {
+            letterIn.classList.add("emptyLetterSpace");
+            letterOut.classList.add("emptyLetterSpace");
+        }
+        span.append(letterOut);
         span.append(letterIn);
         link.append(span);
     });
