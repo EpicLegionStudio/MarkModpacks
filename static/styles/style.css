@@ -1,38 +1,38 @@
 * {
-  margin: 0px;
-  padding: 0px;
-  box-sizing: border-box;
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
 }
 
 body {
-  -ms-overflow-style: none;
-  overflow-x: hidden;
-  scrollbar-width: none;
-  background-color: rgb(11, 31, 50);
+    -ms-overflow-style: none;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    background-color: rgb(11, 31, 50);
 }
 
 body::-webkit-scrollbar {
-  display: none;
+    display: none;
 }
 
 html.lenis {
-  height: auto;
+    height: auto;
 }
 
 .lenis.lenis-smooth {
-  scroll-behavior: auto;
+    scroll-behavior: auto;
 }
 
 .lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
+    overscroll-behavior: contain;
 }
 
 .lenis.lenis-stopped {
-  overflow: hidden;
+    overflow: hidden;
 }
 
 .lenis.lenis-scrolling iframe {
-  pointer-events: none;
+    pointer-events: none;
 }
 
 .main-title::selection,
@@ -40,503 +40,528 @@ html.lenis {
 .mainTitle3::selection,
 .mainTitle3 img,
 #Title {
-  user-select: none;
+    user-select: none;
 }
 
 *:not(.main-title, .sub-title, .mainTitle3, .mainTitle3 img, #Title)::selection {
-  background-color: rgb(64, 70, 85);
+    background-color: rgb(64, 70, 85);
 }
 
 @font-face {
-  font-family: pixelFont;
-  src: url("/static/fonts/pixelFont.ttf");
+    font-family: pixelFont;
+    src: url("/static/fonts/pixelFont.ttf");
 }
 
 @font-face {
-  font-family: gameFont;
-  src: url("/static/fonts/VCR_OSD_MONO_1.001.ttf");
+    font-family: gameFont;
+    src: url("/static/fonts/VCR_OSD_MONO_1.001.ttf");
 }
 
 @font-face {
-  font-family: blockFont;
-  src: url("/static/fonts/Blockletter.otf");
+    font-family: blockFont;
+    src: url("/static/fonts/Blockletter.otf");
 }
 
 @font-face {
-  font-family: popW;
-  src: url("/static/fonts/popW.ttf");
+    font-family: popW;
+    src: url("/static/fonts/popW.ttf");
 }
 
 @font-face {
-  font-family: futurist;
-  src: url("/static/fonts/futurist-bold.otf");
+    font-family: futurist;
+    src: url("/static/fonts/futurist-bold.otf");
 }
 
 @font-face {
-  font-family: mutantNormal;
-  src: url("/static/fonts/mutant-academy.bb.ttf");
+    font-family: mutantNormal;
+    src: url("/static/fonts/mutant-academy.bb.ttf");
 }
 
 @font-face {
-  font-family: mutantOutline;
-  src: url("/static/fonts/mutant-academy.dc-bb.ttf");
+    font-family: mutantOutline;
+    src: url("/static/fonts/mutant-academy.dc-bb.ttf");
 }
 
 @font-face {
-  font-family: coolvetica;
-  src: url("/static/fonts/coolveticaor.otf");
+    font-family: coolvetica;
+    src: url("/static/fonts/coolveticaor.otf");
 }
 
 @font-face {
-  font-family: coolveticaItalics;
-  src: url("/static/fonts/coolveticait.otf");
+    font-family: coolveticaItalics;
+    src: url("/static/fonts/coolveticait.otf");
 }
 
 .loadingScreen {
-  position: fixed;
-  display: flex;
-  top: 0;
-  z-index: 100;
-  width: 100vw;
-  height: 100vh;
-  background: linear-gradient(rgb(11, 31, 50), hwb(220 5% 89%));
-  align-items: center;
-  justify-content: center;
-  transition: top 0.7s cubic-bezier(0.42, 0, 1, 1);
+    position: fixed;
+    display: flex;
+    top: 0;
+    z-index: 100;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(rgb(11, 31, 50), hwb(220 5% 89%));
+    align-items: center;
+    justify-content: center;
+    transition: top 0.7s cubic-bezier(0.42, 0, 1, 1);
 }
 
 .loadingScreen.hideLoader {
-  top: -105%;
+    top: -105%;
 }
 
 .center {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
 }
 
 .center img {
-  width: 10vw;
+    width: 10vw;
 }
 
 .loaderText {
-  font-family: "blockFont", sans-serif;
-  font-size: 9.25vw;
-  color: rgb(233, 209, 173);
-  opacity: 1;
-  display: flex;
-  margin-top: -3.5vw;
+    font-family: "blockFont", sans-serif;
+    font-size: 9.25vw;
+    color: rgb(233, 209, 173);
+    opacity: 1;
+    display: flex;
+    margin-top: -3.5vw;
 }
 
 .loadingStatus {
-  color: rgb(233, 209, 173);
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  font-size: 2vw;
-  width: 75%;
-  display: flex;
-  justify-content: end;
+    color: rgb(233, 209, 173);
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    font-size: 2vw;
+    width: 75%;
+    display: flex;
+    justify-content: end;
 }
 
 .loadingStatus h2 {
-  font-family: "blockFont", sans-serif;
-  font-size: 4vw;
-  margin: 2vh;
-  font-weight: 200;
+    font-family: "blockFont", sans-serif;
+    font-size: 4vw;
+    margin: 2vh;
+    font-weight: 200;
 }
 
 .loadingLine {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  height: 1.5vh;
-  width: 75%;
-  background: rgb(233, 209, 173);
-  margin-top: 1vh;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 1.5vh;
+    width: 75%;
+    background: rgb(233, 209, 173);
+    margin-top: 1vh;
 }
 
 .bannerContainer {
-  background-color: hwb(220 5% 89%);
-  width: 100%;
-  height: 100vh;
-  -webkit-flex-wrap: nowrap;
-  flex-wrap: nowrap;
+    background-color: hwb(220 5% 89%);
+    width: 100%;
+    height: 100vh;
+    -webkit-flex-wrap: nowrap;
+    flex-wrap: nowrap;
 }
 
 .slide {
-  position: absolute;
-  z-index: 3;
-  height: 100%;
-  width: 100%;
-  display: flex;
-  background-size: cover;
-  background-position-y: 80%;
-  background-position-x: center;
-  background-repeat: no-repeat;
-  flex-direction: column;
-  transform-origin: center;
-  background-image: url("/static/images/headerBackgroundNight.png");
+    position: absolute;
+    z-index: 3;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    background-size: cover;
+    background-position-y: 80%;
+    background-position-x: center;
+    background-repeat: no-repeat;
+    flex-direction: column;
+    transform-origin: center;
+    background-image: url("/static/images/headerBackgroundNight.png");
 }
 
 @keyframes text-clip {
-  from {
-    clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%);
-  }
+    from {
+        clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%);
+    }
 
-  to {
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-  }
+    to {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
 }
 
 @keyframes left1 {
-  from {
-    transform: translateX(35%);
-  }
+    from {
+        transform: translateX(35%);
+    }
 
-  to {
-    transform: none;
-  }
+    to {
+        transform: none;
+    }
 }
 
 @keyframes left2 {
-  from {
-    transform: translateX(55%);
-  }
+    from {
+        transform: translateX(55%);
+    }
 
-  to {
-    transform: none;
-  }
+    to {
+        transform: none;
+    }
 }
 
 @keyframes left3 {
-  from {
-    opacity: 0;
-    transform: translateY(65%);
-  }
+    from {
+        opacity: 0;
+        transform: translateY(65%);
+    }
 
-  to {
-    opacity: 1;
-    transform: none;
-  }
+    to {
+        opacity: 1;
+        transform: none;
+    }
 }
 
 .title-profile-container {
-  display: flex;
-  flex-direction: row;
-  position: relative;
-  margin-top: 1rem;
+    display: flex;
+    flex-direction: row;
+    position: relative;
+    margin-top: 1rem;
 }
 
 .viewMoreAndProfile {
-  position: relative;
-  top: -7em;
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  margin-right: 2.5em;
-  margin-top: -5em;
-  transition: top 1s cubic-bezier(0.5, 0, 0.1, 1);
-  transition-delay: 1.6s;
+    position: relative;
+    top: -7em;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    margin-right: 2.5em;
+    margin-top: -5em;
+    transition: top 1s cubic-bezier(0.5, 0, 0.1, 1);
+    transition-delay: 1.6s;
 }
 
 .viewMoreIconBackground {
-  position: relative;
-  background-color: rgb(11, 31, 50);
-  display: flex;
-  align-items: center;
-  justify-content: right;
-  border-radius: 1em;
-  height: 4.75em;
-  margin-top: 2rem;
-  overflow: hidden;
-  transition: width 0.6s cubic-bezier(0.5, 0, 0.1, 1);
+    position: relative;
+    background-color: rgb(11, 31, 50);
+    display: flex;
+    align-items: center;
+    justify-content: right;
+    border-radius: 1em;
+    height: 4.75em;
+    margin-top: 2rem;
+    overflow: hidden;
+    transition: width 0.6s cubic-bezier(0.5, 0, 0.1, 1);
 }
 
 .profileTitleContainer {
-  height: 3.4em;
-  background-color: rgb(13, 18, 28);
-  color: rgb(233, 209, 173);
-  font-family: "blockFont", sans-serif;
-  font-size: 1.25em;
-  border-radius: 0.75em;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: space-evenly;
-  padding-left: 1em;
-  padding-right: 1em;
-  margin-right: 0.2em;
+    height: 3.4em;
+    background-color: rgb(13, 18, 28);
+    color: rgb(233, 209, 173);
+    font-family: "blockFont", sans-serif;
+    font-size: 1.25em;
+    border-radius: 0.75em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    padding-left: 1em;
+    padding-right: 1em;
+    margin-right: 0.2em;
 }
 
 #titleTabs {
-  display: flex;
-  flex-direction: row;
-  position: absolute;
-  cursor: pointer;
-  overflow: hidden;
+    display: flex;
+    flex-direction: row;
+    position: absolute;
+    cursor: pointer;
+    overflow: hidden;
 }
 
 .titleTab {
-  position: relative;
-  text-decoration: none;
-  color: rgb(233, 209, 173);
-  font-family: "blockFont", sans-serif;
-  margin-left: 1.75em;
-  white-space: nowrap;
-  line-height: 1em;
-  transform: translateY(-100%);
-  transition: transform 0.1s ease-out;
+    position: relative;
+    text-decoration: none;
+    color: rgb(233, 209, 173);
+    font-family: "blockFont", sans-serif;
+    margin-left: 1.75em;
+    white-space: nowrap;
+    line-height: 1em;
+    transform: translateY(-100%);
+    transition: transform 0.1s ease-out;
+    display: flex;
+}
+
+.titleTab span {
+    position: relative;
+    overflow: hidden;
+    transition: 0.6s;
+}
+.titleTab span.out {
+    display: inline-flex;
+}
+.titleTab span.in {
+    position: absolute;
+    left: 0;
+    opacity: 0;
+    transform: translateX(100%);
+}
+
+.titleTab:hover span.out {
+    opacity: 0;
+    transform: translateX(-100%);
+}
+
+.titleTab:hover span.in {
+    opacity: 1;
+    transform: translateX(0);
 }
 
 #settingsSignIn {
-  position: absolute;
-  background-color: rgb(13, 18, 28);
-  width: 50%;
-  height: 30%;
-  left: 40%;
-  top: 75%;
-  /* border-radius: 1em; */
-  clip-path: polygon(50% 10%, 55% 0, 60% 10%, 100% 10%, 100% 100%, 0 100%, 0 10%);
-  justify-content: center;
-  align-items: center;
-  display: none;
+    position: absolute;
+    background-color: rgb(13, 18, 28);
+    width: 50%;
+    height: 30%;
+    left: 40%;
+    top: 75%;
+    clip-path: polygon(50% 10%, 55% 0, 60% 10%, 100% 10%, 100% 100%, 0 100%, 0 10%);
+    justify-content: center;
+    align-items: center;
+    display: none;
 }
 
 #settingsSignIn.settingsActive {
-  display: flex;
+    display: flex;
 }
 
 #settingsSignIn a {
-  text-decoration: none;
-  font-family: "blockFont", sans-serif;
-  color: rgb(233, 209, 173);
+    text-decoration: none;
+    font-family: "blockFont", sans-serif;
+    color: rgb(233, 209, 173);
 }
 
 .profileSignIn a {
-  text-decoration: none;
-  color: rgb(233, 209, 173);
-  margin-right: 0.4em;
+    text-decoration: none;
+    color: rgb(233, 209, 173);
+    margin-right: 0.4em;
 }
 
 #ProfilePFP {
-  width: 2em;
-  height: 2em;
+    width: 2em;
+    height: 2em;
 }
 
 #ProfilePFP img {
-  width: 2em;
-  height: 2em;
-  border-radius: 50%;
+    width: 2em;
+    height: 2em;
+    border-radius: 50%;
 }
 
 #viewMoreIcon {
-  position: relative;
-  display: flex;
-  height: 100%;
-  align-items: center;
-  justify-content: center;
-  padding-right: 1.75em;
-  padding-left: 1.75em;
-  margin-right: 0.2em;
-  right: 0;
-  transition: right 0.6s cubic-bezier(0.5, 0, 0.1, 1);
+    position: relative;
+    display: flex;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    padding-right: 1.75em;
+    padding-left: 1.75em;
+    margin-right: 0.2em;
+    right: 0;
+    transition: right 0.6s cubic-bezier(0.5, 0, 0.1, 1);
 }
 
 #viewMoreIcon span {
-  position: absolute;
-  width: 1em;
-  height: 0.2em;
-  background-color: rgb(233, 209, 173);
-  color: rgb(233, 209, 173);
-  border-radius: 0.1em;
+    position: absolute;
+    width: 1em;
+    height: 0.2em;
+    background-color: rgb(233, 209, 173);
+    color: rgb(233, 209, 173);
+    border-radius: 0.1em;
 }
 
 #viewMoreMiddle {
-  opacity: 1;
-  transition: opacity 0s 0.5s;
+    opacity: 1;
+    transition: opacity 0s 0.5s;
 }
 
 #viewMoreMiddle.navArrow {
-  opacity: 0;
+    opacity: 0;
 }
 
 #viewMoreTop {
-  margin-top: 0.7em;
-  transform: rotate(0);
-  transform-origin: 100% 50%;
-  transition: margin-top 0.5s 0.5s cubic-bezier(0.5, 0, 0.1, 1), transform 0.5s cubic-bezier(0.5, 0, 0.1, 1);
+    margin-top: 0.7em;
+    transform: rotate(0);
+    transform-origin: 100% 50%;
+    transition: margin-top 0.5s 0.5s cubic-bezier(0.5, 0, 0.1, 1), transform 0.5s cubic-bezier(0.5, 0, 0.1, 1);
 }
 
 #viewMoreBottom {
-  margin-bottom: 0.7em;
-  transform: rotate(0);
-  transform-origin: 100% 50%;
-  transition: margin-bottom 0.5s 0.5s cubic-bezier(0.5, 0, 0.1, 1), transform 0.5s cubic-bezier(0.5, 0, 0.1, 1);
+    margin-bottom: 0.7em;
+    transform: rotate(0);
+    transform-origin: 100% 50%;
+    transition: margin-bottom 0.5s 0.5s cubic-bezier(0.5, 0, 0.1, 1), transform 0.5s cubic-bezier(0.5, 0, 0.1, 1);
 }
 
 #viewMoreTop.navArrow {
-  margin-top: 0;
-  transform: rotate(-30deg);
-  transition: margin-top 0.4s cubic-bezier(0.5, 0, 0.1, 1), transform 0.4s 0.4s cubic-bezier(0.5, 0, 0.1, 1);
+    margin-top: 0;
+    transform: rotate(-30deg);
+    transition: margin-top 0.4s cubic-bezier(0.5, 0, 0.1, 1), transform 0.4s 0.4s cubic-bezier(0.5, 0, 0.1, 1);
 }
 
 #viewMoreBottom.navArrow {
-  margin-bottom: 0;
-  transform: rotate(30deg);
-  transition: margin-bottom 0.4s cubic-bezier(0.5, 0, 0.1, 1), transform 0.4s 0.4s cubic-bezier(0.5, 0, 0.1, 1);
+    margin-bottom: 0;
+    transform: rotate(30deg);
+    transition: margin-bottom 0.4s cubic-bezier(0.5, 0, 0.1, 1), transform 0.4s 0.4s cubic-bezier(0.5, 0, 0.1, 1);
 }
 
 .main-title {
-  display: flex;
-  background-color: red;
-  background-image: linear-gradient(45deg, rgb(233, 209, 173), rgb(223, 206, 188));
-  background-size: 100%;
-  background-repeat: repeat;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  -moz-background-clip: text;
-  -moz-text-fill-color: transparent;
-  position: relative;
-  line-height: 1em;
-  left: 0.25em;
-  font-size: min(11.25em, 20vw);
-  font-family: "blockFont";
-  max-width: 80%;
-  margin-bottom: -1rem;
+    display: flex;
+    background-color: red;
+    background-image: linear-gradient(45deg, rgb(233, 209, 173), rgb(223, 206, 188));
+    background-size: 100%;
+    background-repeat: repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -moz-background-clip: text;
+    -moz-text-fill-color: transparent;
+    position: relative;
+    line-height: 1em;
+    left: 0.25em;
+    font-size: min(11.25em, 20vw);
+    font-family: "blockFont";
+    max-width: 80%;
+    margin-bottom: -1rem;
 }
 
 .main-title.reveal {
-  animation: text-clip 1s 0.6s cubic-bezier(0.5, 0, 0.1, 1) both, left1 1s 1.6s cubic-bezier(0.5, 0, 0.1, 1) both;
+    animation: text-clip 1s 0.6s cubic-bezier(0.5, 0, 0.1, 1) both, left1 1s 1.6s cubic-bezier(0.5, 0, 0.1, 1) both;
 }
 
 .sub-title {
-  display: block;
-  background-color: red;
-  background-image: linear-gradient(45deg, rgb(233, 209, 173), rgb(223, 206, 188));
-  background-size: 100%;
-  background-repeat: repeat;
-  line-height: 1em;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  -moz-background-clip: text;
-  -moz-text-fill-color: transparent;
-  position: relative;
-  font-size: min(3.75em, 7vw);
-  left: 0.75em;
-  font-family: "blockFont";
-  max-width: 80%;
-  margin-bottom: -0.5rem;
+    display: block;
+    background-color: red;
+    background-image: linear-gradient(45deg, rgb(233, 209, 173), rgb(223, 206, 188));
+    background-size: 100%;
+    background-repeat: repeat;
+    line-height: 1em;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -moz-background-clip: text;
+    -moz-text-fill-color: transparent;
+    position: relative;
+    font-size: min(3.75em, 7vw);
+    left: 0.75em;
+    font-family: "blockFont";
+    max-width: 80%;
+    margin-bottom: -0.5rem;
 }
 
 .sub-title.reveal {
-  animation: text-clip 1s 0.6s cubic-bezier(0.5, 0, 0.1, 1) both, left2 1s 1.6s cubic-bezier(0.5, 0, 0.1, 1) both;
+    animation: text-clip 1s 0.6s cubic-bezier(0.5, 0, 0.1, 1) both, left2 1s 1.6s cubic-bezier(0.5, 0, 0.1, 1) both;
 }
 
 .mainTitle3 {
-  background-image: linear-gradient(45deg, rgb(233, 209, 173), rgb(223, 206, 188));
-  background-size: 100%;
-  background-repeat: repeat;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  -moz-background-clip: text;
-  -moz-text-fill-color: transparent;
+    background-image: linear-gradient(45deg, rgb(233, 209, 173), rgb(223, 206, 188));
+    background-size: 100%;
+    background-repeat: repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -moz-background-clip: text;
+    -moz-text-fill-color: transparent;
 
-  font-size: min(1.4em, 2.5vw);
-  font-family: "pixelFont";
-  display: flex;
-  align-items: center;
+    font-size: min(1.4em, 2.5vw);
+    font-family: "pixelFont";
+    display: flex;
+    align-items: center;
 
-  position: absolute;
-  bottom: 1em;
-  left: 50%;
-  translate: -50% 0;
+    position: absolute;
+    bottom: 1em;
+    left: 50%;
+    translate: -50% 0;
 }
 
 .mainTitle3.reveal {
-  animation: text-clip 1s 0.6s cubic-bezier(0.5, 0, 0.1, 1) both, left3 1s 1.6s cubic-bezier(0.5, 0, 0.1, 1) both;
+    animation: text-clip 1s 0.6s cubic-bezier(0.5, 0, 0.1, 1) both, left3 1s 1.6s cubic-bezier(0.5, 0, 0.1, 1) both;
 }
 
 .mainTitle3 img {
-  width: 0.9em;
-  margin-bottom: 0.25rem;
-  margin-right: 0.5rem;
+    width: 0.9em;
+    margin-bottom: 0.25rem;
+    margin-right: 0.5rem;
 }
 
 .midTextContainer {
-  position: fixed;
-  height: 100vh;
-  width: 100vw;
-  top: 0;
-  left: 0;
-  z-index: 2;
-  background-color: rgb(233, 209, 173);
-  overflow: hidden;
-  transition: opacity 0.3s ease-in-out;
+    position: fixed;
+    height: 100vh;
+    width: 100vw;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    background-color: rgb(233, 209, 173);
+    overflow: hidden;
+    transition: opacity 0.3s ease-in-out;
 }
 
 #MidText,
 #MidText2 {
-  position: relative;
-  left: 10%;
-  top: 50%;
-  max-width: 65%;
-  transform: translateY(-50%);
-  font-family: "krona one", sans-serif;
-  font-size: 3.5vw;
-  font-weight: bold;
-  color: rgb(172, 162, 137);
-  transition: transform 0.3s ease-in-out;
+    position: relative;
+    left: 10%;
+    top: 50%;
+    max-width: 65%;
+    transform: translateY(-50%);
+    font-family: "krona one", sans-serif;
+    font-size: 3.5vw;
+    font-weight: bold;
+    color: rgb(172, 162, 137);
+    transition: transform 0.3s ease-in-out;
 }
 
 #MidText2 {
-  top: 100vh;
+    top: 100vh;
 }
 
 .highlight {
-  color: rgb(11, 31, 50);
+    color: rgb(11, 31, 50);
 }
 
 #circle-cursor {
-  width: 1.75vw;
-  height: 1.75vw;
-  border-radius: 50%;
-  position: fixed;
-  top: 0;
-  left: 0;
-  transform: translate(-1.75vw, -1.75vw);
-  pointer-events: none;
-  background: white;
-  mix-blend-mode: difference;
-  z-index: 50;
-  transition: transform 0.07s linear, width 0.2s, height 0.2s, background 0.2s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    width: 1.75vw;
+    height: 1.75vw;
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(-1.75vw, -1.75vw);
+    pointer-events: none;
+    background: white;
+    mix-blend-mode: difference;
+    z-index: 50;
+    transition: transform 0.07s linear, width 0.2s, height 0.2s, background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 #circle-cursor.DownloadCursor {
-  background: white;
-  width: 5vw;
-  height: 5vw;
-  mix-blend-mode: normal;
-  transform: scale(3) translate(-1.75vw, -1.75vw);
+    background: white;
+    width: 5vw;
+    height: 5vw;
+    mix-blend-mode: normal;
+    transform: scale(3) translate(-1.75vw, -1.75vw);
 }
 #circle-cursor.DownloadCursor h1 {
-  opacity: 1;
+    opacity: 1;
 }
 
 #circle-cursor h1 {
-  opacity: 0;
-  font-weight: 500;
-  font-size: 0.6vw;
-  letter-spacing: -0.05vw;
-  font-family: "Krona one", sans-serif;
+    opacity: 0;
+    font-weight: 500;
+    font-size: 0.6vw;
+    letter-spacing: -0.05vw;
+    font-family: "Krona one", sans-serif;
 }
 
 body:not(.hideCursor) {
-  cursor: none;
+    cursor: none;
 }

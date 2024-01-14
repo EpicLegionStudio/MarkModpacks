@@ -162,17 +162,15 @@ Array.from(headingEl.children).forEach(function (element) {
 });
 
 const modImages = document.querySelectorAll(".modImageContainer img");
-console.log(Array.from(modImages));
 
 modImages.forEach((modImg) => {
     gsap.to(modImg, {
-        y: "-40px",
+        y: "-80px",
         scrollTrigger: {
             trigger: modImg,
-            start: "top 60%",
+            start: "top 80%",
             end: "bottom 10%",
-            scrub: 2,
-            markers: true,
+            scrub: true,
         },
     });
 });
