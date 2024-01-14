@@ -14,5 +14,4 @@ app.register_blueprint(users.bp)
 app.register_blueprint(auth.bp)
    
 
-# app = create_app()
-# app.run(debug=True)
+app.run(debug=True)
