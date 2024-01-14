@@ -1,4 +1,4 @@
-let userId = 1; // get from api
+let userId = localStorage.getItem("user_id");
 
 function updateComments(sortBy = "likes", selectedElement = null) {
     fetch("api/v1/comments")
@@ -87,8 +87,13 @@ function addMessage(message) {
         editButton.textContent = "Edit";
         let deleteButton = dropdownContent.appendChild(document.createElement("a"));
         deleteButton.textContent = "Delete";
+        deleteButton.onclick = function () {
+            fetch(`api/v1/comments/${newMessageID}`, {
+                method: "DELETE",
+            }).then(updateComments);
+        };
         moreButton.style.visibility = "hidden";
-        if (newUserID !== userId) {
+        if (newUserID != userId) {
             moreButton.style.display = "none";
         }
         let commentParagraph = commentParagraphContainer.appendChild(document.createElement("div"));
@@ -193,8 +198,17 @@ function addReply(index, parent, message, replyOfReply = false) {
     editButton.textContent = "Edit";
     let deleteButton = dropdownContent.appendChild(document.createElement("a"));
     deleteButton.textContent = "Delete";
+    deleteButton.onclick = function () {
+        fetch(`api/v1/comments/${newMessageID}`, {
+            method: "DELETE",
+        }).then(updateComments);
+    };
     moreButton.style.visibility = "hidden";
-    if (newUserID !== userId) {
+    if (newUserID != userId) {
+        moreButton.style.display = "none";
+    }
+    moreButton.style.visibility = "hidden";
+    if (newUserID != userId) {
         moreButton.style.display = "none";
     }
     let commentParagraph = commentParagraphContainer.appendChild(document.createElement("div"));
@@ -263,8 +277,13 @@ function writeReply(submitButton) {
     let likeReplyReportContainer = submitButton.parentElement.parentElement;
     let replyBox = likeReplyReportContainer.getElementsByClassName("replyBox")[0];
     let reply = replyBox.value;
+    let replyForm = new FormData();
+    replyForm.append("content", reply);
     let parentCommentID = likeReplyReportContainer.parentElement.parentElement.classList[1];
-    fetch("http://127.0.0.1:5000/api/messages/create/" + userId + "/" + reply + "/" + parentCommentID).then(updateComments());
+    fetch("http://127.0.0.1:5000/api/v1/comments/" + parentCommentID, {
+        method: "POST",
+        body: replyForm,
+    }).then(updateComments());
 }
 
 function showCommentButtons(parentElement) {

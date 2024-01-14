@@ -162,7 +162,7 @@ input:-moz-placeholder {
     appearance: none;
     border: none;
     outline: none;
-    height: 1em;
+    height: 1.5em;
     width: 100%;
     margin-left: 0.5em;
     border-bottom: 0.1em solid rgb(11, 31, 50);

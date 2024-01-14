@@ -44,7 +44,7 @@
                         <div id="titleTabs" class="hideCursor">
                             <a class="titleTab">Less Motion</a>
                             <a class="titleTab">Contact Us</a>
-                            <a class="titleTab" id="settingsTab">Settings</a>    
+                            <a class="titleTab" id="settingsTab">Settings</a>
                         </div>
                         <div id="viewMoreIcon">
                             <span id="viewMoreTop"></span>
@@ -59,6 +59,11 @@
                                 <img src="../static/images/account_3033143(2).png">
                             </div>
                         </div>
+                    </div>
+                    <div id="settingsSignIn">
+                        <a href="auth">
+                            Sign in to use this feature.
+                        </a>
                     </div>
                 </div>
             </div>
@@ -481,14 +486,14 @@
                     </div>
                 </div>
                 <div id="signIn">
-                    <a href="http://127.0.0.1:5000/auth" id="selfCommentUsername">SIGN IN TO COMMENT</a>
+                    <a href="auth" id="selfCommentUsername">SIGN IN TO COMMENT</a>
                 </div>
             </div>
             <div class="typeBox">
                 <form class="commentForm" method="POST" action="/api/comments/create">
                     <div id="pfpcommentBox">
                         <div class="commentPFP">
-                            <img src="../static/images/shinyPFP.gif">
+                            <img src="../static/images/shinyPFP.gif" id="commentPFPIMG">
                         </div>
                         <input type="text" id="commentBox" name="content" placeholder="Comment Here">
                         <!-- PLEASE MODIFY THIS LINE WITH JS TO RETURN PARENT_ID OF MESSAGE WHEN NECESSARY -->
