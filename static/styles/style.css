@@ -463,7 +463,8 @@ html.lenis {
 
 .mainTitle3 img {
   width: 0.9em;
-  margin-right: 1rem;
+  margin-bottom: 0.25rem;
+  margin-right: 0.5rem;
 }
 
 .midTextContainer {
