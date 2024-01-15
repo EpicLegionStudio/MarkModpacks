@@ -50,10 +50,10 @@
 }
 
 .modCard h1 {
-    font-family: "popW", sans-serif;
+    font-family: "blockfont", sans-serif;
     color: rgb(244, 239, 236);
-    font-size: 1.4vw;
-    margin: 0.3em 0.2em;
+    font-size: 1.2vw;
+    margin: 0.1em 0.2em;
 }
 
 #modBox0 {
