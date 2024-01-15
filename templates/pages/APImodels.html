@@ -21,6 +21,13 @@
     <input type="text" name="parent_id" placeholder="parent message id">
 </form>
 <button id="submit_button_2">Create comment</button>
+<br>
+
+<h1>LIKE</h1>
+<form id="like">
+    <input type="text" name="comment_id" placeholder="message id">
+</form>
+<button id="submit_button_6">like</button>
 
 <br>
 <h1>LOG OUT</h1>
@@ -29,7 +36,7 @@
 <br>
 <h1>LOG IN</h1>
 <form id="login">
-    <input type="text" name="identification" value="meow@gmail.com">
+    <input type="text" name="username" value="meow">
     <input type="text" name="password" value="123">
 </form>
 <button id="submit_button_4">Log in</button>
@@ -78,6 +85,19 @@
             async function () {
                 const myForm = new FormData(document.getElementById("login"))
                 const url = "http://127.0.0.1:5000/api/v1/auth/login"
+                const request = await fetch(url, {
+                    method: "POST",
+                    body: myForm
+                })
+                console.log(await request.text())
+            }
+        )
+    const sumbit_button_6 = document.getElementById("submit_button_6")
+        sumbit_button_6.addEventListener(
+            "click",
+            async function () {
+                const myForm = new FormData(document.getElementById("like"))
+                const url = "http://127.0.0.1:5000/api/v1/comments/" + myForm.get("comment_id").trim() + "/likes"
                 const request = await fetch(url, {
                     method: "POST",
                     body: myForm
