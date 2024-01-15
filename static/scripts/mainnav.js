@@ -35,7 +35,6 @@ menuBackground.onmouseleave = function () {
 
 titleTabs.forEach((link) => {
     let letters = link.textContent.split("");
-    console.log(letters);
     link.textContent = "";
     letters.forEach((letter, i) => {
         i += 1;
