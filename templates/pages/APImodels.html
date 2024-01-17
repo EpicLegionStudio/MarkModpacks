@@ -5,6 +5,7 @@
 
 {% block body %}
 <!-- IF YOU WANT TO TRY THEM, THEYRE AT /test -->
+<h1>CREATE USER</h1>
 <form id="create-user">
     <input type="text" name="username" value="neuro">
     <!-- <input type="text" name="email" value="neuro@gmail.com"> -->
@@ -14,21 +15,29 @@
 <button id="submit_button_1">Create user</button>
 
 <br>
-
+<h1>CREATE COMMENT/REPLY</h1>
 <form id="create-comment">
-    <input type="text" name="content" value="message here">
+    <input type="text" name="content" placeholder="message here">
+    <input type="text" name="parent_id" placeholder="parent message id">
 </form>
 <button id="submit_button_2">Create comment</button>
-
 <br>
 
+<h1>LIKE</h1>
+<form id="like">
+    <input type="text" name="comment_id" placeholder="message id">
+</form>
+<button id="submit_button_6">like</button>
+
+<br>
+<h1>LOG OUT</h1>
 <button id="submit_button_3">Log out</button>
 
 <br>
-
+<h1>LOG IN</h1>
 <form id="login">
-    <input type="text" name="identification" value="meow@gmail.com">
-    <input type="text" name="password" value="123">
+    <input type="text" name="username" value="neuro">
+    <input type="text" name="password" value="12345678">
 </form>
 <button id="submit_button_4">Log in</button>
 
@@ -51,7 +60,7 @@
             "click",
             async function () {
                 const myForm = new FormData(document.getElementById("create-comment"))
-                const url = "http://127.0.0.1:5000/api/v1/comments"
+                const url = "http://127.0.0.1:5000/api/v1/comments/" + myForm.get("parent_id").trim()
                 const request = await fetch(url, {
                     method: "POST",
                     body: myForm
@@ -76,6 +85,19 @@
             async function () {
                 const myForm = new FormData(document.getElementById("login"))
                 const url = "http://127.0.0.1:5000/api/v1/auth/login"
+                const request = await fetch(url, {
+                    method: "POST",
+                    body: myForm
+                })
+                console.log(await request.text())
+            }
+        )
+    const sumbit_button_6 = document.getElementById("submit_button_6")
+        sumbit_button_6.addEventListener(
+            "click",
+            async function () {
+                const myForm = new FormData(document.getElementById("like"))
+                const url = "http://127.0.0.1:5000/api/v1/comments/" + myForm.get("comment_id").trim() + "/likes"
                 const request = await fetch(url, {
                     method: "POST",
                     body: myForm

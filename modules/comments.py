@@ -150,7 +150,7 @@ def create_like(comment_id):
         with conn.cursor() as curs:
             values = (user_id, comment_id, user_id)
             curs.execute(
-                "UPDATE comments SET liked_by = liked_by || ARRAY[%s] WHERE comment_id = %s AND NOT ARRAY[%s] && liked_by;",
+                "UPDATE comments SET liked_by = liked_by || %s WHERE comment_id = %s AND NOT ARRAY[%s] && ARRAY[liked_by];",
                 values,
             )
     conn.close()

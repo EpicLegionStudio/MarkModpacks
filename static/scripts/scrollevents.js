@@ -160,3 +160,17 @@ Array.from(headingEl.children).forEach(function (element) {
         },
     });
 });
+
+const modImages = document.querySelectorAll(".modImageContainer img");
+
+modImages.forEach((modImg) => {
+    gsap.to(modImg, {
+        y: "-80px",
+        scrollTrigger: {
+            trigger: modImg,
+            start: "top 80%",
+            end: "bottom 10%",
+            scrub: true,
+        },
+    });
+});

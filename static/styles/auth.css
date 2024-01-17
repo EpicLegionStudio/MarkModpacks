@@ -272,6 +272,10 @@ input {
     width: 12.5em;
 }
 
+input:focus{
+    border-bottom: 2px solid rgb(233, 209, 173);
+}    
+
 .input-container {
     position: relative;
     width: 15em;
