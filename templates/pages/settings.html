@@ -5,6 +5,7 @@
 <link rel="stylesheet" href="/static/styles/profile.css">
 <link rel="stylesheet" href="/static/styles/settings.css">
 <link rel="stylesheet" href="/static/styles/inbox.css">
+<script defer src="../static/scripts/settings.js"></script>
 
 <title>Inbox</title>
 {% endblock %}
@@ -27,7 +28,7 @@
                 <div class="inbox">
                     <a href="inbox">INBOX</a>
                 </div>
-                <div class="signOut">
+                <div class="signOut" onclick="signOut()">
                     SIGN OUT
                 </div>
             </div>

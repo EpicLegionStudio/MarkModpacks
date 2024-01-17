@@ -3,6 +3,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="/static/styles/profile.css">
+<script defer src="../static/scripts/settings.js"></script>
+
 <title>Profile</title>
 {% endblock %}
 
@@ -13,19 +15,19 @@
         <div class="leftContainer">
             <div class="leftFixed">
                 <div class="goBack">
-                    <a href="http://127.0.0.1:5000/home">&#60; <!--"<"--></a>
+                    <a href="home">&#60; <!--"<"--></a>
                 </div>
                 <div class="menuContainer">
                     <div class="myProfile active">
                         MY PROFILE
                     </div>
                     <div class="settings">
-                        <a href="http://127.0.0.1:5000/settings">SETTINGS</a>
+                        <a href="settings">SETTINGS</a>
                     </div>
                     <div class="inbox">
-                        <a href="http://127.0.0.1:5000/inbox">INBOX</a>
+                        <a href="inbox">INBOX</a>
                     </div>
-                    <div class="signOut">
+                    <div class="signOut" onclick="signOut()">
                         SIGN OUT
                     </div>
                 </div>

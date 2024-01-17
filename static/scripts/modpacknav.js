@@ -54,7 +54,10 @@ function init() {
             document.getElementById("profileSignInUsername").href = "profile";
             document.getElementById("settingsTab").href = "settings";
         }
-        res.json().then(data => {
+        document.querySelector(".viewMoreIconBackground").style.width = `calc(4.5em + ${
+            document.querySelector(".profileTitleContainer").clientWidth
+        }px)`;
+        res.json().then((data) => {
             const username = data.username;
             const userId = data.user_id;
             localStorage.setItem("username", username);
@@ -63,7 +66,9 @@ function init() {
             document.getElementById("ProfilePFP").children[0].src = `http://127.0.0.1:5000/api/v1/users/${userId}/profile-pictures`;
             document.getElementById("selfCommentUsername").innerHTML = "Signed in as " + username;
             document.getElementById("commentPFPIMG").src = `http://127.0.0.1:5000/api/v1/users/${userId}/profile-pictures`;
-            document.querySelector(".viewMoreIconBackground").style.width = `calc(4.5em + ${document.querySelector(".profileTitleContainer").clientWidth}px)`;
+            document.querySelector(".viewMoreIconBackground").style.width = `calc(4.5em + ${
+                document.querySelector(".profileTitleContainer").clientWidth
+            }px)`;
         });
     });
     document.querySelector(".leftSecondContainer").style.filter = "";
@@ -197,16 +202,18 @@ setInterval(versionsScrollerFunction, 2500);
 
 const enlargedImageContainer = document.getElementById("EnlargedImageContainer");
 
+let modpackNavIsAnimating = false;
+
 function setActive(clickedBtn) {
     const NavBtns = document.querySelectorAll(".navBtns");
+
+    if (modpackNavIsAnimating) return;
     NavBtns.forEach((btn) => {
         btn.classList.remove("selected");
     });
 
     clickedBtn.classList.add("selected");
 }
-
-let modpackNavIsAnimating = false;
 
 const sliderBackgroundEl = document.getElementById("SliderBackground");
 const versionsTextEl = document.getElementById("VersionsText");

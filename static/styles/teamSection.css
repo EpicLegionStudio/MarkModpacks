@@ -95,34 +95,44 @@
     left: 117vw;
 }
 
-#lifeProfileImage {
+#parallelProfileImage {
     position: absolute;
     left: 200vw;
 }
 
-#lifeProfile {
+#parallelProfile {
     position: absolute;
     left: 217vw;
 }
 
-#frogProfileImage {
+#lifeProfileImage {
     position: absolute;
     left: 300vw;
 }
 
-#frogProfile {
+#lifeProfile {
     position: absolute;
     left: 317vw;
 }
 
-#markProfileImage {
+#frogProfileImage {
     position: absolute;
     left: 400vw;
 }
 
-#markProfile {
+#frogProfile {
     position: absolute;
     left: 417vw;
+}
+
+#markProfileImage {
+    position: absolute;
+    left: 500vw;
+}
+
+#markProfile {
+    position: absolute;
+    left: 517vw;
 }
 
 .mainProfilePicture {
@@ -232,7 +242,7 @@
     border: none;
     position: absolute;
     bottom: -1rem;
-    right: 16em;
+    right: 20em;
     transform: translateX(-1.5em);
     transition: right 0.2s ease-in-out;
 }
@@ -276,16 +286,20 @@
         left: 132vw;
     }
 
-    #lifeProfile {
+    #parallelProfile {
         left: 232vw;
     }
 
-    #frogProfile {
+    #lifeProfile {
         left: 332vw;
     }
 
-    #markProfile {
+    #frogProfile {
         left: 432vw;
+    }
+
+    #markProfile {
+        left: 532vw;
     }
 
     .mainProfilePicture {

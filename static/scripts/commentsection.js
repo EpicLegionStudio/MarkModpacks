@@ -51,8 +51,8 @@ function addMessage(message) {
         let newContent = message["content"];
         let newUsername = message["username"];
         let newUserID = message["user_id"];
-        let newLikes = 0;
-        if (message["liked_by"] !== null) newLikes = message["liked_by"].length;
+        let newLikes = [];
+        if (message["liked_by"] !== null) newLikes = message["liked_by"];
         let newReplies = message["children_ids"].length;
         let pfpSrc = `http://127.0.0.1:5000/api/v1/users/${newUserID}/profile-pictures`;
         let newDate = "&nbsp;" + (ddate.getMonth() + 1) + "/" + ddate.getDate() + "/" + ddate.getFullYear();
@@ -103,10 +103,18 @@ function addMessage(message) {
         likeReplyReportContainer.classList.add("likeReplyReportContainer");
         let likeButton = likeReplyReportContainer.appendChild(document.createElement("div"));
         likeButton.classList.add("likeButton");
-        likeButton.appendChild(document.createElement("img")).setAttribute("src", "static/images/likeButton.png");
+        let likeButtonIMG = likeButton.appendChild(document.createElement("img"));
+        if (newLikes.includes(userId)) {
+            likeButtonIMG.setAttribute("src", "static/images/likeButtonActive.png");
+        } else {
+            likeButtonIMG.setAttribute("src", "static/images/likeButton.png");
+        }
+        likeButtonIMG.onclick = function () {
+            toggleLike(newMessageID, newLikes.includes(userId));
+        };
         let likeNumber = likeReplyReportContainer.appendChild(document.createElement("div"));
         likeNumber.classList.add("likeNumber");
-        likeNumber.textContent = newLikes;
+        likeNumber.textContent = newLikes.length;
         let replyButton = likeReplyReportContainer.appendChild(document.createElement("div"));
         replyButton.classList.add("replyButton");
         replyButton.textContent = "REPLY";
@@ -155,8 +163,8 @@ function addReply(index, parent, message, replyOfReply = false) {
     let newContent = message["content"];
     let newUsername = message["username"];
     let newUserID = message["user_id"];
-    let newLikes = 0;
-    if (message["liked_by"] !== null) newLikes = message["liked_by"].length;
+    let newLikes = [];
+    if (message["liked_by"] !== null) newLikes = message["liked_by"];
     let pfpSrc = `http://127.0.0.1:5000/api/v1/users/${newUserID}/profile-pictures`;
     let newDate = "&nbsp;" + (ddate.getMonth() + 1) + "/" + ddate.getDate() + "/" + ddate.getFullYear();
     if (replyOfReply) {
@@ -218,10 +226,18 @@ function addReply(index, parent, message, replyOfReply = false) {
     likeReplyReportContainer.classList.add("likeReplyReportContainer");
     let likeButton = likeReplyReportContainer.appendChild(document.createElement("div"));
     likeButton.classList.add("likeButton");
-    likeButton.appendChild(document.createElement("img")).setAttribute("src", "static/images/likeButton.png");
+    let likeButtonIMG = likeButton.appendChild(document.createElement("img"));
+    if (newLikes.includes(userId)) {
+        likeButtonIMG.setAttribute("src", "static/images/likeButtonActive.png");
+    } else {
+        likeButtonIMG.setAttribute("src", "static/images/likeButton.png");
+    }
+    likeButtonIMG.onclick = function () {
+        toggleLike(newMessageID, newLikes.includes(userId));
+    };
     let likeNumber = likeReplyReportContainer.appendChild(document.createElement("div"));
     likeNumber.classList.add("likeNumber");
-    likeNumber.textContent = newLikes;
+    likeNumber.textContent = newLikes.length;
     let replyButton = likeReplyReportContainer.appendChild(document.createElement("div"));
     replyButton.classList.add("replyButton");
     replyButton.textContent = "REPLY";
@@ -361,6 +377,18 @@ function expandSortBy() {
     oldest.style.left = "5em";
     likes.style.left = "10em";
     sortArrow.style.transform = "rotate(-90deg)";
+}
+
+function toggleLike(commentID, removeLike) {
+    if (removeLike) {
+        fetch("api/v1/comments/" + commentID + "/likes", {
+            method: "DELETE",
+        }).then(updateComments);
+    } else {
+        fetch("api/v1/comments/" + commentID + "/likes", {
+            method: "POST",
+        }).then(updateComments);
+    }
 }
 
 updateComments();
