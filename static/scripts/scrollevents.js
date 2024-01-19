@@ -174,3 +174,45 @@ modImages.forEach((modImg) => {
         },
     });
 });
+
+const parallaxHeadings = document.querySelector(".parallaxHeadings");
+const parallaxHeading1 = document.querySelector(".parallaxHeading1");
+const modGroup1 = document.querySelector(".modGroup1");
+
+gsap.to(".modSection", {
+    scrollTrigger: {
+        trigger: ".modSection",
+        start: "top top",
+        end: "bottom bottom",
+        toggleClass: "Show",
+        markers: true,
+    },
+});
+
+gsap.to(".modSection", {
+    scrollTrigger: {
+        trigger: ".modGroup1",
+        start: "top bottom",
+        end: "bottom top",
+        toggleClass: "visible",
+        markers: true,
+    },
+});
+gsap.to(".modSection", {
+    scrollTrigger: {
+        trigger: ".modGroup2",
+        start: "top bottom",
+        end: "bottom top",
+        toggleClass: "visible",
+        markers: true,
+    },
+});
+gsap.to(".modSection", {
+    scrollTrigger: {
+        trigger: ".modGroup3",
+        start: "top bottom",
+        end: "bottom top",
+        toggleClass: "visible",
+        markers: true,
+    },
+});
