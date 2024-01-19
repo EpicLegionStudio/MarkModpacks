@@ -9,8 +9,8 @@
 <form id="create-user">
     <input type="text" name="username" value="neuro">
     <!-- <input type="text" name="email" value="neuro@gmail.com"> -->
-    <input type="text" name="password_1" value="123">
-    <input type="text" name="password_2" value="123">
+    <input type="text" name="password_1" value="12345678">
+    <input type="text" name="password_2" value="12345678">
 </form>
 <button id="submit_button_1">Create user</button>
 
@@ -21,8 +21,8 @@
     <input type="text" name="parent_id" placeholder="parent message id">
 </form>
 <button id="submit_button_2">Create comment</button>
-<br>
 
+<br>
 <h1>LIKE</h1>
 <form id="like">
     <input type="text" name="comment_id" placeholder="message id">
@@ -40,6 +40,41 @@
     <input type="text" name="password" value="12345678">
 </form>
 <button id="submit_button_4">Log in</button>
+
+<br>
+<h1>CUSTOM PFP</h1>
+<form id="custom-pfp">
+    <input type="file" name="profile_picture" accept="image/png, image/jpeg">
+</form>
+<button id="submit_button_5">Submit pfp</button>
+
+<br>
+<h1>DEFAULT PFP</h1>
+<form id="default-pfp">
+    <select name="color">
+        {% for color in colors %}
+            <option value="{{color}}">{{color}}</option>
+        {% endfor %}
+    </select>
+</form>
+<button id="submit_button_7">Submit pfp</button>
+
+<br>
+<h1>MODIFY LINKS</h1>
+<form id="modify-links">
+    <input type="text" name="link" value="link1">
+    <input type="text" name="link" value="link2">
+    <input type="text" name="link" value="link3">
+    <input type="text" name="link" value="link4">
+</form>
+<button id="submit_button_8">Modify links</button>
+
+<br>
+<h1>MODIFY BIO</h1>
+<form id="modify-bio">
+    <input type="text" name="biography" value="biography">
+</form>
+<button id="submit_button_9">Modify bio</button>
 
 <script>
     const sumbit_button_1 = document.getElementById("submit_button_1")
@@ -99,7 +134,65 @@
                 const myForm = new FormData(document.getElementById("like"))
                 const url = "http://127.0.0.1:5000/api/v1/comments/" + myForm.get("comment_id").trim() + "/likes"
                 const request = await fetch(url, {
-                    method: "POST",
+                    method: "PUT",
+                    body: myForm
+                })
+                console.log(await request.text())
+            }
+        )
+    const sumbit_button_5 = document.getElementById("submit_button_5")
+        sumbit_button_5.addEventListener(
+            "click",
+            async function () {
+                const myForm = new FormData(document.getElementById("custom-pfp"))
+                myForm.append("custom", "true")
+                const url = "http://127.0.0.1:5000/api/v1/users/profile-pictures"
+                const request = await fetch(url, {
+                    method: "PATCH",
+                    body: myForm
+                })
+                console.log(await request.text())
+            }
+        )
+    const sumbit_button_7 = document.getElementById("submit_button_7")
+        sumbit_button_7.addEventListener(
+            "click",
+            async function () {
+                const myForm = new FormData(document.getElementById("default-pfp"))
+                myForm.append("custom", "false")
+                const url = "http://127.0.0.1:5000/api/v1/users/profile-pictures"
+                const request = await fetch(url, {
+                    method: "PATCH",
+                    body: myForm
+                })
+                console.log(await request.text())
+            }
+        )
+    const sumbit_button_8 = document.getElementById("submit_button_8")
+        sumbit_button_8.addEventListener(
+            "click",
+            async function () {
+                const myForm = new FormData(document.getElementById("modify-links"))
+                const myLinks = {"links":myForm.getAll("link")} 
+                const url = "http://127.0.0.1:5000/api/v1/users/links"
+                const request = await fetch(url, {
+                    method: "PUT",
+                    headers:{
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(myLinks)
+                })
+                console.log(await request.text())
+            }
+        )
+    const sumbit_button_9 = document.getElementById("submit_button_9")
+        sumbit_button_9.addEventListener(
+            "click",
+            async function () {
+                const myForm = new FormData(document.getElementById("modify-bio"))
+                const url = "http://127.0.0.1:5000/api/v1/users/biographies"
+                const request = await fetch(url, {
+                    method: "PUT",
                     body: myForm
                 })
                 console.log(await request.text())
@@ -107,3 +200,4 @@
         )
 </script>
 {% endblock %}
+

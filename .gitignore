@@ -7,5 +7,6 @@ conversion.py
 PFP_1.png 
 PFP.png 
 __pycache__/
-data/
+pictures/
 test.py
+dummy2.sql
