@@ -394,26 +394,26 @@ html.lenis {
     margin-top: 0.7em;
     transform: rotate(0);
     transform-origin: 100% 50%;
-    transition: margin-top 0.5s 0.5s cubic-bezier(0.5, 0, 0.1, 1), transform 0.5s cubic-bezier(0.5, 0, 0.1, 1);
+    transition: margin-top 0.3s 0.5s ease-in-out, transform 0.5s cubic-bezier(0.5, 0, 0.1, 1);
 }
 
 #viewMoreBottom {
     margin-bottom: 0.7em;
     transform: rotate(0);
     transform-origin: 100% 50%;
-    transition: margin-bottom 0.5s 0.5s cubic-bezier(0.5, 0, 0.1, 1), transform 0.5s cubic-bezier(0.5, 0, 0.1, 1);
+    transition: margin-bottom 0.3s 0.5s ease-in-out, transform 0.5s cubic-bezier(0.5, 0, 0.1, 1);
 }
 
 #viewMoreTop.navArrow {
     margin-top: 0;
     transform: rotate(-30deg);
-    transition: margin-top 0.4s cubic-bezier(0.5, 0, 0.1, 1), transform 0.4s 0.4s cubic-bezier(0.5, 0, 0.1, 1);
+    transition: margin-top 0.4s ease-in-out, transform 0.4s 0.4s cubic-bezier(0.5, 0, 0.1, 1);
 }
 
 #viewMoreBottom.navArrow {
     margin-bottom: 0;
     transform: rotate(30deg);
-    transition: margin-bottom 0.4s cubic-bezier(0.5, 0, 0.1, 1), transform 0.4s 0.4s cubic-bezier(0.5, 0, 0.1, 1);
+    transition: margin-bottom 0.4s ease-in-out, transform 0.4s 0.4s cubic-bezier(0.5, 0, 0.1, 1);
 }
 
 .main-title {
@@ -430,7 +430,7 @@ html.lenis {
     position: relative;
     line-height: 1em;
     left: 0.25em;
-    font-size: min(11.25em, 20vw);
+    font-size: 11.5vw;
     font-family: "blockFont";
     max-width: 80%;
     margin-bottom: -1rem;
@@ -453,7 +453,7 @@ html.lenis {
     -moz-background-clip: text;
     -moz-text-fill-color: transparent;
     position: relative;
-    font-size: min(3.75em, 7vw);
+    font-size: 3.75vw;
     left: 0.75em;
     font-family: "blockFont";
     max-width: 80%;
@@ -473,8 +473,7 @@ html.lenis {
     -webkit-text-fill-color: transparent;
     -moz-background-clip: text;
     -moz-text-fill-color: transparent;
-
-    font-size: min(1.4em, 2.5vw);
+    font-size: 1.4vw;
     font-family: "pixelFont";
     display: flex;
     align-items: center;

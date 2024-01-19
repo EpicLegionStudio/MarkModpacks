@@ -267,6 +267,7 @@ input:-moz-placeholder {
     width: 1.2em;
     height: 1.2em;
     margin-top: 0.25em;
+    cursor: pointer;
 }
 
 .likeNumber {
@@ -282,6 +283,7 @@ input:-moz-placeholder {
     font-family: sans-serif;
     font-weight: bolder;
     padding: 0.45em 0.65em;
+    margin-left: 0.2em;
     color: rgb(11, 31, 50);
     cursor: pointer;
 }
