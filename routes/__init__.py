@@ -1,5 +1,5 @@
-from flask import Blueprint, render_template, session, request, redirect, url_for
-from markupsafe import Markup, escape
+from flask import Blueprint, render_template, session, redirect, url_for
+from modules.users import DEFAULT_PFP_CONVERSION
 import functools
 
 bp = Blueprint("routes", __name__)
@@ -49,4 +49,4 @@ def inbox_page():
 
 @bp.route("/test")
 def test_message():
-    return render_template("pages/APImodels.html")
+    return render_template("pages/APImodels.html", colors=DEFAULT_PFP_CONVERSION)

@@ -226,17 +226,15 @@ html.lenis {
     display: flex;
     flex-direction: row;
     position: relative;
-    margin-top: 1rem;
+    margin-top: 1vw;
 }
 
 .viewMoreAndProfile {
     position: relative;
-    top: -7em;
     margin-left: auto;
     display: flex;
-    align-items: center;
-    margin-right: 2.5em;
-    margin-top: -5em;
+    margin-right: 2.25vw;
+    margin-top: 1.25vw;
     transition: top 1s cubic-bezier(0.5, 0, 0.1, 1);
     transition-delay: 1.6s;
 }
@@ -249,7 +247,6 @@ html.lenis {
     justify-content: right;
     border-radius: 1em;
     height: 4.75em;
-    margin-top: 2rem;
     overflow: hidden;
     transition: width 0.6s cubic-bezier(0.5, 0, 0.1, 1);
 }
@@ -394,26 +391,34 @@ html.lenis {
     margin-top: 0.7em;
     transform: rotate(0);
     transform-origin: 100% 50%;
-    transition: margin-top 0.3s 0.5s ease-in-out, transform 0.5s cubic-bezier(0.5, 0, 0.1, 1);
+    transition:
+        margin-top 0.3s 0.5s ease-in-out,
+        transform 0.5s cubic-bezier(0.5, 0, 0.1, 1);
 }
 
 #viewMoreBottom {
     margin-bottom: 0.7em;
     transform: rotate(0);
     transform-origin: 100% 50%;
-    transition: margin-bottom 0.3s 0.5s ease-in-out, transform 0.5s cubic-bezier(0.5, 0, 0.1, 1);
+    transition:
+        margin-bottom 0.3s 0.5s ease-in-out,
+        transform 0.5s cubic-bezier(0.5, 0, 0.1, 1);
 }
 
 #viewMoreTop.navArrow {
     margin-top: 0;
     transform: rotate(-30deg);
-    transition: margin-top 0.4s ease-in-out, transform 0.4s 0.4s cubic-bezier(0.5, 0, 0.1, 1);
+    transition:
+        margin-top 0.4s ease-in-out,
+        transform 0.4s 0.4s cubic-bezier(0.5, 0, 0.1, 1);
 }
 
 #viewMoreBottom.navArrow {
     margin-bottom: 0;
     transform: rotate(30deg);
-    transition: margin-bottom 0.4s ease-in-out, transform 0.4s 0.4s cubic-bezier(0.5, 0, 0.1, 1);
+    transition:
+        margin-bottom 0.4s ease-in-out,
+        transform 0.4s 0.4s cubic-bezier(0.5, 0, 0.1, 1);
 }
 
 .main-title {
@@ -437,7 +442,9 @@ html.lenis {
 }
 
 .main-title.reveal {
-    animation: text-clip 1s 0.6s cubic-bezier(0.5, 0, 0.1, 1) both, left1 1s 1.6s cubic-bezier(0.5, 0, 0.1, 1) both;
+    animation:
+        text-clip 1s 0.6s cubic-bezier(0.5, 0, 0.1, 1) both,
+        left1 1s 1.6s cubic-bezier(0.5, 0, 0.1, 1) both;
 }
 
 .sub-title {
@@ -461,7 +468,9 @@ html.lenis {
 }
 
 .sub-title.reveal {
-    animation: text-clip 1s 0.6s cubic-bezier(0.5, 0, 0.1, 1) both, left2 1s 1.6s cubic-bezier(0.5, 0, 0.1, 1) both;
+    animation:
+        text-clip 1s 0.6s cubic-bezier(0.5, 0, 0.1, 1) both,
+        left2 1s 1.6s cubic-bezier(0.5, 0, 0.1, 1) both;
 }
 
 .mainTitle3 {
@@ -485,7 +494,9 @@ html.lenis {
 }
 
 .mainTitle3.reveal {
-    animation: text-clip 1s 0.6s cubic-bezier(0.5, 0, 0.1, 1) both, left3 1s 1.6s cubic-bezier(0.5, 0, 0.1, 1) both;
+    animation:
+        text-clip 1s 0.6s cubic-bezier(0.5, 0, 0.1, 1) both,
+        left3 1s 1.6s cubic-bezier(0.5, 0, 0.1, 1) both;
 }
 
 .mainTitle3 img {
@@ -540,7 +551,11 @@ html.lenis {
     background: white;
     mix-blend-mode: difference;
     z-index: 50;
-    transition: transform 0.07s linear, width 0.2s, height 0.2s, background 0.2s;
+    transition:
+        transform 0.07s linear,
+        width 0.2s,
+        height 0.2s,
+        background 0.2s;
     display: flex;
     align-items: center;
     justify-content: center;

@@ -1,95 +1,143 @@
-CREATE TABLE comments (
-    comment_id SERIAL PRIMARY KEY,
-    user_id INTEGER,
-    parent_id INTEGER,
-    children_ids INTEGER[],
-    content TEXT,
-    creation_time TIMESTAMPTZ,
-    liked_by INTEGER[] 
-);
-
 CREATE TABLE users (
     user_id SERIAL PRIMARY KEY,
-    username VARCHAR(255) UNIQUE,
-    salt VARCHAR(510),
-    hash VARCHAR(510)
+    username VARCHAR(255) UNIQUE NOT NULL,
+    creation_time TIMESTAMPTZ NOT NULL,
+    salt VARCHAR(510) NOT NULL,
+    hash VARCHAR(510) NOT NULL
+);
+
+CREATE TABLE profile_pictures (
+    pfp_id SERIAL PRIMARY KEY,
+    custom BOOLEAN DEFAULT 'false' NOT NULL,
+    creation_time TIMESTAMPTZ NOT NULL,
+    file_extension VARCHAR(32) NOT NULL,
+    file_data BYTEA NOT NULL
 );
 
 CREATE TABLE profiles (
-    user_id INT REFERENCES users(user_id) ON DELETE CASCADE ON UPDATE CASCADE,
+    profile_id SERIAL PRIMARY KEY,
+    user_id INTEGER REFERENCES users(user_id) ON DELETE CASCADE NOT NULL,
+    pfp_id INTEGER REFERENCES profile_pictures(pfp_id) ON DELETE SET NULL,
     links VARCHAR(255)[4],
-    biography TEXT,
-    pfp_id UUID DEFAULT random_pfp_id(),
-    pfp_extension VARCHAR(255) DEFAULT 'png'
+    biography TEXT
 );
 
-CREATE OR REPLACE FUNCTION random_pfp_id() 
-    RETURNS UUID 
-    LANGUAGE PLPGSQL
-AS $$
-DECLARE 
-    ids UUID[] := ARRAY[
-        'ab2853b8-9d6f-4d2d-9992-b66da84bf056', 
-        'ac82ef83-21f0-40f8-be43-ef863ac3f3c9', 
-        '07709d2f-a50e-40bc-841e-936d536de672', 
-        '5e3a20b2-1cc7-40fb-baa7-364fcf63d215', 
-        'fc19f3b8-8ce2-4ec7-857d-4e38cc246dfb', 
-        'cd622b30-cb7a-43f1-831e-699b8d802225', 
-        '55d9e9a7-d31e-46a3-8e3e-4faa0272336b', 
-        'c8bfc914-5ddf-44e1-94c3-0320fd61ee55', 
-        '4153df65-e438-4e76-ad98-372df6fd2ce9', 
-        'c25863a5-5483-4ab2-b288-e29759dc9689', 
-        '40bb35fc-5d8c-4c29-ab86-f36882a241df', 
-        '99291fca-57bb-48b3-83ea-e73566646b8e', 
-        '1fda81bd-cc79-490f-a35b-d576e3d62334', 
-        '3730ec2c-441e-4987-bd4a-b53b479fca4d', 
-        '47ab912d-1dde-41e9-a23e-f25722e1ffe6', 
-        'bd60f3ca-73cb-4a52-917e-027cbfae8bbb', 
-        '4f7f433d-a2b5-4040-9738-844de19f9878', 
-        'cd933a32-e8f2-4c59-8772-eab48e84c2e4', 
-        'd278a5d0-21a2-4110-9f61-61b05d3cafc6', 
-        '9a763c35-0928-4266-b5cc-c8536a81b1d3', 
-        '018cc340-e6ce-7d05-b831-3c62e41f0592', 
-        'b3dc907e-e6b1-448f-865b-6bbe4a9e3e2c', 
-        '75a80132-6060-4b64-aa60-2d36cc32beb9', 
-        '9dcdbc61-c503-4659-8d54-46645821a380', 
-        '68771bc2-da49-46c2-bbaf-49770dc9da46', 
-        '557436c0-9d31-4504-ba82-6ddafc93aa2f'
-    ];
-BEGIN
-    RETURN ids[FLOOR(RANDOM() * ARRAY_LENGTH(ids, 1)) + 1];
-END;
-$$;
-
-CREATE OR REPLACE FUNCTION update_profiles() 
-    RETURNS TRIGGER 
-    LANGUAGE PLPGSQL
-AS $$
-BEGIN
-    INSERT INTO profiles (user_id) VALUES (NEW.user_id);
-    RETURN NEW;
-END;
-$$;
-
-CREATE OR REPLACE TRIGGER new_user
-    AFTER INSERT ON users 
-    FOR EACH ROW 
-    EXECUTE PROCEDURE update_profiles();
-
-CREATE TYPE pfp_info AS (
-        pfp_id UUID,
-        pfp_extension VARCHAR(255)
+CREATE TABLE comments (
+    comment_id SERIAL PRIMARY KEY,
+    user_id INTEGER REFERENCES users(user_id) ON DELETE SET NULL,
+    content TEXT NOT NULL,
+    total_likes INTEGER DEFAULT 0 NOT NULL,
+    creation_time TIMESTAMPTZ NOT NULL,
+    parent_id INTEGER,
+    children_ids INTEGER[] DEFAULT ARRAY[]::INTEGER[] NOT NULL
 );
 
-CREATE OR REPLACE FUNCTION delete_user(id INT) 
-    RETURNS pfp_info  
+CREATE TABLE likes (
+    like_id SERIAL PRIMARY KEY, 
+    user_id INTEGER REFERENCES users(user_id) ON DELETE SET NULL,
+    comment_id INTEGER REFERENCES comments(comment_id) ON DELETE CASCADE NOT NULL,
+    creation_time TIMESTAMPTZ NOT NULL
+);
+
+CREATE OR REPLACE FUNCTION create_user(myname VARCHAR(255), mysalt VARCHAR(510), myhash VARCHAR(510), mypfp INT)
+    RETURNS VOID
     LANGUAGE PLPGSQL
-AS $$
-DECLARE 
-    infos pfp_info;
-BEGIN
-    SELECT pfp_id,pfp_extension INTO infos FROM profiles WHERE profiles.user_id = id;
-    DELETE FROM users WHERE user_id = id;
-    RETURN infos;
-END;
-$$;
+    AS $$
+    DECLARE 
+        myuser INT;
+    BEGIN 
+        INSERT INTO users(username, creation_time, salt, hash) 
+            VALUES (myname, CURRENT_TIMESTAMP, mysalt, myhash)
+            RETURNING user_id INTO myuser;
+        INSERT INTO profiles(user_id, pfp_id) 
+            VALUES (myuser, mypfp);
+    END;
+    $$;
+
+CREATE OR REPLACE FUNCTION delete_user(myuser INT)
+    RETURNS VOID
+    LANGUAGE PLPGSQL
+    AS $$
+    DECLARE
+        mypfp INT;  
+    BEGIN
+        DELETE FROM profiles WHERE user_id=myuser RETURNING pfp_id INTO mypfp;
+        DELETE FROM users WHERE user_id=myuser;
+        DELETE FROM profile_pictures WHERE pfp_id=mypfp AND custom;
+    END;
+    $$;
+
+CREATE OR REPLACE FUNCTION create_reply(myuser INT, myparent INT, mycontent TEXT)
+    RETURNS VOID
+    LANGUAGE PLPGSQL
+    AS $$
+    DECLARE
+        mychild INT; 
+    BEGIN
+        INSERT INTO comments(user_id, content, creation_time, parent_id)
+            VALUES (myuser, mycontent, CURRENT_TIMESTAMP, myparent)
+            RETURNING comment_id INTO mychild;
+        UPDATE comments SET children_ids = children_ids || mychild WHERE comment_id = myparent;
+    END;
+    $$;
+
+CREATE OR REPLACE FUNCTION delete_comment(myuser INT, mycomment INT)
+    RETURNS VOID 
+    LANGUAGE PLPGSQL
+    AS $$
+    DECLARE
+        myparent INT;
+        mychildren INT[];
+    BEGIN
+        DELETE FROM comments WHERE comment_id=mycomment AND user_id=myuser RETURNING parent_id, children_ids INTO myparent, mychildren;
+        DELETE FROM comments WHERE ARRAY[comment_id] <@ mychildren;
+        UPDATE comments SET children_ids = ARRAY_REMOVE(children_ids, mycomment) WHERE comment_id=myparent;
+    END;
+    $$;
+
+CREATE OR REPLACE FUNCTION toggle_like(myuser INT, mycomment INT)
+    RETURNS BOOLEAN
+    LANGUAGE PLPGSQL
+    AS $$
+    DECLARE
+    BEGIN
+        DELETE FROM likes WHERE user_id=myuser AND comment_id=mycomment;
+        IF NOT FOUND THEN
+            INSERT INTO likes(user_id, comment_id, creation_time)
+                VALUES (myuser, mycomment, CURRENT_TIMESTAMP);
+            UPDATE comments SET total_likes = total_likes + 1 WHERE comment_id=mycomment;
+            RETURN true;
+        ELSE
+            UPDATE comments SET total_likes = total_likes - 1 WHERE comment_id=mycomment;
+            RETURN false;
+        END IF;
+    END;
+    $$;
+
+CREATE OR REPLACE FUNCTION get_profile_picture(myuser INT)
+    RETURNS profile_pictures
+    LANGUAGE PLPGSQL
+    AS $$
+    DECLARE
+        mypfp INT;
+        mydata profile_pictures;
+    BEGIN
+        SELECT pfp_id INTO mypfp FROM profiles WHERE user_id=myuser;
+        SELECT * INTO mydata FROM profile_pictures WHERE pfp_id=mypfp;
+        RETURN mydata;
+    END;
+    $$;
+
+CREATE OR REPLACE FUNCTION create_profile_picture(myuser INT, myext VARCHAR(32), mydata BYTEA)
+    RETURNS VOID
+    LANGUAGE PLPGSQL
+    AS $$
+    DECLARE
+        mypfp INT;
+    BEGIN 
+        INSERT INTO profile_pictures(custom,creation_time,file_extension,file_data) 
+            VALUES (true,CURRENT_TIMESTAMP,myext,mydata)
+            RETURNING pfp_id INTO mypfp;
+        UPDATE profiles SET pfp_id = mypfp WHERE user_id=myuser;
+    END;
+    $$;

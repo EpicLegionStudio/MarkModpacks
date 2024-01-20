@@ -1,25 +1,10 @@
-from flask import Blueprint, render_template, session, request, redirect, url_for
-from markupsafe import Markup, escape
+from flask import Blueprint, session, request, redirect, url_for, current_app
 import psycopg2
 import psycopg2.extras
 import functools
-import json
-import datetime
 
-DSN = "dbname=epiclegion user=dev password=101ca88b"
+
 bp = Blueprint("comments", __name__, url_prefix="/api/v1/comments")
-
-# API - Comments
-# | route                                        | description            | method | state |
-# |----------------------------------------------|------------------------|--------|-------|
-# | api/v1/comments                              | Create comment         | POST   | --    |
-# | api/v1/comments/{comment-id}                 | Delete comment         | DELETE | --    |
-# | api/v1/comments                              | Modify comment content | PATCH  | --    |
-# | api/v1/comments/{parent-comment-id}          | Create reply           | POST   | --    |
-# | api/v1/comments                              | Fetch comments         | GET    | --    |
-# | api/v1/comments/{comment-id}/likes           | Create a like          | POST   | --    |
-# | api/v1/comments/{comment-id}/likes           | Delete a like          | DELETE | --    |
-
 
 def login_required(view):
     @functools.wraps(view)
@@ -31,55 +16,43 @@ def login_required(view):
 
     return inner
 
-
+#
 @bp.post("/")
 @login_required
 def create_comment():
-    conn = psycopg2.connect(DSN)
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     user_id = session["user_id"]
     content = request.form["content"]
-    time = datetime.datetime.now()
     with conn:
         with conn.cursor() as curs:
-            values = (user_id, content, time)
+            values = (user_id, content)
             curs.execute(
-                "INSERT INTO comments(user_id,content,creation_time) VALUES (%s,%s,%s);",
+                "INSERT INTO comments(user_id,content,creation_time) VALUES (%s,%s, CURRENT_TIMESTAMP);",
                 values,
             )
     conn.close()
     return "Comment created"
 
-
+#
 @bp.post("/<int:parent_id>")
 @login_required
 def create_reply(parent_id):
-    conn = psycopg2.connect(DSN)
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     content = request.form["content"]
     user_id = session["user_id"]
-    time = datetime.datetime.now()
     with conn:
         with conn.cursor() as curs:
-            child_values = (user_id, parent_id, content, time)
-            curs.execute(
-                "INSERT INTO comments (user_id,parent_id,content,creation_time) VALUES (%s,%s,%s,%s) RETURNING comment_id;",
-                child_values,
-            )
-            comment_id = curs.fetchone()[0]
-            parent_values = (comment_id, parent_id)
-            curs.execute(
-                "UPDATE comments SET children_ids = children_ids || %s WHERE comment_id = %s;",
-                parent_values,
-            )
+            curs.execute("SELECT create_reply(%s,%s,%s);", (user_id, parent_id, content))
     conn.close()
     return "Reply created"
 
-
+#
 @bp.patch("/<int:comment_id>")
 @login_required
 def modify_comment(comment_id):
     user_id = session["user_id"]
     content = request.form["content"]
-    conn = psycopg2.connect(DSN)
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     with conn:
         with conn.cursor() as curs:
             values = (content, comment_id, user_id)
@@ -90,37 +63,32 @@ def modify_comment(comment_id):
     conn.close()
     return "Comment modifed"
 
-
+#
 @bp.delete("/<int:comment_id>")
 @login_required
 def delete_comment(comment_id):
     user_id = session["user_id"]
-    conn = psycopg2.connect(DSN)
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     with conn:
         with conn.cursor() as curs:
-            values = (comment_id, user_id)
-            curs.execute(
-                "DELETE FROM comments WHERE comment_id = %s AND user_id = %s;",
-                values,
-            )
+            curs.execute("SELECT delete_comment(%s,%s);", (user_id, comment_id))
     conn.close()
     return "Comment deleted"
 
 
-# TODO: ADD USER OBJECT
+# fix? time based on user location if possible
 @bp.get("/")
 def fetch_comments():
     response = {}
-    conn = psycopg2.connect(DSN)
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     with conn:
         with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as curs:
             curs.execute(
-                "SELECT comment_id, comments.user_id, parent_id, children_ids, content, creation_time, liked_by, username FROM comments INNER JOIN users ON comments.user_id = users.user_id;"
+                "SELECT comment_id, parent_id, children_ids, content, comments.creation_time, total_likes, users.user_id, username FROM comments INNER JOIN users USING(user_id);"
             )
             data = curs.fetchall()
             def format_reply(comment):
                 children_ids = comment["children_ids"]
-                comment["creation_time"] = comment["creation_time"].isoformat()
                 comment["children_ids"] = []
                 if children_ids == None:
                     return comment
@@ -132,42 +100,37 @@ def fetch_comments():
                                     {child_id: format_reply(dict(row))}
                                 )
                     return comment
+
             response = {
                 row["comment_id"]: format_reply(dict(row))
                 for row in data
                 if row["parent_id"] == None
             }
     conn.close()
-    return response 
+    return response
 
 
-@bp.post("/<int:comment_id>/likes")
+@bp.put("/<int:comment_id>/likes")
 @login_required
-def create_like(comment_id):
-    conn = psycopg2.connect(DSN)
+def toggle_like(comment_id):
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     user_id = session["user_id"]
+    state = False
     with conn:
         with conn.cursor() as curs:
-            values = (user_id, comment_id, user_id)
-            curs.execute(
-                "UPDATE comments SET liked_by = liked_by || %s WHERE comment_id = %s AND NOT ARRAY[%s] && ARRAY[liked_by];",
-                values,
-            )
+            curs.execute("SELECT toggle_like(%s,%s)",(user_id, comment_id))
+            state = curs.fetchone()[0]
     conn.close()
-    return "Like created"
+    return {"comment_id":comment_id, "state":state}
 
-
-@bp.delete("/<int:comment_id>/likes")
-@login_required
-def delete_like(comment_id):
-    conn = psycopg2.connect(DSN)
-    user_id = session["user_id"]
+# fix? time based on user location if possible
+@bp.get("/<int:comment_id>")
+def fetch_comment(comment_id):
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
+    data = None
     with conn:
-        with conn.cursor() as curs:
-            values = (user_id, comment_id)
-            curs.execute(
-                "UPDATE comments SET liked_by = ARRAY_REMOVE(liked_by, %s) WHERE comment_id = %s;",
-                values,
-            )
+        with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as curs:
+            curs.execute("SELECT * FROM comments WHERE comment_id = %s;",(comment_id,))
+            data = curs.fetchone()
     conn.close()
-    return "Like deleted"
+    return data

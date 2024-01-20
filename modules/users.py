@@ -1,78 +1,60 @@
 from flask import (
     Blueprint,
-    render_template,
     session,
     request,
     redirect,
     url_for,
-    flash,
-    send_from_directory,
-    current_app,
+    send_file,
+    current_app
 )
-from markupsafe import Markup, escape
+from PIL import Image
 import psycopg2
 import psycopg2.extras
 import functools
-import json
-import datetime
 import hashlib
 import secrets
-from werkzeug.utils import secure_filename
-from PIL import Image
-import os
-from uuid import UUID, uuid4
+import random
 import re
+import io
 
-DSN = "dbname=epiclegion user=dev password=101ca88b"
+
 bp = Blueprint("users", __name__, url_prefix="/api/v1/users")
-
-PFP_CONVERSION = {
-    "98B2D1": UUID("ab2853b8-9d6f-4d2d-9992-b66da84bf056"),
-    "C74375": UUID("ac82ef83-21f0-40f8-be43-ef863ac3f3c9"),
-    "BF1932": UUID("07709d2f-a50e-40bc-841e-936d536de672"),
-    "7BC4C4": UUID("5e3a20b2-1cc7-40fb-baa7-364fcf63d215"),
-    "E2583E": UUID("fc19f3b8-8ce2-4ec7-857d-4e38cc246dfb"),
-    "53B0AE": UUID("cd622b30-cb7a-43f1-831e-699b8d802225"),
-    "DECDBE": UUID("55d9e9a7-d31e-46a3-8e3e-4faa0272336b"),
-    "9B1B30": UUID("c8bfc914-5ddf-44e1-94c3-0320fd61ee55"),
-    "5A5B9F": UUID("4153df65-e438-4e76-ad98-372df6fd2ce9"),
-    "F0C05A": UUID("c25863a5-5483-4ab2-b288-e29759dc9689"),
-    "45B5AA": UUID("40bb35fc-5d8c-4c29-ab86-f36882a241df"),
-    "D94F70": UUID("99291fca-57bb-48b3-83ea-e73566646b8e"),
-    "DD4124": UUID("1fda81bd-cc79-490f-a35b-d576e3d62334"),
-    "AD5E99": UUID("3730ec2c-441e-4987-bd4a-b53b479fca4d"),
-    "964F4C": UUID("47ab912d-1dde-41e9-a23e-f25722e1ffe6"),
-    "91A8D0": UUID("bd60f3ca-73cb-4a52-917e-027cbfae8bbb"),
-    "F7CAC9": UUID("4f7f433d-a2b5-4040-9738-844de19f9878"),
-    "88B04B": UUID("cd933a32-e8f2-4c59-8772-eab48e84c2e4"),
-    "5F4B8B": UUID("d278a5d0-21a2-4110-9f61-61b05d3cafc6"),
-    "FF6F61": UUID("9a763c35-0928-4266-b5cc-c8536a81b1d3"),
-    "0F4C81": UUID("018cc340-e6ce-7d05-b831-3c62e41f0592"),
-    "F5DF4D": UUID("b3dc907e-e6b1-448f-865b-6bbe4a9e3e2c"),
-    "939597": UUID("75a80132-6060-4b64-aa60-2d36cc32beb9"),
-    "6667AB": UUID("9dcdbc61-c503-4659-8d54-46645821a380"),
-    "BB2649": UUID("68771bc2-da49-46c2-bbaf-49770dc9da46"),
-    "009473": UUID("557436c0-9d31-4504-ba82-6ddafc93aa2f"),
+DEFAULT_PFP_CONVERSION = {
+    "98B2D1": 1,
+    "C74375": 2,
+    "BF1932": 3,
+    "7BC4C4": 4,
+    "E2583E": 5,
+    "53B0AE": 6,
+    "DECDBE": 7,
+    "9B1B30": 8,
+    "5A5B9F": 9,
+    "F0C05A": 10,
+    "45B5AA": 11,
+    "D94F70": 12,
+    "DD4124": 13,
+    "AD5E99": 14,
+    "964F4C": 15,
+    "91A8D0": 16,
+    "F7CAC9": 17,
+    "88B04B": 18,
+    "5F4B8B": 19,
+    "FF6F61": 20,
+    "0F4C81": 21,
+    "F5DF4D": 22,
+    "939597": 23,
+    "6667AB": 24,
+    "BB2649": 25,
+    "009473": 26,
 }
-
-# TODO: you can remove all the json.dumps
-
-# API - USERS
-# | route                              | description               | method | state   |
-# |------------------------------------|---------------------------|--------|---------|
-# | api/v1/users                       | Create new user           | POST   | --      |
-# | api/v1/users                       | Delete user               | DELETE | --      |
-# | api/v1/users/emails                | Modify user's email       | PATCH  | --      |
-# | api/v1/users/usernames             | Modify user's username    | PATCH  | --      |
-# | api/v1/users/profile-pictures      | Modify user's pfp         | PATCH  | --      |
-# | api/v1/users/passwords             | Modify users's password   | PATCH  | --      |
-# | api/v1/users/{user-id}/likes       | Fetch likes of user       | GET    | --      |
-# | api/v1/users/{user-id}/comments    | Fetch comments of user    | GET    | --      |
-# | api/v1/users/links/{user-id}       | Fetch comments of user    | GET    | --      |
-# | api/v1/users/biographies/{user-id} | Fetch comments of user    | GET    | --      |
-# | api/v1/users/links                 | Modify links of user      | PATCH  | --      |
-# | api/v1/users/biographies           | Modify/create bio of user | PUT    | --      |
-
+CODE_TABLE ={
+    "0":{"code":0, "message":"Bug, please report"},
+    "1":{"code":1, "message":"User created"},
+    "2":{"code": 2, "message": "User already exists"},
+    "3":{"code": 3, "message": "Passwords do not match"},
+    "4":{"code":4, "message":"Bad password"},
+    "5":{"code":5, "message":"Bad username"}
+}
 
 def login_required(view):
     @functools.wraps(view)
@@ -90,7 +72,7 @@ def check_password(view):
     def inner(*args, **kargs):
         user_id = session["user_id"]
         password = request.form["password"]
-        conn = psycopg2.connect(DSN)
+        conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
         curs = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
         values = (user_id,)
         curs.execute(
@@ -98,8 +80,6 @@ def check_password(view):
             values,
         )
         user = curs.fetchone()
-        print(user_id)
-        print(user["salt"])
         salt = eval(user["salt"])
         hash = str(
             hashlib.pbkdf2_hmac("sha256", password.encode("ASCII"), salt, 500000)
@@ -115,12 +95,13 @@ def check_password(view):
 
     return inner
 
+
 def password_validation(input):
     if not type(input) == str:
         return False
-    if not(len(input) >= 8 and len(input) <= 15):
+    if not (len(input) >= 8 and len(input) <= 15):
         return False
-    if not re.search("[-!@#$_+<>.?a-zA-Z0-9]", input):
+    if re.search("[^\-!@#$_+<>.?a-zA-Z0-9]", input):
         return False
     return True
 
@@ -130,90 +111,64 @@ def username_validation(input):
         return False
     if not (len(input) >= 3 and len(input) <= 15):
         return False
-    if not re.search("[-._a-zA-Z0-9]", input):
+    if re.search("[^\-._a-zA-Z0-9]", input):
         return False
     return True
 
-
+#
 @bp.post("/")
 def create_user():
-    conn = psycopg2.connect(DSN)
+    response = CODE_TABLE["0"]
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     username = request.form["username"]
     password_1 = request.form["password_1"]
     password_2 = request.form["password_2"]
-    if password_1 == password_2:
-        if password_validation(password_1):
-            if username_validation(username):
-                salt = secrets.token_bytes(16)
-                hash = hashlib.pbkdf2_hmac("sha256", password_1.encode("ASCII"), salt, 500000)
-                with conn:
-                    with conn.cursor() as curs:
-                        values = (username, str(salt), str(hash))
-                        curs.execute(
-                            "INSERT INTO users (username, salt, hash) VALUES (%s,%s,%s) RETURNING user_id;",
-                            values,
-                        )
-                conn.close()
-                return "User created"
-            else:
-                return "Bad username"
-        else:
-            return "Bad password"
-    else:
-        return "Passwords do not match"
+    if password_1 != password_2:
+        return CODE_TABLE["3"]
+    if not password_validation(password_1):
+        return CODE_TABLE["4"]
+    if not username_validation(username):
+        return CODE_TABLE["5"]
+    salt = secrets.token_bytes(16)
+    hash = hashlib.pbkdf2_hmac("sha256", password_1.encode("ASCII"), salt, 500000)
+    pfp_id = random.choice(range(1, 27))
+    with conn:
+        with conn.cursor() as curs:
+            values = (username, str(salt), str(hash), pfp_id)
+            try:
+                curs.execute("SELECT create_user(%s,%s,%s,%s)", values)
+                response = CODE_TABLE["1"]
+            except psycopg2.Error as error:
+                if error.pgcode == "23505":
+                    response = CODE_TABLE["2"]
+    conn.close()
+    return response
 
+#
 @bp.get("/")
 def get_user_basic_informations():
-    return {
-        "user_id":session["user_id"],
-        "username":session["username"]
-    }
-    
-    
-# FIXME ?
+    return {"user_id": session["user_id"], "username": session["username"]}
+
+
+#
 @bp.delete("/")
 @login_required
 @check_password
 def delete_user():
-    conn = psycopg2.connect(DSN)
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     user_id = session["user_id"]
     with conn:
         with conn.cursor() as curs:
-            values = (user_id,)
-            curs.execute("SELECT * FROM delete_user(%s);", values)
-            data = curs.fetchone()
-            file_id = UUID(data[0])
-            filename = ".".join(data)
-            if file_id not in PFP_CONVERSION.values():
-                path = os.path.join(current_app.config["UPLOAD_FOLDER"], filename)
-                if os.path.exists(path):
-                    os.remove(path)
+            curs.execute("SELECT delete_user(%s);", (user_id,))
             session.clear()
     conn.close()
-    return "bhah"
+    return "User deleted"
 
-
-# @bp.patch("/emails")
-# @login_required
-# def modify_email():
-#     conn = psycopg2.connect(DSN)
-#     user_id = session["user_id"]
-#     email = request.form["email"]
-#     with conn:
-#         with conn.cursor() as curs:
-#             values = (email, user_id)
-#             curs.execute(
-#                 "UPDATE users SET email = %s WHERE user_id = %s;",
-#                 values,
-#             )
-#     conn.close()
-#     return "Email modified"
-
-
+#
 @bp.patch("/usernames")
 @login_required
 def modify_username():
-    conn = psycopg2.connect(DSN)
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     user_id = session["user_id"]
     username = request.form["username"]
     with conn:
@@ -226,7 +181,7 @@ def modify_username():
     conn.close()
     return "Username modified"
 
-
+#
 @bp.patch("/passwords")
 @login_required
 @check_password
@@ -235,7 +190,7 @@ def modify_password():
     new_password = request.form["new_password"]
     salt = secrets.token_bytes(16)
     hash = hashlib.pbkdf2_hmac("sha256", new_password.encode("ASCII"), salt, 500000)
-    conn = psycopg2.connect(DSN)
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     with conn:
         with conn.cursor() as curs:
             values = (str(salt), str(hash), user_id)
@@ -244,72 +199,67 @@ def modify_password():
                 values,
             )
     conn.close()
-    return "ew"
+    return "Password modified"
 
-# FIXME?
+#
 @bp.patch("/profile-pictures")
 @login_required
 def modify_pfp():
     if request.form["custom"] == "true":
-        file_raw = request.files["profile_picture"]
-        file_id = uuid4()
-        file_ext = re.split("[.]",file_raw.filename)[-1]
-        filename = secure_filename(f"{file_id}.{file_ext}")
-        path = os.path.join(current_app.config["UPLOAD_FOLDER"], filename)
-        if file_raw.filename != "":
-            file = Image.open(file_raw)
-            out = file.resize((128, 128))
-            out.save(path, optimize=True, quality=85)
-            conn = psycopg2.connect(DSN)
-            user_id = session["user_id"]
-            with conn:
-                with conn.cursor() as curs:
-                    values = (str(file_id), file_ext, user_id)
-                    curs.execute(
-                        "UPDATE profiles SET pfp_id = %s, pfp_extension = %s WHERE user_id = %s;",
-                        values,
-                    )
-            conn.close()
-            return "changed"
-        return "no file attached"
+        file = request.files["profile_picture"]
+        extension = file.filename.split(".")[-1].lower()
+        stream = io.BytesIO()
+        img = Image.open(file)
+        img = img.resize((400,400))
+        img.save(stream, optimize=False, format=extension)
+        data = stream.getvalue()
+        user_id = session["user_id"]
+        conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
+        with conn:
+            with conn.cursor() as curs:
+                values = (user_id, extension, data)
+                curs.execute("SELECT create_profile_picture(%s,%s,%s);",values)
+        stream.close()
+        conn.close()
 
     elif request.form["custom"] == "false":
-        if request.form["color"] in PFP_CONVERSION:
-            file_id = PFP_CONVERSION[request.form['color']]
-            conn = psycopg2.connect(DSN)
-            user_id = session["user_id"]
-            with conn:
-                with conn.cursor() as curs:
-                    values = (str(file_id), user_id)
-                    curs.execute(
-                        "UPDATE profiles SET pfp_id = %s, pfp_extension = 'png' WHERE user_id = %s;",
-                        values,
-                    )
-            conn.close()
-        return "changed"
-    return "fail"
+        color = request.form["color"]
+        if color not in DEFAULT_PFP_CONVERSION: 
+            return "Not valid color"
+        user_id = session["user_id"]
+        pfp_id = DEFAULT_PFP_CONVERSION[color]
+        conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
+        with conn:
+            with conn.cursor() as curs:
+                values = (pfp_id, user_id)
+                curs.execute("UPDATE profiles SET pfp_id=%s WHERE user_id=%s;", values)
+        conn.close()
+
+    return "pfp changed"
 
 
+#
 @bp.get("/<int:user_id>/profile-pictures")
 def fetch_pfp(user_id):
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     data = None
-    conn = psycopg2.connect(DSN)
     with conn:
         with conn.cursor() as curs:
-            values = (user_id,)
-            curs.execute(
-                "SELECT pfp_id, pfp_extension FROM profiles WHERE user_id = %s;",
-                values,
-            )
+            curs.execute("SELECT * FROM get_profile_picture(%s);", (user_id,))
             data = curs.fetchone()
     conn.close()
-    return send_from_directory(current_app.config["UPLOAD_FOLDER"], ".".join(data))
+    return send_file(
+        io.BytesIO(data[4]),
+        mimetype=f"image/{data[3]}",
+        download_name=f"{data[0]}.{data[3]}",
+    )
 
-# FIXME?
+
+#
 @bp.get("/<int:user_id>/comments")
 def fetch_user_comments(user_id):
     return_val = None
-    conn = psycopg2.connect(DSN)
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     with conn:
         with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as curs:
             values = (user_id,)
@@ -317,49 +267,44 @@ def fetch_user_comments(user_id):
                 "SELECT * FROM comments WHERE user_id = %s;",
                 values,
             )
-            return_val = dict(curs.fetchall())
+            return_val = curs.fetchall()
     conn.close()
     return return_val
 
-# FIXME?
+
+#
 @bp.get("/<int:user_id>/likes")
 def fetch_user_likes(user_id):
-    conn = psycopg2.connect(DSN)
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     return_val = None
     with conn:
         with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as curs:
-            values = (user_id,)
-            curs.execute(
-                "SELECT * FROM comments WHERE liked_by && ARRAY[%s];",
-                values,
-            )
-            return_val = dict(curs.fetchall())
+            curs.execute("SELECT * FROM likes WHERE user_id = %s;", (user_id,))
+            return_val = curs.fetchall()
     conn.close()
     return return_val
 
-
-# FIXME? might need an eval
-@bp.patch("/links")
+# !! THIS VIEW USES JSON
+@bp.put("/links")
 def modify_links():
     user_id = session["user_id"]
-    links = request.form["links"]
-    conn = psycopg2.connect(DSN)
+    data = request.get_json()
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     with conn:
         with conn.cursor() as curs:
-            for link in links:
-                values = (link, user_id, link)
-                curs.execute(
-                    "UPDATE profiles SET links = links || ARRAY[%s] WHERE user_id = %s AND NOT links && ARRAY[%s];",
-                    values,
-                )
+            values = (data["links"], user_id)
+            curs.execute(
+                "UPDATE profiles SET links = %s WHERE user_id = %s;",
+                values,
+            )
     conn.close()
     return "modified"
 
 
-# FIXME?
+#
 @bp.get("/<int:user_id>/links")
 def fetch_links(user_id):
-    conn = psycopg2.connect(DSN)
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     return_val = None
     with conn:
         with conn.cursor() as curs:
@@ -373,10 +318,10 @@ def fetch_links(user_id):
     return return_val
 
 
-# FIXME?
+#
 @bp.put("/biographies")
 def modify_biopgraphy():
-    conn = psycopg2.connect(DSN)
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     biography = request.form["biography"]
     user_id = session["user_id"]
     with conn:
@@ -390,10 +335,10 @@ def modify_biopgraphy():
     return "modified"
 
 
-# FIXME?
+#
 @bp.get("/<int:user_id>/biographies")
 def fetch_biopgraphy(user_id):
-    conn = psycopg2.connect(DSN)
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     return_val = None
     with conn:
         with conn.cursor() as curs:
