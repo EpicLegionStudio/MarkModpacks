@@ -1,10 +1,10 @@
-from flask import Blueprint, session, request, redirect, url_for
+from flask import Blueprint, session, request, redirect, url_for, current_app
 import psycopg2
 import psycopg2.extras
 import functools
-DSN = "dbname=epiclegion user=dev password=101ca88b"
-bp = Blueprint("comments", __name__, url_prefix="/api/v1/comments")
 
+
+bp = Blueprint("comments", __name__, url_prefix="/api/v1/comments")
 
 def login_required(view):
     @functools.wraps(view)
@@ -20,7 +20,7 @@ def login_required(view):
 @bp.post("/")
 @login_required
 def create_comment():
-    conn = psycopg2.connect(DSN)
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     user_id = session["user_id"]
     content = request.form["content"]
     with conn:
@@ -37,7 +37,7 @@ def create_comment():
 @bp.post("/<int:parent_id>")
 @login_required
 def create_reply(parent_id):
-    conn = psycopg2.connect(DSN)
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     content = request.form["content"]
     user_id = session["user_id"]
     with conn:
@@ -52,7 +52,7 @@ def create_reply(parent_id):
 def modify_comment(comment_id):
     user_id = session["user_id"]
     content = request.form["content"]
-    conn = psycopg2.connect(DSN)
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     with conn:
         with conn.cursor() as curs:
             values = (content, comment_id, user_id)
@@ -68,7 +68,7 @@ def modify_comment(comment_id):
 @login_required
 def delete_comment(comment_id):
     user_id = session["user_id"]
-    conn = psycopg2.connect(DSN)
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     with conn:
         with conn.cursor() as curs:
             curs.execute("SELECT delete_comment(%s,%s);", (user_id, comment_id))
@@ -80,7 +80,7 @@ def delete_comment(comment_id):
 @bp.get("/")
 def fetch_comments():
     response = {}
-    conn = psycopg2.connect(DSN)
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     with conn:
         with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as curs:
             curs.execute(
@@ -113,7 +113,7 @@ def fetch_comments():
 @bp.put("/<int:comment_id>/likes")
 @login_required
 def toggle_like(comment_id):
-    conn = psycopg2.connect(DSN)
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     user_id = session["user_id"]
     state = False
     with conn:
@@ -126,7 +126,7 @@ def toggle_like(comment_id):
 # fix? time based on user location if possible
 @bp.get("/<int:comment_id>")
 def fetch_comment(comment_id):
-    conn = psycopg2.connect(DSN)
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     data = None
     with conn:
         with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as curs:

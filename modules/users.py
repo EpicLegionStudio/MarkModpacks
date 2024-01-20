@@ -4,7 +4,8 @@ from flask import (
     request,
     redirect,
     url_for,
-    send_file
+    send_file,
+    current_app
 )
 from PIL import Image
 import psycopg2
@@ -16,9 +17,8 @@ import random
 import re
 import io
 
-DSN = "dbname=epiclegion user=dev password=101ca88b"
-bp = Blueprint("users", __name__, url_prefix="/api/v1/users")
 
+bp = Blueprint("users", __name__, url_prefix="/api/v1/users")
 DEFAULT_PFP_CONVERSION = {
     "98B2D1": 1,
     "C74375": 2,
@@ -72,7 +72,7 @@ def check_password(view):
     def inner(*args, **kargs):
         user_id = session["user_id"]
         password = request.form["password"]
-        conn = psycopg2.connect(DSN)
+        conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
         curs = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
         values = (user_id,)
         curs.execute(
@@ -115,11 +115,11 @@ def username_validation(input):
         return False
     return True
 
-# 
+#
 @bp.post("/")
 def create_user():
     response = CODE_TABLE["0"]
-    conn = psycopg2.connect(DSN)
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     username = request.form["username"]
     password_1 = request.form["password_1"]
     password_2 = request.form["password_2"]
@@ -155,7 +155,7 @@ def get_user_basic_informations():
 @login_required
 @check_password
 def delete_user():
-    conn = psycopg2.connect(DSN)
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     user_id = session["user_id"]
     with conn:
         with conn.cursor() as curs:
@@ -168,7 +168,7 @@ def delete_user():
 @bp.patch("/usernames")
 @login_required
 def modify_username():
-    conn = psycopg2.connect(DSN)
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     user_id = session["user_id"]
     username = request.form["username"]
     with conn:
@@ -190,7 +190,7 @@ def modify_password():
     new_password = request.form["new_password"]
     salt = secrets.token_bytes(16)
     hash = hashlib.pbkdf2_hmac("sha256", new_password.encode("ASCII"), salt, 500000)
-    conn = psycopg2.connect(DSN)
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     with conn:
         with conn.cursor() as curs:
             values = (str(salt), str(hash), user_id)
@@ -214,7 +214,7 @@ def modify_pfp():
         img.save(stream, optimize=False, format=extension)
         data = stream.getvalue()
         user_id = session["user_id"]
-        conn = psycopg2.connect(DSN)
+        conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
         with conn:
             with conn.cursor() as curs:
                 values = (user_id, extension, data)
@@ -228,7 +228,7 @@ def modify_pfp():
             return "Not valid color"
         user_id = session["user_id"]
         pfp_id = DEFAULT_PFP_CONVERSION[color]
-        conn = psycopg2.connect(DSN)
+        conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
         with conn:
             with conn.cursor() as curs:
                 values = (pfp_id, user_id)
@@ -241,7 +241,7 @@ def modify_pfp():
 #
 @bp.get("/<int:user_id>/profile-pictures")
 def fetch_pfp(user_id):
-    conn = psycopg2.connect(DSN)
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     data = None
     with conn:
         with conn.cursor() as curs:
@@ -259,7 +259,7 @@ def fetch_pfp(user_id):
 @bp.get("/<int:user_id>/comments")
 def fetch_user_comments(user_id):
     return_val = None
-    conn = psycopg2.connect(DSN)
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     with conn:
         with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as curs:
             values = (user_id,)
@@ -275,7 +275,7 @@ def fetch_user_comments(user_id):
 #
 @bp.get("/<int:user_id>/likes")
 def fetch_user_likes(user_id):
-    conn = psycopg2.connect(DSN)
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     return_val = None
     with conn:
         with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as curs:
@@ -289,7 +289,7 @@ def fetch_user_likes(user_id):
 def modify_links():
     user_id = session["user_id"]
     data = request.get_json()
-    conn = psycopg2.connect(DSN)
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     with conn:
         with conn.cursor() as curs:
             values = (data["links"], user_id)
@@ -304,7 +304,7 @@ def modify_links():
 #
 @bp.get("/<int:user_id>/links")
 def fetch_links(user_id):
-    conn = psycopg2.connect(DSN)
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     return_val = None
     with conn:
         with conn.cursor() as curs:
@@ -321,7 +321,7 @@ def fetch_links(user_id):
 #
 @bp.put("/biographies")
 def modify_biopgraphy():
-    conn = psycopg2.connect(DSN)
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     biography = request.form["biography"]
     user_id = session["user_id"]
     with conn:
@@ -338,7 +338,7 @@ def modify_biopgraphy():
 #
 @bp.get("/<int:user_id>/biographies")
 def fetch_biopgraphy(user_id):
-    conn = psycopg2.connect(DSN)
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     return_val = None
     with conn:
         with conn.cursor() as curs:

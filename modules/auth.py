@@ -1,15 +1,14 @@
-from flask import Blueprint, session, request
+from flask import Blueprint, session, request, current_app
 import psycopg2
 import psycopg2.extras
 import hashlib
 
-DSN = "dbname=epiclegion user=dev password=101ca88b"
 bp = Blueprint("auth", __name__, url_prefix="/api/v1/auth")
 
 # TODO: FIX SESSION ID ?
 @bp.post("/login")
 def login():
-    conn = psycopg2.connect(DSN)
+    conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
     username = request.form["username"]
     password = request.form["password"].encode("ASCII")
     return_val = None 
