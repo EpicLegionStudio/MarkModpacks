@@ -195,7 +195,6 @@ gsap.to(".modSection", {
         start: "top top",
         end: "bottom bottom",
         toggleClass: "Show",
-        markers: true,
     },
 });
 
@@ -212,7 +211,6 @@ gsap.to(".modSection", {
                 toggleClass(parallaxHeading1, "show1", true);
             }
         },
-        markers: true,
     },
 });
 gsap.to(".modSection", {
