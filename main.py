@@ -3,7 +3,7 @@ import routes
 from modules import comments, users, auth
 import os
 
-def create_app():
+def app():
     app = Flask(__name__)
     app.secret_key = "5fa6c1bb-a3ea-457a-bdd1-e89d8b75af19"
     app.config["UPLOAD_FOLDER"] = os.path.join("data", "uploads")
