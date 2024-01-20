@@ -32,10 +32,11 @@
 /* Mod Cards*/
 .modSection {
     border: 2px solid red;
-    height: 1200vh;
     width: 100%;
     position: relative;
     overflow: hidden;
+
+    padding-bottom: 10vh;
 }
 .modSection.Show .parallaxHeadings {
     opacity: 1;
@@ -43,32 +44,55 @@
 
 .parallaxHeadings {
     width: 100%;
-    height: 6rem;
+    height: 3em;
+    line-height: 3em;
     overflow: hidden;
+
     position: fixed;
     top: 50vh;
     border: 2px solid green;
+    transition: 0.1s ease-in-out;
     opacity: 0;
     pointer-events: none;
-    transition: 0.3s ease-in-out;
 }
 
 .parallaxHeadings h1 {
     position: absolute;
-    top: 100%;
+    top: 0;
     left: 50%;
     translate: -50% 0;
     color: rgb(233, 209, 173);
     font-family: "krona one", sans-serif;
     font-weight: 500;
-    font-size: 4vw;
+    font-size: 2em;
     width: 100%;
-    text-align: center;
-    transition: 0.3s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1em;
 }
 
-.parallaxHeadings h1:nth-child(1) {
-    top: 0%;
+.parallaxHeadings h1 div {
+    transform: translateY(100%);
+    transition: 0.2s ease-out;
+    width: fit-content;
+}
+
+.parallaxHeadings h1.show1 div,
+.parallaxHeadings h1.show2 div,
+.parallaxHeadings h1.show3 div {
+    transform: translateY(0);
+}
+
+.parallaxHeadings h1 div:nth-child(2) {
+    transition-delay: 0.2s;
+}
+
+.parallaxHeadings h1 div:nth-child(3) {
+    transition-delay: 0.4s;
+}
+.parallaxHeadings h1.hide div {
+    transform: translateY(-100%);
 }
 
 .modImageContainer {
@@ -99,39 +123,31 @@
     margin-top: 100vh;
     position: relative;
 }
-
 .modBox1 {
     left: 15vw;
+    margin-top: 150vh;
 }
-
 .modBox2 {
     left: 65vw;
 }
-
 .modBox3 {
     left: 40vw;
 }
-
 .modBox4 {
     left: 10vw;
 }
-
 .modBox5 {
     left: 60vw;
 }
-
 .modBox6 {
     left: 45vw;
 }
-
 .modBox7 {
     left: 65vw;
 }
-
 .modBox8 {
     left: 60vw;
 }
-
 .modBox9 {
     left: 45vw;
 }

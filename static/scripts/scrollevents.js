@@ -22,7 +22,6 @@ window.addEventListener("scroll", function () {
 
     if (scrollPosition < bannerHeight) {
         midText.style.top = `${100 - ((scrollPosition - bannerHeight / 2) / bannerHeight) * 100}%`;
-        // midText.style.transform = "translateY(0)";
         banner.style.backgroundPositionY = `${80 - (scrollPosition / bannerHeight) * 225}%`;
         banner.style.borderRadius = `${(scrollPosition / bannerHeight) * 5}vw`;
     } else if (scrollPosition < bannerHeight * 2) {
@@ -175,9 +174,20 @@ modImages.forEach((modImg) => {
     });
 });
 
-const parallaxHeadings = document.querySelector(".parallaxHeadings");
+const parallaxHeadingContainer = document.querySelector(".parallaxHeadings");
 const parallaxHeading1 = document.querySelector(".parallaxHeading1");
-const modGroup1 = document.querySelector(".modGroup1");
+const parallaxHeading2 = document.querySelector(".parallaxHeading2");
+const parallaxHeading3 = document.querySelector(".parallaxHeading3");
+const modGroup = document.querySelector(".modGroup");
+
+const toggleClass = (el, className, hide) => {
+    el.classList.toggle(className);
+    if (hide) {
+        el.classList.add("hide");
+    } else {
+        el.classList.remove("hide");
+    }
+};
 
 gsap.to(".modSection", {
     scrollTrigger: {
@@ -194,7 +204,14 @@ gsap.to(".modSection", {
         trigger: ".modGroup1",
         start: "top bottom",
         end: "bottom top",
-        toggleClass: "visible",
+        scrub: 1,
+        onToggle: function (self) {
+            if (self.isActive) {
+                toggleClass(parallaxHeading1, "show1", false);
+            } else {
+                toggleClass(parallaxHeading1, "show1", true);
+            }
+        },
         markers: true,
     },
 });
@@ -203,8 +220,14 @@ gsap.to(".modSection", {
         trigger: ".modGroup2",
         start: "top bottom",
         end: "bottom top",
-        toggleClass: "visible",
-        markers: true,
+        scrub: 1,
+        onToggle: function (self) {
+            if (self.isActive) {
+                toggleClass(parallaxHeading2, "show2", false);
+            } else {
+                toggleClass(parallaxHeading2, "show2", true);
+            }
+        },
     },
 });
 gsap.to(".modSection", {
@@ -212,7 +235,15 @@ gsap.to(".modSection", {
         trigger: ".modGroup3",
         start: "top bottom",
         end: "bottom top",
-        toggleClass: "visible",
-        markers: true,
+        scrub: 1,
+        onToggle: function (self) {
+            if (self.isActive) {
+                toggleClass(parallaxHeading3, "show3", false);
+            } else {
+                toggleClass(parallaxHeading3, "show3", true);
+            }
+        },
     },
 });
+
+// flask --app main run --debug
