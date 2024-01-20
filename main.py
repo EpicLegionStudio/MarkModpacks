@@ -15,4 +15,3 @@ def create_app():
     app.register_blueprint(auth.bp)
     return app
 
-create_app().run(debug=True)
