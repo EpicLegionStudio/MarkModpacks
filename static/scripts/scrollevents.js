@@ -181,9 +181,19 @@ const parallaxHeading3 = document.querySelector(".parallaxHeading3");
 const modGroup = document.querySelector(".modGroup");
 
 const toggleClass = (el, className, hide) => {
-    el.classList.toggle(className);
+    setTimeout(() => {
+        el.classList.toggle(className);
+    }, 300);
+
     if (hide) {
         el.classList.add("hide");
+        setTimeout(() => {
+            el.style.display = "none";
+            el.classList.remove("hide");
+            setTimeout(() => {
+                el.style.display = "flex";
+            }, 100);
+        }, 1000);
     } else {
         el.classList.remove("hide");
     }
@@ -193,7 +203,7 @@ gsap.to(".modSection", {
     scrollTrigger: {
         trigger: ".modSection",
         start: "top top",
-        end: "bottom bottom",
+        end: "bottom 90%",
         toggleClass: "Show",
     },
 });
@@ -201,7 +211,7 @@ gsap.to(".modSection", {
 gsap.to(".modSection", {
     scrollTrigger: {
         trigger: ".modGroup1",
-        start: "top bottom",
+        start: "top 110%",
         end: "bottom top",
         scrub: 1,
         onToggle: function (self) {
