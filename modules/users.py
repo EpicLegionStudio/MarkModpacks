@@ -146,6 +146,7 @@ def create_user():
 
 #
 @bp.get("/")
+@login_required
 def get_user_basic_informations():
     return {"user_id": session["user_id"], "username": session["username"]}
 
