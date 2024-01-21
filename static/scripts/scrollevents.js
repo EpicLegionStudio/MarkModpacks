@@ -167,18 +167,12 @@ modImages.forEach((modImg) => {
         y: "-80px",
         scrollTrigger: {
             trigger: modImg,
-            start: "top 80%",
-            end: "bottom 10%",
+            start: "top 70%",
+            end: "bottom 20%",
             scrub: true,
         },
     });
 });
-
-const parallaxHeadingContainer = document.querySelector(".parallaxHeadings");
-const parallaxHeading1 = document.querySelector(".parallaxHeading1");
-const parallaxHeading2 = document.querySelector(".parallaxHeading2");
-const parallaxHeading3 = document.querySelector(".parallaxHeading3");
-const modGroup = document.querySelector(".modGroup");
 
 const toggleClass = (el, className, hide) => {
     setTimeout(() => {
@@ -207,6 +201,10 @@ gsap.to(".modSection", {
         toggleClass: "Show",
     },
 });
+
+const parallaxHeading1 = document.querySelector(".parallaxHeading1");
+const parallaxHeading2 = document.querySelector(".parallaxHeading2");
+const parallaxHeading3 = document.querySelector(".parallaxHeading3");
 
 gsap.to(".modSection", {
     scrollTrigger: {

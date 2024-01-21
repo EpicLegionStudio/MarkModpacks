@@ -118,7 +118,7 @@
 }
 
 .modCard {
-    margin-top: 90vh;
+    margin-top: 80vh;
     position: relative;
 }
 .modBox1 {
@@ -132,6 +132,7 @@
     left: 40vw;
 }
 .modBox4 {
+    margin-top: 120vh;
     left: 10vw;
 }
 .modBox5 {
@@ -141,6 +142,7 @@
     left: 45vw;
 }
 .modBox7 {
+    margin-top: 120vh;
     left: 65vw;
 }
 .modBox8 {
