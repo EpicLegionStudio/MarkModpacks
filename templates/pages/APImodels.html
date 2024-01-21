@@ -160,7 +160,7 @@
             async function () {
                 const myForm = new FormData(document.getElementById("default-pfp"))
                 myForm.append("custom", "false")
-                const url = "https://markpacks.net/api/v1/users/profile-pictures/"
+                const url = "https://markpacks.net/api/v1/users/profile-pictures"
                 const request = await fetch(url, {
                     method: "PATCH",
                     body: myForm
