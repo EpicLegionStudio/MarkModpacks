@@ -120,7 +120,7 @@ def username_validation(input):
 def create_user():
     response = CODE_TABLE["0"]
     conn = psycopg2.connect(current_app.config["DATABASE_DSN"])
-    username = request.form["username"]
+    username = request.form["username"].strip()
     password_1 = request.form["password_1"]
     password_2 = request.form["password_2"]
     if password_1 != password_2:
