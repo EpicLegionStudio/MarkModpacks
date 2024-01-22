@@ -26,12 +26,12 @@
 }
 
 .teamTitle h1 {
-    font-family: "blockFont";
+    font-family: 'Krona One';
     color: rgb(11, 31, 50);
-    font-size: 10vw;
+    font-size: 6vw;
     text-align: center;
     align-self: flex-end;
-    margin-bottom: -1.75vw;
+    margin-bottom: 0.25vw;
 }
 
 .teamImageContainer {
