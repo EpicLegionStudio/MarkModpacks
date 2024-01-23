@@ -1,7 +1,7 @@
 let userId = localStorage.getItem("user_id");
 
 function updateComments(sortBy = "likes", selectedElement = null) {
-    fetch("https://markpacks.net/api/v1/comments/")
+    fetch("api/v1/comments/")
         .then((res) => res.json())
         .then((messages) => {
             let messagesArray = Object.entries(messages).map(([key, value]) => ({
@@ -14,13 +14,7 @@ function updateComments(sortBy = "likes", selectedElement = null) {
                 } else if (sortBy === "oldest") {
                     return a.creation_time - b.creation_time;
                 } else if (sortBy === "likes") {
-                    if (a.liked_by === null) {
-                        a.liked_by = [];
-                    }
-                    if (b.liked_by === null) {
-                        b.liked_by = [];
-                    }
-                    return b.liked_by.length - a.liked_by.length;
+                    return b.total_likes - a.total_likes;
                 } else {
                     return 0;
                 }
@@ -110,7 +104,7 @@ function addMessage(message) {
             likeButtonIMG.setAttribute("src", "static/images/likeButton.png");
         }
         likeButtonIMG.onclick = function () {
-            toggleLike(newMessageID, newLikes.includes(userId));
+            toggleLike(newMessageID);
         };
         let likeNumber = likeReplyReportContainer.appendChild(document.createElement("div"));
         likeNumber.classList.add("likeNumber");
@@ -233,7 +227,7 @@ function addReply(index, parent, message, replyOfReply = false) {
         likeButtonIMG.setAttribute("src", "static/images/likeButton.png");
     }
     likeButtonIMG.onclick = function () {
-        toggleLike(newMessageID, newLikes.includes(userId));
+        toggleLike(newMessageID);
     };
     let likeNumber = likeReplyReportContainer.appendChild(document.createElement("div"));
     likeNumber.classList.add("likeNumber");
@@ -379,16 +373,10 @@ function expandSortBy() {
     sortArrow.style.transform = "rotate(-90deg)";
 }
 
-function toggleLike(commentID, removeLike) {
-    if (removeLike) {
-        fetch("api/v1/comments/" + commentID + "/likes", {
-            method: "DELETE",
-        }).then(updateComments);
-    } else {
-        fetch("api/v1/comments/" + commentID + "/likes", {
-            method: "POST",
-        }).then(updateComments);
-    }
+function toggleLike(commentID) {
+    fetch("api/v1/comments/" + commentID + "/likes", {
+        method: "PUT",
+    }).then(updateComments);
 }
 
 updateComments();

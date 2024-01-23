@@ -101,12 +101,11 @@ signUpForm.addEventListener("submit", function (event) {
         method: "POST",
         body: form,
     }).then((res) => {
+        console.log(res);
         if (res.status === 200) {
             document.querySelector("main").classList.toggle("switch");
-        } else if (res.status === 500) {
-            alert("User exists! Maybe try signing in instead?");
         } else {
-            alert("Error code" + res.status);
+            alert("Error code " + res.status);
         }
     });
 });

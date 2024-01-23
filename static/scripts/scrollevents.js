@@ -24,6 +24,7 @@ window.addEventListener("scroll", function () {
         midText.style.top = `${100 - ((scrollPosition - bannerHeight / 2) / bannerHeight) * 100}%`;
         banner.style.backgroundPositionY = `${80 - (scrollPosition / bannerHeight) * 225}%`;
         banner.style.borderRadius = `${(scrollPosition / bannerHeight) * 5}vw`;
+        midText.innerHTML = "IMMERSE YOURSELF IN A WORLD OF ENDLESS MODS.";
     } else if (scrollPosition < bannerHeight * 2) {
         midText.style.transform = "translateY(-50%)";
         midText2.style.transform = "translateY(100vh)";
@@ -40,6 +41,7 @@ window.addEventListener("scroll", function () {
         if (scrollPosition < bannerHeight * 2.5) {
             midText2.style.top = `${100 - ((scrollPosition - bannerHeight * 2) / bannerHeight) * 100}%`;
             midText2.style.transform = "translateY(-150%)";
+            midText2.innerHTML = "WHERE EVERY BLOCK TELLS A STORY.";
         } else {
             midText2.style.transform = "translateY(-150%)";
             let text2 = midText2.textContent.split("");
