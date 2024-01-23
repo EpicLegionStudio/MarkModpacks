@@ -45,10 +45,9 @@ function addMessage(message) {
         let newContent = message["content"];
         let newUsername = message["username"];
         let newUserID = message["user_id"];
-        let newLikes = [];
-        if (message["liked_by"] !== null) newLikes = message["liked_by"];
+        let newLikes = message["total_likes"];
         let newReplies = message["children_ids"].length;
-        let pfpSrc = `https://127.0.0.1:5000/api/v1/users/${newUserID}/profile-pictures`;
+        let pfpSrc = `${window.location.origin}/api/v1/users/${newUserID}/profile-pictures`;
         let newDate = "&nbsp;" + (ddate.getMonth() + 1) + "/" + ddate.getDate() + "/" + ddate.getFullYear();
         newMessage.classList.add("comment");
         newMessage.classList.add(newMessageID);
@@ -98,6 +97,7 @@ function addMessage(message) {
         let likeButton = likeReplyReportContainer.appendChild(document.createElement("div"));
         likeButton.classList.add("likeButton");
         let likeButtonIMG = likeButton.appendChild(document.createElement("img"));
+        // FIX
         if (newLikes.includes(userId)) {
             likeButtonIMG.setAttribute("src", "static/images/likeButtonActive.png");
         } else {
@@ -108,7 +108,7 @@ function addMessage(message) {
         };
         let likeNumber = likeReplyReportContainer.appendChild(document.createElement("div"));
         likeNumber.classList.add("likeNumber");
-        likeNumber.textContent = newLikes.length;
+        likeNumber.textContent = newLikes;
         let replyButton = likeReplyReportContainer.appendChild(document.createElement("div"));
         replyButton.classList.add("replyButton");
         replyButton.textContent = "REPLY";
@@ -157,9 +157,9 @@ function addReply(index, parent, message, replyOfReply = false) {
     let newContent = message["content"];
     let newUsername = message["username"];
     let newUserID = message["user_id"];
-    let newLikes = [];
+    let newLikes = message["total_likes"];
     if (message["liked_by"] !== null) newLikes = message["liked_by"];
-    let pfpSrc = `http://127.0.0.1:5000/api/v1/users/${newUserID}/profile-pictures`;
+    let pfpSrc = `${window.location.origin}/api/v1/users/${newUserID}/profile-pictures`;
     let newDate = "&nbsp;" + (ddate.getMonth() + 1) + "/" + ddate.getDate() + "/" + ddate.getFullYear();
     if (replyOfReply) {
         let parentUsername = parent.getElementsByClassName("username")[0];
@@ -221,6 +221,7 @@ function addReply(index, parent, message, replyOfReply = false) {
     let likeButton = likeReplyReportContainer.appendChild(document.createElement("div"));
     likeButton.classList.add("likeButton");
     let likeButtonIMG = likeButton.appendChild(document.createElement("img"));
+    // FIX
     if (newLikes.includes(userId)) {
         likeButtonIMG.setAttribute("src", "static/images/likeButtonActive.png");
     } else {
@@ -231,7 +232,7 @@ function addReply(index, parent, message, replyOfReply = false) {
     };
     let likeNumber = likeReplyReportContainer.appendChild(document.createElement("div"));
     likeNumber.classList.add("likeNumber");
-    likeNumber.textContent = newLikes.length;
+    likeNumber.textContent = newLikes;
     let replyButton = likeReplyReportContainer.appendChild(document.createElement("div"));
     replyButton.classList.add("replyButton");
     replyButton.textContent = "REPLY";
@@ -290,7 +291,7 @@ function writeReply(submitButton) {
     let replyForm = new FormData();
     replyForm.append("content", reply);
     let parentCommentID = likeReplyReportContainer.parentElement.parentElement.classList[1];
-    fetch("http://127.0.0.1:5000/api/v1/comments/" + parentCommentID, {
+    fetch("api/v1/comments/" + parentCommentID, {
         method: "POST",
         body: replyForm,
     }).then(updateComments());
