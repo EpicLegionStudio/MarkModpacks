@@ -97,11 +97,11 @@ signUpForm.addEventListener("submit", function (event) {
         alert("Passwords do not match!");
         return;
     }
-    fetch("http://127.0.0.1:5000/api/v1/users/", {
+    fetch("api/v1/users/", {
         method: "POST",
         body: form,
     }).then((res) => {
-        console.log(res);
+        console.log(res.text());
         if (res.status === 200) {
             document.querySelector("main").classList.toggle("switch");
         } else {
@@ -113,7 +113,7 @@ signUpForm.addEventListener("submit", function (event) {
 signInForm.addEventListener("submit", function (event) {
     event.preventDefault();
     const form = new FormData(document.getElementById("signInForm"));
-    fetch("127.0.0.1:5000/api/v1/auth/login", {
+    fetch("api/v1/auth/login", {
         method: "POST",
         body: form,
     }).then((res) => {
