@@ -230,6 +230,7 @@ html.lenis {
 }
 
 .viewMoreAndProfile {
+    top: -100%;
     position: relative;
     margin-left: auto;
     display: flex;
