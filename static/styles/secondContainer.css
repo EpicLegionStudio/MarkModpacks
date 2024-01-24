@@ -161,6 +161,8 @@
     color: rgb(244, 239, 236);
     font-size: 1.15vw;
     text-align: left;
+    text-decoration: none;
+    cursor: none;
     display: flex;
     justify-content: center;
     padding: 0 6vw 0 6vw;
