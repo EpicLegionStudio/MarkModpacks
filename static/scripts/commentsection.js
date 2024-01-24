@@ -98,11 +98,11 @@ function addMessage(message) {
         likeButton.classList.add("likeButton");
         let likeButtonIMG = likeButton.appendChild(document.createElement("img"));
         // FIX
-        if (newLikes.includes(userId)) {
-            likeButtonIMG.setAttribute("src", "static/images/likeButtonActive.png");
-        } else {
-            likeButtonIMG.setAttribute("src", "static/images/likeButton.png");
-        }
+        // if (newLikes.includes(userId)) {
+        //     likeButtonIMG.setAttribute("src", "static/images/likeButtonActive.png");
+        // } else {
+        //     likeButtonIMG.setAttribute("src", "static/images/likeButton.png");
+        // }
         likeButtonIMG.onclick = function () {
             toggleLike(newMessageID);
         };
@@ -222,11 +222,11 @@ function addReply(index, parent, message, replyOfReply = false) {
     likeButton.classList.add("likeButton");
     let likeButtonIMG = likeButton.appendChild(document.createElement("img"));
     // FIX
-    if (newLikes.includes(userId)) {
-        likeButtonIMG.setAttribute("src", "static/images/likeButtonActive.png");
-    } else {
-        likeButtonIMG.setAttribute("src", "static/images/likeButton.png");
-    }
+    // if (newLikes.includes(userId)) {
+    //     likeButtonIMG.setAttribute("src", "static/images/likeButtonActive.png");
+    // } else {
+    //     likeButtonIMG.setAttribute("src", "static/images/likeButton.png");
+    // }
     likeButtonIMG.onclick = function () {
         toggleLike(newMessageID);
     };
