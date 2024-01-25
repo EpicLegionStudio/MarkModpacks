@@ -147,7 +147,7 @@
             async function () {
                 const myForm = new FormData(document.getElementById("custom-pfp"))
                 myForm.append("custom", "true")
-                const url = "api/v1/users/profile-pictures"
+                const url = "/api/v1/users/profile-pictures"
                 const request = await fetch(url, {
                     method: "PATCH",
                     body: myForm
