@@ -51,7 +51,7 @@ function addMessage(message, likes) {
         let newUserID = message["user_id"];
         let newLikes = message["total_likes"];
         let newReplies = message["children_ids"].length;
-        let pfpSrc = `${window.location.origin}/api/v1/users/${newUserID}/profile-pictures`;
+        let pfpSrc = `https://markpacks.net/api/v1/users/${newUserID}/profile-pictures`;
         let newDate = "&nbsp;" + (ddate.getMonth() + 1) + "/" + ddate.getDate() + "/" + ddate.getFullYear();
         newMessage.classList.add("comment");
         newMessage.classList.add(newMessageID);
