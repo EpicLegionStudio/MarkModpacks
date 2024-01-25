@@ -209,6 +209,8 @@ def modify_pfp():
     if request.form["custom"] == "true":
         file = request.files["profile_picture"]
         extension = file.filename.split(".")[-1].lower()
+        if extension =="jpg":
+            extension = "jpeg"
         stream = io.BytesIO()
         img = Image.open(file)
         img = img.resize((400,400))
