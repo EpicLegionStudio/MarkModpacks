@@ -82,7 +82,7 @@
             "click",
             async function () {
                 const myForm = new FormData(document.getElementById("create-user"))
-                const url = "https://markpacks.net/api/v1/users/"
+                const url = "/api/v1/users/"
                 const request = await fetch(url, {
                     method: "POST",
                     body: myForm
@@ -95,7 +95,7 @@
             "click",
             async function () {
                 const myForm = new FormData(document.getElementById("create-comment"))
-                const url = "https://markpacks.net/api/v1/comments/" + myForm.get("parent_id").trim()
+                const url = "/api/v1/comments/" + myForm.get("parent_id").trim()
                 const request = await fetch(url, {
                     method: "POST",
                     body: myForm
@@ -107,7 +107,7 @@
         sumbit_button_3.addEventListener(
             "click",
             async function () {
-                const url = "https://markpacks.net/api/v1/auth/logout"
+                const url = "/api/v1/auth/logout"
                 const request = await fetch(url, {
                     method: "DELETE",
                 })
@@ -133,7 +133,7 @@
             "click",
             async function () {
                 const myForm = new FormData(document.getElementById("like"))
-                const url = "https://markpacks.net/api/v1/comments/" + myForm.get("comment_id").trim() + "/likes"
+                const url = "/api/v1/comments/" + myForm.get("comment_id").trim() + "/likes"
                 const request = await fetch(url, {
                     method: "PUT",
                     body: myForm
@@ -147,7 +147,7 @@
             async function () {
                 const myForm = new FormData(document.getElementById("custom-pfp"))
                 myForm.append("custom", "true")
-                const url = "https://markpacks.net/api/v1/users/profile-pictures"
+                const url = "api/v1/users/profile-pictures"
                 const request = await fetch(url, {
                     method: "PATCH",
                     body: myForm
@@ -161,7 +161,7 @@
             async function () {
                 const myForm = new FormData(document.getElementById("default-pfp"))
                 myForm.append("custom", "false")
-                const url = "https://markpacks.net/api/v1/users/profile-pictures"
+                const url = "/api/v1/users/profile-pictures"
                 const request = await fetch(url, {
                     method: "PATCH",
                     body: myForm
@@ -175,7 +175,7 @@
             async function () {
                 const myForm = new FormData(document.getElementById("modify-links"))
                 const myLinks = {"links":myForm.getAll("link")} 
-                const url = "https://markpacks.net/api/v1/users/links"
+                const url = "/api/v1/users/links"
                 const request = await fetch(url, {
                     method: "PUT",
                     headers:{
@@ -191,7 +191,7 @@
             "click",
             async function () {
                 const myForm = new FormData(document.getElementById("modify-bio"))
-                const url = "https://markpacks.net/api/v1/users/biographies"
+                const url = "/api/v1/users/biographies"
                 const request = await fetch(url, {
                     method: "PUT",
                     body: myForm
