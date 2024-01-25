@@ -35,18 +35,6 @@ function init() {
     document.querySelector(".viewMoreAndProfile").style.top = 0;
     document.querySelector(".secondContainer").style.position = "fixed";
     document.querySelector(".secondContainerNavContainer").style.position = "fixed";
-    // const imagesToPreload = [];
-    // for (let i = 1; i <= 5; i++) {
-    //     imagesToPreload.push(`../static/images/DL${i}.png`);
-    //     imagesToPreload.push(`../static/images/BP${i}.png`);
-    //     imagesToPreload.push(`../static/images/rinthed${i}.png`);
-    //     imagesToPreload.push(`../static/images/WILD${i}.png`);
-    //     imagesToPreload.push(`../static/images/epic${i}.png`);
-    // }
-    // imagesToPreload.forEach((image) => {
-    //     const img = new Image();
-    //     img.src = image;
-    // });
     if (document.cookie.includes("user")) {
         const username = document.cookie.split("user=")[1].split("|")[0];
         const userId = document.cookie.split("user=")[1].split("|")[1];
