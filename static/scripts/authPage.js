@@ -70,6 +70,7 @@ inputs.forEach((input, index) => {
         }
     });
 });
+
 passwordInputs.forEach((input, index) => {
     input.addEventListener("input", (e) => {
         if (e.target.value === "") {
@@ -97,16 +98,15 @@ signUpForm.addEventListener("submit", function (event) {
         alert("Passwords do not match!");
         return;
     }
-    fetch("api/v1/users", {
+    fetch("api/v1/users/", {
         method: "POST",
         body: form,
     }).then((res) => {
+        console.log(res.text());
         if (res.status === 200) {
             document.querySelector("main").classList.toggle("switch");
-        } else if (res.status === 500) {
-            alert("User exists! Maybe try signing in instead?");
         } else {
-            alert("Error code" + res.status);
+            alert("Error code " + res.status);
         }
     });
 });

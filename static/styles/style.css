@@ -230,6 +230,7 @@ html.lenis {
 }
 
 .viewMoreAndProfile {
+    top: -100%;
     position: relative;
     margin-left: auto;
     display: flex;
@@ -288,14 +289,22 @@ html.lenis {
     display: flex;
 }
 
+.titleTab.titleTabSelected {
+    color: rgb(211, 162, 106);
+}
+
 .titleTab span {
     position: relative;
     overflow: hidden;
-    transition: 0.6s;
+    transition:
+        transform 0.6s,
+        opacity 0.6s;
 }
+
 .titleTab span.out {
     display: inline-flex;
 }
+
 .titleTab span.in {
     position: absolute;
     left: 0;
@@ -358,12 +367,13 @@ html.lenis {
 
 #viewMoreIcon {
     position: relative;
+    background: inherit;
     display: flex;
     height: 100%;
     align-items: center;
     justify-content: center;
     padding-right: 1.75em;
-    padding-left: 1.75em;
+    padding-left: 2.3em;
     margin-right: 0.2em;
     right: 0;
     transition: right 0.6s cubic-bezier(0.5, 0, 0.1, 1);
@@ -438,7 +448,7 @@ html.lenis {
     font-size: 11.5vw;
     font-family: "blockFont";
     max-width: 80%;
-    margin-bottom: -1rem;
+    margin-bottom: -0.5vw;
 }
 
 .main-title.reveal {
@@ -453,7 +463,6 @@ html.lenis {
     background-image: linear-gradient(45deg, rgb(233, 209, 173), rgb(223, 206, 188));
     background-size: 100%;
     background-repeat: repeat;
-    line-height: 1em;
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -464,7 +473,7 @@ html.lenis {
     left: 0.75em;
     font-family: "blockFont";
     max-width: 80%;
-    margin-bottom: -0.5rem;
+    margin-top: -1.15vw;
 }
 
 .sub-title.reveal {

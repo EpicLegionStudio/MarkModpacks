@@ -101,7 +101,7 @@ def password_validation(input):
         return False
     if not (len(input) >= 8 and len(input) <= 15):
         return False
-    if re.search("[^\-!@#$_+<>.?a-zA-Z0-9]", input):
+    if re.search("[^!@#$_+<>.?a-zA-Z0-9-]", input):
         return False
     return True
 
@@ -111,7 +111,7 @@ def username_validation(input):
         return False
     if not (len(input) >= 3 and len(input) <= 15):
         return False
-    if re.search("[^\-._a-zA-Z0-9]", input):
+    if re.search("[^._a-zA-Z0-9-]", input):
         return False
     return True
 
@@ -209,6 +209,8 @@ def modify_pfp():
     if request.form["custom"] == "true":
         file = request.files["profile_picture"]
         extension = file.filename.split(".")[-1].lower()
+        if extension =="jpg":
+            extension = "jpeg"
         stream = io.BytesIO()
         img = Image.open(file)
         img = img.resize((400,400))

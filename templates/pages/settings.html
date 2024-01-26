@@ -41,9 +41,12 @@
             <div class="changeProfilePicture">
                 Change Profile Picture
             </div>
-            <div class="username">Shiny0907
+            <div class="username">
+                <div id="usernameEditable">
+                    Username
+                </div>
                 <div class="viewIconSettings">
-                    <img src="/static/images/editIcon.png">
+                    <img src="/static/images/editIcon.png" onclick="changeUsernameClicked()">
                 </div>
             </div>
             <div class="addLink">
@@ -108,20 +111,15 @@
             </div>
 
             <div class="CustomizeYourProfile">
-                CHANGE DETAILS
+                CHANGE PASSWORD
             </div>
-            <div class="changeEmail">
-                Change Email <input type="text" id="changeEmail">
-                <input type="button" class="cancelButton" value="Cancel">
-                <input type="button" class="saveButton" value="Save">
-            </div>
-            <div class="verifyEmail">
-                Verify Email <input type="text" id="verifyEmail">
-                <input type="button" class="cancelButton" value="Cancel">
-                <input type="button" class="saveButton" value="Save">
+            <div class="currentPassword">
+                Current Password <input type="password" id="currentPassword">
             </div>
             <div class="changePassword">
-                Change Password <input type="text" id="changePassword">
+                New Password <input type="password" id="changePassword">
+            </div>
+            <div>
                 <input type="button" class="cancelButton" value="Cancel">
                 <input type="button" class="saveButton" value="Save">
             </div>

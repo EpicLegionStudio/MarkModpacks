@@ -1,7 +1,20 @@
 let userId = localStorage.getItem("user_id");
 
 function updateComments(sortBy = "likes", selectedElement = null) {
-    fetch("https://markpacks.net/api/v1/comments/")
+    if (userId == null) {
+        updateCommentsLikes([], sortBy, selectedElement);
+    } else {
+        fetch("api/v1/users/" + userId + "/likes/")
+            .then((res) => res.json())
+            .then((likes) => {
+                console.log(likes);
+                updateCommentsLikes(likes, sortBy, selectedElement);
+            });
+    }
+}
+
+function updateCommentsLikes(likesArray, sortBy = "likes", selectedElement = null) {
+    fetch("api/v1/comments/")
         .then((res) => res.json())
         .then((messages) => {
             let messagesArray = Object.entries(messages).map(([key, value]) => ({
@@ -14,13 +27,7 @@ function updateComments(sortBy = "likes", selectedElement = null) {
                 } else if (sortBy === "oldest") {
                     return a.creation_time - b.creation_time;
                 } else if (sortBy === "likes") {
-                    if (a.liked_by === null) {
-                        a.liked_by = [];
-                    }
-                    if (b.liked_by === null) {
-                        b.liked_by = [];
-                    }
-                    return b.liked_by.length - a.liked_by.length;
+                    return b.total_likes - a.total_likes;
                 } else {
                     return 0;
                 }
@@ -36,14 +43,14 @@ function updateComments(sortBy = "likes", selectedElement = null) {
                 }
                 selectedElement.classList.add("sortBySelected");
             }
+            console.log(messagesArray);
             messagesArray.forEach((message) => {
-                addMessage(message);
+                addMessage(message, likesArray);
             });
         });
 }
 
-function addMessage(message) {
-    console.log(message);
+function addMessage(message, likes) {
     if (message["parent_id"] == null) {
         let ddate = new Date(message["creation_time"]);
         let newMessage = document.getElementById("commentSection").appendChild(document.createElement("div"));
@@ -51,10 +58,9 @@ function addMessage(message) {
         let newContent = message["content"];
         let newUsername = message["username"];
         let newUserID = message["user_id"];
-        let newLikes = [];
-        if (message["liked_by"] !== null) newLikes = message["liked_by"];
+        let newLikes = message["total_likes"];
         let newReplies = message["children_ids"].length;
-        let pfpSrc = `https://127.0.0.1:5000/api/v1/users/${newUserID}/profile-pictures`;
+        let pfpSrc = `https://markpacks.net/api/v1/users/${newUserID}/profile-pictures`;
         let newDate = "&nbsp;" + (ddate.getMonth() + 1) + "/" + ddate.getDate() + "/" + ddate.getFullYear();
         newMessage.classList.add("comment");
         newMessage.classList.add(newMessageID);
@@ -104,17 +110,18 @@ function addMessage(message) {
         let likeButton = likeReplyReportContainer.appendChild(document.createElement("div"));
         likeButton.classList.add("likeButton");
         let likeButtonIMG = likeButton.appendChild(document.createElement("img"));
-        if (newLikes.includes(userId)) {
-            likeButtonIMG.setAttribute("src", "static/images/likeButtonActive.png");
+        // FIX
+        if (likes.includes(newMessageID)) {
+            likeButtonIMG.setAttribute("src", "static/images/likebuttonActive.png");
         } else {
-            likeButtonIMG.setAttribute("src", "static/images/likeButton.png");
+            likeButtonIMG.setAttribute("src", "static/images/likebutton.png");
         }
         likeButtonIMG.onclick = function () {
-            toggleLike(newMessageID, newLikes.includes(userId));
+            toggleLike(newMessageID);
         };
         let likeNumber = likeReplyReportContainer.appendChild(document.createElement("div"));
         likeNumber.classList.add("likeNumber");
-        likeNumber.textContent = newLikes.length;
+        likeNumber.textContent = newLikes;
         let replyButton = likeReplyReportContainer.appendChild(document.createElement("div"));
         replyButton.classList.add("replyButton");
         replyButton.textContent = "REPLY";
@@ -153,19 +160,19 @@ function addMessage(message) {
             viewReplies.textContent = `── view ${newReplies} replies`;
         }
         for (let i = 0; i < Math.min(5, message["children_ids"].length); i++) {
-            addReply(i, newMessage, message["children_ids"][i][Object.keys(message["children_ids"][i])[0]]);
+            addReply(i, newMessage, message["children_ids"][i][Object.keys(message["children_ids"][i])[0]], false, likes);
         }
     }
 }
 
-function addReply(index, parent, message, replyOfReply = false) {
+function addReply(index, parent, message, replyOfReply, likes) {
     let ddate = new Date(message["creation_time"]);
     let newContent = message["content"];
     let newUsername = message["username"];
     let newUserID = message["user_id"];
-    let newLikes = [];
+    let newLikes = message["total_likes"];
     if (message["liked_by"] !== null) newLikes = message["liked_by"];
-    let pfpSrc = `http://127.0.0.1:5000/api/v1/users/${newUserID}/profile-pictures`;
+    let pfpSrc = `api/v1/users/${newUserID}/profile-pictures`;
     let newDate = "&nbsp;" + (ddate.getMonth() + 1) + "/" + ddate.getDate() + "/" + ddate.getFullYear();
     if (replyOfReply) {
         let parentUsername = parent.getElementsByClassName("username")[0];
@@ -227,17 +234,17 @@ function addReply(index, parent, message, replyOfReply = false) {
     let likeButton = likeReplyReportContainer.appendChild(document.createElement("div"));
     likeButton.classList.add("likeButton");
     let likeButtonIMG = likeButton.appendChild(document.createElement("img"));
-    if (newLikes.includes(userId)) {
-        likeButtonIMG.setAttribute("src", "static/images/likeButtonActive.png");
+    if (likes.includes(newMessageID)) {
+        likeButtonIMG.setAttribute("src", "static/images/likebuttonActive.png");
     } else {
-        likeButtonIMG.setAttribute("src", "static/images/likeButton.png");
+        likeButtonIMG.setAttribute("src", "static/images/likebutton.png");
     }
     likeButtonIMG.onclick = function () {
-        toggleLike(newMessageID, newLikes.includes(userId));
+        toggleLike(newMessageID);
     };
     let likeNumber = likeReplyReportContainer.appendChild(document.createElement("div"));
     likeNumber.classList.add("likeNumber");
-    likeNumber.textContent = newLikes.length;
+    likeNumber.textContent = newLikes;
     let replyButton = likeReplyReportContainer.appendChild(document.createElement("div"));
     replyButton.classList.add("replyButton");
     replyButton.textContent = "REPLY";
@@ -271,7 +278,7 @@ function addReply(index, parent, message, replyOfReply = false) {
     reportButton.classList.add("reportButton");
     reportButton.appendChild(document.createElement("img")).setAttribute("src", "static/images/reportButton.png");
     for (let i = 0; i < Math.min(5, message["children_ids"].length - index); i++) {
-        addReply(index + i, parent, message["children_ids"][i][Object.keys(message["children_ids"][i])[0]], true);
+        addReply(index + i, parent, message["children_ids"][i][Object.keys(message["children_ids"][i])[0]], true, likes);
     }
 }
 
@@ -296,7 +303,7 @@ function writeReply(submitButton) {
     let replyForm = new FormData();
     replyForm.append("content", reply);
     let parentCommentID = likeReplyReportContainer.parentElement.parentElement.classList[1];
-    fetch("http://127.0.0.1:5000/api/v1/comments/" + parentCommentID, {
+    fetch("api/v1/comments/" + parentCommentID, {
         method: "POST",
         body: replyForm,
     }).then(updateComments());
@@ -379,16 +386,10 @@ function expandSortBy() {
     sortArrow.style.transform = "rotate(-90deg)";
 }
 
-function toggleLike(commentID, removeLike) {
-    if (removeLike) {
-        fetch("api/v1/comments/" + commentID + "/likes", {
-            method: "DELETE",
-        }).then(updateComments);
-    } else {
-        fetch("api/v1/comments/" + commentID + "/likes", {
-            method: "POST",
-        }).then(updateComments);
-    }
+function toggleLike(commentID) {
+    fetch("api/v1/comments/" + commentID + "/likes", {
+        method: "PUT",
+    }).then(updateComments);
 }
 
 updateComments();
