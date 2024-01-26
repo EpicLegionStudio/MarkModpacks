@@ -1,7 +1,7 @@
 let userId = localStorage.getItem("user_id");
 
 function updateComments(sortBy = "likes", selectedElement = null) {
-    if (userId === null) {
+    if (userId == null) {
         updateComments(sortBy, selectedElement, []);
     } else {
         fetch("api/v1/users/" + userId + "/likes/")
