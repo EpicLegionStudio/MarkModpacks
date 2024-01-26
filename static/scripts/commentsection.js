@@ -43,7 +43,7 @@ function updateComments(sortBy = "likes", selectedElement = null, likesArray) {
                 selectedElement.classList.add("sortBySelected");
             }
             messagesArray.forEach((message) => {
-                addMessage(message, likes);
+                addMessage(message, likesArray);
             });
         });
 }
