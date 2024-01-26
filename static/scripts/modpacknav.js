@@ -35,23 +35,11 @@ function init() {
     document.querySelector(".viewMoreAndProfile").style.top = 0;
     document.querySelector(".secondContainer").style.position = "fixed";
     document.querySelector(".secondContainerNavContainer").style.position = "fixed";
-    // const imagesToPreload = [];
-    // for (let i = 1; i <= 5; i++) {
-    //     imagesToPreload.push(`../static/images/DL${i}.png`);
-    //     imagesToPreload.push(`../static/images/BP${i}.png`);
-    //     imagesToPreload.push(`../static/images/rinthed${i}.png`);
-    //     imagesToPreload.push(`../static/images/WILD${i}.png`);
-    //     imagesToPreload.push(`../static/images/epic${i}.png`);
-    // }
-    // imagesToPreload.forEach((image) => {
-    //     const img = new Image();
-    //     img.src = image;
-    // });
     if (document.cookie.includes("user")) {
         const username = document.cookie.split("user=")[1].split("|")[0];
         const userId = document.cookie.split("user=")[1].split("|")[1];
         document.getElementById("profileSignInUsername").innerHTML = username;
-        document.getElementById("ProfilePFP").children[0].src = `${window.location.origin}/api/v1/users/${userId}/profile-pictures`;
+        document.getElementById("ProfilePFP").children[0].src = `https://markpacks.net/api/v1/users/${userId}/profile-pictures`;
         document.getElementById("selfCommentUsername").innerHTML = "Signed in as " + username;
         fetch("api/v1/users/", {
             method: "GET",
@@ -90,7 +78,7 @@ const dataArr = [
         selectedOptionIndex: 0,
         title: "DYING LIGHT",
         summary: `Hello Pilgrim! Welcome to Villedor, a once lavish city now in ruins due to the horrific Harran virus. You are a very good parkourist, which helps you dodge zombies and climb up buildings to escape near-death situations. You have tons of weapons in your arsenal to craft and use; for example, pipes, hammers, sticks, machetes, and the list goes on. Now it's your turn to go out there and defeat the zombies.`,
-        downloadPage: "",
+        downloadPage: "https://modrinth.com/modpack/dying-light",
         downloadText: null,
         versionText: null,
         prefix: "DL",
@@ -100,7 +88,7 @@ const dataArr = [
         selectedOptionIndex: 1,
         title: "BRUHPAK 2",
         summary: `Bruhpak2 has all the fun and silliness that players love, plus OG mods, magic, and a tech side for hardcore and veteran players. Tech-savvy people can now try automating anything with moving belts, tools powered by RF waves, computers, and even rockets and MISSLES!!! And builders, don't worry—I haven't forgotten about you! We have mods that let you make almost perfect buildings and brand-new decorations, right down to the smallest details!`,
-        downloadPage: "",
+        downloadPage: "https://www.curseforge.com/minecraft/modpacks/bruhpak-2",
         downloadText: null,
         versionText: "1.16.5",
         prefix: "BP",
@@ -109,7 +97,7 @@ const dataArr = [
         selectedOptionIndex: 2,
         title: "RINTHED",
         summary: `A labyrinth of mods. Labyrinth: Something extremely complex | the rinthed pack is a complex pack with all types of mods going into it. As it shows the best forge mods Modrinth has to offer and levels up with Modrinth community. As of right now im focused on dying light but I could resume this pack so stay tuned for updates on discord and such.`,
-        downloadPage: "",
+        downloadPage: "https://modrinth.com/modpack/rinthed",
         downloadText: null,
         versionText: null,
         prefix: "rinthed",
@@ -117,8 +105,8 @@ const dataArr = [
     {
         selectedOptionIndex: 3,
         title: "Wild",
-        summary: `Hello and welcome to the WILD, this modepack features the best mods from the WILD update for both Forge and Fabric! It brings tons of new things to do in this amazing update, such as custom building, QOL changes, bosses, and tons of new weapons to try out! Come and try this amazing pack. See ya there!`,
-        downloadPage: "",
+        summary: `Hello and welcome to the WILD, this modpack features the best mods from the WILD update for both Forge and Fabric! It brings tons of new things to do in this amazing update, such as custom building, QOL changes, bosses, and tons of new weapons to try out! Come and try this amazing pack. See ya there!`,
+        downloadPage: "https://modrinth.com/modpack/wild",
         downloadText: null,
         versionText: null,
         prefix: "WILD",
@@ -127,7 +115,7 @@ const dataArr = [
         selectedOptionIndex: 4,
         title: "EPICLY GALAXY",
         summary: `The First, the OG, the Alpha, the Omega, Here is the first ever pack ever made by Mark. Made years ago when Twitch still owned CurseForge. This was a passion project made with my amigo Don (who is helping out the website as well!). Although it got its last update a while ago, you should still try it as it features a ton of things (mainly spacecraft) for 1.12.2. Thank you, everyone.`,
-        downloadPage: "",
+        downloadPage: "https://www.curseforge.com/minecraft/modpacks/epic-yeeto",
         downloadText: null,
         versionText: "1.12.2",
         prefix: "epic",

@@ -163,9 +163,16 @@ mainainer {
 
 .username {
     display: flex;
+    height: 1em;
     font-family: "futurist", sans-serif;
     font-size: 5em;
     color: rgb(11, 31, 50);
+}
+
+#usernameEditable {
+    height: 1em;
+    line-height: 1em;
+    min-width: 1vw;
 }
 
 .joinDate {

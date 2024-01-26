@@ -90,8 +90,7 @@ textarea {
   font-size: 1em;
 }
 
-.changeEmail,
-.verifyEmail,
+.currentPassword,
 .changePassword {
   display: flex;
   align-items: center;
@@ -146,8 +145,7 @@ textarea {
 }
 
 .linkBox,
-#changeEmail,
-#verifyEmail,
+#currentPassword,
 #changePassword {
   appearance: none;
   border: none;

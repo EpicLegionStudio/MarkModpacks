@@ -70,6 +70,7 @@ inputs.forEach((input, index) => {
         }
     });
 });
+
 passwordInputs.forEach((input, index) => {
     input.addEventListener("input", (e) => {
         if (e.target.value === "") {
