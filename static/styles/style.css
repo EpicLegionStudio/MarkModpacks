@@ -296,7 +296,9 @@ html.lenis {
 .titleTab span {
     position: relative;
     overflow: hidden;
-    transition: transform 0.6s, opacity 0.6s;
+    transition:
+        transform 0.6s,
+        opacity 0.6s;
 }
 
 .titleTab span.out {
@@ -399,26 +401,34 @@ html.lenis {
     margin-top: 0.7em;
     transform: rotate(0);
     transform-origin: 100% 50%;
-    transition: margin-top 0.3s 0.5s ease-in-out, transform 0.5s cubic-bezier(0.5, 0, 0.1, 1);
+    transition:
+        margin-top 0.3s 0.5s ease-in-out,
+        transform 0.5s cubic-bezier(0.5, 0, 0.1, 1);
 }
 
 #viewMoreBottom {
     margin-bottom: 0.7em;
     transform: rotate(0);
     transform-origin: 100% 50%;
-    transition: margin-bottom 0.3s 0.5s ease-in-out, transform 0.5s cubic-bezier(0.5, 0, 0.1, 1);
+    transition:
+        margin-bottom 0.3s 0.5s ease-in-out,
+        transform 0.5s cubic-bezier(0.5, 0, 0.1, 1);
 }
 
 #viewMoreTop.navArrow {
     margin-top: 0;
     transform: rotate(-30deg);
-    transition: margin-top 0.4s ease-in-out, transform 0.4s 0.4s cubic-bezier(0.5, 0, 0.1, 1);
+    transition:
+        margin-top 0.4s ease-in-out,
+        transform 0.4s 0.4s cubic-bezier(0.5, 0, 0.1, 1);
 }
 
 #viewMoreBottom.navArrow {
     margin-bottom: 0;
     transform: rotate(30deg);
-    transition: margin-bottom 0.4s ease-in-out, transform 0.4s 0.4s cubic-bezier(0.5, 0, 0.1, 1);
+    transition:
+        margin-bottom 0.4s ease-in-out,
+        transform 0.4s 0.4s cubic-bezier(0.5, 0, 0.1, 1);
 }
 
 .main-title {
@@ -438,11 +448,13 @@ html.lenis {
     font-size: 11.5vw;
     font-family: "blockFont";
     max-width: 80%;
-    margin-bottom: -1rem;
+    margin-bottom: -0.5vw;
 }
 
 .main-title.reveal {
-    animation: text-clip 1s 0.6s cubic-bezier(0.5, 0, 0.1, 1) both, left1 1s 1.6s cubic-bezier(0.5, 0, 0.1, 1) both;
+    animation:
+        text-clip 1s 0.6s cubic-bezier(0.5, 0, 0.1, 1) both,
+        left1 1s 1.6s cubic-bezier(0.5, 0, 0.1, 1) both;
 }
 
 .sub-title {
@@ -451,7 +463,6 @@ html.lenis {
     background-image: linear-gradient(45deg, rgb(233, 209, 173), rgb(223, 206, 188));
     background-size: 100%;
     background-repeat: repeat;
-    line-height: 1em;
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -462,11 +473,12 @@ html.lenis {
     left: 0.75em;
     font-family: "blockFont";
     max-width: 80%;
-    margin-bottom: -0.5rem;
 }
 
 .sub-title.reveal {
-    animation: text-clip 1s 0.6s cubic-bezier(0.5, 0, 0.1, 1) both, left2 1s 1.6s cubic-bezier(0.5, 0, 0.1, 1) both;
+    animation:
+        text-clip 1s 0.6s cubic-bezier(0.5, 0, 0.1, 1) both,
+        left2 1s 1.6s cubic-bezier(0.5, 0, 0.1, 1) both;
 }
 
 .mainTitle3 {
@@ -490,7 +502,9 @@ html.lenis {
 }
 
 .mainTitle3.reveal {
-    animation: text-clip 1s 0.6s cubic-bezier(0.5, 0, 0.1, 1) both, left3 1s 1.6s cubic-bezier(0.5, 0, 0.1, 1) both;
+    animation:
+        text-clip 1s 0.6s cubic-bezier(0.5, 0, 0.1, 1) both,
+        left3 1s 1.6s cubic-bezier(0.5, 0, 0.1, 1) both;
 }
 
 .mainTitle3 img {
@@ -545,7 +559,11 @@ html.lenis {
     background: white;
     mix-blend-mode: difference;
     z-index: 50;
-    transition: transform 0.07s linear, width 0.2s, height 0.2s, background 0.2s;
+    transition:
+        transform 0.07s linear,
+        width 0.2s,
+        height 0.2s,
+        background 0.2s;
     display: flex;
     align-items: center;
     justify-content: center;
