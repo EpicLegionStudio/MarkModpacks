@@ -2,17 +2,18 @@ let userId = localStorage.getItem("user_id");
 
 function updateComments(sortBy = "likes", selectedElement = null) {
     if (userId == null) {
-        updateComments(sortBy, selectedElement, []);
+        updateCommentsLikes([], sortBy, selectedElement);
     } else {
         fetch("api/v1/users/" + userId + "/likes/")
             .then((res) => res.json())
             .then((likes) => {
-                updateComments(sortBy, selectedElement, likes);
+                console.log(likes);
+                updateCommentsLikes(likes, sortBy, selectedElement);
             });
     }
 }
 
-function updateComments(sortBy = "likes", selectedElement = null, likesArray) {
+function updateCommentsLikes(likesArray, sortBy = "likes", selectedElement = null) {
     fetch("api/v1/comments/")
         .then((res) => res.json())
         .then((messages) => {
@@ -42,6 +43,7 @@ function updateComments(sortBy = "likes", selectedElement = null, likesArray) {
                 }
                 selectedElement.classList.add("sortBySelected");
             }
+            console.log(messagesArray);
             messagesArray.forEach((message) => {
                 addMessage(message, likesArray);
             });
@@ -49,7 +51,6 @@ function updateComments(sortBy = "likes", selectedElement = null, likesArray) {
 }
 
 function addMessage(message, likes) {
-    console.log(message);
     if (message["parent_id"] == null) {
         let ddate = new Date(message["creation_time"]);
         let newMessage = document.getElementById("commentSection").appendChild(document.createElement("div"));
