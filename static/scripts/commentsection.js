@@ -1,42 +1,50 @@
 let userId = localStorage.getItem("user_id");
 
 function updateComments(sortBy = "likes", selectedElement = null) {
-    fetch("api/v1/users/" + userId + "/likes/")
+    if (userId === null) {
+        updateComments(sortBy, selectedElement, []);
+    } else {
+        fetch("api/v1/users/" + userId + "/likes/")
+            .then((res) => res.json())
+            .then((likes) => {
+                updateComments(sortBy, selectedElement, likes);
+            });
+    }
+}
+
+function updateComments(sortBy = "likes", selectedElement = null, likesArray) {
+    fetch("api/v1/comments/")
         .then((res) => res.json())
-        .then((likes) => {
-            fetch("api/v1/comments/")
-                .then((res) => res.json())
-                .then((messages) => {
-                    let messagesArray = Object.entries(messages).map(([key, value]) => ({
-                        key,
-                        ...value,
-                    }));
-                    messagesArray.sort((a, b) => {
-                        if (sortBy === "newest") {
-                            return b.creation_time - a.creation_time;
-                        } else if (sortBy === "oldest") {
-                            return a.creation_time - b.creation_time;
-                        } else if (sortBy === "likes") {
-                            return b.total_likes - a.total_likes;
-                        } else {
-                            return 0;
-                        }
-                    });
-                    let comments = document.getElementById("commentSection").getElementsByClassName("comment");
-                    while (comments.length > 0) {
-                        comments[0].remove();
-                    }
-                    if (selectedElement !== null) {
-                        let sortByOptions = document.getElementById("sortByOptions").children;
-                        for (let i = 0; i < sortByOptions.length; i++) {
-                            sortByOptions[i].classList.remove("sortBySelected");
-                        }
-                        selectedElement.classList.add("sortBySelected");
-                    }
-                    messagesArray.forEach((message) => {
-                        addMessage(message, likes);
-                    });
-                });
+        .then((messages) => {
+            let messagesArray = Object.entries(messages).map(([key, value]) => ({
+                key,
+                ...value,
+            }));
+            messagesArray.sort((a, b) => {
+                if (sortBy === "newest") {
+                    return b.creation_time - a.creation_time;
+                } else if (sortBy === "oldest") {
+                    return a.creation_time - b.creation_time;
+                } else if (sortBy === "likes") {
+                    return b.total_likes - a.total_likes;
+                } else {
+                    return 0;
+                }
+            });
+            let comments = document.getElementById("commentSection").getElementsByClassName("comment");
+            while (comments.length > 0) {
+                comments[0].remove();
+            }
+            if (selectedElement !== null) {
+                let sortByOptions = document.getElementById("sortByOptions").children;
+                for (let i = 0; i < sortByOptions.length; i++) {
+                    sortByOptions[i].classList.remove("sortBySelected");
+                }
+                selectedElement.classList.add("sortBySelected");
+            }
+            messagesArray.forEach((message) => {
+                addMessage(message, likes);
+            });
         });
 }
 
