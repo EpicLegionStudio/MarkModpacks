@@ -251,5 +251,3 @@ gsap.to(".modSection", {
     },
   },
 });
-
-//
