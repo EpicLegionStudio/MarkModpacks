@@ -103,9 +103,9 @@ function addMessage(message, likes) {
         let likeButtonIMG = likeButton.appendChild(document.createElement("img"));
         // FIX
         if (likes.includes(newMessageID)) {
-            likeButtonIMG.setAttribute("src", "static/images/likeButtonActive.png");
+            likeButtonIMG.setAttribute("src", "static/images/likebuttonActive.png");
         } else {
-            likeButtonIMG.setAttribute("src", "static/images/likeButton.png");
+            likeButtonIMG.setAttribute("src", "static/images/likebutton.png");
         }
         likeButtonIMG.onclick = function () {
             toggleLike(newMessageID);
@@ -226,9 +226,9 @@ function addReply(index, parent, message, replyOfReply, likes) {
     likeButton.classList.add("likeButton");
     let likeButtonIMG = likeButton.appendChild(document.createElement("img"));
     if (likes.includes(newMessageID)) {
-        likeButtonIMG.setAttribute("src", "static/images/likeButtonActive.png");
+        likeButtonIMG.setAttribute("src", "static/images/likebuttonActive.png");
     } else {
-        likeButtonIMG.setAttribute("src", "static/images/likeButton.png");
+        likeButtonIMG.setAttribute("src", "static/images/likebutton.png");
     }
     likeButtonIMG.onclick = function () {
         toggleLike(newMessageID);
