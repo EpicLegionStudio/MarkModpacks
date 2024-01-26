@@ -1,7 +1,7 @@
 let userId = localStorage.getItem("user_id");
 
 function updateComments(sortBy = "likes", selectedElement = null) {
-    fetch("api/v1/users/" + userId + "/likes/")
+    fetch("api/v1/users/" + userId + "/likes")
         .then((res) => res.json())
         .then((likes) => {
             fetch("api/v1/comments/")
