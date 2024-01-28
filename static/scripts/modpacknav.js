@@ -589,26 +589,3 @@ function updateImagePositions() {
 function contractImage() {
     enlargedContainer.style.scale = "0";
 }
-
-//
-function logPercentage() {
-    const xhr = new XMLHttpRequest();
-    xhr.open("GET", location.href, true);
-
-    xhr.onprogress = function (e) {
-        if (e.lengthComputable) {
-            const percentage = Math.floor((e.loaded / e.total) * 100);
-            console.log(`Loading... ${percentage}%`);
-        }
-    };
-
-    xhr.onload = function () {
-        console.log("Loading complete.");
-    };
-
-    xhr.send();
-}
-
-window.onload = function () {
-    logPercentage(); // Initial update
-};
