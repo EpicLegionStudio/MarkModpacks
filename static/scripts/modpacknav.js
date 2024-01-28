@@ -181,8 +181,6 @@ function versionsScrollerFunction() {
 }
 setInterval(versionsScrollerFunction, 2500);
 
-const enlargedImageContainer = document.getElementById("EnlargedImageContainer");
-
 let modpackNavIsAnimating = false;
 
 function setActive(clickedBtn) {
@@ -257,10 +255,9 @@ function changeDetails(data, firstLoad = false) {
 
     if (!firstLoad) {
         imageIndex = 0;
-        pagination[0].classList.add("changeModpack");
+        pagination.classList.add("changeModpack");
         const activeCollection = document.querySelector(".activeCollection");
         document.querySelector(".border").style.transform = `translateX(0)`;
-        document.querySelector(".big-border").style.transform = `translateX(0)`;
         setTimeout(() => {
             activeCollection.classList.add("inactiveSoon");
             document.getElementById(`${prefix}ImageGallery`).classList.add("activeSoon");
@@ -268,12 +265,11 @@ function changeDetails(data, firstLoad = false) {
             document.getElementById("i0").classList.add("imageSelected");
             document.getElementById("bi0").classList.add("imageSelected");
             for (let i = 0; i < 5; i++) {
-                // enlargedImageContainer.children[i].src = `../static/images/${prefix + (i + 1)}.png`;
-                pagination.forEach((pagination) => (pagination.children[i].children[0].src = `../static/images/${prefix + (i + 1)}.png`));
+                pagination.children[i].children[0].src = `../static/images/${prefix + (i + 1)}.png`;
             }
         }, 300);
         setTimeout(() => {
-            pagination[0].classList.remove("changeModpack");
+            pagination.classList.remove("changeModpack");
             activeCollection.style.translate = "";
             document.getElementById(`${prefix}ImageGallery`).classList.remove("activeSoon");
             document.getElementById(`${prefix}ImageGallery`).classList.add("activeCollection");
@@ -337,11 +333,9 @@ function changeSelectedImage() {
 
     let border = document.querySelector(".border");
     border.style.transform = `translateX(${100 * imageIndex}%)`;
-    let bigBorder = document.querySelector(".big-border");
-    bigBorder.style.transform = `translateX(${100 * imageIndex}%)`;
 }
 
-let pagination = document.querySelectorAll(".pagination");
+let pagination = document.querySelector(".pagination");
 
 // Cursor follow thing
 imageContainer.addEventListener("mousemove", function (e) {
@@ -353,12 +347,10 @@ imageContainer.addEventListener("mousemove", function (e) {
     }
     let circle;
     let rect = imageContainer.getBoundingClientRect();
-    if (e.clientX - rect.left < rect.width / 4) {
+    if (e.clientX - rect.left < rect.width / 2) {
         circle = document.querySelector("#LeftArrowCircle");
-    } else if (e.clientX - rect.left > (rect.width * 3) / 4) {
+    } else if (e.clientX - rect.left >= rect.width / 2) {
         circle = document.querySelector("#RightArrowCircle");
-    } else {
-        circle = document.querySelector("#ExpandArrowCircle");
     }
     if (document.querySelector(".pagination:hover") !== null) {
         circle.style.transform = "scale(0)";
@@ -375,12 +367,6 @@ imageContainer.addEventListener("mousemove", function (e) {
     let arrow = circle.children[0];
     arrow.style.transform = "scale(1)";
     circle.style.opacity = "1";
-    circles = document.querySelectorAll(".circle");
-    circles.forEach(function (circle) {
-        if (!circle.id.includes("Big")) {
-            circle.style.transform = "scale(1)";
-        }
-    });
     circle.style.transform = "scale(1)";
     circle.style.left = (e.clientX - rect.left) / scale - circle.offsetWidth / 2 + "px";
     circle.style.top = (e.clientY - rect.top) / scale - circle.offsetWidth / 2 + "px";
@@ -397,12 +383,10 @@ imageContainer.addEventListener("mousemove", function (e) {
 imageContainer.addEventListener("mouseleave", function (e) {
     let circle;
     let rect = imageContainer.getBoundingClientRect();
-    if (e.clientX - rect.left < rect.width / 4) {
+    if (e.clientX - rect.left < rect.width / 2) {
         circle = document.getElementById("LeftArrowCircle");
-    } else if (e.clientX - rect.left > (rect.width * 3) / 4) {
+    } else if (e.clientX - rect.left >= rect.width / 2) {
         circle = document.getElementById("RightArrowCircle");
-    } else {
-        circle = document.getElementById("ExpandArrowCircle");
     }
     circle.style.transform = "scale(0)";
 
@@ -421,16 +405,9 @@ imageContainer.addEventListener("mouseenter", function (e) {
         });
         return;
     }
-    let circle;
-    let rect = imageContainer.getBoundingClientRect();
-    if (e.clientX - rect.left < rect.width / 4) {
-        circle = document.getElementById("LeftArrowCircle");
-    } else if (e.clientX - rect.left > (rect.width * 3) / 4) {
-        circle = document.getElementById("RightArrowCircle");
-    } else {
-        circle = document.getElementById("ExpandArrowCircle");
-    }
-    circle.style.transform = "scale(1)";
+    document.querySelectorAll(".circle").forEach(function (circle) {
+        circle.style.transform = "scale(1)";
+    });
 });
 
 document.addEventListener("mousemove", function (e) {
@@ -505,81 +482,6 @@ function showPreviousImage() {
     updateImagePositions();
 }
 
-let enlargedContainer = document.getElementById("EnlargedImageContainer");
-
-let bigImages = document.querySelectorAll(".big-image");
-bigImages.forEach((img, index) => {
-    img.style.transform = `translateX(${index * 100}%)`;
-});
-
-function enlargeImage() {
-    updateImagePositions();
-    enlargedContainer.style.scale = "1";
-}
-
-enlargedContainer.onmousemove = function (event) {
-    let rect = this.getBoundingClientRect();
-    let x = event.clientX - rect.left;
-    let y = event.clientY - rect.top;
-
-    let circle;
-    if (x < rect.width / 4) {
-        circle = document.getElementById("LeftArrowCircleBig");
-    } else if (x > (rect.width * 3) / 4) {
-        circle = document.getElementById("RightArrowCircleBig");
-    } else {
-        circle = document.getElementById("ContractArrowCircleBig");
-    }
-
-    if (document.querySelector(".pagination:hover") !== null) {
-        circle.style.transform = "scale(0)";
-        return;
-    }
-
-    circle.style.transform = "scale(1)";
-    circle.style.opacity = "1";
-    circle.children[0].style.transform = "scale(1)";
-
-    circle.style.left = x / 1 - circle.offsetWidth / 2 + "px";
-    circle.style.top = y / 1 - circle.offsetWidth / 2 + "px";
-
-    let otherArrows = document.querySelectorAll(".arrow:not(#" + "Big" + circle.id.substring(0, circle.id.length - 9) + ")");
-    otherArrows.forEach(function (otherArrow) {
-        otherArrowParent = document.getElementById(otherArrow.id.substring(3) + "CircleBig");
-        if (otherArrowParent !== null) {
-            otherArrowParent.style.opacity = "0";
-            otherArrowParent.style.transform = "scale(1)";
-            otherArrow.style.transform = "scale(0)";
-        }
-    });
-};
-
-enlargedContainer.onmouseenter = function (event) {
-    document.getElementById("RightArrowCircleBig").style.transform = "scale(1)";
-    document.getElementById("LeftArrowCircleBig").style.transform = "scale(1)";
-};
-
-enlargedContainer.onmouseleave = function (event) {
-    document.getElementById("RightArrowCircleBig").style.transform = "scale(0)";
-    document.getElementById("LeftArrowCircleBig").style.transform = "scale(0)";
-};
-
-function nextEnlargedImage() {
-    imageIndex++;
-    if (imageIndex > 4) {
-        imageIndex = 0;
-    }
-    updateImagePositions();
-}
-
-function previousEnlargedImage() {
-    imageIndex--;
-    if (imageIndex < 0) {
-        imageIndex = 4;
-    }
-    updateImagePositions();
-}
-
 function updateImagePositions() {
     let imgs = document.querySelectorAll(".big-image");
     imgs.forEach(function (img) {
@@ -587,8 +489,4 @@ function updateImagePositions() {
     });
     let border = document.querySelector(".big-border");
     border.style.transform = "translateX(" + 100 * imageIndex + "%)";
-}
-
-function contractImage() {
-    enlargedContainer.style.scale = "0";
 }
