@@ -14,6 +14,10 @@ body {
     background-color: rgb(64, 70, 85);
 }
 
+a {
+    text-decoration: none;
+}
+
 @font-face {
     font-family: pixelFont;
     src: url("/static/fonts/pixelFont.ttf");
