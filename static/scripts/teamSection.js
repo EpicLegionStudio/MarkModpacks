@@ -4,7 +4,7 @@ function clickPFPTransition(index, newPFP) {
     oldPFP.classList.remove("pfpSelected");
     newPFP.classList.add("pfpSelected");
     dot.style.right = `${index * 4}em`;
-    changeBio(5 - index);
+    changeBio(4 - index);
 }
 
 function changeBio(index) {
