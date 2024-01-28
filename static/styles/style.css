@@ -58,6 +58,7 @@ a {
 }
 
 @font-face {
+    font-display: block;
     font-family: blockFont;
     src: url("/static/fonts/Blockletter.otf");
 }

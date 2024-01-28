@@ -1,61 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <!-- Favicon -->
+        <link rel="icon" type="image/png" href="../static/images/logo.png" />
 
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="../static/images/logo.png" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Goldman:wght@700&family=Kanit&family=Krona+One&family=Mooli&display=swap"
-        rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Mooli&display=swap" rel="stylesheet" />
+        <!-- Lenis Smooth Scroll -->
+        <script defer src="https://unpkg.com/@studio-freight/lenis@1.0.32/dist/lenis.min.js"></script>
+        <!-- Gsap -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
 
-    <!-- Lenis Smooth Scroll -->
-    <script defer src="https://unpkg.com/@studio-freight/lenis@1.0.32/dist/lenis.min.js"></script>
-    <!-- Gsap -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+        <!-- SEO DONT TOUCH!!!-->
+        <meta name="keywords" content="minecraft, modpacks, gaming, fun, download, play, multiplayer fun, fun with friends," />
+        <meta name="description" content="Epic Legion offers the best modpacks for play with friends or solo. Check out and download these amazing modpacks today." />
 
-    <!-- SEO DONT TOUCH!!!-->
-    <meta name="keywords" content="minecraft, modpacks, gaming, fun, download, play, multiplayer fun, fun with friends,">
-    <meta name="description" content="Epic Legion offers the best modpacks for play with friends or solo. Check out and download these amazing modpacks today.">
+        <meta name="og:description" content="Epic Legion offers the best modpacks for play with friends or solo. Check out and download these amazing modpacks today." />
+        <meta name="og:card" content="summary" />
+        <meta property="og:site_name" content="Marks Modpacks" />
+        <meta property="og:locale" content="en-US" />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://markpacks.net/static/images/logo transparent.png" />
 
-    <meta name="og:description" content="Epic Legion offers the best modpacks for play with friends or solo. Check out and download these amazing modpacks today.">
-    <meta name="og:card" content="summary">
-    <meta property="og:site_name" content="Marks Modpacks">
-    <meta property="og:locale" content="en-US">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="https://markpacks.net/static/images/logo transparent.png">
+        <!-- Elon why? -->
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta property="twitter:domain" content="markpacks.net" />
+        <meta property="twitter:url" content="https://markpacks.net" />
+        <meta name="twitter:title" content="The Best Minecraft Modpacks Made by Mark | Epic Legion" />
+        <meta name="twitter:description" content="Epic Legion offers the best modpacks for play with friends or solo. Check out and download these amazing modpacks today." />
+        <meta name="twitter:image" content="https://markpacks.net/static/images/logo transparent.png" />
 
-    <!-- Elon why? -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta property="twitter:domain" content="markpacks.net">
-    <meta property="twitter:url" content="https://markpacks.net">
-    <meta name="twitter:title" content="The Best Minecraft Modpacks Made by Mark | Epic Legion">
-    <meta name="twitter:description" content="Epic Legion offers the best modpacks for play with friends or solo. Check out and download these amazing modpacks today.">
-    <meta name="twitter:image" content="https://markpacks.net/static/images/logo transparent.png">
+        <!-- Schema BS -->
+        <script type="application/ld+json">
+            {
+                "@content": "http://schema.org/"
+                "@type": "article",
+                "name": "Epic Legion Modpacks",
+                "url": "https://markpacks.net/home",
+        </script>
 
-    <!-- Schema BS -->
-    <script type="application/ld+json">
-        {
-            "@content": "http://schema.org/"
-            "@type": "article",
-            "name": "Epic Legion Modpacks",
-            "url": "https://markpacks.net/home",
-    </script>
+        {% block header %} {% endblock %} {% with messages = get_flashed_messages() %} {% if messages %} {% for message in messages %}
+        <script>
+            alert("{{message}}");
+        </script>
+        {% endfor %} {% endif %} {% endwith %}
+    </head>
 
-
-
-
-    {% block header %} {% endblock %} {% with messages =
-    get_flashed_messages() %} {% if messages %} {% for message in messages
-    %}
-    <script>
-        alert("{{message}}");
-    </script>
-    {% endfor %} {% endif %} {% endwith %}
-</head>
-
-{% block body %} {% endblock %}
-
+    {% block body %} {% endblock %}
 </html>
