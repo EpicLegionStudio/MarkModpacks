@@ -21,13 +21,8 @@
 }
 
 .introHeading span {
+    opacity: 0;
     display: inline-block;
-    transition: transform 0.1s ease-in-out;
-    transform-origin: bottom left;
-}
-
-.introHeading span:hover {
-    transform: skewX(-13deg) translateX(-0.8vw);
 }
 
 /* Mod Section */

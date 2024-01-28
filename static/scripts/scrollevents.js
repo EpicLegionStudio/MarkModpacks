@@ -156,7 +156,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 // Scroll to reveal for the Big Intro Heading
 const headingEl = document.querySelector(".introHeading");
-Array.from(headingEl.children).forEach(function (element) {
+Array.from(headingEl.children).forEach((element) => {
     gsap.to(element, {
         opacity: 1,
         scrollTrigger: {
