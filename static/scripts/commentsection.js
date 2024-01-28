@@ -9,7 +9,7 @@ function updateComments(sortBy = "likes", selectedElement = null) {
             .then((res) => res.json())
             .then((likes) => {
                 console.log(likes);
-                let likesArray = likes.map(like => like.comment_id);
+                let likesArray = likes.map((like) => like.comment_id);
                 console.log(likesArray);
                 updateCommentsLikes(likesArray, sortBy, selectedElement);
             });
@@ -26,9 +26,9 @@ function updateCommentsLikes(likesArray, sortBy = "likes", selectedElement = nul
             }));
             messagesArray.sort((a, b) => {
                 if (sortBy === "newest") {
-                    return b.creation_time - a.creation_time;
+                    return new Date(b.creation_time).getTime() - new Date(a.creation_time).getTime();
                 } else if (sortBy === "oldest") {
-                    return a.creation_time - b.creation_time;
+                    return new Date(a.creation_time).getTime() - new Date(b.creation_time).getTime();
                 } else if (sortBy === "likes") {
                     return b.total_likes - a.total_likes;
                 } else {

@@ -52,6 +52,7 @@ function init() {
                     window.location.href = "profile";
                 };
                 document.getElementById("settingsTab").href = "settings";
+                document.getElementById("commentPFPIMG").src = `https://markpacks.net/api/v1/users/${userId}/profile-pictures`;
                 document.dispatchEvent(new CustomEvent("loaded"));
             }
         });
