@@ -64,7 +64,7 @@ main {
     justify-content: center;
     flex-direction: column;
 
-    width: 35em;
+    width: 36em;
     height: 100%;
     -webkit-transition: -webkit-transform 1.2s cubic-bezier(0.85, 0.15, 0.15, 0.85);
     transition: -webkit-transform 1.2s cubic-bezier(0.85, 0.15, 0.15, 0.85);
@@ -138,11 +138,11 @@ button:active .button_top {
 .sub-container {
     overflow: hidden;
     position: absolute;
-    left: 35em;
+    left: 36em;
     top: 0;
     width: 60em;
     height: 100%;
-    padding-left: 25em;
+    padding-left: 24em;
     background: linear-gradient(rgb(11, 31, 50), rgb(17, 47, 75));
 
     -webkit-transition: -webkit-transform 1.2s cubic-bezier(0.85, 0.15, 0.15, 0.85);
@@ -151,8 +151,8 @@ button:active .button_top {
 }
 
 main.switch .sub-container {
-    -webkit-transform: translate3d(-35em, 0, 0);
-    transform: translate3d(-35em 0, 0);
+    -webkit-transform: translate3d(-36em, 0, 0);
+    transform: translate3d(-36em 0, 0);
 }
 
 .img {
@@ -161,7 +161,7 @@ main.switch .sub-container {
     position: absolute;
     left: 0;
     top: 0;
-    width: 25em;
+    width: 24em;
     height: 100%;
 }
 
@@ -190,8 +190,8 @@ main.switch .sub-container {
 }
 
 main.switch .img:before {
-    -webkit-transform: translate3d(35em, 0, 0);
-    transform: translate3d(35em, 0, 0);
+    -webkit-transform: translate3d(36em, 0, 0);
+    transform: translate3d(36em, 0, 0);
 }
 
 .sign-in {
@@ -204,8 +204,8 @@ main.switch .sign-in {
     transition-timing-function: cubic-bezier(0.85, 0.15, 0.15, 0.85);
     -webkit-transition-duration: 1.2s;
     transition-duration: 1.2s;
-    -webkit-transform: translate3d(35em, 0, 0);
-    transform: translate3d(35em, 0, 0);
+    -webkit-transform: translate3d(36em, 0, 0);
+    transform: translate3d(36em, 0, 0);
 }
 
 .sign-up {
