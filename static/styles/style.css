@@ -360,7 +360,7 @@ a {
     display: flex;
     align-items: center;
     justify-content: center;
-
+    background: inherit;
     height: 100%;
     padding: 0 1.75em 0 2.3em;
     margin-right: 0.2em;

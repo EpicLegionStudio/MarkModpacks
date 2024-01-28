@@ -35,23 +35,23 @@ function init() {
     document.querySelector(".viewMoreAndProfile").style.top = 0;
     document.querySelector(".secondContainer").style.position = "fixed";
     document.querySelector(".secondContainerNavContainer").style.position = "fixed";
-    if (document.cookie.includes("user")) {
-        const username = document.cookie.split("user=")[1].split("|")[0];
-        const userId = document.cookie.split("user=")[1].split("|")[1];
-        document.getElementById("profileSignInUsername").innerHTML = username;
-        document.getElementById("ProfilePFP").src = `https://markpacks.net/api/v1/users/${userId}/profile-pictures`;
-        document.getElementById("selfCommentUsername").innerHTML = "Signed in as " + username;
-        fetch("api/v1/users/", {
-            method: "GET",
-        }).then((res) => {
-            if (res.status === 200) {
-                document.getElementById("profileTitle").onclick = function () {
-                    window.location.href = "profile";
-                };
-                document.getElementById("settingsTab").href = "settings";
-            }
-        });
-    }
+    fetch("api/v1/users/", {
+        method: "GET",
+    }).then((res) => {
+        if (res.status === 200) {
+            const data = res.json();
+            const username = data.username;
+            const userId = data.id;
+            localStorage.setItem("user_id", userId);
+            document.getElementById("profileSignInUsername").innerHTML = username;
+            document.getElementById("ProfilePFP").src = `https://markpacks.net/api/v1/users/${userId}/profile-pictures`;
+            document.getElementById("selfCommentUsername").innerHTML = "Signed in as " + username;        
+            document.getElementById("profileTitle").onclick = function () {
+                window.location.href = "profile";
+            };
+            document.getElementById("settingsTab").href = "settings";
+        }
+    });
     document.querySelector(".leftSecondContainer").style.filter = "";
     document.querySelector(".secondContainerNavContainer").style.filter = "";
     document.querySelector(".viewMoreIconBackground").style.width = `calc(4.5em + ${document.querySelector(".profileTitleContainer").clientWidth}px)`;
