@@ -74,7 +74,9 @@ main {
     -webkit-transition: -webkit-transform 1.2s cubic-bezier(0.85, 0.15, 0.15, 0.85);
     transition: -webkit-transform 1.2s cubic-bezier(0.85, 0.15, 0.15, 0.85);
     transition: transform 1.2s cubic-bezier(0.85, 0.15, 0.15, 0.85);
-    transition: transform 1.2s cubic-bezier(0.85, 0.15, 0.15, 0.85), -webkit-transform 1.2s cubic-bezier(0.85, 0.15, 0.15, 0.85);
+    transition:
+        transform 1.2s cubic-bezier(0.85, 0.15, 0.15, 0.85),
+        -webkit-transform 1.2s cubic-bezier(0.85, 0.15, 0.15, 0.85);
 }
 
 form {
@@ -180,7 +182,9 @@ main.switch .sub-container {
     background-image: url(/static/images/auth1.png);
     background-size: cover;
     transition: -webkit-transform 1.2s cubic-bezier(0.85, 0.15, 0.15, 0.85);
-    transition: transform 1.2s cubic-bezier(0.85, 0.15, 0.15, 0.85), -webkit-transform 1.2s cubic-bezier(0.85, 0.15, 0.15, 0.85);
+    transition:
+        transform 1.2s cubic-bezier(0.85, 0.15, 0.15, 0.85),
+        -webkit-transform 1.2s cubic-bezier(0.85, 0.15, 0.15, 0.85);
 }
 
 .img:after {
@@ -243,6 +247,11 @@ main.switch .sign-up {
 }
 
 .goBack a {
+    text-decoration: none;
+    color: rgb(233, 209, 173);
+}
+
+.goBack {
     flex-direction: column;
     position: absolute;
     top: 2rem;
@@ -251,9 +260,10 @@ main.switch .sign-up {
     color: rgb(233, 209, 173);
     font-family: "mutantNormal", sans-serif;
     font-size: 3em;
+    text-decoration: none;
 }
 
-.goBack a:hover {
+.goBack:hover {
     font-family: "mutantOutline", sans-serif;
 }
 
@@ -272,9 +282,9 @@ input {
     width: 12.5em;
 }
 
-input:focus{
+input:focus {
     border-bottom: 2px solid rgb(233, 209, 173);
-}    
+}
 
 .input-container {
     position: relative;
