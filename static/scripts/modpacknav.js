@@ -40,16 +40,18 @@ function init() {
     }).then((res) => {
         if (res.status === 200) {
             const data = res.json();
-            const username = data.username;
-            const userId = data.id;
-            localStorage.setItem("user_id", userId);
-            document.getElementById("profileSignInUsername").innerHTML = username;
-            document.getElementById("ProfilePFP").src = `https://markpacks.net/api/v1/users/${userId}/profile-pictures`;
-            document.getElementById("selfCommentUsername").innerHTML = "Signed in as " + username;        
-            document.getElementById("profileTitle").onclick = function () {
-                window.location.href = "profile";
-            };
-            document.getElementById("settingsTab").href = "settings";
+            if (data.user_id !== undefined) {
+                const username = data.username;
+                const userId = data.user_id;
+                localStorage.setItem("user_id", userId);
+                document.getElementById("profileSignInUsername").innerHTML = username;
+                document.getElementById("ProfilePFP").src = `https://markpacks.net/api/v1/users/${userId}/profile-pictures`;
+                document.getElementById("selfCommentUsername").innerHTML = "Signed in as " + username;        
+                document.getElementById("profileTitle").onclick = function () {
+                    window.location.href = "profile";
+                };
+                document.getElementById("settingsTab").href = "settings";    
+            }
         }
     });
     document.querySelector(".leftSecondContainer").style.filter = "";
