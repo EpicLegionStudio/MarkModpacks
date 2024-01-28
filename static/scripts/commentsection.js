@@ -1,6 +1,5 @@
-let userId = localStorage.getItem("user_id");
-
 function updateComments(sortBy = "likes", selectedElement = null) {
+    let userId = localStorage.getItem("user_id");
     if (userId == undefined || userId == null) {
         updateCommentsLikes([], sortBy, selectedElement);
     } else {
@@ -392,4 +391,6 @@ function toggleLike(commentID) {
     }).then(updateComments);
 }
 
-updateComments();
+document.addEventListener("loaded", function () {
+    updateComments();
+});

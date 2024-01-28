@@ -37,23 +37,24 @@ function init() {
     document.querySelector(".secondContainerNavContainer").style.position = "fixed";
     fetch("api/v1/users/", {
         method: "GET",
-    }).then((res) => {
-        if (res.status === 200) {
-            const data = res.json();
+    })
+        .then((res) => res.json())
+        .then((data) => {
+            console.log(data);
             if (data.user_id !== undefined) {
                 const username = data.username;
                 const userId = data.user_id;
                 localStorage.setItem("user_id", userId);
                 document.getElementById("profileSignInUsername").innerHTML = username;
                 document.getElementById("ProfilePFP").src = `https://markpacks.net/api/v1/users/${userId}/profile-pictures`;
-                document.getElementById("selfCommentUsername").innerHTML = "Signed in as " + username;        
+                document.getElementById("selfCommentUsername").innerHTML = "Signed in as " + username;
                 document.getElementById("profileTitle").onclick = function () {
                     window.location.href = "profile";
                 };
-                document.getElementById("settingsTab").href = "settings";    
+                document.getElementById("settingsTab").href = "settings";
+                document.dispatchEvent(new CustomEvent("loaded"));
             }
-        }
-    });
+        });
     document.querySelector(".leftSecondContainer").style.filter = "";
     document.querySelector(".secondContainerNavContainer").style.filter = "";
     document.querySelector(".viewMoreIconBackground").style.width = `calc(4.5em + ${document.querySelector(".profileTitleContainer").clientWidth}px)`;
