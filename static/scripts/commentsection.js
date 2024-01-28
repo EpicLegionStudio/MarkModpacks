@@ -9,7 +9,7 @@ function updateComments(sortBy = "likes", selectedElement = null) {
             .then((res) => res.json())
             .then((likes) => {
                 console.log(likes);
-                updateCommentsLikes(likes, sortBy, selectedElement);
+                updateCommentsLikes(likes.map(like => like.comment_id), sortBy, selectedElement);
             });
     }
 }
