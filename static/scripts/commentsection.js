@@ -390,7 +390,7 @@ function expandSortBy() {
 function toggleLike(commentID) {
     fetch("api/v1/comments/" + commentID + "/likes", {
         method: "PUT",
-    }).then(updateComments);
+    }).then(updateComments());
 }
 
 document.addEventListener("loaded", function () {

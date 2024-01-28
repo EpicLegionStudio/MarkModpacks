@@ -87,24 +87,14 @@
     left: 317vw;
 }
 
-#frogProfileImage {
+#markProfileImage {
     position: absolute;
     left: 400vw;
 }
 
-#frogProfile {
-    position: absolute;
-    left: 417vw;
-}
-
-#markProfileImage {
-    position: absolute;
-    left: 500vw;
-}
-
 #markProfile {
     position: absolute;
-    left: 517vw;
+    left: 417vw;
 }
 
 .mainProfilePicture {
@@ -255,12 +245,8 @@
         left: 332vw;
     }
 
-    #frogProfile {
-        left: 432vw;
-    }
-
     #markProfile {
-        left: 532vw;
+        left: 432vw;
     }
 
     .mainProfilePicture {
