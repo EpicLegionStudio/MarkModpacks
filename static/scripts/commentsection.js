@@ -3,7 +3,7 @@ function updateComments(sortBy = "likes", selectedElement = null) {
     if (userId == undefined || userId == null) {
         updateCommentsLikes([], sortBy, selectedElement);
     } else {
-        fetch("api/v1/users/" + userId + "/likes/")
+        fetch("api/v1/users/" + userId + "/likes")
             .then((res) => res.json())
             .then((likes) => {
                 console.log(likes);
