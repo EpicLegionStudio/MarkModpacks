@@ -6,14 +6,15 @@
 <link rel="stylesheet" href="../static/styles/othermods.css">
 <link rel="stylesheet" href="../static/styles/teamSection.css">
 <link rel="stylesheet" href="../static/styles/sixthContainer.css">
+
 <script defer src="../static/scripts/init.js"></script>
-<script defer src="../static/scripts/imageslider.js"></script>
 <script defer src="../static/scripts/modpacknav.js"></script>
 <script defer src="../static/scripts/scrollevents.js"></script>
 <script defer src="../static/scripts/commentsection.js"></script>
-<script defer src="../static/scripts/aboutme.js"></script>
+<script defer src="../static/scripts/teamSection.js"></script>
 <script defer src="../static/scripts/circlecursor.js"></script>
 <script defer src="../static/scripts/mainnav.js"></script>
+
 <meta name="robots" content="all">
 <meta name="og:title" content="The Best Minecraft Modpacks Made by Mark | Epic Legion">
 <meta name="og:url" content="https://markpacks.net">
@@ -26,10 +27,9 @@
 
 <body>
     <main class="loadingScreen">
-        <div class="center">
+        <div class="loadingScreenContent">
             <img src="/static/images/logo transparent.png" alt="">
-            <h1 class="loaderText">Loading <div class="loadingDots"><span>.</span><span>.</span><span>.</span></div>
-            </h1>
+            <h1>Loading <div class="loadingDots"><span>.</span><span>.</span><span>.</span></div></h1>
             <div class="loadingStatus">
                 <h2>75%</h2>
             </div>
@@ -56,12 +56,8 @@
                             <span id="viewMoreBottom"></span>
                         </div>
                         <div class="profileTitleContainer hideCursor" onclick="window.location.href='auth'" id="profileTitle">
-                            <div class="profileSignIn">
-                                <a id="profileSignInUsername">SIGN IN</a>
-                            </div>
-                            <div id="ProfilePFP">
-                                <img src="/static/images/beforeSigninPFP.png">
-                            </div>
+                            <a id="profileSignInUsername">SIGN IN</a>
+                            <img id="ProfilePFP" src="/static/images/beforeSigninPFP.png">
                         </div>
                     </div>
                     <div id="settingsSignIn">
@@ -231,7 +227,7 @@
     <!--  -->
     <div id="thirdcontainer-transition-light"></div>
     <div class="thirdContainer" id="3C">
-        <div class="parent"><span>AND</span> <span>THERE</span> <span>ARE</span> <span>MANY</span>
+        <div class="introHeading"><span>AND</span> <span>THERE</span> <span>ARE</span> <span>MANY</span>
             <span>MORE</span> <span>MODPACKS</span> <span>FOR</span>
             <span>YOU</span> <span>TO</span> <span>EXPLORE...</span>
         </div>
@@ -257,7 +253,7 @@
             </div>
 
             <div class="modGroup1">
-                <div class="modCard modBox1">
+                <div class="modCard spaced modBox1">
                     <div class="modImageContainer downloadable">
                         <a href="https://legacy.curseforge.com/minecraft/modpacks/bruhs-shops" target="_blank"> <img
                                 src="../../static/images/mod1.png" /></a>
@@ -281,7 +277,7 @@
             </div>
 
             <div class="modGroup2">
-                <div class="modCard modBox4">
+                <div class="modCard spaced modBox4">
                     <div class="modImageContainer downloadable">
                         <a href="https://legacy.curseforge.com/minecraft/modpacks/bruhs-funpack" target="_blank">
                             <img src="../../static/images/mod4.png" /></a>
@@ -305,7 +301,7 @@
             </div>
 
             <div class="modGroup3">
-                <div class="modCard modBox7">
+                <div class="modCard spaced modBox7">
                     <div class="modImageContainer downloadable">
                         <a href="https://legacy.curseforge.com/minecraft/modpacks/definition-of-epic" target="_blank">
                             <img src="../../static/images/mod7.png" /></a>
@@ -333,192 +329,182 @@
     <!--  -->
     <!-- _____ Team Section _____ -->
     <!--  -->
-    <div class="team-section" id="5C">
-        <div class="teamImageContainer">
-            <img class="verticalImage" src="../static/images/placeholder.png">
+    <section class="team-section" id="5C">
+        <div class="teamLeft">
+            <img src="../static/images/placeholder.png">
         </div>
         <div class="teamRight">
-            <div class="teamTitle">
-                <h1>OUR TEAM</h1>
-            </div>
-            <div class="aboutUs">
-                <div class="profileDetailsContainer">
-                    <div class="profile">
-                        <img class="mainProfilePicture slidingProfile" id="shinyProfileImage"
-                            src="../static/images/shinyPFP.gif">
-                        <div class="profileDetails slidingProfile" id="shinyProfile">
-                            <div class="profileName">
-                                SHINING
-                            </div>
-                            <div class="profileRole">
-                                Lead Designer/Manager
-                            </div>
-                            <a href="https://discord.com/invite/epic" target="_blank"><img class="discordLogo"
-                                    src="../static/images/discordLogo2.png"></a>
-                            <a href="https://www.instagram.com/shiny_0907/src=" target="_blank"><img
-                                    class="instagramLogo" src="../static/images/instagramLogo.png"></a>
-                            <a href="https://open.spotify.com/playlist/2cin9FtJO8tZz2WnmTlao5?si=36MWfcqATui-Cu0Mn5LnYA&pi=a-DUGgsUEXSj-o
-                            " target="_blank"><img class="instagramLogo" src="../static/images/spotifyLogo.png"></a>
-                            <p>
-                                19, currently serving mandatory military service in Singapore, posted to Brunei.
-                                Because
-                                I
-                                have some free time, I decided to continue my coding and not lose my skills since I
-                                have
-                                to
-                                resume my computer science major after my service. I got some friends to create
-                                websites
-                                together.
-                            </p>
-                        </div>
-                        <img class="mainProfilePicture slidingProfile" id="donProfileImage"
-                            src="../static/images/donPFP.png">
-                        <div class="profileDetails slidingProfile" id="donProfile">
-                            <div class="profileName">
-                                DONYALL
-                            </div>
-                            <div class="profileRole">
-                                Lead Front-End Developer
-                            </div>
-                            <a href="https://github.com/donyall" target="_blank"><img class="discordLogo"
-                                    src="../static/images/githubLogo.png"></a>
-                            <a href="https://open.spotify.com/user/smohccw3hyftw4gazn4acmhpy" target="_blank"><img
-                                    class="instagramLogo" src="../static/images/spotifyLogo.png"></a>
-                            <p>
-                                While going through first-year undergraduate studies in Computer Science, I found
-                                myself enough free time to pursue my passion for web development. In just a few
-                                days, I
-                                managed to learn the basics of HTML, CSS, and JavaScript. This project was the
-                                perfect
-                                opportunity to put my skills to the test.
-                            </p>
-                        </div>
-                        <img class="mainProfilePicture slidingProfile" id="parallelProfileImage"
-                            src="../static/images/parallelxlpfp.png">
-                        <div class="profileDetails slidingProfile" id="parallelProfile">
-                            <div class="profileName">
-                                ParallelXL
-                            </div>
-                            <div class="profileRole">
-                                Front-End Developer
-                            </div>
-                            <a href="https://github.com/parallelxl" target="_blank"><img class="discordLogo"
-                                    src="../static/images/githubLogo.png"></a>
-                            <p class="profileAbout">
-                                Hi, I'm Ayan Nagori aka ParallelXL online. 15 year passionate Front-End Developer from
-                                India.
-                                I was just looking around in a web dev discord server and found these amazing guys
-                                working on
-                                a project about minecraft mods. I love minecraft and I am a front-end dev too so decided
-                                to join
-                                them and learnt a lot of things. Thanks again to you all.
-                            </p>
-                        </div>
-                        <img class="mainProfilePicture slidingProfile" id="lifeProfileImage"
-                            src="../static/images/lifePFP.png">
-                        <div class="profileDetails slidingProfile" id="lifeProfile">
-                            <div class="profileName">
-                                LIFE
-                            </div>
-                            <div class="profileRole">
-                                Lead Back-end Developer
-                            </div>
-                            <p>
-                                Life-Kyun, a mystewious and enigmatic dawk mage --hewo wowld--, dewves into
-                                fowbidden
-                                awts to manipuwate the vewy essence of existence.
-                                With a penchant fow shadows and an auwa of unsettwing powew-- fow loop--, Life-Kyun
-                                nawigates the wealms between life and death,
-                                weaving spells that chawenge the natuwaw owdew, weaving a twail of mystique and awe.
-                            </p>
-                        </div>
-                        <img class="mainProfilePicture slidingProfile" id="frogProfileImage"
-                            src="../static/images/frogPFP.png">
-                        <div class="profileDetails slidingProfile" id="frogProfile">
-                            <div class="profileName">
-                                FROG
-                            </div>
-                            <div class="profileRole">
-                                tester
-                            </div>
-                            <a href="https://github.com/premiumfrog" target="_blank"><img class="discordLogo"
-                                    src="../static/images/githubLogo.png"></a>
-                            <a href="https://www.instagram.com/premium.frog/src=" target="_blank"><img
-                                    class="instagramLogo" src="../static/images/instagramLogo.png"></a>
-                            <p>
-                                Currently interested in graphic design and coding, I have past experince with HTML,
-                                Lua,
-                                JavaScript,
-                                and Python. Was invited to this project by Shining, to help with miniscule features
-                                and
-                                tasks. This is
-                                my first project with a team and I could not have wished for a better group of
-                                people to
-                                work with!
-                            </p>
-                        </div>
-                        <img class="mainProfilePicture slidingProfile" id="markProfileImage"
-                            src="../static/images/markPFP.png">
-                        <div class="profileDetails slidingProfile" id="markProfile">
-                            <div class="profileName">
-                                MARK
-                            </div>
-                            <div class="profileRole">
-                                creator
-                            </div>
-                            <a href="https://github.com/epicyeeto" target="_blank"><img class="discordLogo"
-                                    src="../static/images/githubLogo.png"></a>
-                            <a href="https://www.youtube.com/channel/UCpCTyTkaCNF44q6cU4YDVkw" target="_blank"><img
-                                    class="instagramLogo" src="../static/images/youtubeLogo.png"></a>
-                            <p>
-                                Hi I'm Mark, and I make really cool modpacks (that you should try out), currently 16
-                                and
-                                doing coding as a side gig. Other than that I have a lot of other side hobbies such
-                                as
-                                game development and youtube. I like to see and try out whatever seems interesting
-                                to me
-                                so I'm always up to something new. I wanna go to MIT so wish me luck.
-                            </p>
-                        </div>
+            <h1>OUR TEAM</h1>
+
+            <div class="teamDetailsContainer">
+                <div class="teamProfilesContainer">
+                    <img class="mainProfilePicture slidingProfile" id="shinyProfileImage"
+                        src="../static/images/shinyPFP.gif">
+                    <div class="profileDetails slidingProfile" id="shinyProfile">
+                        <h2>SHINING</h2>
+                        <h3>Lead Designer/Manager
+                        </h3>
+                        <a href="https://discord.com/invite/epic" target="_blank">
+                            <img src="../static/images/discordLogo2.png">
+                        </a>
+                        <a href="https://www.instagram.com/shiny_0907/src=" target="_blank">
+                            <img src="../static/images/instagramLogo.png">
+                        </a>
+                        <a href="https://open.spotify.com/playlist/2cin9FtJO8tZz2WnmTlao5?si=36MWfcqATui-Cu0Mn5LnYA&pi=a-DUGgsUEXSj-o" target="_blank">
+                            <img src="../static/images/spotifyLogo.png">
+                        
+                        </a>
+                        <p>
+                            19, currently serving mandatory military service in Singapore, posted to Brunei.
+                            Because
+                            I
+                            have some free time, I decided to continue my coding and not lose my skills since I
+                            have
+                            to
+                            resume my computer science major after my service. I got some friends to create
+                            websites
+                            together.
+                        </p>
                     </div>
-                    <div class="profilePaginationContainer hideCursor">
-                        <div class="profilePictureContainer">
-                            <img class="profilePicture pfpSelected" src="../static/images/shinyPFP.gif"
-                                onclick="clickPFPTransition(5, this)">
-                        </div>
-                        <div class="profilePictureContainer">
-                            <img class="profilePicture" src="../static/images/donPFP.png"
-                                onclick="clickPFPTransition(4, this)">
-                        </div>
-                        <div class="profilePictureContainer">
-                            <img class="profilePicture" src="../static/images/parallelxlpfp.png"
-                                onclick="clickPFPTransition(3, this)">
-                        </div>
-                        <div class="profilePictureContainer">
-                            <img class="profilePicture" src="../static/images/lifePFP.png"
-                                onclick="clickPFPTransition(2, this)">
-                        </div>
-                        <div class="profilePictureContainer">
-                            <img class="profilePicture" src="../static/images/frogPFP.png"
-                                onclick="clickPFPTransition(1, this)">
-                        </div>
-                        <div class="profilePictureContainer">
-                            <img class="profilePicture" src="../static/images/markPFP.png"
-                                onclick="clickPFPTransition(0, this)">
-                        </div>
-                        <hr id="profilePaginationLine">
+                    <img class="mainProfilePicture slidingProfile" id="donProfileImage"
+                        src="../static/images/donPFP.png">
+                    <div class="profileDetails slidingProfile" id="donProfile">
+                        <h2>DONYALL</h2>
+                        <h3>Lead Front-End Developer</h3>
+
+                        <a href="https://github.com/donyall" target="_blank">
+                            <img src="../static/images/githubLogo.png">
+                        </a>
+                        <a href="https://open.spotify.com/user/smohccw3hyftw4gazn4acmhpy" target="_blank">
+                            <img src="../static/images/spotifyLogo.png">
+                        </a>
+                        <p>
+                            While going through first-year undergraduate studies in Computer Science, I found
+                            myself enough free time to pursue my passion for web development. In just a few
+                            days, I
+                            managed to learn the basics of HTML, CSS, and JavaScript. This project was the
+                            perfect
+                            opportunity to put my skills to the test.
+                        </p>
                     </div>
+                    <img class="mainProfilePicture slidingProfile" id="parallelProfileImage"
+                        src="../static/images/parallelxlpfp.png">
+                    <div class="profileDetails slidingProfile" id="parallelProfile">
+                        <h2>Ayan Nagori</h2>
+                        <h3>Front-End Developer</h3>
+
+                        <a href="https://github.com/parallelxl" target="_blank">
+                            <img src="../static/images/githubLogo.png">
+                        </a>
+                        <a href="https://ayannagori.vercel.app" target="_blank">
+                            <img src="../static/images/share.png">
+                        </a>
+                        <p class="profileAbout">
+                            Hi, I'm Ayan Nagori aka ParallelXL online. 15 year passionate Front-End Developer from
+                            India.
+                            I was just looking around in a web dev discord server and found these amazing guys
+                            working on
+                            a project about minecraft mods. I love minecraft and I am a front-end dev too so decided
+                            to join
+                            them and learnt a lot of things.
+                        </p>
+                    </div>
+                    <img class="mainProfilePicture slidingProfile" id="lifeProfileImage"
+                        src="../static/images/lifePFP.png">
+                    <div class="profileDetails slidingProfile" id="lifeProfile">
+                        <h2>LIFE</h2>
+                        <h3>Lead Back-end Developer</h3>
+
+                        <p>
+                            Life-Kyun, a mystewious and enigmatic dawk mage --hewo wowld--, dewves into
+                            fowbidden
+                            awts to manipuwate the vewy essence of existence.
+                            With a penchant fow shadows and an auwa of unsettwing powew-- fow loop--, Life-Kyun
+                            nawigates the wealms between life and death,
+                            weaving spells that chawenge the natuwaw owdew, weaving a twail of mystique and awe.
+                        </p>
+                    </div>
+                    <img class="mainProfilePicture slidingProfile" id="frogProfileImage"
+                        src="../static/images/frogPFP.png">
+                    <div class="profileDetails slidingProfile" id="frogProfile">
+                        <h2>FROG</h2>
+                        <h3>Tester</h3>
+
+                        <a href="https://github.com/premiumfrog" target="_blank"><img class="discordLogo"
+                                src="../static/images/githubLogo.png"></a>
+                        <a href="https://www.instagram.com/premium.frog/src=" target="_blank"><img class="instagramLogo"
+                                src="../static/images/instagramLogo.png"></a>
+                        <p>
+                            Currently interested in graphic design and coding, I have past experince with HTML,
+                            Lua,
+                            JavaScript,
+                            and Python. Was invited to this project by Shining, to help with miniscule features
+                            and
+                            tasks. This is
+                            my first project with a team and I could not have wished for a better group of
+                            people to
+                            work with!
+                        </p>
+                    </div>
+                    <img class="mainProfilePicture slidingProfile" id="markProfileImage"
+                        src="../static/images/markPFP.png">
+                    <div class="profileDetails slidingProfile" id="markProfile">
+                        <h2>MARK</h2>
+                        <h3>Creator</h3>
+
+                        <a href="https://github.com/epicyeeto" target="_blank"><img class="discordLogo"
+                                src="../static/images/githubLogo.png"></a>
+                        <a href="https://www.youtube.com/channel/UCpCTyTkaCNF44q6cU4YDVkw" target="_blank"><img
+                                class="instagramLogo" src="../static/images/youtubeLogo.png"></a>
+                        <p>
+                            Hi I'm Mark, and I make really cool modpacks (that you should try out), currently 16
+                            and
+                            doing coding as a side gig. Other than that I have a lot of other side hobbies such
+                            as
+                            game development and youtube. I like to see and try out whatever seems interesting
+                            to me
+                            so I'm always up to something new. I wanna go to MIT so wish me luck.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="profilePaginationContainer hideCursor">
+                    <div class="profilePictureContainer">
+                        <img class="profilePicture pfpSelected" src="../static/images/shinyPFP.gif"
+                            onclick="clickPFPTransition(5, this)">
+                    </div>
+                    <div class="profilePictureContainer">
+                        <img class="profilePicture" src="../static/images/donPFP.png"
+                            onclick="clickPFPTransition(4, this)">
+                    </div>
+                    <div class="profilePictureContainer">
+                        <img class="profilePicture" src="../static/images/parallelxlpfp.png"
+                            onclick="clickPFPTransition(3, this)">
+                    </div>
+                    <div class="profilePictureContainer">
+                        <img class="profilePicture" src="../static/images/lifePFP.png"
+                            onclick="clickPFPTransition(2, this)">
+                    </div>
+                    <div class="profilePictureContainer">
+                        <img class="profilePicture" src="../static/images/frogPFP.png"
+                            onclick="clickPFPTransition(1, this)">
+                    </div>
+                    <div class="profilePictureContainer">
+                        <img class="profilePicture" src="../static/images/markPFP.png"
+                            onclick="clickPFPTransition(0, this)">
+                    </div>
+                    <hr id="profilePaginationLine">
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
     <div id="circle-cursor">
         <h1>Download</h1>
     </div>
 
     <div class="sixthContainer hideCursor" id="6C">
-        
+
         <div class="commentContainer">
             <div class="commentHeading">
                 <h1 class="commentTitle">
@@ -604,7 +590,7 @@
                         <div class="replyButton">
                             REPLY
                         </div>
-                        
+
                         <div class="reportButton">
                             <img src="../static/images/reportButton.png">
                         </div>
@@ -647,78 +633,6 @@
                     </div>
                     <div class="viewReplies">
                         ── collapse all replies
-                    </div>
-                    <div class="replyCommentContainer">
-                        <div class="replyPFP">
-                            <img src="../static/images/donPFP.png">
-                        </div>
-                        <div class="commentParagraphContainer">
-                            <div class="username">
-                                DonYall
-                                <div class="date">12/3/2023</div>
-                            </div>
-                            <div class="commentParagraph">Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                In
-                                quod
-                                sint,
-                                eum distinctio ullam
-                                tempore
-                                iure ex earum qui cumque voluptatum doloribus ipsa corrupti numquam! Repellat,
-                                omnis!
-                                Tempora,
-                                sapiente autem?
-                            </div>
-                            <div class="likeReplyReportContainer">
-                                <div class="likeButton">
-                                    <img src="../static/images/likebutton.png">
-                                </div>
-                                <div class="likeNumber">
-                                    234
-                                </div>
-                                <div class="replyButton">
-                                    REPLY
-                                </div>
-                                <div class="reportButton">
-                                    <img src="../static/images/reportButton.png">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="replyCommentContainer">
-                        <div class="replyPFP">
-                            <img src="../static/images/donPFP.png">
-                        </div>
-                        <div class="commentParagraphContainer">
-                            <div class="username">
-                                DonYall
-                                <div class="date">12/3/2023</div>
-                            </div>
-                            <div class="commentParagraph">Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                In
-                                quod
-                                sint,
-                                eum distinctio ullam
-                                tempore
-                                iure ex earum qui cumque voluptatum doloribus ipsa corrupti numquam! Repellat,
-                                omnis!
-                                Tempora,
-                                sapiente autem?
-                            </div>
-                            <div class="likeReplyReportContainer">
-                                <div class="likeButton">
-                                    <img src="../static/images/likebutton.png">
-                                </div>
-                                <div class="likeNumber">
-                                    234
-                                </div>
-                                <div class="replyButton">
-                                    REPLY
-                                </div>
-                                <div class="reportButton">
-                                    <img src="../static/images/reportButton.png">
-                                </div>
-                            </div>
-                        </div>
                     </div>
                     <div class="replyCommentContainer">
                         <div class="replyPFP">
@@ -922,78 +836,6 @@
                                         <input type="submit" class="replySubmitButton" value="Comment">
                                     </div>
                                 </form>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="replyCommentContainer">
-                        <div class="replyPFP">
-                            <img src="../static/images/donPFP.png">
-                        </div>
-                        <div class="commentParagraphContainer">
-                            <div class="username">
-                                DonYall
-                                <div class="date">12/3/2023</div>
-                            </div>
-                            <div class="commentParagraph">Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                In
-                                quod
-                                sint,
-                                eum distinctio ullam
-                                tempore
-                                iure ex earum qui cumque voluptatum doloribus ipsa corrupti numquam! Repellat,
-                                omnis!
-                                Tempora,
-                                sapiente autem?
-                            </div>
-                            <div class="likeReplyReportContainer">
-                                <div class="likeButton">
-                                    <img src="../static/images/likebutton.png">
-                                </div>
-                                <div class="likeNumber">
-                                    234
-                                </div>
-                                <div class="replyButton">
-                                    REPLY
-                                </div>
-                                <div class="reportButton">
-                                    <img src="../static/images/reportButton.png">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="replyCommentContainer">
-                        <div class="replyPFP">
-                            <img src="../static/images/donPFP.png">
-                        </div>
-                        <div class="commentParagraphContainer">
-                            <div class="username">
-                                DonYall
-                                <div class="date">12/3/2023</div>
-                            </div>
-                            <div class="commentParagraph">Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                In
-                                quod
-                                sint,
-                                eum distinctio ullam
-                                tempore
-                                iure ex earum qui cumque voluptatum doloribus ipsa corrupti numquam! Repellat,
-                                omnis!
-                                Tempora,
-                                sapiente autem?
-                            </div>
-                            <div class="likeReplyReportContainer">
-                                <div class="likeButton">
-                                    <img src="../static/images/likebutton.png">
-                                </div>
-                                <div class="likeNumber">
-                                    234
-                                </div>
-                                <div class="replyButton">
-                                    REPLY
-                                </div>
-                                <div class="reportButton">
-                                    <img src="../static/images/reportButton.png">
-                                </div>
                             </div>
                         </div>
                     </div>

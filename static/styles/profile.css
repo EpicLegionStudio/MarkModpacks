@@ -20,11 +20,6 @@ body {
 }
 
 @font-face {
-    font-family: gameFont;
-    src: url("/static/fonts/VCR_OSD_MONO_1.001.ttf");
-}
-
-@font-face {
     font-family: blockFont;
     src: url("/static/fonts/Blockletter.otf");
 }
@@ -47,13 +42,6 @@ body {
 @font-face {
     font-family: mutantOutline;
     src: url("/static/fonts/mutant-academy.dc-bb.ttf");
-}
-
-mainainer {
-    width: 100%;
-    height: 100vh;
-    background-color: rgb(244, 239, 236);
-    display: flex;
 }
 
 .leftFixed {
@@ -257,17 +245,14 @@ mainainer {
 }
 
 .goBack a {
-    text-decoration: none;
     color: rgb(233, 209, 173);
 }
 
 .menuContainer a {
-    text-decoration: none;
     color: rgb(123, 114, 100);
 }
 
 .menuContainer a:hover {
-    text-decoration: none;
     color: rgb(233, 209, 173);
 }
 

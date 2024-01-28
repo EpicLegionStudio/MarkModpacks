@@ -132,7 +132,7 @@ window.addEventListener("scroll", function () {
                     imageContainer.style.height = "87.5vh";
                     secondContainerElements[0].style.filter = `blur(0px)`;
                     secondContainerNav.style.filter = `blur(0px)`;
-                }    
+                }
             }
         } else {
             let thirdContainerTransition = document.getElementById("thirdcontainer-transition");
@@ -152,10 +152,10 @@ window.addEventListener("scroll", function () {
         }
     }
 });
-
 gsap.registerPlugin(ScrollTrigger);
-const headingEl = document.querySelector(".parent");
 
+// Scroll to reveal for the Big Intro Heading
+const headingEl = document.querySelector(".introHeading");
 Array.from(headingEl.children).forEach(function (element) {
     gsap.to(element, {
         opacity: 1,
@@ -168,20 +168,7 @@ Array.from(headingEl.children).forEach(function (element) {
     });
 });
 
-const modImages = document.querySelectorAll(".modImageContainer img");
-
-modImages.forEach((modImg) => {
-    gsap.to(modImg, {
-        y: "-80px",
-        scrollTrigger: {
-            trigger: modImg,
-            start: "top 70%",
-            end: "bottom 20%",
-            scrub: true,
-        },
-    });
-});
-
+// Toggle Class Functionality Used for parallax Headings
 const toggleClass = (el, className, hide) => {
     setTimeout(() => {
         el.classList.toggle(className);
@@ -201,6 +188,7 @@ const toggleClass = (el, className, hide) => {
     }
 };
 
+// hide the fixed parallax headings when we scoll out of the mod section
 gsap.to(".modSection", {
     scrollTrigger: {
         trigger: ".modSection",
@@ -210,6 +198,7 @@ gsap.to(".modSection", {
     },
 });
 
+// Show different heading per 3 modcards
 const parallaxHeading1 = document.querySelector(".parallaxHeading1");
 const parallaxHeading2 = document.querySelector(".parallaxHeading2");
 const parallaxHeading3 = document.querySelector(".parallaxHeading3");
@@ -258,4 +247,18 @@ gsap.to(".modSection", {
             }
         },
     },
+});
+
+// Parallax Images
+const modImages = document.querySelectorAll(".modImageContainer img");
+modImages.forEach((modImg) => {
+    gsap.to(modImg, {
+        y: "-80px",
+        scrollTrigger: {
+            trigger: modImg,
+            start: "top 70%",
+            end: "bottom 20%",
+            scrub: true,
+        },
+    });
 });

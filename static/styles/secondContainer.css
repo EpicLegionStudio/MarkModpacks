@@ -27,7 +27,7 @@
 
 .secondContainerNav {
     list-style: none;
-    text-decoration: none;
+
     height: 12.5vh;
 }
 
@@ -50,7 +50,7 @@
     font-size: 2vw;
     font-family: "blockFont", sans-serif;
     float: left;
-    text-decoration: none;
+
     width: 20%;
     height: 12.5vh;
     display: flex;
@@ -161,7 +161,7 @@
     color: rgb(244, 239, 236);
     font-size: 1.15vw;
     text-align: left;
-    text-decoration: none;
+
     cursor: none;
     display: flex;
     justify-content: center;
@@ -241,7 +241,8 @@
     transition: transform 0.2s ease-in-out;
 }
 
-#thirdcontainer-transition, #thirdcontainer-transition-light {
+#thirdcontainer-transition,
+#thirdcontainer-transition-light {
     position: absolute;
     width: 100%;
     height: 200%;

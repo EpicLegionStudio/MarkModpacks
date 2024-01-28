@@ -8,6 +8,5 @@ function clickPFPTransition(index, newPFP) {
 }
 
 function changeBio(index) {
-    let profile = document.querySelector(".profile");
-    profile.style.left = `${-index * 100}vw`;
+    document.querySelector(".teamProfilesContainer").style.left = `${-index * 100}vw`;
 }

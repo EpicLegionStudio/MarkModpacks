@@ -14,11 +14,6 @@
 }
 
 @font-face {
-    font-family: gameFont;
-    src: url("/static/fonts/VCR_OSD_MONO_1.001.ttf");
-}
-
-@font-face {
     font-family: blockFont;
     src: url("/static/fonts/Blockletter.otf");
 }
@@ -74,9 +69,7 @@ main {
     -webkit-transition: -webkit-transform 1.2s cubic-bezier(0.85, 0.15, 0.15, 0.85);
     transition: -webkit-transform 1.2s cubic-bezier(0.85, 0.15, 0.15, 0.85);
     transition: transform 1.2s cubic-bezier(0.85, 0.15, 0.15, 0.85);
-    transition:
-        transform 1.2s cubic-bezier(0.85, 0.15, 0.15, 0.85),
-        -webkit-transform 1.2s cubic-bezier(0.85, 0.15, 0.15, 0.85);
+    transition: transform 1.2s cubic-bezier(0.85, 0.15, 0.15, 0.85), -webkit-transform 1.2s cubic-bezier(0.85, 0.15, 0.15, 0.85);
 }
 
 form {
@@ -182,9 +175,7 @@ main.switch .sub-container {
     background-image: url(/static/images/auth1.png);
     background-size: cover;
     transition: -webkit-transform 1.2s cubic-bezier(0.85, 0.15, 0.15, 0.85);
-    transition:
-        transform 1.2s cubic-bezier(0.85, 0.15, 0.15, 0.85),
-        -webkit-transform 1.2s cubic-bezier(0.85, 0.15, 0.15, 0.85);
+    transition: transform 1.2s cubic-bezier(0.85, 0.15, 0.15, 0.85), -webkit-transform 1.2s cubic-bezier(0.85, 0.15, 0.15, 0.85);
 }
 
 .img:after {
@@ -247,7 +238,6 @@ main.switch .sign-up {
 }
 
 .goBack a {
-    text-decoration: none;
     color: rgb(233, 209, 173);
 }
 
@@ -256,11 +246,10 @@ main.switch .sign-up {
     position: absolute;
     top: 2rem;
     left: 2rem;
-    text-decoration: none;
+
     color: rgb(233, 209, 173);
     font-family: "mutantNormal", sans-serif;
     font-size: 3em;
-    text-decoration: none;
 }
 
 .goBack:hover {

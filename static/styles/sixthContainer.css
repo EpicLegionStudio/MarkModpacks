@@ -129,11 +129,9 @@ input:-moz-placeholder {
     flex-direction: column;
     margin-left: auto;
     margin-right: 0.35em;
-    text-decoration: none;
 }
 
 #signIn a {
-    text-decoration: none;
     color: black;
 }
 
@@ -428,7 +426,7 @@ input:-moz-placeholder {
 .dropdown-content a {
     color: rgb(11, 31, 50);
     padding: 0.5em 0.75em;
-    text-decoration: none;
+
     display: block;
     font-size: 0.75em;
     font-family: "blockFont", sans-serif;

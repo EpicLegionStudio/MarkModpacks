@@ -14,11 +14,6 @@
 }
 
 @font-face {
-    font-family: gameFont;
-    src: url("/static/fonts/VCR_OSD_MONO_1.001.ttf");
-}
-
-@font-face {
     font-family: blockFont;
     src: url("/static/fonts/Blockletter.otf");
 }
@@ -44,7 +39,7 @@
 }
 
 .rightContainerInbox {
-    position:absolute;
+    position: absolute;
     left: 30vw;
     display: flex;
     flex-direction: column;
