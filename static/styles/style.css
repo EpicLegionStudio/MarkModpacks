@@ -386,14 +386,14 @@ a {
 }
 
 #viewMoreTop {
-    margin-top: 0.8em;
+    margin-top: 0.75em;
     transform: rotate(0);
     transform-origin: 100% 50%;
     transition: margin-top 0.3s 0.5s ease-in-out, transform 0.5s cubic-bezier(0.5, 0, 0.1, 1);
 }
 
 #viewMoreBottom {
-    margin-bottom: 0.7em;
+    margin-bottom: 0.75em;
     transform: rotate(0);
     transform-origin: 100% 50%;
     transition: margin-bottom 0.3s 0.5s ease-in-out, transform 0.5s cubic-bezier(0.5, 0, 0.1, 1);
