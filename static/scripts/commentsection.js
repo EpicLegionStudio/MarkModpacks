@@ -398,5 +398,5 @@ function toggleLike(commentID) {
 }
 
 document.addEventListener("loaded", function () {
-    // updateComments();
+    updateComments();
 });
