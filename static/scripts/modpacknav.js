@@ -39,8 +39,13 @@ function init() {
     fetch("api/v1/users/", {
         method: "GET",
     })
-        .then((res) => res.json())
-        .then((data) => {
+        .then((res) => {
+            console.log(res.headers.get("Content-Type"));
+            if (res.headers.get("Content-Type") !== "application/json") {
+                document.dispatchEvent(loadedEvent);
+                return;
+            }
+            const data = res.json();
             console.log(data);
             if (data.user_id !== undefined) {
                 const username = data.username;
