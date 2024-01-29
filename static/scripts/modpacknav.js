@@ -1,4 +1,5 @@
 function init() {
+    let loadedEvent = new Event("loaded");
     window.scrollTo(0, 0);
     const lenis = new Lenis({
         duration: 2.25,
@@ -53,9 +54,9 @@ function init() {
                 };
                 document.getElementById("settingsTab").href = "settings";
                 document.getElementById("commentPFPIMG").src = `https://markpacks.net/api/v1/users/${userId}/profile-pictures`;
-                document.dispatchEvent(new CustomEvent("loaded"));
+                document.dispatchEvent(loadedEvent);
             } else {
-                document.dispatchEvent(new CustomEvent("loaded"));
+                document.dispatchEvent(loadedEvent);
             }
         });
     document.querySelector(".leftSecondContainer").style.filter = "";
