@@ -96,6 +96,9 @@ function addMessage(message, likes) {
         dropdownContent.classList.add("dropdown-content");
         let editButton = dropdownContent.appendChild(document.createElement("a"));
         editButton.textContent = "Edit";
+        editButton.onclick = function () {
+            editButtonClicked(commentBody);
+        };
         let deleteButton = dropdownContent.appendChild(document.createElement("a"));
         deleteButton.textContent = "Delete";
         deleteButton.onclick = function () {
@@ -133,6 +136,20 @@ function addMessage(message, likes) {
         replyButton.onclick = function () {
             showReplyField(replyButton);
         };
+        let confirmEditButton = likeReplyReportContainer.appendChild(document.createElement("div"));
+        confirmEditButton.classList.add("confirmEditButton");
+        confirmEditButton.textContent = "CONFIRM";
+        confirmEditButton.onclick = function () {
+            confirmEditButtonClicked(commentParagraph, likeReplyReportContainer);
+        };
+        confirmEditButton.style.display = "none";
+        let cancelEditButton = likeReplyReportContainer.appendChild(document.createElement("div"));
+        cancelEditButton.classList.add("cancelEditButton");
+        cancelEditButton.textContent = "CANCEL";
+        cancelEditButton.onclick = function () {
+            cancelEditButtonClicked(commentParagraph, likeReplyReportContainer);
+        };
+        cancelEditButton.style.display = "none";
         let replyBox = likeReplyReportContainer.appendChild(document.createElement("input"));
         replyBox.classList.add("replyBox");
         replyBox.type = "text";
@@ -216,6 +233,9 @@ function addReply(index, parent, message, replyOfReply, likes) {
     dropdownContent.classList.add("dropdown-content");
     let editButton = dropdownContent.appendChild(document.createElement("a"));
     editButton.textContent = "Edit";
+    editButton.onclick = function () {
+        editButtonClicked(commentBody);
+    };
     let deleteButton = dropdownContent.appendChild(document.createElement("a"));
     deleteButton.textContent = "Delete";
     deleteButton.onclick = function () {
@@ -256,6 +276,20 @@ function addReply(index, parent, message, replyOfReply, likes) {
     replyButton.onclick = function () {
         showReplyField(replyButton);
     };
+    let confirmEditButton = likeReplyReportContainer.appendChild(document.createElement("div"));
+    confirmEditButton.classList.add("confirmEditButton");
+    confirmEditButton.textContent = "CONFIRM";
+    confirmEditButton.onclick = function () {
+        confirmEditButtonClicked(commentParagraph, likeReplyReportContainer);
+    };
+    confirmEditButton.style.display = "none";
+    let cancelEditButton = likeReplyReportContainer.appendChild(document.createElement("div"));
+    cancelEditButton.classList.add("cancelEditButton");
+    cancelEditButton.textContent = "CANCEL";
+    cancelEditButton.onclick = function () {
+        cancelEditButtonClicked(commentParagraph, likeReplyReportContainer);
+    };
+    cancelEditButton.style.display = "none";
     let replyBox = likeReplyReportContainer.appendChild(document.createElement("input"));
     replyBox.classList.add("replyBox");
     replyBox.type = "text";
@@ -292,7 +326,7 @@ function writeComment() {
     let comment = commentBox.value;
     let form = new FormData();
     form.append("content", comment);
-    fetch("api/v1/comments", {
+    fetch("api/v1/comments/", {
         method: "POST",
         body: form,
     }).then((res) => {
@@ -395,6 +429,40 @@ function toggleLike(commentID) {
     fetch("api/v1/comments/" + commentID + "/likes", {
         method: "PUT",
     }).then(updateComments());
+}
+
+function editButtonClicked(parentElement) {
+    let commentParagraph = parentElement.querySelector(".commentParagraph");
+    commentParagraph.contentEditable = true;
+    commentParagraph.focus();
+    let likeReplyReportContainer = parentElement.querySelector(".likeReplyReportContainer");
+    let confirmEditButton = likeReplyReportContainer.querySelector(".confirmEditButton");
+    confirmEditButton.style.display = "inline-block";
+    let cancelEditButton = likeReplyReportContainer.querySelector(".cancelEditButton");
+    cancelEditButton.style.display = "inline-block";
+    let replyButton = likeReplyReportContainer.querySelector(".replyButton");
+    replyButton.style.display = "none";
+}
+
+function confirmEditButtonClicked(commentText, likeReplyReportContainer) {
+    likeReplyReportContainer.querySelector(".confirmEditButton").style.display = "none";
+    likeReplyReportContainer.querySelector(".cancelEditButton").style.display = "none";
+    likeReplyReportContainer.querySelector(".replyButton").style.display = "inline-block";
+    let commentID = commentText.parentElement.parentElement.parentElement.classList[1];
+    let form = new FormData();
+    form.append("content", commentText.textContent);
+    fetch("api/v1/comments/" + commentID, {
+        method: "PATCH",
+        body: form,
+    }).then(updateComments());
+}
+
+function cancelEditButtonClicked(commentText, likeReplyReportContainer) {
+    likeReplyReportContainer.querySelector(".confirmEditButton").style.display = "none";
+    likeReplyReportContainer.querySelector(".cancelEditButton").style.display = "none";
+    likeReplyReportContainer.querySelector(".replyButton").style.display = "inline-block";
+    commentText.contentEditable = false;
+    updateComments();
 }
 
 document.addEventListener("loaded", function () {
