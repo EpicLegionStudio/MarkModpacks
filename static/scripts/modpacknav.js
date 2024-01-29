@@ -38,14 +38,14 @@ function init() {
     document.querySelector(".secondContainerNavContainer").style.position = "fixed";
     fetch("api/v1/users/", {
         method: "GET",
-    })
-        .then((res) => {
-            console.log(res.headers.get("Content-Type"));
-            if (res.headers.get("Content-Type") !== "application/json") {
-                document.dispatchEvent(loadedEvent);
-                return;
-            }
-            const data = res.json();
+    }).then((res) => {
+        console.log(res.headers.get("Content-Type"));
+        if (res.headers.get("Content-Type") !== "application/json") {
+            localStorage.removeItem("user_id");
+            document.dispatchEvent(loadedEvent);
+            return;
+        }
+        res.json().then((data) => {
             console.log(data);
             if (data.user_id !== undefined) {
                 const username = data.username;
@@ -61,9 +61,11 @@ function init() {
                 document.getElementById("commentPFPIMG").src = `https://markpacks.net/api/v1/users/${userId}/profile-pictures`;
                 document.dispatchEvent(loadedEvent);
             } else {
+                localStorage.removeItem("user_id");
                 document.dispatchEvent(loadedEvent);
             }
         });
+    });
     document.querySelector(".leftSecondContainer").style.filter = "";
     document.querySelector(".secondContainerNavContainer").style.filter = "";
     document.querySelector(".viewMoreIconBackground").style.width = `calc(4.5em + ${document.querySelector(".profileTitleContainer").clientWidth}px)`;
