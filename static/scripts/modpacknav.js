@@ -54,6 +54,8 @@ function init() {
                 document.getElementById("settingsTab").href = "settings";
                 document.getElementById("commentPFPIMG").src = `https://markpacks.net/api/v1/users/${userId}/profile-pictures`;
                 document.dispatchEvent(new CustomEvent("loaded"));
+            } else {
+                document.dispatchEvent(new CustomEvent("loaded"));
             }
         });
     document.querySelector(".leftSecondContainer").style.filter = "";
@@ -188,6 +190,8 @@ function setActive(clickedBtn) {
     const NavBtns = document.querySelectorAll(".navBtns");
 
     if (modpackNavIsAnimating) return;
+    if (document.querySelector(".transition3C") !== null) return;
+    if (document.querySelector(".preTransition3C") !== null) return;
     NavBtns.forEach((btn) => {
         btn.classList.remove("selected");
     });
@@ -217,6 +221,8 @@ SummaryEl.addEventListener("transitioncancel", () => {
 });
 
 function changeDetails(data, firstLoad = false) {
+    if (document.querySelector(".transition3C") !== null) return;
+    if (document.querySelector(".preTransition3C") !== null) return;
     const { selectedOptionIndex, title, summary, downloadText, downloadPage, versionText, prefix = "DL" } = data;
 
     if (!firstLoad) {
@@ -264,7 +270,6 @@ function changeDetails(data, firstLoad = false) {
             document.getElementById(`${prefix}ImageGallery`).classList.add("activeSoon");
             Array.from(document.querySelector(".imageSelected")).forEach((img) => img.classList.remove("imageSelected"));
             document.getElementById("i0").classList.add("imageSelected");
-            document.getElementById("bi0").classList.add("imageSelected");
             for (let i = 0; i < 5; i++) {
                 pagination.children[i].children[0].src = `../static/images/${prefix + (i + 1)}.png`;
             }

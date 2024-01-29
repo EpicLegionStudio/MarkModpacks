@@ -101,6 +101,7 @@ window.addEventListener("scroll", function () {
         secondContainerNav.style.position = "fixed";
         if (scrollPosition >= bannerHeight * 5.5) {
             if (document.querySelector(".titleTabSelected") === null) {
+                imageGallery.classList.add("preTransition3C");
                 let scrollPercent = (scrollPosition - bannerHeight * 5.5) / (bannerHeight * 6 - bannerHeight * 5.5);
                 let width = window.innerWidth > 0 ? window.innerWidth : screen.width;
                 scrollPercent = Math.min(1, Math.max(0, scrollPercent));
@@ -140,6 +141,7 @@ window.addEventListener("scroll", function () {
             pagination.classList.remove("changeModpack");
             secondContainerElements[0].style.filter = `blur(0px)`;
             secondContainerNav.style.filter = `blur(0px)`;
+            imageGallery.classList.remove("preTransition3C");
         }
     } else if (scrollPosition < bannerHeight * 12.5) {
         let thirdContainerTransition = document.getElementById("thirdcontainer-transition");
