@@ -67,18 +67,20 @@ function addMessage(message, likes) {
         let newDate = "&nbsp;" + (ddate.getMonth() + 1) + "/" + ddate.getDate() + "/" + ddate.getFullYear();
         newMessage.classList.add("comment");
         newMessage.classList.add(newMessageID);
-        newMessage.onmouseover = function () {
-            showCommentButtons(newMessage);
-        };
-        newMessage.onmouseout = function () {
-            hideCommentButtons(newMessage);
-        };
         let commentPFP = newMessage.appendChild(document.createElement("div"));
         commentPFP.classList.add("commentedPFP");
         commentPFP.appendChild(document.createElement("img")).setAttribute("src", pfpSrc);
         let commentParagraphContainer = newMessage.appendChild(document.createElement("div"));
         commentParagraphContainer.classList.add("commentParagraphContainer");
-        let username = commentParagraphContainer.appendChild(document.createElement("div"));
+        let commentBody = commentParagraphContainer.appendChild(document.createElement("div"));
+        commentBody.classList.add("commentBody");
+        commentBody.onmouseover = function () {
+            showCommentButtons(newMessage);
+        };
+        commentBody.onmouseout = function () {
+            hideCommentButtons(newMessage);
+        };
+        let username = commentBody.appendChild(document.createElement("div"));
         username.classList.add("username");
         username.textContent = newUsername;
         let date = username.appendChild(document.createElement("div"));
@@ -105,10 +107,10 @@ function addMessage(message, likes) {
         if (newUserID != userId) {
             moreButton.style.display = "none";
         }
-        let commentParagraph = commentParagraphContainer.appendChild(document.createElement("div"));
+        let commentParagraph = commentBody.appendChild(document.createElement("div"));
         commentParagraph.classList.add("commentParagraph");
         commentParagraph.textContent = newContent;
-        let likeReplyReportContainer = commentParagraphContainer.appendChild(document.createElement("div"));
+        let likeReplyReportContainer = commentBody.appendChild(document.createElement("div"));
         likeReplyReportContainer.classList.add("likeReplyReportContainer");
         let likeButton = likeReplyReportContainer.appendChild(document.createElement("div"));
         likeButton.classList.add("likeButton");
@@ -396,5 +398,5 @@ function toggleLike(commentID) {
 }
 
 document.addEventListener("loaded", function () {
-    updateComments();
+    // updateComments();
 });
