@@ -307,7 +307,7 @@ function writeReply(submitButton) {
     let reply = replyBox.value;
     let replyForm = new FormData();
     replyForm.append("content", reply);
-    let parentCommentID = likeReplyReportContainer.parentElement.parentElement.classList[1];
+    let parentCommentID = likeReplyReportContainer.parentElement.parentElement.parentElement.classList[1];
     fetch("api/v1/comments/" + parentCommentID, {
         method: "POST",
         body: replyForm,
