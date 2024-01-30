@@ -323,7 +323,7 @@ input:-moz-placeholder {
     margin-left: 0.75em;
 }
 
-.collapsedReply {
+.collapsed {
     display: none;
 }
 
