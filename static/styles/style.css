@@ -24,15 +24,26 @@ body::-webkit-scrollbar {
     width: 0.7vw;
     height: 35vh;
 
-    background: #aca289;
+    background: rgb(48 76 96);
     border-radius: 300px;
     z-index: 999;
+    opacity: 0;
+
+    transition: background 0.3s ease-in-out, opacity 0.2s ease-in-out;
 }
 
 .scrollBarThumb {
     width: auto;
     height: 5vh;
     border-radius: 300px;
+    background: rgb(11, 31, 50);
+    transition: background 0.3s ease-in-out;
+}
+
+.scrollBarTrack.light {
+    background: #aca289;
+}
+.scrollBarTrack.light .scrollBarThumb {
     background: rgb(233, 209, 173);
 }
 

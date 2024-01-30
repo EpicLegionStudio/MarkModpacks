@@ -1,12 +1,12 @@
 const firstContainer = document.querySelector(".bannerContainer");
 const secondContainer = document.querySelector(".secondContainer");
+const midTextContainer = document.querySelector(".midTextContainer");
 
 window.addEventListener("scroll", function () {
     let scrollPosition = window.scrollY;
     let banner = document.getElementById("banner");
     let bannerHeight = banner.offsetHeight;
 
-    const midTextContainer = document.querySelector(".midTextContainer");
     const secondContainerNav = document.querySelector(".secondContainerNavContainer");
     const midText = document.getElementById("MidText");
     const midText2 = document.getElementById("MidText2");
@@ -154,6 +154,8 @@ window.addEventListener("scroll", function () {
         }
     }
 });
+
+// Gsap Stuff
 gsap.registerPlugin(ScrollTrigger, Draggable);
 
 // Scroll to reveal for the Big Intro Heading
@@ -267,32 +269,35 @@ modImages.forEach((modImg) => {
 
 // Custom Scrollbar
 const scrollThumb = document.querySelector(".scrollBarThumb");
+const scrollBarTrack = document.querySelector(".scrollBarTrack");
 
+let heightNeedToBeScrolled = scrollBarTrack.clientHeight - scrollThumb.clientHeight;
 let scrollTween = gsap.to(scrollThumb, {
-    y: 250,
-    ease: "none",
+    y: heightNeedToBeScrolled,
     scrollTrigger: {
-        start: 0,
+        trigger: ".blankContainer",
+        start: "bottom top",
         end: "max",
         scrub: true,
+        onToggle: (self) => {
+            gsap.to(scrollBarTrack, {
+                opacity: self.isActive ? 1 : 0,
+                duration: 0.1,
+            });
+        },
     },
 });
 
-// Making the thumb draggable
+// Change scollbar color when reaching to image gallery
 
-/*
-Draggable.create(scrollThumb, {
-    type: "y",
-    bounds: ".scrollBar",
-    onDrag() {
-        let progress = gsap.utils.normalize(this.minY, this.maxY, this.y);
-        scrollTween.progress(progress);
-        const maxScroll = document.body.scrollHeight - window.innerHeight;
-        window.scrollTo(0, maxScroll * progress);
-        console.log("Drag" + progress);
-    },
-    onRelease() {
-        scrollTween.scrollTrigger.enable();
+gsap.to(scrollBarTrack, {
+    scrollTrigger: {
+        trigger: ".secondContainer",
+        start: "top top",
+        end: "max",
+        markers: true,
+        onToggle: (self) => {
+            console.log("changeClassHere");
+        },
     },
 });
-*/
