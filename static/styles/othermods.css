@@ -44,7 +44,6 @@
     overflow: hidden;
     position: fixed;
     top: 50vh;
-
     opacity: 0;
     transition: opacity 0.15s ease;
     pointer-events: none;

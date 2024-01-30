@@ -183,7 +183,7 @@ input:-moz-placeholder {
     flex-direction: row;
     width: 55vw;
     justify-content: center;
-    padding-bottom: 1.75em;
+    margin-bottom: 1.75em;
 }
 
 .commentPFP {
@@ -271,7 +271,7 @@ input:-moz-placeholder {
     color: rgb(11, 31, 50);
 }
 
-.replyButton {
+.replyButton, .confirmEditButton, .cancelEditButton {
     font-size: 0.7em;
     font-family: sans-serif;
     font-weight: bolder;
@@ -312,7 +312,7 @@ input:-moz-placeholder {
 .replyCommentContainer {
     display: flex;
     flex-direction: row;
-    margin-top: 0.5em;
+    padding-top: 0.5em;
 }
 
 .replyPFP img {

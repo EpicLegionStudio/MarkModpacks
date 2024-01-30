@@ -271,7 +271,6 @@ a {
     border-radius: 1em;
     height: 4.75em;
     padding: 0.25em;
-
     overflow: hidden;
     transition: width 0.6s cubic-bezier(0.5, 0, 0.1, 1);
 }
@@ -381,10 +380,10 @@ a {
     display: flex;
     align-items: center;
     justify-content: center;
-
+    background: inherit;
     height: 100%;
     padding: 0 1.75em 0 2.3em;
-    margin-right: 0.2em;
+    margin-right: 0.25em;
     transition: right 0.6s cubic-bezier(0.5, 0, 0.1, 1);
 }
 
@@ -558,6 +557,6 @@ a {
     font-family: "Krona one", sans-serif;
 }
 
-body:not(.hideCursor) {
+/* body:not(.hideCursor) {
     cursor: none;
-}
+} */

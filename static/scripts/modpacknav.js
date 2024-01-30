@@ -1,4 +1,5 @@
 function init() {
+    let loadedEvent = new Event("loaded");
     window.scrollTo(0, 0);
     const lenis = new Lenis({
         duration: 2.25,
@@ -35,27 +36,40 @@ function init() {
     document.querySelector(".viewMoreAndProfile").style.top = 0;
     document.querySelector(".secondContainer").style.position = "fixed";
     document.querySelector(".secondContainerNavContainer").style.position = "fixed";
-    if (document.cookie.includes("user")) {
-        const username = document.cookie.split("user=")[1].split("|")[0];
-        const userId = document.cookie.split("user=")[1].split("|")[1];
-        document.getElementById("profileSignInUsername").innerHTML = username;
-        document.getElementById("ProfilePFP").src = `https://markpacks.net/api/v1/users/${userId}/profile-pictures`;
-        document.getElementById("selfCommentUsername").innerHTML = "Signed in as " + username;
-        fetch("api/v1/users/", {
-            method: "GET",
-        }).then((res) => {
-            if (res.status === 200) {
+    fetch("api/v1/users/", {
+        method: "GET",
+    }).then((res) => {
+        console.log(res.headers.get("Content-Type"));
+        if (res.headers.get("Content-Type") !== "application/json") {
+            localStorage.removeItem("user_id");
+            document.dispatchEvent(loadedEvent);
+            return;
+        }
+        res.json().then((data) => {
+            console.log(data);
+            if (data.user_id !== undefined) {
+                const username = data.username;
+                const userId = data.user_id;
+                localStorage.setItem("user_id", userId);
+                document.getElementById("profileSignInUsername").innerHTML = username;
+                document.getElementById("ProfilePFP").src = `https://markpacks.net/api/v1/users/${userId}/profile-pictures`;
+                document.getElementById("selfCommentUsername").innerHTML = "Signed in as " + username;
                 document.getElementById("profileTitle").onclick = function () {
                     window.location.href = "profile";
                 };
                 document.getElementById("settingsTab").href = "settings";
+                document.getElementById("commentPFPIMG").src = `https://markpacks.net/api/v1/users/${userId}/profile-pictures`;
+                document.dispatchEvent(loadedEvent);
+            } else {
+                localStorage.removeItem("user_id");
+                document.dispatchEvent(loadedEvent);
             }
         });
-    }
+    });
     document.querySelector(".leftSecondContainer").style.filter = "";
     document.querySelector(".secondContainerNavContainer").style.filter = "";
     document.querySelector(".viewMoreIconBackground").style.width = `calc(4.5em + ${document.querySelector(".profileTitleContainer").clientWidth}px)`;
-    document.getElementById("titleTabs").style.right = `calc(1.75em + ${profileTitleContainer.clientWidth}px)`;
+    document.getElementById("titleTabs").style.right = `calc(1.75em + ${profileTitleContainer.clientWidth + 1}px)`;
     document.querySelector(".loadingScreen").classList.add("hideLoader");
 }
 
@@ -178,14 +192,14 @@ function versionsScrollerFunction() {
 }
 setInterval(versionsScrollerFunction, 2500);
 
-const enlargedImageContainer = document.getElementById("EnlargedImageContainer");
-
 let modpackNavIsAnimating = false;
 
 function setActive(clickedBtn) {
     const NavBtns = document.querySelectorAll(".navBtns");
 
     if (modpackNavIsAnimating) return;
+    if (document.querySelector(".transition3C") !== null) return;
+    if (document.querySelector(".preTransition3C") !== null) return;
     NavBtns.forEach((btn) => {
         btn.classList.remove("selected");
     });
@@ -215,6 +229,8 @@ SummaryEl.addEventListener("transitioncancel", () => {
 });
 
 function changeDetails(data, firstLoad = false) {
+    if (document.querySelector(".transition3C") !== null) return;
+    if (document.querySelector(".preTransition3C") !== null) return;
     const { selectedOptionIndex, title, summary, downloadText, downloadPage, versionText, prefix = "DL" } = data;
 
     if (!firstLoad) {
@@ -254,23 +270,20 @@ function changeDetails(data, firstLoad = false) {
 
     if (!firstLoad) {
         imageIndex = 0;
-        pagination[0].classList.add("changeModpack");
+        pagination.classList.add("changeModpack");
         const activeCollection = document.querySelector(".activeCollection");
         document.querySelector(".border").style.transform = `translateX(0)`;
-        document.querySelector(".big-border").style.transform = `translateX(0)`;
         setTimeout(() => {
             activeCollection.classList.add("inactiveSoon");
             document.getElementById(`${prefix}ImageGallery`).classList.add("activeSoon");
             Array.from(document.querySelector(".imageSelected")).forEach((img) => img.classList.remove("imageSelected"));
             document.getElementById("i0").classList.add("imageSelected");
-            document.getElementById("bi0").classList.add("imageSelected");
             for (let i = 0; i < 5; i++) {
-                // enlargedImageContainer.children[i].src = `../static/images/${prefix + (i + 1)}.png`;
-                pagination.forEach((pagination) => (pagination.children[i].children[0].src = `../static/images/${prefix + (i + 1)}.png`));
+                pagination.children[i].children[0].src = `../static/images/${prefix + (i + 1)}.png`;
             }
         }, 300);
         setTimeout(() => {
-            pagination[0].classList.remove("changeModpack");
+            pagination.classList.remove("changeModpack");
             activeCollection.style.translate = "";
             document.getElementById(`${prefix}ImageGallery`).classList.remove("activeSoon");
             document.getElementById(`${prefix}ImageGallery`).classList.add("activeCollection");
@@ -334,11 +347,9 @@ function changeSelectedImage() {
 
     let border = document.querySelector(".border");
     border.style.transform = `translateX(${100 * imageIndex}%)`;
-    let bigBorder = document.querySelector(".big-border");
-    bigBorder.style.transform = `translateX(${100 * imageIndex}%)`;
 }
 
-let pagination = document.querySelectorAll(".pagination");
+let pagination = document.querySelector(".pagination");
 
 // Cursor follow thing
 imageContainer.addEventListener("mousemove", function (e) {
@@ -350,12 +361,10 @@ imageContainer.addEventListener("mousemove", function (e) {
     }
     let circle;
     let rect = imageContainer.getBoundingClientRect();
-    if (e.clientX - rect.left < rect.width / 4) {
+    if (e.clientX - rect.left < rect.width / 2) {
         circle = document.querySelector("#LeftArrowCircle");
-    } else if (e.clientX - rect.left > (rect.width * 3) / 4) {
+    } else if (e.clientX - rect.left >= rect.width / 2) {
         circle = document.querySelector("#RightArrowCircle");
-    } else {
-        circle = document.querySelector("#ExpandArrowCircle");
     }
     if (document.querySelector(".pagination:hover") !== null) {
         circle.style.transform = "scale(0)";
@@ -372,12 +381,6 @@ imageContainer.addEventListener("mousemove", function (e) {
     let arrow = circle.children[0];
     arrow.style.transform = "scale(1)";
     circle.style.opacity = "1";
-    circles = document.querySelectorAll(".circle");
-    circles.forEach(function (circle) {
-        if (!circle.id.includes("Big")) {
-            circle.style.transform = "scale(1)";
-        }
-    });
     circle.style.transform = "scale(1)";
     circle.style.left = (e.clientX - rect.left) / scale - circle.offsetWidth / 2 + "px";
     circle.style.top = (e.clientY - rect.top) / scale - circle.offsetWidth / 2 + "px";
@@ -394,12 +397,10 @@ imageContainer.addEventListener("mousemove", function (e) {
 imageContainer.addEventListener("mouseleave", function (e) {
     let circle;
     let rect = imageContainer.getBoundingClientRect();
-    if (e.clientX - rect.left < rect.width / 4) {
+    if (e.clientX - rect.left < rect.width / 2) {
         circle = document.getElementById("LeftArrowCircle");
-    } else if (e.clientX - rect.left > (rect.width * 3) / 4) {
+    } else if (e.clientX - rect.left >= rect.width / 2) {
         circle = document.getElementById("RightArrowCircle");
-    } else {
-        circle = document.getElementById("ExpandArrowCircle");
     }
     circle.style.transform = "scale(0)";
 
@@ -418,16 +419,9 @@ imageContainer.addEventListener("mouseenter", function (e) {
         });
         return;
     }
-    let circle;
-    let rect = imageContainer.getBoundingClientRect();
-    if (e.clientX - rect.left < rect.width / 4) {
-        circle = document.getElementById("LeftArrowCircle");
-    } else if (e.clientX - rect.left > (rect.width * 3) / 4) {
-        circle = document.getElementById("RightArrowCircle");
-    } else {
-        circle = document.getElementById("ExpandArrowCircle");
-    }
-    circle.style.transform = "scale(1)";
+    document.querySelectorAll(".circle").forEach(function (circle) {
+        circle.style.transform = "scale(1)";
+    });
 });
 
 document.addEventListener("mousemove", function (e) {
@@ -502,81 +496,6 @@ function showPreviousImage() {
     updateImagePositions();
 }
 
-let enlargedContainer = document.getElementById("EnlargedImageContainer");
-
-let bigImages = document.querySelectorAll(".big-image");
-bigImages.forEach((img, index) => {
-    img.style.transform = `translateX(${index * 100}%)`;
-});
-
-function enlargeImage() {
-    updateImagePositions();
-    enlargedContainer.style.scale = "1";
-}
-
-enlargedContainer.onmousemove = function (event) {
-    let rect = this.getBoundingClientRect();
-    let x = event.clientX - rect.left;
-    let y = event.clientY - rect.top;
-
-    let circle;
-    if (x < rect.width / 4) {
-        circle = document.getElementById("LeftArrowCircleBig");
-    } else if (x > (rect.width * 3) / 4) {
-        circle = document.getElementById("RightArrowCircleBig");
-    } else {
-        circle = document.getElementById("ContractArrowCircleBig");
-    }
-
-    if (document.querySelector(".pagination:hover") !== null) {
-        circle.style.transform = "scale(0)";
-        return;
-    }
-
-    circle.style.transform = "scale(1)";
-    circle.style.opacity = "1";
-    circle.children[0].style.transform = "scale(1)";
-
-    circle.style.left = x / 1 - circle.offsetWidth / 2 + "px";
-    circle.style.top = y / 1 - circle.offsetWidth / 2 + "px";
-
-    let otherArrows = document.querySelectorAll(".arrow:not(#" + "Big" + circle.id.substring(0, circle.id.length - 9) + ")");
-    otherArrows.forEach(function (otherArrow) {
-        otherArrowParent = document.getElementById(otherArrow.id.substring(3) + "CircleBig");
-        if (otherArrowParent !== null) {
-            otherArrowParent.style.opacity = "0";
-            otherArrowParent.style.transform = "scale(1)";
-            otherArrow.style.transform = "scale(0)";
-        }
-    });
-};
-
-enlargedContainer.onmouseenter = function (event) {
-    document.getElementById("RightArrowCircleBig").style.transform = "scale(1)";
-    document.getElementById("LeftArrowCircleBig").style.transform = "scale(1)";
-};
-
-enlargedContainer.onmouseleave = function (event) {
-    document.getElementById("RightArrowCircleBig").style.transform = "scale(0)";
-    document.getElementById("LeftArrowCircleBig").style.transform = "scale(0)";
-};
-
-function nextEnlargedImage() {
-    imageIndex++;
-    if (imageIndex > 4) {
-        imageIndex = 0;
-    }
-    updateImagePositions();
-}
-
-function previousEnlargedImage() {
-    imageIndex--;
-    if (imageIndex < 0) {
-        imageIndex = 4;
-    }
-    updateImagePositions();
-}
-
 function updateImagePositions() {
     let imgs = document.querySelectorAll(".big-image");
     imgs.forEach(function (img) {
@@ -584,8 +503,4 @@ function updateImagePositions() {
     });
     let border = document.querySelector(".big-border");
     border.style.transform = "translateX(" + 100 * imageIndex + "%)";
-}
-
-function contractImage() {
-    enlargedContainer.style.scale = "0";
 }

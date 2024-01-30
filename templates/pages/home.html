@@ -60,7 +60,7 @@
                             <span id="viewMoreMiddle"></span>
                             <span id="viewMoreBottom"></span>
                         </div>
-                        <div class="profileTitleContainer hideCursor" onclick="window.location.href='auth'">
+                        <div class="profileTitleContainer hideCursor" onclick="window.location.href='auth'" id="profileTitle">
                             <a id="profileSignInUsername">SIGN IN</a>
                             <img id="ProfilePFP" src="/static/images/beforeSigninPFP.png">
                         </div>
@@ -179,9 +179,6 @@
                     <img class="arrow" id="LeftArrow" src="../static/images/leftArrow.png"
                         onclick="showPreviousImage()">
                 </a>
-                <a class="circle" id="ExpandArrowCircle">
-                    <img class="arrow" id="ExpandArrow" src="../static/images/expandArrow.png" onclick="enlargeImage()">
-                </a>
                 <div class="pagination">
                     <a><img class="miniImage imageSelected" id="i0" src="../static/images/DL1.png"
                             onclick="changeSelectedImage()"></a>
@@ -198,38 +195,7 @@
                 <div id="thirdcontainer-transition"></div>
             </div>
         </div>
-        <div id="EnlargedImageContainer" class="hideCursor">
-            <img src="../static/images/DL1.png" class="big-image">
-            <img src="../static/images/DL2.png" class="big-image">
-            <img src="../static/images/DL3.png" class="big-image">
-            <img src="../static/images/DL4.png" class="big-image">
-            <img src="../static/images/DL5.png" class="big-image">
-            <a class="circle" id="RightArrowCircleBig">
-                <img class="arrow" id="BigRightArrow" src="../static/images/rightArrow.png"
-                    onclick="nextEnlargedImage()">
-            </a>
-            <a class="circle" id="LeftArrowCircleBig">
-                <img class="arrow" id="BigLeftArrow" src="../static/images/leftArrow.png"
-                    onclick="previousEnlargedImage()">
-            </a>
-            <a class="circle" id="ContractArrowCircleBig">
-                <img class="arrow" id="BigContractArrow" src="../static/images/contractArrow.png"
-                    onclick="contractImage()">
-            </a>
-            <div class="pagination" id="BigPagination">
-                <a><img class="miniImage imageSelected" id="bi0" src="../static/images/DL1.png"
-                        onclick="changeSelectedImage()"></a>
-                <a><img class="miniImage" id="bi1" src="../static/images/DL2.png" onclick="changeSelectedImage()"></a>
-                <a><img class="miniImage" id="bi2" src="../static/images/DL3.png" onclick="changeSelectedImage()"></a>
-                <a><img class="miniImage" id="bi3" src="../static/images/DL4.png" onclick="changeSelectedImage()"></a>
-                <a><img class="miniImage" id="bi4" src="../static/images/DL5.png" onclick="changeSelectedImage()"></a>
-                <a class="big-border"></a>
-            </div>
-        </div>
     </div>
-
-    <!--  -->
-    <!--  -->
     <div id="thirdcontainer-transition-light"></div>
     <div class="thirdContainer" id="3C">
         <div class="introHeading"><span>AND</span> <span>THERE</span> <span>ARE</span> <span>MANY</span>
@@ -336,7 +302,7 @@
     <!--  -->
     <section class="team-section" id="5C">
         <div class="teamLeft">
-            <img src="../static/images/placeholder.png">
+            <img src="/static/images/teamimage2.png">
         </div>
         <div class="teamRight">
             <h1>OUR TEAM</h1>
@@ -403,7 +369,7 @@
                             <img src="../static/images/githubLogo.png">
                         </a>
                         <a href="https://ayannagori.vercel.app" target="_blank">
-                            <img src="../static/images/share.png">
+                            <img src="/static/images/websiteLogo.png">
                         </a>
                         <p class="profileAbout">
                             Hi, I'm Ayan Nagori aka ParallelXL online. 15 year passionate Front-End Developer from
@@ -428,28 +394,6 @@
                             With a penchant fow shadows and an auwa of unsettwing powew-- fow loop--, Life-Kyun
                             nawigates the wealms between life and death,
                             weaving spells that chawenge the natuwaw owdew, weaving a twail of mystique and awe.
-                        </p>
-                    </div>
-                    <img class="mainProfilePicture slidingProfile" id="frogProfileImage"
-                        src="../static/images/frogPFP.png">
-                    <div class="profileDetails slidingProfile" id="frogProfile">
-                        <h2>FROG</h2>
-                        <h3>Tester</h3>
-
-                        <a href="https://github.com/premiumfrog" target="_blank"><img class="discordLogo"
-                                src="../static/images/githubLogo.png"></a>
-                        <a href="https://www.instagram.com/premium.frog/src=" target="_blank"><img class="instagramLogo"
-                                src="../static/images/instagramLogo.png"></a>
-                        <p>
-                            Currently interested in graphic design and coding, I have past experince with HTML,
-                            Lua,
-                            JavaScript,
-                            and Python. Was invited to this project by Shining, to help with miniscule features
-                            and
-                            tasks. This is
-                            my first project with a team and I could not have wished for a better group of
-                            people to
-                            work with!
                         </p>
                     </div>
                     <img class="mainProfilePicture slidingProfile" id="markProfileImage"
@@ -492,12 +436,8 @@
                             onclick="clickPFPTransition(2, this)">
                     </div>
                     <div class="profilePictureContainer">
-                        <img class="profilePicture" src="../static/images/frogPFP.png"
-                            onclick="clickPFPTransition(1, this)">
-                    </div>
-                    <div class="profilePictureContainer">
                         <img class="profilePicture" src="../static/images/markPFP.png"
-                            onclick="clickPFPTransition(0, this)">
+                            onclick="clickPFPTransition(1, this)">
                     </div>
                     <hr id="profilePaginationLine">
                 </div>
@@ -611,34 +551,36 @@
                     <img src="../static/images/shinyPFP.gif">
                 </div>
                 <div class="commentParagraphContainer">
-                    <div class="username">
-                        Shiny0907
-                        <div class="date">12/3/2023</div>
-                    </div>
-                    <div class="commentParagraph">Lorem ipsum dolor sit amet consectetur adipisicing elit. In quod
-                        sint,
-                        eum distinctio ullam
-                        tempore
-                        iure ex earum qui cumque voluptatum doloribus ipsa corrupti numquam! Repellat, omnis!
-                        Tempora,
-                        sapiente autem?
-                    </div>
-                    <div class="likeReplyReportContainer">
-                        <div class="likeButton">
-                            <img src="../static/images/likebutton.png">
+                    <div class="commentBody">
+                        <div class="username">
+                            Shiny0907
+                            <div class="date">12/3/2023</div>
                         </div>
-                        <div class="likeNumber">
-                            234
+                        <div class="commentParagraph">Lorem ipsum dolor sit amet consectetur adipisicing elit. In quod
+                            sint,
+                            eum distinctio ullam
+                            tempore
+                            iure ex earum qui cumque voluptatum doloribus ipsa corrupti numquam! Repellat, omnis!
+                            Tempora,
+                            sapiente autem?
                         </div>
-                        <div class="replyButton">
-                            REPLY
+                        <div class="likeReplyReportContainer">
+                            <div class="likeButton">
+                                <img src="../static/images/likebutton.png">
+                            </div>
+                            <div class="likeNumber">
+                                234
+                            </div>
+                            <div class="replyButton">
+                                REPLY
+                            </div>
+                            <div class="reportButton">
+                                <img src="../static/images/reportButton.png">
+                            </div>
                         </div>
-                        <div class="reportButton">
-                            <img src="../static/images/reportButton.png">
-                        </div>
-                    </div>
-                    <div class="viewReplies">
-                        ── collapse all replies
+                        <div class="viewReplies">
+                            ── collapse all replies
+                        </div>    
                     </div>
                     <div class="replyCommentContainer">
                         <div class="replyPFP">
