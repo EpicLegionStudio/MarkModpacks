@@ -492,7 +492,7 @@ function howManyChildren(parentComment) {
 }
 
 function viewRepliesClicked(parentComment) {
-    if (repliesShown.hasOwnProperty(parentComment.classList[1]) && repliesShown[parentComment.classList[1]] >= document.getElementsByClassName("replyCommentContainer").length) {
+    if (repliesShown.hasOwnProperty(parentComment.classList[1]) && repliesShown[parentComment.classList[1]] >= parentComment.getElementsByClassName("replyCommentContainer").length) {
         repliesShown[parentComment.classList[1]] = 0;
     } else if (repliesShown.hasOwnProperty(parentComment.classList[1])) {
         repliesShown[parentComment.classList[1]] += Math.min(5, parentComment.querySelectorAll(".replyCommentContainer.collapsed").length);
