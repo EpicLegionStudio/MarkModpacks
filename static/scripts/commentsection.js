@@ -1,4 +1,5 @@
 let userId = localStorage.getItem("user_id");
+let repliesShown = {};
 
 function updateComments(sortBy = "likes", selectedElement = null) {
     userId = localStorage.getItem("user_id");
@@ -62,7 +63,7 @@ function addMessage(message, likes) {
         let newUsername = message["username"];
         let newUserID = message["user_id"];
         let newLikes = message["total_likes"];
-        let newReplies = message["children_ids"].length;
+        let newReplies = howManyChildren(message);
         let pfpSrc = `https://markpacks.net/api/v1/users/${newUserID}/profile-pictures`;
         let newDate = "&nbsp;" + (ddate.getMonth() + 1) + "/" + ddate.getDate() + "/" + ddate.getFullYear();
         newMessage.classList.add("comment");
@@ -180,8 +181,12 @@ function addMessage(message, likes) {
             let viewReplies = commentParagraphContainer.appendChild(document.createElement("div"));
             viewReplies.classList.add("viewReplies");
             viewReplies.textContent = `── view ${newReplies} replies`;
+            viewReplies.onclick = function () {
+                viewRepliesClicked(newMessage);
+            };
         }
-        for (let i = 0; i < Math.min(5, message["children_ids"].length); i++) {
+
+        for (let i = 0; i < message["children_ids"].length; i++) {
             addReply(i, newMessage, message["children_ids"][i][Object.keys(message["children_ids"][i])[0]], false, likes);
         }
     }
@@ -193,7 +198,6 @@ function addReply(index, parent, message, replyOfReply, likes) {
     let newUsername = message["username"];
     let newUserID = message["user_id"];
     let newLikes = message["total_likes"];
-    if (message["liked_by"] !== null) newLikes = message["liked_by"];
     let pfpSrc = `api/v1/users/${newUserID}/profile-pictures`;
     let newDate = "&nbsp;" + (ddate.getMonth() + 1) + "/" + ddate.getDate() + "/" + ddate.getFullYear();
     if (replyOfReply) {
@@ -206,6 +210,9 @@ function addReply(index, parent, message, replyOfReply, likes) {
     let newMessageID = message["comment_id"];
     newMessage.classList.add("replyCommentContainer");
     newMessage.classList.add(newMessageID);
+    if (!repliesShown.hasOwnProperty(parent.classList[1] || index >= repliesShown[parent.classList[1]]) ) {
+        newMessage.classList.add("collapsed");
+    }
     newMessage.onmouseover = function () {
         showCommentButtons(newMessage);
     };
@@ -316,7 +323,7 @@ function addReply(index, parent, message, replyOfReply, likes) {
     let reportButton = likeReplyReportContainer.appendChild(document.createElement("div"));
     reportButton.classList.add("reportButton");
     reportButton.appendChild(document.createElement("img")).setAttribute("src", "static/images/reportButton.png");
-    for (let i = 0; i < Math.min(5, message["children_ids"].length - index); i++) {
+    for (let i = 0; i < message["children_ids"].length; i++) {
         addReply(index + i, parent, message["children_ids"][i][Object.keys(message["children_ids"][i])[0]], true, likes);
     }
 }
@@ -462,6 +469,27 @@ function cancelEditButtonClicked(commentText, likeReplyReportContainer) {
     likeReplyReportContainer.querySelector(".cancelEditButton").style.display = "none";
     likeReplyReportContainer.querySelector(".replyButton").style.display = "inline-block";
     commentText.contentEditable = false;
+    updateComments();
+}
+
+function howManyChildren(parentComment) {
+    if (parentComment["children_ids"].length == 0) {
+        return 0;
+    }
+    return parentComment["children_ids"].length + howManyChildren(parentComment["children_ids"]);
+}
+
+function viewRepliesClicked(parentComment) {
+    if (parentComment.querySelector(".replyCommentContainer.collapsed") == null) {
+        repliesShown[parentComment.classList[1]] = 0;
+        updateComments();
+        return;
+    }
+    if (repliesShown.hasOwnProperty(parentComment.classList[1])) {
+        repliesShown[parentComment.classList[1]] += Math.min(5, parentComment.querySelector(".replyCommentContainer.collapsed").length);
+    } else {
+        repliesShown[parentComment.classList[1]] = Math.min(5, parentComment.querySelector(".replyCommentContainer.collapsed").length);
+    }
     updateComments();
 }
 
