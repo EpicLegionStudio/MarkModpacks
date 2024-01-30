@@ -197,10 +197,10 @@ function addMessage(message, likes) {
         // for (let i = 0; i < message["children_ids"].length; i++) {
         //     addReply(i, newMessage, message["children_ids"][i][Object.keys(message["children_ids"][i])[0]], false, likes);
         // }
-        let i = 0;
-        for (let key in message["children_ids"]) {
-            addReply(i, newMessage, message["children_ids"][key], false, likes);
-            i += howManyChildren(message["children_ids"][key]) + 1;
+        let i = 0
+        for (let j = 0; j < message["children_ids"].length; j++) {
+            addReply(i, newMessage, message["children_ids"][j][Object.keys(message["children_ids"][j])[0]], false, likes);
+            i += howManyChildren(message["children_ids"][j][Object.keys(message["children_ids"][j])[0]]) + 1;
         }
     }
 }
@@ -340,9 +340,9 @@ function addReply(index, parent, message, replyOfReply, likes) {
     //     addReply(index + i, parent, message["children_ids"][i][Object.keys(message["children_ids"][i])[0]], true, likes);
     // }
     let i = 0;
-    for (let key in message["children_ids"]) {
-        addReply(index + i, parent, message["children_ids"][key], true, likes);
-        i += howManyChildren(message["children_ids"][key]) + 1;
+    for (let j = 0; j < message["children_ids"].length; j++) {
+        addReply(i, parent, message["children_ids"][j][Object.keys(message["children_ids"][j])[0]], true, likes);
+        i += howManyChildren(message["children_ids"][j][Object.keys(message["children_ids"][j])[0]]) + 1;
     }
 }
 
