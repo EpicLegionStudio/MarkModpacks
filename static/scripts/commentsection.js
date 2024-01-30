@@ -171,12 +171,20 @@ function addMessage(message, likes) {
         replySubmitButton.type = "button";
         replySubmitButton.value = "Comment";
         replySubmitButton.onclick = function () {
-            writeReply(replySubmitButton);
+            writeReply(replySubmitButton, newMessageID);
         };
         replySubmitButton.style.display = "none";
         let reportButton = likeReplyReportContainer.appendChild(document.createElement("div"));
         reportButton.classList.add("reportButton");
         reportButton.appendChild(document.createElement("img")).setAttribute("src", "static/images/reportButton.png");
+        // for (let i = 0; i < message["children_ids"].length; i++) {
+        //     addReply(i, newMessage, message["children_ids"][i][Object.keys(message["children_ids"][i])[0]], false, likes);
+        // }
+        let i = 0
+        for (let j = 0; j < message["children_ids"].length; j++) {
+            addReply(i, newMessage, message["children_ids"][j][Object.keys(message["children_ids"][j])[0]], false, likes);
+            i += howManyChildren(message["children_ids"][j][Object.keys(message["children_ids"][j])[0]]) + 1;
+        }
         if (newReplies > 0) {
             let viewReplies = commentParagraphContainer.appendChild(document.createElement("div"));
             viewReplies.classList.add("viewReplies");
@@ -192,15 +200,6 @@ function addMessage(message, likes) {
             viewReplies.onclick = function () {
                 viewRepliesClicked(newMessage);
             };
-        }
-
-        // for (let i = 0; i < message["children_ids"].length; i++) {
-        //     addReply(i, newMessage, message["children_ids"][i][Object.keys(message["children_ids"][i])[0]], false, likes);
-        // }
-        let i = 0
-        for (let j = 0; j < message["children_ids"].length; j++) {
-            addReply(i, newMessage, message["children_ids"][j][Object.keys(message["children_ids"][j])[0]], false, likes);
-            i += howManyChildren(message["children_ids"][j][Object.keys(message["children_ids"][j])[0]]) + 1;
         }
     }
 }
@@ -330,7 +329,7 @@ function addReply(index, parent, message, replyOfReply, likes) {
     replySubmitButton.type = "button";
     replySubmitButton.value = "Comment";
     replySubmitButton.onclick = function () {
-        writeReply(replySubmitButton);
+        writeReply(replySubmitButton, newMessageID);
     };
     replySubmitButton.style.display = "none";
     let reportButton = likeReplyReportContainer.appendChild(document.createElement("div"));
@@ -360,14 +359,13 @@ function writeComment() {
     });
 }
 
-function writeReply(submitButton) {
+function writeReply(submitButton, parentID) {
     let likeReplyReportContainer = submitButton.parentElement.parentElement;
     let replyBox = likeReplyReportContainer.getElementsByClassName("replyBox")[0];
     let reply = replyBox.value;
     let replyForm = new FormData();
     replyForm.append("content", reply);
-    let parentCommentID = likeReplyReportContainer.parentElement.parentElement.parentElement.classList[1];
-    fetch("api/v1/comments/" + parentCommentID, {
+    fetch("api/v1/comments/" + parentID, {
         method: "POST",
         body: replyForm,
     }).then(updateComments());
