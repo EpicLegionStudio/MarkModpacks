@@ -271,7 +271,7 @@ input:-moz-placeholder {
     color: rgb(11, 31, 50);
 }
 
-.replyButton {
+.replyButton, .confirmEditButton, .cancelEditButton {
     font-size: 0.7em;
     font-family: sans-serif;
     font-weight: bolder;
