@@ -492,13 +492,14 @@ function howManyChildren(parentComment) {
 }
 
 function viewRepliesClicked(parentComment) {
-    if (repliesShown.hasOwnProperty(parentComment.classList[1]) && repliesShown[parentComment.classList[1]] >= howManyChildren(parentComment)) {
+    if (repliesShown.hasOwnProperty(parentComment.classList[1]) && repliesShown[parentComment.classList[1]] >= document.getElementsByClassName("replyCommentContainer").length) {
         repliesShown[parentComment.classList[1]] = 0;
     } else if (repliesShown.hasOwnProperty(parentComment.classList[1])) {
         repliesShown[parentComment.classList[1]] += Math.min(5, parentComment.querySelector(".replyCommentContainer.collapsed").length);
     } else {
         repliesShown[parentComment.classList[1]] = Math.min(5, parentComment.querySelector(".replyCommentContainer.collapsed").length);
     }
+    console.log(repliesShown);
     updateComments();
 }
 
