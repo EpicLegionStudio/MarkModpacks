@@ -476,7 +476,11 @@ function howManyChildren(parentComment) {
     if (parentComment["children_ids"].length == 0) {
         return 0;
     }
-    return parentComment["children_ids"].length + howManyChildren(parentComment["children_ids"]);
+    let count = parentComment["children_ids"].length;
+    for (let i = 0; i < parentComment["children_ids"].length; i++) {
+        count += howManyChildren(parentComment["children_ids"][i][Object.keys(parentComment["children_ids"][i])[0]]);
+    }
+    return count;
 }
 
 function viewRepliesClicked(parentComment) {
