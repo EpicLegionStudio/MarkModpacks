@@ -152,7 +152,7 @@ window.addEventListener("scroll", function () {
         }
     }
 });
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, Draggable);
 
 // Scroll to reveal for the Big Intro Heading
 const headingEl = document.querySelector(".introHeading");
@@ -262,3 +262,35 @@ modImages.forEach((modImg) => {
         },
     });
 });
+
+// Custom Scrollbar
+const scrollThumb = document.querySelector(".scrollBarThumb");
+
+let scrollTween = gsap.to(scrollThumb, {
+    y: 250,
+    ease: "none",
+    scrollTrigger: {
+        start: 0,
+        end: "max",
+        scrub: true,
+    },
+});
+
+// Making the thumb draggable
+
+/*
+Draggable.create(scrollThumb, {
+    type: "y",
+    bounds: ".scrollBar",
+    onDrag() {
+        let progress = gsap.utils.normalize(this.minY, this.maxY, this.y);
+        scrollTween.progress(progress);
+        const maxScroll = document.body.scrollHeight - window.innerHeight;
+        window.scrollTo(0, maxScroll * progress);
+        console.log("Drag" + progress);
+    },
+    onRelease() {
+        scrollTween.scrollTrigger.enable();
+    },
+});
+*/
