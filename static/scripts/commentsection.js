@@ -339,7 +339,8 @@ function addReply(index, parent, message, replyOfReply, likes) {
     // }
     let i = 0;
     for (let j = 0; j < message["children_ids"].length; j++) {
-        addReply(i++ + index, parent, message["children_ids"][j][Object.keys(message["children_ids"][j])[0]], newUsername, likes);
+        i++;
+        addReply(i + index, parent, message["children_ids"][j][Object.keys(message["children_ids"][j])[0]], newUsername, likes);
         i += howManyChildren(message["children_ids"][j][Object.keys(message["children_ids"][j])[0]]);
     }
 }
