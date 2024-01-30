@@ -218,7 +218,7 @@ function addReply(index, parent, message, replyOfReply, likes) {
     let newMessageID = message["comment_id"];
     newMessage.classList.add("replyCommentContainer");
     newMessage.classList.add(newMessageID);
-    if (!repliesShown.hasOwnProperty(parent.classList[1] || index > repliesShown[parent.classList[1]]) ) {
+    if (!repliesShown.hasOwnProperty(parent.classList[1]) || index > repliesShown[parent.classList[1]]) {
         newMessage.classList.add("collapsed");
     }
     newMessage.onmouseover = function () {
@@ -495,9 +495,9 @@ function viewRepliesClicked(parentComment) {
     if (repliesShown.hasOwnProperty(parentComment.classList[1]) && repliesShown[parentComment.classList[1]] >= document.getElementsByClassName("replyCommentContainer").length) {
         repliesShown[parentComment.classList[1]] = 0;
     } else if (repliesShown.hasOwnProperty(parentComment.classList[1])) {
-        repliesShown[parentComment.classList[1]] += Math.min(5, parentComment.querySelector(".replyCommentContainer.collapsed").length);
+        repliesShown[parentComment.classList[1]] += Math.min(5, parentComment.querySelectorAll(".replyCommentContainer.collapsed").length);
     } else {
-        repliesShown[parentComment.classList[1]] = Math.min(5, parentComment.querySelector(".replyCommentContainer.collapsed").length);
+        repliesShown[parentComment.classList[1]] = Math.min(5, parentComment.querySelectorAll(".replyCommentContainer.collapsed").length);
     }
     console.log(repliesShown);
     updateComments();
