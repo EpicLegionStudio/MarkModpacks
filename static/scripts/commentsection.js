@@ -194,8 +194,13 @@ function addMessage(message, likes) {
             };
         }
 
-        for (let i = 0; i < message["children_ids"].length; i++) {
-            addReply(i, newMessage, message["children_ids"][i][Object.keys(message["children_ids"][i])[0]], false, likes);
+        // for (let i = 0; i < message["children_ids"].length; i++) {
+        //     addReply(i, newMessage, message["children_ids"][i][Object.keys(message["children_ids"][i])[0]], false, likes);
+        // }
+        let i = 0;
+        for (let key in message["children_ids"]) {
+            addReply(i, newMessage, message["children_ids"][key], false, likes);
+            i += howManyChildren(message["children_ids"][key]) + 1;
         }
     }
 }
@@ -218,7 +223,7 @@ function addReply(index, parent, message, replyOfReply, likes) {
     let newMessageID = message["comment_id"];
     newMessage.classList.add("replyCommentContainer");
     newMessage.classList.add(newMessageID);
-    if (!repliesShown.hasOwnProperty(parent.classList[1]) || index > repliesShown[parent.classList[1]]) {
+    if (!repliesShown.hasOwnProperty(parent.classList[1]) || index >= repliesShown[parent.classList[1]]) {
         newMessage.classList.add("collapsed");
     }
     newMessage.onmouseover = function () {
@@ -331,8 +336,13 @@ function addReply(index, parent, message, replyOfReply, likes) {
     let reportButton = likeReplyReportContainer.appendChild(document.createElement("div"));
     reportButton.classList.add("reportButton");
     reportButton.appendChild(document.createElement("img")).setAttribute("src", "static/images/reportButton.png");
-    for (let i = 0; i < message["children_ids"].length; i++) {
-        addReply(index + i, parent, message["children_ids"][i][Object.keys(message["children_ids"][i])[0]], true, likes);
+    // for (let i = 0; i < message["children_ids"].length; i++) {
+    //     addReply(index + i, parent, message["children_ids"][i][Object.keys(message["children_ids"][i])[0]], true, likes);
+    // }
+    let i = 0;
+    for (let key in message["children_ids"]) {
+        addReply(index + i, parent, message["children_ids"][key], true, likes);
+        i += howManyChildren(message["children_ids"][key]) + 1;
     }
 }
 
