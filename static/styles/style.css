@@ -239,6 +239,7 @@ a {
     margin-top: 1.25vw;
     transition: top 1s cubic-bezier(0.5, 0, 0.1, 1);
     transition-delay: 1.6s;
+    font-size: 1vw;
 }
 
 .viewMoreIconBackground {
@@ -361,8 +362,8 @@ a {
     justify-content: center;
     background: inherit;
     height: 100%;
-    padding: 0 1.75em 0 2.3em;
-    margin-right: 0.25em;
+    padding: 0 1.75em 0 2.5em;
+    margin-right: 0.2em;
     transition: right 0.6s cubic-bezier(0.5, 0, 0.1, 1);
 }
 

@@ -7,13 +7,13 @@ const settingsTab = document.getElementById("settingsTab");
 const lessMotionTab = document.getElementById("lessMotionTab");
 
 menuIcon.onmouseenter = function () {
-    const titleTabsWidth = document.getElementById("titleTabs").clientWidth;
+    const titleTabsWidth = document.getElementById("titleTabs").clientWidth / document.documentElement.clientWidth * 100;
     document.getElementById("titleTabs").style.right = `calc(1.75em + ${profileTitleContainer.clientWidth}px)`;
-    menuBackground.style.width = `calc(4.5em + ${profileTitleContainer.clientWidth + titleTabsWidth}px)`;
+    menuBackground.style.width = `calc(4.5em + ${profileTitleContainer.clientWidth / document.documentElement.clientWidth * 100 + titleTabsWidth}vw)`;
     menuBars.forEach((bar) => {
         bar.classList.add("navArrow");
     });
-    menuIcon.style.right = `calc(${titleTabsWidth}px)`;
+    menuIcon.style.right = `calc(${titleTabsWidth}vw)`;
     for (let i = 0; i < titleTabs.length; i++) {
         setTimeout(() => {
             titleTabs[i].style.transform = "translateY(0)";
@@ -22,7 +22,7 @@ menuIcon.onmouseenter = function () {
 };
 
 menuBackground.onmouseleave = function () {
-    menuBackground.style.width = `calc(4.5em + ${profileTitleContainer.clientWidth}px)`;
+    menuBackground.style.width = `calc(4.5em + ${profileTitleContainer.clientWidth / document.documentElement.clientWidth * 100}vw)`;
     menuBars.forEach((bar) => {
         bar.classList.remove("navArrow");
     });
