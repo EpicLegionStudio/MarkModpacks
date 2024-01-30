@@ -180,7 +180,15 @@ function addMessage(message, likes) {
         if (newReplies > 0) {
             let viewReplies = commentParagraphContainer.appendChild(document.createElement("div"));
             viewReplies.classList.add("viewReplies");
-            viewReplies.textContent = `── view ${newReplies} replies`;
+            if (repliesShown.hasOwnProperty(newMessageID) && repliesShown[newMessageID] != 0) {
+                if (repliesShown[newMessageID] >= howManyChildren(message)) {
+                    viewReplies.textContent = "── hide replies";
+                } else {
+                    viewReplies.textContent = "── view more replies";
+                }
+            } else {
+                viewReplies.textContent = `── view ${newReplies} replies`;
+            }
             viewReplies.onclick = function () {
                 viewRepliesClicked(newMessage);
             };
@@ -210,7 +218,7 @@ function addReply(index, parent, message, replyOfReply, likes) {
     let newMessageID = message["comment_id"];
     newMessage.classList.add("replyCommentContainer");
     newMessage.classList.add(newMessageID);
-    if (!repliesShown.hasOwnProperty(parent.classList[1] || index >= repliesShown[parent.classList[1]]) ) {
+    if (!repliesShown.hasOwnProperty(parent.classList[1] || index > repliesShown[parent.classList[1]]) ) {
         newMessage.classList.add("collapsed");
     }
     newMessage.onmouseover = function () {
@@ -484,12 +492,9 @@ function howManyChildren(parentComment) {
 }
 
 function viewRepliesClicked(parentComment) {
-    if (parentComment.querySelector(".replyCommentContainer.collapsed") == null) {
+    if (repliesShown.hasOwnProperty(parentComment.classList[1]) && repliesShown[parentComment.classList[1]] >= howManyChildren(parentComment)) {
         repliesShown[parentComment.classList[1]] = 0;
-        updateComments();
-        return;
-    }
-    if (repliesShown.hasOwnProperty(parentComment.classList[1])) {
+    } else if (repliesShown.hasOwnProperty(parentComment.classList[1])) {
         repliesShown[parentComment.classList[1]] += Math.min(5, parentComment.querySelector(".replyCommentContainer.collapsed").length);
     } else {
         repliesShown[parentComment.classList[1]] = Math.min(5, parentComment.querySelector(".replyCommentContainer.collapsed").length);
