@@ -212,11 +212,10 @@ function addReply(index, parent, message, replyOfReply, likes) {
     let newLikes = message["total_likes"];
     let pfpSrc = `api/v1/users/${newUserID}/profile-pictures`;
     let newDate = "&nbsp;" + (ddate.getMonth() + 1) + "/" + ddate.getDate() + "/" + ddate.getFullYear();
-    if (replyOfReply) {
-        let parentUsername = parent.getElementsByClassName("username")[0];
-        const parentUsernameText = parentUsername.innerHTML.split("<")[0];
-        newContent = "@" + parentUsernameText + " " + newContent;
+    if (replyOfReply !== false) {
+        newContent = "@" + replyOfReply + " " + newContent;
     }
+    console.log(index, newContent);
     let parentParagraph = parent.getElementsByClassName("commentParagraphContainer")[0];
     let newMessage = parentParagraph.appendChild(document.createElement("div"));
     let newMessageID = message["comment_id"];
@@ -340,7 +339,7 @@ function addReply(index, parent, message, replyOfReply, likes) {
     // }
     let i = 0;
     for (let j = 0; j < message["children_ids"].length; j++) {
-        addReply(i, parent, message["children_ids"][j][Object.keys(message["children_ids"][j])[0]], true, likes);
+        addReply(i, parent, message["children_ids"][j][Object.keys(message["children_ids"][j])[0]], newUsername, likes);
         i += howManyChildren(message["children_ids"][j][Object.keys(message["children_ids"][j])[0]]) + 1;
     }
 }
