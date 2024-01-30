@@ -1,7 +1,7 @@
 let userId = localStorage.getItem("user_id");
 
 function updateComments(sortBy = "likes", selectedElement = null) {
-    localStorage.getItem("user_id");
+    userId = localStorage.getItem("user_id");
     if (userId == undefined || userId == null) {
         updateCommentsLikes([], sortBy, selectedElement);
     } else {
