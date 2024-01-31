@@ -147,14 +147,16 @@
 }
 
 .profilePaginationContainer {
-    position: relative;
+     position: relative;
     height: 10vh;
     display: flex;
-    align-items: center;
+    justify-content: flex-end;
     margin-left: auto;
     margin-right: 5em;
     gap: 0.5em;
+    width: 100%;
     cursor: pointer;
+    align-items: flex-end;
 }
 
 .profilePictureContainer {
