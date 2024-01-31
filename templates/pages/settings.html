@@ -38,9 +38,10 @@
                 CUSTOMIZE YOUR PROFILE
             </div>
             <img class="profilePicture" src="../static/images/shinyPFP.gif">
-            <div class="changeProfilePicture">
+            <div class="changeProfilePicture" onclick="document.getElementById('fileInput').click();">
                 Change Profile Picture
             </div>
+            <input type="file" id="fileInput" style="display: none;" onchange="changeProfilePictureClicked(event)" accept="image/png, image/jpeg">
             <div class="username">
                 <div id="usernameEditable">
                     Username

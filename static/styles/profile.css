@@ -151,6 +151,7 @@ a {
     font-family: "blockFont", sans-serif;
     color: rgb(11, 31, 50);
     font-size: 1em;
+    cursor: pointer;
 }
 
 .username {

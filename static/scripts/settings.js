@@ -1,3 +1,20 @@
+function init() {
+    fetch("api/v1/users/").then((res) => {
+        if (res.headers.get("Content-Type") !== "application/json") {
+            window.location.href = "auth";
+        } else {
+            res.json().then((data) => {
+                document.getElementById("usernameEditable").innerText = data.username;
+                document.querySelector(".profilePicture").src = `https://markpacks/api/v1/users/${data.user_id}/profile-pictures`;
+            });
+        }
+    });
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    init();
+});
+
 function signOut() {
     fetch("https://markpacks/api/v1/auth/logout/", {
         method: "DELETE",
@@ -89,5 +106,24 @@ function changePassword() {
         }).then((res) => {
             alert(res.text())
         });
+    }
+}
+
+function changeProfilePictureClicked(event) {
+    let file = event.target.files[0];
+    if (file) {
+        let reader = new FileReader();
+        reader.onload = function (e) {
+            const form = new FormData();
+            form.append("custom", "true");
+            form.append("profile_picture", file);
+            fetch("api/v1/users/profile-pictures/", {
+                method: "PATCH",
+                body: form,
+            }).then((res) => {
+                console.log(res);
+                init();
+            });
+        };
     }
 }
