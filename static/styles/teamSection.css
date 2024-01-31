@@ -147,7 +147,7 @@
 }
 
 .profilePaginationContainer {
-     position: relative;
+    position: relative;
     height: 10vh;
     display: flex;
     justify-content: flex-end;
