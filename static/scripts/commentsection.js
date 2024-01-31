@@ -48,9 +48,13 @@ function updateCommentsLikes(likesArray, sortBy = "likes", selectedElement = nul
                 selectedElement.classList.add("sortBySelected");
             }
             console.log(messagesArray);
+            let numComments = 0;
             messagesArray.forEach((message) => {
                 addMessage(message, likesArray);
+                numComments++;
+                numComments += howManyChildren(message);
             });
+            document.querySelector(".numOfComments").textContent = numComments + " Comments";
         });
 }
 
