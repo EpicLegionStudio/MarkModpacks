@@ -18,26 +18,32 @@ body::-webkit-scrollbar {
 .scrollBarTrack {
     position: fixed;
     top: 50%;
-    right: 1rem;
+    right: 2vw;
     transform: translateY(-50%);
 
-    width: 0.7vw;
+    width: 0.6vw;
     height: 28vh;
 
     background: rgb(48 76 96);
     border-radius: 300px;
-    z-index: 999;
+    z-index: 7;
     opacity: 0;
 
-    transition: background 0.3s ease-in-out, opacity 0.2s ease-in-out;
+    transition: background 0.3s ease-in-out, opacity 150ms ease-in-out;
 }
 
 .scrollBarThumb {
     width: auto;
     height: 5vh;
     border-radius: 300px;
-    background: rgb(11, 31, 50);
+    background: rgba(11, 31, 50, 0.571);
     transition: background 0.3s ease-in-out;
+}
+
+@media only screen and (min-width: 1440px) {
+    .scrollBarTrack {
+        right: 2.5vw;
+    }
 }
 
 .scrollBarTrack.light {
@@ -45,6 +51,12 @@ body::-webkit-scrollbar {
 }
 .scrollBarTrack.light .scrollBarThumb {
     background: rgb(233, 209, 173);
+}
+.scrollBarTrack.invisible {
+    background: transparent !important;
+}
+.scrollBarTrack.invisible .scrollBarThumb {
+    background: transparent !important;
 }
 
 /* Some lenis stuff I dont know */
@@ -194,8 +206,6 @@ a {
     background-color: hwb(220 5% 89%);
     width: 100%;
     height: 100vh;
-    -webkit-flex-wrap: nowrap;
-    flex-wrap: nowrap;
 }
 
 .slide {

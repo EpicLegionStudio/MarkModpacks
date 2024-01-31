@@ -26,7 +26,7 @@
 {% block body %}
 
 <body>
-    <div class="scrollBarTrack">
+    <div class="scrollBarTrack invisible">
         <div class="scrollBarThumb"></div>
     </div>
 
@@ -60,7 +60,8 @@
                             <span id="viewMoreMiddle"></span>
                             <span id="viewMoreBottom"></span>
                         </div>
-                        <div class="profileTitleContainer hideCursor" onclick="window.location.href='auth'" id="profileTitle">
+                        <div class="profileTitleContainer hideCursor" onclick="window.location.href='auth'"
+                            id="profileTitle">
                             <a id="profileSignInUsername">SIGN IN</a>
                             <img id="ProfilePFP" src="/static/images/beforeSigninPFP.png">
                         </div>
@@ -580,7 +581,7 @@
                         </div>
                         <div class="viewReplies">
                             ── collapse all replies
-                        </div>    
+                        </div>
                     </div>
                     <div class="replyCommentContainer">
                         <div class="replyPFP">

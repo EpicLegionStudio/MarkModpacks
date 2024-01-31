@@ -1,4 +1,3 @@
-const firstContainer = document.querySelector(".bannerContainer");
 const secondContainer = document.querySelector(".secondContainer");
 const midTextContainer = document.querySelector(".midTextContainer");
 
@@ -6,10 +5,27 @@ const headingEl = document.querySelector(".introHeading");
 const scrollThumb = document.querySelector(".scrollBarThumb");
 const scrollBarTrack = document.querySelector(".scrollBarTrack");
 
+const lenis = new Lenis();
+
 window.addEventListener("scroll", function () {
     let scrollPosition = window.scrollY;
     let banner = document.getElementById("banner");
     let bannerHeight = banner.offsetHeight;
+    let lenisScrollValue = lenis.targetScroll;
+
+    // Hide scrollbar when not scrolling
+    // Function to check if user is scrolling or not by detecting if the scroll value is changing or not
+    function checkValueChange() {
+        if (lenis.targetScroll === lenisScrollValue) {
+            // One Second delay before hiding the scrollBar
+            setTimeout(() => {
+                scrollBarTrack.style.opacity = "0";
+            }, 1000);
+        } else {
+            scrollBarTrack.style.opacity = "1";
+        }
+    }
+    setTimeout(checkValueChange, 100);
 
     const secondContainerNav = document.querySelector(".secondContainerNavContainer");
     const midText = document.getElementById("MidText");
@@ -164,7 +180,7 @@ window.addEventListener("scroll", function () {
 });
 
 // Gsap Stuff
-gsap.registerPlugin(ScrollTrigger, Draggable);
+gsap.registerPlugin(ScrollTrigger);
 
 // Scroll to reveal for the Big Intro Heading
 Array.from(headingEl.children).forEach((element) => {
@@ -275,8 +291,9 @@ modImages.forEach((modImg) => {
 });
 
 // --- Custom Scrollbar
-// Detect scroll and move the thumb on scroll
 let heightNeedToBeScrolled = scrollBarTrack.clientHeight - scrollThumb.clientHeight;
+
+// Detect scroll after the banner is gone and move the thumb on scroll and toggle the class to show it
 let scrollTween = gsap.to(scrollThumb, {
     y: heightNeedToBeScrolled,
     scrollTrigger: {
@@ -284,29 +301,25 @@ let scrollTween = gsap.to(scrollThumb, {
         start: "top top",
         end: "max",
         scrub: true,
-        onToggle: (self) => {
-            gsap.to(scrollBarTrack, {
-                opacity: self.isActive ? 1 : 0,
-                duration: 0.1,
-            });
+        onToggle: () => {
+            scrollBarTrack.classList.toggle("invisible");
         },
     },
 });
 
-// Change scollbar color when reaching to image gallery
+// Change scollbar color when reaching to Team section
+gsap.to(scrollBarTrack, {
+    scrollTrigger: {
+        trigger: ".team-section",
+        start: "top center",
+        end: "max",
+        onToggle: () => {
+            scrollBarTrack.classList.toggle("light");
+        },
+    },
+});
 
-// gsap.to(scrollBarTrack, {
-//     scrollTrigger: {
-//         trigger: ".secondContainer",
-//         start: "bottom top",
-//         end: "max",
-//         markers: true,
-//         onToggle: (self) => {
-//             console.log("changeClassHere");
-//         },
-//     },
-// });
-
+// ReCalculate the height thumb should scroll down to on resizing the screen
 window.addEventListener("resize", (e) => {
     heightNeedToBeScrolled = scrollBarTrack.clientHeight - scrollThumb.clientHeight;
 });
