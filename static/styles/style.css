@@ -56,12 +56,6 @@ body::-webkit-scrollbar {
     z-index: 8;
 }
 
-@media only screen and (min-width: 1440px) {
-    .scrollBarTrack {
-        right: 2.5vw;
-    }
-}
-
 .scrollBarTrack.light {
     background: #aca289a9;
 }
