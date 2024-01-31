@@ -41,7 +41,7 @@ body::-webkit-scrollbar {
 }
 
 .scrollBarTrack.light {
-    background: #aca289;
+    background: #aca289a9;
 }
 .scrollBarTrack.light .scrollBarThumb {
     background: rgb(233, 209, 173);

@@ -2,6 +2,10 @@ const firstContainer = document.querySelector(".bannerContainer");
 const secondContainer = document.querySelector(".secondContainer");
 const midTextContainer = document.querySelector(".midTextContainer");
 
+const headingEl = document.querySelector(".introHeading");
+const scrollThumb = document.querySelector(".scrollBarThumb");
+const scrollBarTrack = document.querySelector(".scrollBarTrack");
+
 window.addEventListener("scroll", function () {
     let scrollPosition = window.scrollY;
     let banner = document.getElementById("banner");
@@ -62,6 +66,8 @@ window.addEventListener("scroll", function () {
             midTextContainer.style.top = "0";
         }
     } else if (scrollPosition < bannerHeight * 4.5) {
+        scrollBarTrack.classList.remove("light");
+
         if (midTextContainer.style.position !== "absolute") {
             midText2.style.transform = "translateY(-100vh)";
             midTextContainer.style.position = "absolute";
@@ -82,6 +88,8 @@ window.addEventListener("scroll", function () {
         let thirdContainerTransition = document.getElementById("thirdcontainer-transition");
         thirdContainerTransition.style.transform = `translateY(100%)`;
     } else if (scrollPosition < bannerHeight * 5) {
+        scrollBarTrack.classList.add("light");
+
         secondContainerElements.forEach(function (element) {
             element.style.top = "0%";
             element.style.opacity = "1";
@@ -159,7 +167,6 @@ window.addEventListener("scroll", function () {
 gsap.registerPlugin(ScrollTrigger, Draggable);
 
 // Scroll to reveal for the Big Intro Heading
-const headingEl = document.querySelector(".introHeading");
 Array.from(headingEl.children).forEach((element) => {
     gsap.to(element, {
         opacity: 1,
@@ -267,12 +274,8 @@ modImages.forEach((modImg) => {
     });
 });
 
-// Custom Scrollbar
-const scrollThumb = document.querySelector(".scrollBarThumb");
-const scrollBarTrack = document.querySelector(".scrollBarTrack");
-
+// --- Custom Scrollbar
 // Detect scroll and move the thumb on scroll
-
 let heightNeedToBeScrolled = scrollBarTrack.clientHeight - scrollThumb.clientHeight;
 let scrollTween = gsap.to(scrollThumb, {
     y: heightNeedToBeScrolled,
