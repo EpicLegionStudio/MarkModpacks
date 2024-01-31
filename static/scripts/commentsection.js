@@ -1,4 +1,5 @@
 let userId = localStorage.getItem("user_id");
+let repliesShown = {};
 
 function updateComments(sortBy = "likes", selectedElement = null) {
     userId = localStorage.getItem("user_id");
@@ -62,7 +63,7 @@ function addMessage(message, likes) {
         let newUsername = message["username"];
         let newUserID = message["user_id"];
         let newLikes = message["total_likes"];
-        let newReplies = message["children_ids"].length;
+        let newReplies = howManyChildren(message);
         let pfpSrc = `https://markpacks.net/api/v1/users/${newUserID}/profile-pictures`;
         let newDate = "&nbsp;" + (ddate.getMonth() + 1) + "/" + ddate.getDate() + "/" + ddate.getFullYear();
         newMessage.classList.add("comment");
@@ -170,19 +171,35 @@ function addMessage(message, likes) {
         replySubmitButton.type = "button";
         replySubmitButton.value = "Comment";
         replySubmitButton.onclick = function () {
-            writeReply(replySubmitButton);
+            writeReply(replySubmitButton, newMessageID);
         };
         replySubmitButton.style.display = "none";
         let reportButton = likeReplyReportContainer.appendChild(document.createElement("div"));
         reportButton.classList.add("reportButton");
         reportButton.appendChild(document.createElement("img")).setAttribute("src", "static/images/reportButton.png");
+        // for (let i = 0; i < message["children_ids"].length; i++) {
+        //     addReply(i, newMessage, message["children_ids"][i][Object.keys(message["children_ids"][i])[0]], false, likes);
+        // }
+        let i = 0
+        for (let j = 0; j < message["children_ids"].length; j++) {
+            addReply(i, newMessage, message["children_ids"][j][Object.keys(message["children_ids"][j])[0]], false, likes);
+            i += howManyChildren(message["children_ids"][j][Object.keys(message["children_ids"][j])[0]]) + 1;
+        }
         if (newReplies > 0) {
             let viewReplies = commentParagraphContainer.appendChild(document.createElement("div"));
             viewReplies.classList.add("viewReplies");
-            viewReplies.textContent = `── view ${newReplies} replies`;
-        }
-        for (let i = 0; i < Math.min(5, message["children_ids"].length); i++) {
-            addReply(i, newMessage, message["children_ids"][i][Object.keys(message["children_ids"][i])[0]], false, likes);
+            if (repliesShown.hasOwnProperty(newMessageID) && repliesShown[newMessageID] != 0) {
+                if (repliesShown[newMessageID] >= howManyChildren(message)) {
+                    viewReplies.textContent = "── hide replies";
+                } else {
+                    viewReplies.textContent = "── view more replies";
+                }
+            } else {
+                viewReplies.textContent = `── view ${newReplies} replies`;
+            }
+            viewReplies.onclick = function () {
+                viewRepliesClicked(newMessage);
+            };
         }
     }
 }
@@ -193,19 +210,20 @@ function addReply(index, parent, message, replyOfReply, likes) {
     let newUsername = message["username"];
     let newUserID = message["user_id"];
     let newLikes = message["total_likes"];
-    if (message["liked_by"] !== null) newLikes = message["liked_by"];
     let pfpSrc = `api/v1/users/${newUserID}/profile-pictures`;
     let newDate = "&nbsp;" + (ddate.getMonth() + 1) + "/" + ddate.getDate() + "/" + ddate.getFullYear();
-    if (replyOfReply) {
-        let parentUsername = parent.getElementsByClassName("username")[0];
-        const parentUsernameText = parentUsername.innerHTML.split("<")[0];
-        newContent = "@" + parentUsernameText + " " + newContent;
+    if (replyOfReply !== false) {
+        newContent = "@" + replyOfReply + " " + newContent;
     }
+    console.log(index, newContent);
     let parentParagraph = parent.getElementsByClassName("commentParagraphContainer")[0];
     let newMessage = parentParagraph.appendChild(document.createElement("div"));
     let newMessageID = message["comment_id"];
     newMessage.classList.add("replyCommentContainer");
     newMessage.classList.add(newMessageID);
+    if (!repliesShown.hasOwnProperty(parent.classList[1]) || index >= repliesShown[parent.classList[1]]) {
+        newMessage.classList.add("collapsed");
+    }
     newMessage.onmouseover = function () {
         showCommentButtons(newMessage);
     };
@@ -310,14 +328,20 @@ function addReply(index, parent, message, replyOfReply, likes) {
     replySubmitButton.type = "button";
     replySubmitButton.value = "Comment";
     replySubmitButton.onclick = function () {
-        writeReply(replySubmitButton);
+        writeReply(replySubmitButton, newMessageID);
     };
     replySubmitButton.style.display = "none";
     let reportButton = likeReplyReportContainer.appendChild(document.createElement("div"));
     reportButton.classList.add("reportButton");
     reportButton.appendChild(document.createElement("img")).setAttribute("src", "static/images/reportButton.png");
-    for (let i = 0; i < Math.min(5, message["children_ids"].length - index); i++) {
-        addReply(index + i, parent, message["children_ids"][i][Object.keys(message["children_ids"][i])[0]], true, likes);
+    // for (let i = 0; i < message["children_ids"].length; i++) {
+    //     addReply(index + i, parent, message["children_ids"][i][Object.keys(message["children_ids"][i])[0]], true, likes);
+    // }
+    let i = 0;
+    for (let j = 0; j < message["children_ids"].length; j++) {
+        i++;
+        addReply(i + index, parent, message["children_ids"][j][Object.keys(message["children_ids"][j])[0]], newUsername, likes);
+        i += howManyChildren(message["children_ids"][j][Object.keys(message["children_ids"][j])[0]]);
     }
 }
 
@@ -335,14 +359,13 @@ function writeComment() {
     });
 }
 
-function writeReply(submitButton) {
+function writeReply(submitButton, parentID) {
     let likeReplyReportContainer = submitButton.parentElement.parentElement;
     let replyBox = likeReplyReportContainer.getElementsByClassName("replyBox")[0];
     let reply = replyBox.value;
     let replyForm = new FormData();
     replyForm.append("content", reply);
-    let parentCommentID = likeReplyReportContainer.parentElement.parentElement.parentElement.classList[1];
-    fetch("api/v1/comments/" + parentCommentID, {
+    fetch("api/v1/comments/" + parentID, {
         method: "POST",
         body: replyForm,
     }).then(updateComments());
@@ -462,6 +485,29 @@ function cancelEditButtonClicked(commentText, likeReplyReportContainer) {
     likeReplyReportContainer.querySelector(".cancelEditButton").style.display = "none";
     likeReplyReportContainer.querySelector(".replyButton").style.display = "inline-block";
     commentText.contentEditable = false;
+    updateComments();
+}
+
+function howManyChildren(parentComment) {
+    if (parentComment["children_ids"].length == 0) {
+        return 0;
+    }
+    let count = parentComment["children_ids"].length;
+    for (let i = 0; i < parentComment["children_ids"].length; i++) {
+        count += howManyChildren(parentComment["children_ids"][i][Object.keys(parentComment["children_ids"][i])[0]]);
+    }
+    return count;
+}
+
+function viewRepliesClicked(parentComment) {
+    if (repliesShown.hasOwnProperty(parentComment.classList[1]) && repliesShown[parentComment.classList[1]] >= parentComment.getElementsByClassName("replyCommentContainer").length) {
+        repliesShown[parentComment.classList[1]] = 0;
+    } else if (repliesShown.hasOwnProperty(parentComment.classList[1])) {
+        repliesShown[parentComment.classList[1]] += Math.min(5, parentComment.querySelectorAll(".replyCommentContainer.collapsed").length);
+    } else {
+        repliesShown[parentComment.classList[1]] = Math.min(5, parentComment.querySelectorAll(".replyCommentContainer.collapsed").length);
+    }
+    console.log(repliesShown);
     updateComments();
 }
 
