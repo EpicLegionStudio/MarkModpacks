@@ -167,7 +167,7 @@ a {
 }
 
 .loadingScreen.hideLoader {
-    bottom: 0;
+    top: -100dvh;
 }
 
 .loadingScreenContent {
