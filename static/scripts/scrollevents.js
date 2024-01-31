@@ -267,7 +267,7 @@ gsap.to(".modSection", {
     scrollTrigger: {
         trigger: ".modGroup3",
         start: "top bottom",
-        end: "bottom 20%",
+        end: "bottom top",
         scrub: 1,
         onToggle: function (self) {
             if (self.isActive) {
@@ -292,13 +292,18 @@ modImages.forEach((modImg) => {
         },
     });
 });
-
 // --- Custom Scrollbar
-let heightNeedToBeScrolled = scrollBarTrack.clientHeight - scrollThumb.clientHeight;
 
-// Detect scroll after the banner is gone and move the thumb on scroll and toggle the class to show it
+// Attach the updateScrollbar function to the scroll event
+function updateScrollbar() {
+    const scrollPercentage = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    scrollThumb.style.top = `${scrollPercentage}%`;
+}
+
+window.addEventListener("scroll", updateScrollbar);
+
+// Also toggle the class to make it visible
 let scrollTween = gsap.to(scrollThumb, {
-    y: heightNeedToBeScrolled,
     scrollTrigger: {
         trigger: ".blankContainer",
         start: "top top",
@@ -320,10 +325,4 @@ gsap.to(scrollBarTrack, {
             scrollBarTrack.classList.toggle("light");
         },
     },
-});
-
-// ReCalculate the height thumb should scroll down to on resizing the screen
-window.addEventListener("resize", (e) => {
-    console.log("Resize");
-    heightNeedToBeScrolled = scrollBarTrack.clientHeight - scrollThumb.clientHeight;
 });
