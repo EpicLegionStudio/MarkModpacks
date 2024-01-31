@@ -215,13 +215,16 @@ const toggleClass = (el, className, hide) => {
     }
 };
 
-// hide the fixed parallax headings when we scoll out of the mod section
-gsap.to(".modSection", {
+// Pin the heading at the center
+const parallaxHeadingContainer = document.querySelector(".parallaxHeadings");
+gsap.to(".parallaxHeadings", {
     scrollTrigger: {
-        trigger: ".modSection",
-        start: "top top",
-        end: "bottom 90%",
-        toggleClass: "Show",
+        trigger: ".parallaxHeadings",
+        start: "center center",
+        endTrigger: ".modSection",
+        end: "bottom bottom",
+        pin: true,
+        pinSpacing: false,
     },
 });
 
@@ -264,7 +267,7 @@ gsap.to(".modSection", {
     scrollTrigger: {
         trigger: ".modGroup3",
         start: "top bottom",
-        end: "bottom top",
+        end: "bottom 20%",
         scrub: 1,
         onToggle: function (self) {
             if (self.isActive) {
@@ -321,5 +324,6 @@ gsap.to(scrollBarTrack, {
 
 // ReCalculate the height thumb should scroll down to on resizing the screen
 window.addEventListener("resize", (e) => {
+    console.log("Resize");
     heightNeedToBeScrolled = scrollBarTrack.clientHeight - scrollThumb.clientHeight;
 });

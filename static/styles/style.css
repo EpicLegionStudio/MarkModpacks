@@ -18,7 +18,7 @@ body::-webkit-scrollbar {
 .scrollBarTrack {
     position: fixed;
     top: 50%;
-    right: 2vw;
+    right: 1.1vw;
     transform: translateY(-50%);
 
     width: 0.6vw;
@@ -29,7 +29,7 @@ body::-webkit-scrollbar {
     z-index: 7;
     opacity: 0;
 
-    transition: background 0.3s ease-in-out, opacity 150ms ease-in-out;
+    transition: background 0.3s ease-in-out, opacity 400ms ease-in-out;
 }
 
 .scrollBarThumb {
