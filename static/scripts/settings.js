@@ -5,7 +5,7 @@ function init() {
         } else {
             res.json().then((data) => {
                 document.getElementById("usernameEditable").innerText = data.username;
-                document.querySelector(".profilePicture").src = `https://markpacks/api/v1/users/${data.user_id}/profile-pictures`;
+                document.querySelector(".profilePicture").src = `https://markpacks.net/api/v1/users/${data.user_id}/profile-pictures`;
             });
         }
     });
