@@ -6,7 +6,7 @@
 
 body {
     -ms-overflow-style: none;
-    overflow-x: hidden;
+    overflow: hidden;
     scrollbar-width: none;
     background-color: rgb(11, 31, 50);
 }
