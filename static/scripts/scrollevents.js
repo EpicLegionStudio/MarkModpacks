@@ -271,12 +271,14 @@ modImages.forEach((modImg) => {
 const scrollThumb = document.querySelector(".scrollBarThumb");
 const scrollBarTrack = document.querySelector(".scrollBarTrack");
 
+// Detect scroll and move the thumb on scroll
+
 let heightNeedToBeScrolled = scrollBarTrack.clientHeight - scrollThumb.clientHeight;
 let scrollTween = gsap.to(scrollThumb, {
     y: heightNeedToBeScrolled,
     scrollTrigger: {
         trigger: ".blankContainer",
-        start: "bottom top",
+        start: "top top",
         end: "max",
         scrub: true,
         onToggle: (self) => {
@@ -290,14 +292,18 @@ let scrollTween = gsap.to(scrollThumb, {
 
 // Change scollbar color when reaching to image gallery
 
-gsap.to(scrollBarTrack, {
-    scrollTrigger: {
-        trigger: ".secondContainer",
-        start: "top top",
-        end: "max",
-        markers: true,
-        onToggle: (self) => {
-            console.log("changeClassHere");
-        },
-    },
+// gsap.to(scrollBarTrack, {
+//     scrollTrigger: {
+//         trigger: ".secondContainer",
+//         start: "bottom top",
+//         end: "max",
+//         markers: true,
+//         onToggle: (self) => {
+//             console.log("changeClassHere");
+//         },
+//     },
+// });
+
+window.addEventListener("resize", (e) => {
+    heightNeedToBeScrolled = scrollBarTrack.clientHeight - scrollThumb.clientHeight;
 });
