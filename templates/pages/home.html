@@ -26,6 +26,10 @@
 {% block body %}
 
 <body>
+    <div class="scrollBarTrack invisible">
+        <div class="scrollBarThumb"></div>
+    </div>
+
     <main class="loadingScreen">
         <div class="loadingScreenContent">
             <img src="/static/images/logo transparent.png" alt="">
@@ -56,7 +60,8 @@
                             <span id="viewMoreMiddle"></span>
                             <span id="viewMoreBottom"></span>
                         </div>
-                        <div class="profileTitleContainer hideCursor" onclick="window.location.href='auth'" id="profileTitle">
+                        <div class="profileTitleContainer hideCursor" onclick="window.location.href='auth'"
+                            id="profileTitle">
                             <a id="profileSignInUsername">SIGN IN</a>
                             <img id="ProfilePFP" src="/static/images/beforeSigninPFP.png">
                         </div>
@@ -220,7 +225,7 @@
             </div>
 
             <div class="modGroup1">
-                <div class="modCard spaced modBox1">
+                <div class="modCard modBox1">
                     <div class="modImageContainer downloadable">
                         <a href="https://legacy.curseforge.com/minecraft/modpacks/bruhs-shops" target="_blank"> <img
                                 src="../../static/images/mod1.png" /></a>
@@ -576,7 +581,7 @@
                         </div>
                         <div class="viewReplies">
                             ── collapse all replies
-                        </div>    
+                        </div>
                     </div>
                     <div class="replyCommentContainer">
                         <div class="replyPFP">

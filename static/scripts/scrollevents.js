@@ -1,12 +1,32 @@
-const firstContainer = document.querySelector(".bannerContainer");
 const secondContainer = document.querySelector(".secondContainer");
+const midTextContainer = document.querySelector(".midTextContainer");
+
+const headingEl = document.querySelector(".introHeading");
+const scrollThumb = document.querySelector(".scrollBarThumb");
+const scrollBarTrack = document.querySelector(".scrollBarTrack");
+
+const lenis = new Lenis();
 
 window.addEventListener("scroll", function () {
     let scrollPosition = window.scrollY;
     let banner = document.getElementById("banner");
     let bannerHeight = banner.offsetHeight;
+    let lenisScrollValue = lenis.targetScroll;
 
-    const midTextContainer = document.querySelector(".midTextContainer");
+    // Hide scrollbar when not scrolling
+    // Function to check if user is scrolling or not by detecting if the scroll value is changing or not
+    function checkValueChange() {
+        if (lenis.targetScroll === lenisScrollValue) {
+            // One Second delay before hiding the scrollBar
+            setTimeout(() => {
+                scrollBarTrack.style.opacity = "0";
+            }, 1000);
+        } else {
+            scrollBarTrack.style.opacity = "1";
+        }
+    }
+    setTimeout(checkValueChange, 100);
+
     const secondContainerNav = document.querySelector(".secondContainerNavContainer");
     const midText = document.getElementById("MidText");
     const midText2 = document.getElementById("MidText2");
@@ -62,6 +82,8 @@ window.addEventListener("scroll", function () {
             midTextContainer.style.top = "0";
         }
     } else if (scrollPosition < bannerHeight * 4.5) {
+        scrollBarTrack.classList.remove("light");
+
         if (midTextContainer.style.position !== "absolute") {
             midText2.style.transform = "translateY(-100vh)";
             midTextContainer.style.position = "absolute";
@@ -82,6 +104,8 @@ window.addEventListener("scroll", function () {
         let thirdContainerTransition = document.getElementById("thirdcontainer-transition");
         thirdContainerTransition.style.transform = `translateY(100%)`;
     } else if (scrollPosition < bannerHeight * 5) {
+        scrollBarTrack.classList.add("light");
+
         secondContainerElements.forEach(function (element) {
             element.style.top = "0%";
             element.style.opacity = "1";
@@ -154,10 +178,11 @@ window.addEventListener("scroll", function () {
         }
     }
 });
+
+// Gsap Stuff
 gsap.registerPlugin(ScrollTrigger);
 
 // Scroll to reveal for the Big Intro Heading
-const headingEl = document.querySelector(".introHeading");
 Array.from(headingEl.children).forEach((element) => {
     gsap.to(element, {
         opacity: 1,
@@ -190,13 +215,16 @@ const toggleClass = (el, className, hide) => {
     }
 };
 
-// hide the fixed parallax headings when we scoll out of the mod section
-gsap.to(".modSection", {
+// Pin the heading at the center
+const parallaxHeadingContainer = document.querySelector(".parallaxHeadings");
+gsap.to(".parallaxHeadings", {
     scrollTrigger: {
-        trigger: ".modSection",
-        start: "top top",
-        end: "bottom 90%",
-        toggleClass: "Show",
+        trigger: ".parallaxHeadings",
+        start: "center center",
+        endTrigger: ".modSection",
+        end: "bottom bottom",
+        pin: true,
+        pinSpacing: false,
     },
 });
 
@@ -263,4 +291,38 @@ modImages.forEach((modImg) => {
             scrub: true,
         },
     });
+});
+// --- Custom Scrollbar
+
+// Attach the updateScrollbar function to the scroll event
+function updateScrollbar() {
+    const scrollPercentage = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    scrollThumb.style.top = `${scrollPercentage}%`;
+}
+
+window.addEventListener("scroll", updateScrollbar);
+
+// Also toggle the class to make it visible
+let scrollTween = gsap.to(scrollThumb, {
+    scrollTrigger: {
+        trigger: ".blankContainer",
+        start: "top top",
+        end: "max",
+        scrub: true,
+        onToggle: () => {
+            scrollBarTrack.classList.toggle("invisible");
+        },
+    },
+});
+
+// Change scollbar color when reaching to Team section
+gsap.to(scrollBarTrack, {
+    scrollTrigger: {
+        trigger: ".team-section",
+        start: "top center",
+        end: "max",
+        onToggle: () => {
+            scrollBarTrack.classList.toggle("light");
+        },
+    },
 });
