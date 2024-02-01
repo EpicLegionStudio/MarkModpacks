@@ -158,7 +158,9 @@ window.addEventListener("scroll", function () {
         } else {
             let thirdContainerTransition = document.getElementById("thirdcontainer-transition");
             thirdContainerTransition.style.transform = `translateY(100%)`;
-            pagination.classList.remove("changeModpack");
+            if (scrollPosition >= bannerHeight * 5.4) {
+                pagination.classList.remove("changeModpack");
+            }
             secondContainerElements[0].style.filter = `blur(0px)`;
             secondContainerNav.style.filter = `blur(0px)`;
             imageGallery.classList.remove("preTransition3C");

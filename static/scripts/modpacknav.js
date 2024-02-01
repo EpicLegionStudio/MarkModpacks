@@ -59,6 +59,10 @@ function init() {
                 };
                 document.getElementById("settingsTab").href = "settings";
                 document.getElementById("commentPFPIMG").src = `https://markpacks.net/api/v1/users/${userId}/profile-pictures`;
+                document.querySelector(".viewMoreIconBackground").style.width = `calc(4.5em + ${
+                    document.querySelector(".profileTitleContainer").clientWidth
+                }px)`;
+                document.getElementById("titleTabs").style.right = `calc(1.75em + ${profileTitleContainer.clientWidth + 1}px)`;
                 document.dispatchEvent(loadedEvent);
             } else {
                 localStorage.removeItem("user_id");
@@ -276,7 +280,7 @@ function changeDetails(data, firstLoad = false) {
         setTimeout(() => {
             activeCollection.classList.add("inactiveSoon");
             document.getElementById(`${prefix}ImageGallery`).classList.add("activeSoon");
-            Array.from(document.querySelector(".imageSelected")).forEach((img) => img.classList.remove("imageSelected"));
+            Array.from(document.querySelectorAll(".imageSelected")).forEach((img) => img.classList.remove("imageSelected"));
             document.getElementById("i0").classList.add("imageSelected");
             for (let i = 0; i < 5; i++) {
                 pagination.children[i].children[0].src = `../static/images/${prefix + (i + 1)}.png`;

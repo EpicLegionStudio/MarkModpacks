@@ -288,8 +288,11 @@
 .imageCollection.activeCollection {
     z-index: 3;
     left: 0%;
-    clip-path: inset(0 0 0 0);
     transition: translate 0.3s ease-in-out;
+}
+
+.imageCollection.activeCollection img {
+    clip-path: inset(0 0 0 0);
 }
 
 .imageCollection:not(.activeCollection):not(.activeSoon):not(.inactiveSoon) {
@@ -300,8 +303,11 @@
 .imageCollection.inactiveSoon {
     z-index: 3;
     left: 0%;
+}
+
+.imageCollection.inactiveSoon img {
     clip-path: inset(0 100% 0 0);
-    transition: clip-path 0.7s cubic-bezier(0, 1, 1, 1);
+    transition: clip-path 0.7s ease-in-out;
 }
 
 .imageCollection.activeSoon {
