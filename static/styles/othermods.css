@@ -30,8 +30,12 @@
     width: 100%;
     position: relative;
     overflow: hidden;
-    padding: 46.5vh 0 110vh 0;
+    padding-block: 46.5vh 0;
 }
+.modGroup3 {
+    padding-bottom: 115vh;
+}
+
 .modSection.Show .parallaxHeadings {
     opacity: 1;
 }
@@ -63,17 +67,17 @@
 }
 
 .parallaxHeadings h1 div {
-    transform: translateY(102%);
-    transition: 420ms ease;
+    transform: translateY(120%);
+    transition: 0.5s ease;
     width: fit-content;
 }
 
 .parallaxHeadings h1 div:nth-child(2) {
-    transition-delay: 0.2s;
+    transition-delay: 0.3s;
 }
 
 .parallaxHeadings h1 div:nth-child(3) {
-    transition-delay: 0.4s;
+    transition-delay: 0.5s;
 }
 
 .parallaxHeadings h1.show1 div,

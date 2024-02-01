@@ -24,7 +24,7 @@ body::-webkit-scrollbar {
     width: 0.6vw;
     height: 23vh;
 
-    background: rgb(48 76 96);
+    background: rgba(48, 76, 96, 0.8);
     border-radius: 300px 300px 0 0;
     z-index: 7;
     opacity: 0;
@@ -38,7 +38,7 @@ body::-webkit-scrollbar {
     position: absolute;
     bottom: -5vh;
     left: 0;
-    background: rgb(48 76 96);
+    background: rgba(48, 76, 96, 0.8);
     border-radius: 0 0 300px 300px;
     height: 5vh;
     width: 100%;
@@ -56,6 +56,7 @@ body::-webkit-scrollbar {
     z-index: 8;
 }
 
+/* When we are in other mod section */
 .scrollBarTrack.light {
     background: #aca289a9;
 }
@@ -65,6 +66,8 @@ body::-webkit-scrollbar {
 .scrollBarTrack.light .scrollBarThumb {
     background: rgb(233, 209, 173);
 }
+
+/* When we are at the top banner/hero section */
 .scrollBarTrack.invisible {
     background: transparent !important;
 }
