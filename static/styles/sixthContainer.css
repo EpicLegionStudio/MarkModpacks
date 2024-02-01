@@ -271,7 +271,9 @@ input:-moz-placeholder {
     color: rgb(11, 31, 50);
 }
 
-.replyButton, .confirmEditButton, .cancelEditButton {
+.replyButton,
+.confirmEditButton,
+.cancelEditButton {
     font-size: 0.7em;
     font-family: sans-serif;
     font-weight: bolder;
@@ -435,6 +437,10 @@ input:-moz-placeholder {
     display: block;
     font-size: 0.75em;
     font-family: "blockFont", sans-serif;
+}
+
+.dropdown-content a:hover {
+    background-color: #f1f1f1;
 }
 
 .moreButtonExpanded .dropdown-content {
