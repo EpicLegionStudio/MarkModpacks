@@ -197,7 +197,7 @@ Array.from(headingEl.children).forEach((element) => {
 const toggleClass = (el, className, hide) => {
     setTimeout(() => {
         el.classList.toggle(className);
-    }, 300);
+    }, 100);
 
     if (hide) {
         el.classList.add("hide");
@@ -296,6 +296,7 @@ modImages.forEach((modImg) => {
 function updateScrollbar() {
     const scrollPercentage = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
     scrollThumb.style.top = `${scrollPercentage}%`;
+    scrollThumb.style.transform = `translateY(-${scrollPercentage}%)`;
 }
 
 window.addEventListener("scroll", updateScrollbar);

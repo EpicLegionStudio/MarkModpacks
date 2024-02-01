@@ -24,13 +24,13 @@ body::-webkit-scrollbar {
     height: 23vh;
 
     background: rgba(48, 76, 96, 0.8);
-    border-radius: 300px 300px 0 0;
+    border-radius: 300px;
     z-index: 7;
     opacity: 0;
 
     transition: background 0.3s ease-in-out, opacity 400ms ease-in-out;
 }
-
+/* 
 .scrollBarTrack::after {
     content: "";
     display: block;
@@ -42,7 +42,7 @@ body::-webkit-scrollbar {
     height: 5vh;
     width: 100%;
     transition: background 0.3s ease-in-out, opacity 400ms ease-in-out;
-}
+} */
 
 .scrollBarThumb {
     position: absolute;
