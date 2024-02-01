@@ -441,6 +441,7 @@ input:-moz-placeholder {
 
 .dropdown-content a:hover {
     background-color: #f1f1f1;
+    cursor: pointer;
 }
 
 .moreButtonExpanded .dropdown-content {
