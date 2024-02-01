@@ -18,7 +18,7 @@ body::-webkit-scrollbar {
 .scrollBarTrack {
     position: fixed;
     top: 50%;
-    right: 1.75vw;
+    right: 1.5vw;
     transform: translateY(-50%);
     width: 0.6vw;
     height: 23vh;
