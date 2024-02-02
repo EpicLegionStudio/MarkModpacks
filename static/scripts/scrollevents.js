@@ -333,16 +333,19 @@ let tl = gsap.timeline({
     scrollTrigger: {
         trigger: ".team-section",
         start: "top top",
-        end: "+=2500px",
+        end: "+=2000px",
         pin: true,
         scrub: 0.1,
         markers: true,
     },
 });
 
-tl.from(".tImg1", { y: "100%", duration: 5 }, "0");
-tl.from(".tImg2", { y: "100%", duration: 4 }, "1");
-tl.from(".tImg3", { y: "100%", duration: 3 }, "2");
+// Phase 1
+tl.from(".tImg1", { y: "100%", duration: 4 }, "0");
+tl.from(".tImg2", { y: "100%", duration: 3 }, "1");
+tl.from(".tImg3", { y: "100%", duration: 2 }, "2");
+tl.set(".teamRight", { right: 0 });
 
-// tl.from(".teamRight", { x: 1000 });
-// tl.to(".teamRight", { x: 0 });
+// Phase 2
+tl.to(".tImg1", { width: 0, duration: 2 }, ">");
+tl.to(".tImg2", { width: 0, duration: 2 }, ">-1.5");
