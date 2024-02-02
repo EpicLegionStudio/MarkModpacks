@@ -18,12 +18,12 @@ def login_required(view):
 
 @bp.route("/")
 def index_page():
-    return redirect(url_for("routes.home_page"))
+    return render_template("pages/home.html")
 
 
 @bp.route("/home")
 def home_page():
-    return render_template("pages/home.html")
+    return redirect(url_for("routes.index_page"))
 
 
 @bp.route("/profile")
