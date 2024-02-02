@@ -1,3 +1,5 @@
+let modpackNavIsAnimating = false;
+
 function init() {
     let loadedEvent = new Event("loaded");
     window.scrollTo(0, 0);
@@ -36,6 +38,7 @@ function init() {
     document.querySelector(".viewMoreAndProfile").style.top = 0;
     document.querySelector(".secondContainer").style.position = "fixed";
     document.querySelector(".secondContainerNavContainer").style.position = "fixed";
+    modpackNavIsAnimating = false;
     fetch("api/v1/users/", {
         method: "GET",
     }).then((res) => {
@@ -195,8 +198,6 @@ function versionsScrollerFunction() {
     }
 }
 setInterval(versionsScrollerFunction, 2500);
-
-let modpackNavIsAnimating = false;
 
 function setActive(clickedBtn) {
     const NavBtns = document.querySelectorAll(".navBtns");

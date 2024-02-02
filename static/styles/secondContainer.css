@@ -216,8 +216,8 @@
     justify-content: center;
     align-items: center;
     background-color: rgb(14, 13, 13);
-    width: 100%;
-    height: 100%;
+    width: 85%;
+    height: 85%;
     left: 0%;
     top: 0%;
     overflow: hidden;
@@ -258,12 +258,12 @@
 }
 
 .imageContainer:hover:not(.transition3C) {
-    transform: translateY(0) scale(0.9) !important;
+    transform: translateY(0) scale(1.05) !important;
     transition: transform 0.2s ease-in-out;
 }
 
 .imageContainer:not(:hover):not(.transition3C) {
-    transform: translateY(0) scale(0.85);
+    transform: translateY(0) scale(1);
     transition: transform 0.2s ease-in-out;
 }
 
@@ -319,7 +319,7 @@
     height: 100%;
     object-fit: cover;
     overflow: hidden;
-    translate: calc((50vw - 100%) / 2);
+    translate: calc((42.5vw - 100%) / 2);
 }
 
 #ImageGallery.reset {

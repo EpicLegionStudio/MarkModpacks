@@ -133,15 +133,12 @@ window.addEventListener("scroll", function () {
                     scrollPercent = (scrollPosition - bannerHeight * 5.75) / (bannerHeight * 6.5 - bannerHeight * 5.75);
                     scrollPercent = Math.min(1, Math.max(0, scrollPercent));
                     if (width > 767) {
-                        imageContainer.style.width = `${50 + scrollPercent * (100 - 50)}vw`;
-                        imageContainer.style.height = `${87.5 + scrollPercent * (100 - 87.5)}vh`;
+                        imageContainer.style.width = `${42.5 + scrollPercent * (100 - 42.5)}vw`;
+                        imageContainer.style.height = `${74.375 + scrollPercent * (100 - 74.375)}vh`;
+                        imageContainer.style.left = `${3.75 + scrollPercent * (-50 - 3.75)}vw`;
+                        imageContainer.style.top = `${6.5625 + scrollPercent * (-12.5 - 6.5625)}vh`;
                     } else {
                         imageContainer.style.height = `${87.5 / 2 + scrollPercent * (100 - 87.5 / 2)}vh`;
-                    }
-                    if (width > 767) {
-                        imageContainer.style.left = `${0 + scrollPercent * (-50 - 0)}vw`;
-                        imageContainer.style.top = `${0 + scrollPercent * (-12.5 - 0)}vh`;
-                    } else {
                         imageContainer.style.top = `${0 + scrollPercent * (-56.25 - 0)}vh`;
                     }
                     imageContainer.style.borderRadius = `${1.75 - scrollPercent * (1.75 - 0)}vw`;
@@ -149,8 +146,10 @@ window.addEventListener("scroll", function () {
                     secondContainerNav.style.filter = `blur(${scrollPercent * 5}px)`;
                 } else {
                     imageContainer.classList.remove("transition3C");
-                    imageContainer.style.width = "50vw";
-                    imageContainer.style.height = "87.5vh";
+                    imageContainer.style.width = "";
+                    imageContainer.style.height = "";
+                    imageContainer.style.left = "";
+                    imageContainer.style.top = "";
                     secondContainerElements[0].style.filter = `blur(0px)`;
                     secondContainerNav.style.filter = `blur(0px)`;
                 }
