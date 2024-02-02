@@ -21,7 +21,7 @@ body::-webkit-scrollbar {
     right: 1.5vw;
     transform: translateY(-50%);
     width: 0.6vw;
-    height: 23vh;
+    height: 27.5vh;
 
     background: rgba(48, 76, 96, 0.8);
     border-radius: 300px;
