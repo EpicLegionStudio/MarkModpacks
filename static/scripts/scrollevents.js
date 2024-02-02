@@ -315,20 +315,7 @@ let scrollTween = gsap.to(scrollThumb, {
     },
 });
 
-// Change scollbar color when reaching to Team section
-gsap.to(scrollBarTrack, {
-    scrollTrigger: {
-        trigger: ".team-section",
-        start: "top center",
-        end: "max",
-        onToggle: () => {
-            scrollBarTrack.classList.toggle("light");
-        },
-    },
-});
-
 // --------- TEAM SECTION TRANSITION ---------
-
 let tl = gsap.timeline({
     scrollTrigger: {
         trigger: ".team-section",
@@ -342,12 +329,21 @@ let tl = gsap.timeline({
 // Phase 1
 tl.from(".tImg1", { y: "100%", duration: 4 }, "0");
 tl.from(".tImg2", { y: "100%", duration: 3.3 }, "0.7");
-tl.from(".tImg3", { y: "100%", duration: 2.6 }, "1.4");
-tl.set(".teamRight", { right: 0 });
+tl.from(".tImg3", { y: "100%", duration: 2.7 }, "1.3");
+
+tl.add(() => {
+    scrollBarTrack.classList.toggle("invisible");
+    scrollBarTrack.classList.toggle("light");
+}, "1");
+tl.set(".teamRight", { opacity: 1 }, "4");
 
 // Phase 2
 // x changes transform: translate3D in css
 tl.to(".tImg1", { x: "0", duration: 2 }, "4");
 tl.to(".tImg2", { x: "0", duration: 4 }, "4");
 tl.to(".tImg3", { x: "0", duration: 4.5 }, "4");
+
+tl.add(() => {
+    scrollBarTrack.classList.toggle("invisible");
+}, "5");
 tl.to(".teamTransitionCover", { height: 0, duration: 1.5 }, "5");

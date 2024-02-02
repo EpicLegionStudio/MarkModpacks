@@ -39,7 +39,9 @@
     width: calc(100% / 1.5);
     position: absolute;
     top: 0;
-    right: -100%;
+    right: 0;
+    opacity: 0;
+    transition: opacity 350ms;
     z-index: -1;
 }
 
