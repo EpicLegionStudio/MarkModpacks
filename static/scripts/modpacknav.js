@@ -42,7 +42,6 @@ function init() {
     fetch("api/v1/users/", {
         method: "GET",
     }).then((res) => {
-        console.log(res.headers.get("Content-Type"));
         if (res.headers.get("Content-Type") !== "application/json") {
             localStorage.removeItem("user_id");
             document.dispatchEvent(loadedEvent);
@@ -62,9 +61,7 @@ function init() {
                 };
                 document.getElementById("settingsTab").href = "settings";
                 document.getElementById("commentPFPIMG").src = `https://markpacks.net/api/v1/users/${userId}/profile-pictures`;
-                document.querySelector(".viewMoreIconBackground").style.width = `calc(4.5em + ${
-                    document.querySelector(".profileTitleContainer").clientWidth
-                }px)`;
+                document.querySelector(".viewMoreIconBackground").style.width = `calc(4.5em + ${document.querySelector(".profileTitleContainer").clientWidth}px)`;
                 document.getElementById("titleTabs").style.right = `calc(1.75em + ${profileTitleContainer.clientWidth + 1}px)`;
                 document.dispatchEvent(loadedEvent);
             } else {
@@ -240,7 +237,7 @@ function changeDetails(data, firstLoad = false) {
         if (selectedOption === selectedOptionIndex) return;
         if (modpackNavIsAnimating) return;
         if (document.querySelector(".transition3C") !== null) return;
-        if (document.querySelector(".preTransition3C") !== null) return;    
+        if (document.querySelector(".preTransition3C") !== null) return;
     }
 
     // Only Have the version interval for dying light

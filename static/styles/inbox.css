@@ -23,16 +23,6 @@
     src: url("/static/fonts/futurist-bold.otf");
 }
 
-@font-face {
-    font-family: mutantNormal;
-    src: url("/static/fonts/mutant-academy.bb.ttf");
-}
-
-@font-face {
-    font-family: mutantOutline;
-    src: url("/static/fonts/mutant-academy.dc-bb.ttf");
-}
-
 .rightContainerInbox {
     position: absolute;
     left: 30vw;

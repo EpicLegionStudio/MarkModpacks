@@ -11,11 +11,13 @@ window.addEventListener("scroll", function () {
     let scrollPosition = window.scrollY;
     let banner = document.getElementById("banner");
     let bannerHeight = banner.offsetHeight;
-    let lenisScrollValue = lenis.targetScroll;
+    let roundedValue = Math.round(lenis.actualScroll);
+
+    updateScrollbar();
 
     // Hide scrollbar when not scrolling
     function scrollBarToggle() {
-        if (lenis.actualScroll === lenisScrollValue) {
+        if (roundedValue === lenis.targetScroll) {
             scrollBarTrack.style.opacity = "0";
         } else {
             scrollBarTrack.style.opacity = "1";
@@ -176,7 +178,7 @@ window.addEventListener("scroll", function () {
     }
 });
 
-// Gsap Stuff
+// Gsap Stuff -- ParallelXL
 gsap.registerPlugin(ScrollTrigger);
 
 // Scroll to reveal for the Big Intro Heading
@@ -212,7 +214,9 @@ const toggleClass = (el, className, hide) => {
     }
 };
 
-// Pin the heading at the center
+// --------- Parallax Heading ---------
+
+// Pin/unPin the heading at the center while inside the mod section
 const parallaxHeadingContainer = document.querySelector(".parallaxHeadings");
 gsap.to(".parallaxHeadings", {
     scrollTrigger: {
@@ -276,7 +280,7 @@ gsap.to(".modSection", {
     },
 });
 
-// Parallax Images
+// --------- Parallax Images ---------
 const modImages = document.querySelectorAll(".modImageContainer img");
 modImages.forEach((modImg) => {
     gsap.to(modImg, {
@@ -289,18 +293,16 @@ modImages.forEach((modImg) => {
         },
     });
 });
-// --- Custom Scrollbar
 
-// Attach the updateScrollbar function to the scroll event
+// --------- CUSTOM SCROLLBAR ---------
+// Update the thumb according to page scroll progress
 function updateScrollbar() {
     const scrollPercentage = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
     scrollThumb.style.top = `${scrollPercentage}%`;
     scrollThumb.style.transform = `translateY(-${scrollPercentage}%)`;
 }
 
-window.addEventListener("scroll", updateScrollbar);
-
-// Also toggle the class to make it visible
+// Make scrollbar visible only after the banner/hero section
 let scrollTween = gsap.to(scrollThumb, {
     scrollTrigger: {
         trigger: ".blankContainer",
@@ -324,3 +326,16 @@ gsap.to(scrollBarTrack, {
         },
     },
 });
+
+// --------- TEAM SECTION TRANSITION ---------
+
+// let tl = gsap.timline({
+//     scrollTrigger: {
+//         trigger: ".team-section",
+//         start: "top center",
+//         end: "max",
+
+//         scrub: true,
+//         markers: true,
+//     },
+// });

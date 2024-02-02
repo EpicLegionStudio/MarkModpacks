@@ -23,16 +23,6 @@
     src: url("/static/fonts/futurist-bold.otf");
 }
 
-@font-face {
-    font-family: mutantNormal;
-    src: url("/static/fonts/mutant-academy.bb.ttf");
-}
-
-@font-face {
-    font-family: mutantOutline;
-    src: url("/static/fonts/mutant-academy.dc-bb.ttf");
-}
-
 body {
     height: 100vh;
     width: 100vw;
@@ -233,25 +223,70 @@ main.switch .sign-up {
     text-decoration: underline 2px;
 }
 
-.goBack a {
-    color: rgb(233, 209, 173);
-    text-decoration: none;
-}
-
+.goBack:focus,
 .goBack {
-    flex-direction: column;
     position: absolute;
-    top: 2rem;
-    left: 2rem;
-
+    top: 2vw;
+    left: 2vw;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    font-family: "blockFont", sans-serif;
+    font-size: 1.7vw;
     color: rgb(233, 209, 173);
-    font-family: "mutantNormal", sans-serif;
-    font-size: 3em;
+    outline: none;
 }
 
-.goBack:hover {
-    font-family: "mutantOutline", sans-serif;
+/* SVG arrows */
+.arrowContainer {
+    transform: rotate(180deg);
+    width: 1.8vw;
+    margin-right: 0.5em;
+    transition: 0.5s;
 }
+
+path {
+    fill: rgb(233, 209, 173);
+}
+path.one {
+    transition: 0.4s;
+    transform: translateX(-60%);
+}
+
+path.two {
+    transition: 0.5s;
+    transform: translateX(-30%);
+}
+
+.goBack:hover path.three {
+    animation: color_anim 1s infinite 0.2s;
+}
+
+.goBack:hover path.one {
+    transform: translateX(0%);
+    animation: color_anim 1s infinite 0.6s;
+}
+
+.goBack:hover path.two {
+    transform: translateX(0%);
+    animation: color_anim 1s infinite 0.4s;
+}
+
+/* SVG color animations */
+
+@keyframes color_anim {
+    0% {
+        fill: white;
+    }
+    50% {
+        fill: rgb(233, 209, 173);
+    }
+    100% {
+        fill: white;
+    }
+}
+
+/* Form */
 
 input {
     appearance: none;
