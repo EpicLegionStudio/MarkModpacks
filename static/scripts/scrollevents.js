@@ -329,13 +329,20 @@ gsap.to(scrollBarTrack, {
 
 // --------- TEAM SECTION TRANSITION ---------
 
-// let tl = gsap.timline({
-//     scrollTrigger: {
-//         trigger: ".team-section",
-//         start: "top center",
-//         end: "max",
+let tl = gsap.timeline({
+    scrollTrigger: {
+        trigger: ".team-section",
+        start: "top top",
+        end: "+=2500px",
+        pin: true,
+        scrub: 0.1,
+        markers: true,
+    },
+});
 
-//         scrub: true,
-//         markers: true,
-//     },
-// });
+tl.from(".tImg1", { y: "100%", duration: 5 }, "0");
+tl.from(".tImg2", { y: "100%", duration: 4 }, "1");
+tl.from(".tImg3", { y: "100%", duration: 3 }, "2");
+
+// tl.from(".teamRight", { x: 1000 });
+// tl.to(".teamRight", { x: 0 });
