@@ -333,7 +333,7 @@ let tl = gsap.timeline({
     scrollTrigger: {
         trigger: ".team-section",
         start: "top top",
-        end: "+=2000px",
+        end: "+=2500px",
         pin: true,
         scrub: 0.1,
         markers: true,
@@ -347,6 +347,7 @@ tl.from(".tImg3", { y: "100%", duration: 2 }, "2");
 tl.set(".teamRight", { right: 0 });
 
 // Phase 2
-tl.to(".tImg1", { width: 0, duration: 2 }, ">");
-tl.to(".tImg2", { width: 0, duration: 2 }, ">-1.5");
-tl.to(".teamTransitionCover", { height: 0, duration: 2 }, ">-1");
+tl.to(".tImg1", { x: "0", duration: 2 }, "4");
+tl.to(".tImg2", { x: "0", duration: 3 }, "4");
+tl.to(".tImg3", { x: "0", duration: 3 }, "4");
+tl.to(".teamTransitionCover", { height: 0, duration: 1.5 }, "5");
