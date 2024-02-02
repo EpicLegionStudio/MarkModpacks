@@ -241,6 +241,7 @@
     cursor: none;
     position: absolute;
     transform: none;
+    pointer-events: none;
     z-index: 2;
     transition: transform 0.2s ease-in-out;
 }
