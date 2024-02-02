@@ -349,3 +349,4 @@ tl.set(".teamRight", { right: 0 });
 // Phase 2
 tl.to(".tImg1", { width: 0, duration: 2 }, ">");
 tl.to(".tImg2", { width: 0, duration: 2 }, ">-1.5");
+tl.to(".teamTransitionCover", { height: 0, duration: 2 }, ">-1");
