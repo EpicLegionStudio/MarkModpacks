@@ -14,18 +14,14 @@ window.addEventListener("scroll", function () {
     let lenisScrollValue = lenis.targetScroll;
 
     // Hide scrollbar when not scrolling
-    // Function to check if user is scrolling or not by detecting if the scroll value is changing or not
-    function checkValueChange() {
-        if (lenis.targetScroll === lenisScrollValue) {
-            // One Second delay before hiding the scrollBar
-            setTimeout(() => {
-                scrollBarTrack.style.opacity = "0";
-            }, 1000);
+    function scrollBarToggle() {
+        if (lenis.actualScroll === lenisScrollValue) {
+            scrollBarTrack.style.opacity = "0";
         } else {
             scrollBarTrack.style.opacity = "1";
         }
     }
-    setTimeout(checkValueChange, 100);
+    setTimeout(scrollBarToggle, 100);
 
     const secondContainerNav = document.querySelector(".secondContainerNavContainer");
     const midText = document.getElementById("MidText");
@@ -201,7 +197,7 @@ Array.from(headingEl.children).forEach((element) => {
 const toggleClass = (el, className, hide) => {
     setTimeout(() => {
         el.classList.toggle(className);
-    }, 300);
+    }, 100);
 
     if (hide) {
         el.classList.add("hide");
@@ -238,8 +234,8 @@ const parallaxHeading3 = document.querySelector(".parallaxHeading3");
 gsap.to(".modSection", {
     scrollTrigger: {
         trigger: ".modGroup1",
-        start: "top 110%",
-        end: "bottom top",
+        start: "top bottom",
+        end: "bottom bottom",
         scrub: 1,
         onToggle: function (self) {
             if (self.isActive) {
@@ -254,7 +250,7 @@ gsap.to(".modSection", {
     scrollTrigger: {
         trigger: ".modGroup2",
         start: "top bottom",
-        end: "bottom top",
+        end: "bottom bottom",
         scrub: 1,
         onToggle: function (self) {
             if (self.isActive) {
@@ -269,7 +265,7 @@ gsap.to(".modSection", {
     scrollTrigger: {
         trigger: ".modGroup3",
         start: "top bottom",
-        end: "bottom top",
+        end: "bottom bottom",
         scrub: 1,
         onToggle: function (self) {
             if (self.isActive) {
@@ -300,6 +296,7 @@ modImages.forEach((modImg) => {
 function updateScrollbar() {
     const scrollPercentage = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
     scrollThumb.style.top = `${scrollPercentage}%`;
+    scrollThumb.style.transform = `translateY(-${scrollPercentage}%)`;
 }
 
 window.addEventListener("scroll", updateScrollbar);

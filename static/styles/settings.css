@@ -9,11 +9,6 @@
 }
 
 @font-face {
-    font-family: pixelFont;
-    src: url("/static/fonts/pixelFont.ttf");
-}
-
-@font-face {
     font-family: blockFont;
     src: url("/static/fonts/Blockletter.otf");
 }
