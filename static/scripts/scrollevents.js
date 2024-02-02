@@ -336,14 +336,13 @@ let tl = gsap.timeline({
         end: "+=2500px",
         pin: true,
         scrub: 0.1,
-        markers: true,
     },
 });
 
 // Phase 1
 tl.from(".tImg1", { y: "100%", duration: 4 }, "0");
-tl.from(".tImg2", { y: "100%", duration: 3 }, "1");
-tl.from(".tImg3", { y: "100%", duration: 2 }, "2");
+tl.from(".tImg2", { y: "100%", duration: 3.3 }, "0.7");
+tl.from(".tImg3", { y: "100%", duration: 2.6 }, "1.4");
 tl.set(".teamRight", { right: 0 });
 
 // Phase 2
