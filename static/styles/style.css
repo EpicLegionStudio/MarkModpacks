@@ -30,19 +30,6 @@ body::-webkit-scrollbar {
 
     transition: background 0.3s ease-in-out, opacity 400ms ease-in-out;
 }
-/* 
-.scrollBarTrack::after {
-    content: "";
-    display: block;
-    position: absolute;
-    bottom: -5vh;
-    left: 0;
-    background: rgba(48, 76, 96, 0.8);
-    border-radius: 0 0 300px 300px;
-    height: 5vh;
-    width: 100%;
-    transition: background 0.3s ease-in-out, opacity 400ms ease-in-out;
-} */
 
 .scrollBarThumb {
     position: absolute;
@@ -115,11 +102,6 @@ a {
 }
 
 @font-face {
-    font-family: pixelFont;
-    src: url("/static/fonts/pixelFont.ttf");
-}
-
-@font-face {
     font-display: block;
     font-family: blockFont;
     src: url("/static/fonts/Blockletter.otf");
@@ -143,16 +125,6 @@ a {
 @font-face {
     font-family: mutantOutline;
     src: url("/static/fonts/mutant-academy.dc-bb.ttf");
-}
-
-@font-face {
-    font-family: coolvetica;
-    src: url("/static/fonts/coolveticaor.otf");
-}
-
-@font-face {
-    font-family: coolveticaItalics;
-    src: url("/static/fonts/coolveticait.otf");
 }
 
 .loadingScreen {
@@ -502,7 +474,7 @@ a {
 
 .mainTitle3 {
     font-size: 1.4vw;
-    font-family: "pixelFont";
+    font-family: "blockFont";
     display: flex;
     align-items: center;
 
@@ -524,7 +496,6 @@ a {
 
 .mainTitle3 img {
     width: 0.9em;
-    margin-bottom: 0.25rem;
     margin-right: 0.5rem;
 }
 
