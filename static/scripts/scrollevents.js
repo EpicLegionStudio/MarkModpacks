@@ -347,6 +347,7 @@ tl.from(".tImg3", { y: "100%", duration: 2 }, "2");
 tl.set(".teamRight", { right: 0 });
 
 // Phase 2
+// x changes transform: translate3D in css
 tl.to(".tImg1", { x: "0", duration: 2 }, "4");
 tl.to(".tImg2", { x: "0", duration: 3 }, "4");
 tl.to(".tImg3", { x: "0", duration: 3 }, "4");
