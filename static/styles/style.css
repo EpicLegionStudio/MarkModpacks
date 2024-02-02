@@ -395,7 +395,7 @@ a {
     background: inherit;
     height: 100%;
     padding: 0 1.75em 0 2.5em;
-    margin-right: 0.2em;
+    margin-right: 0.3em;
     transition: right 0.6s cubic-bezier(0.5, 0, 0.1, 1);
 }
 
