@@ -234,13 +234,13 @@ SummaryEl.addEventListener("transitioncancel", () => {
 });
 
 function changeDetails(data, firstLoad = false) {
-    if (document.querySelector(".transition3C") !== null) return;
-    if (document.querySelector(".preTransition3C") !== null) return;
     const { selectedOptionIndex, title, summary, downloadText, downloadPage, versionText, prefix = "DL" } = data;
 
     if (!firstLoad) {
         if (selectedOption === selectedOptionIndex) return;
         if (modpackNavIsAnimating) return;
+        if (document.querySelector(".transition3C") !== null) return;
+        if (document.querySelector(".preTransition3C") !== null) return;    
     }
 
     // Only Have the version interval for dying light
