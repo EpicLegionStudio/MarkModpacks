@@ -369,7 +369,6 @@ tl.add(() => {
 // Phase 1
 tl.addLabel("CT");
 tl.to(".teamRight", { y: "-100%", duration: 2 }, "CT");
-tl.to(".teamLeft", { y: "-100%", duration: 3 }, "CT");
 tl.to(".CTsection", { top: "0", duration: 3 }, "CT");
 tl.to(".CTImgContainer", { width: "100%", duration: 3 }, ">");
 // Phase 2
