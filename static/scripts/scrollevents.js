@@ -316,6 +316,10 @@ let scrollTween = gsap.to(scrollThumb, {
 });
 
 // --------- TEAM SECTION TRANSITION ---------
+const profileDot = document.getElementById("profilePaginationDot");
+
+let tlStatus = false;
+
 let tl = gsap.timeline({
     scrollTrigger: {
         trigger: ".team-section",
@@ -323,13 +327,16 @@ let tl = gsap.timeline({
         end: "+=2500px",
         pin: true,
         scrub: 0.1,
+        onToggle: function () {
+            tlStatus = !tlStatus;
+        },
     },
 });
 
 // Phase 1
-tl.from(".tImg1", { y: "100%", duration: 4 }, "0");
-tl.from(".tImg2", { y: "100%", duration: 3.3 }, "0.7");
-tl.from(".tImg3", { y: "100%", duration: 2.7 }, "1.3");
+tl.to(".tImg1", { y: "0", duration: 4 }, "0");
+tl.to(".tImg2", { y: "0", duration: 3.3 }, "0.7");
+tl.to(".tImg3", { y: "0", duration: 2.7 }, "1.3");
 
 tl.add(() => {
     scrollBarTrack.classList.toggle("invisible");
@@ -339,11 +346,16 @@ tl.set(".teamRight", { opacity: 1 }, "4");
 
 // Phase 2
 // x changes transform: translate3D in css
-tl.to(".tImg1", { x: "0", duration: 2 }, "4");
-tl.to(".tImg2", { x: "0", duration: 4 }, "4");
-tl.to(".tImg3", { x: "0", duration: 4.5 }, "4");
+tl.to(".tImg1", { x: "-80%", duration: 2.5 }, "4");
+tl.to(".tImg2", { x: "0", duration: 2.9 }, "4");
+tl.to(".tImg3", { x: "0", duration: 3.7 }, "4");
 
 tl.add(() => {
     scrollBarTrack.classList.toggle("invisible");
 }, "5");
-tl.to(".teamTransitionCover", { height: 0, duration: 1.5 }, "5");
+
+tl.to(".teamTransitionCover", { height: 0, duration: 4 }, "5");
+
+tl.add(() => {
+    profileDot.classList.toggle("invisible");
+}, ">");
