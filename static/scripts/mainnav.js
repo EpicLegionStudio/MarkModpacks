@@ -4,7 +4,6 @@ const titleTabs = document.querySelectorAll(".titleTab");
 const profileTitleContainer = document.querySelector(".profileTitleContainer");
 const menuBars = Array.from(menuIcon.children);
 const settingsTab = document.getElementById("settingsTab");
-const lessMotionTab = document.getElementById("lessMotionTab");
 
 menuIcon.onmouseenter = function () {
     const titleTabsWidth = document.getElementById("titleTabs").clientWidth / document.documentElement.clientWidth * 100;
@@ -72,12 +71,3 @@ titleTabs.forEach((link) => {
 //         document.getElementById("settingsSignIn").classList.toggle("settingsActive");
 //     }
 // });
-
-lessMotionTab.addEventListener("click", function () {
-    lessMotionTab.classList.toggle("titleTabSelected");
-    if (document.querySelector(".titleTabSelected") === null) {
-        document.getElementById("thirdcontainer-transition-light").style.display = "none";
-    } else {
-        document.getElementById("thirdcontainer-transition-light").style.display = "block";
-    }
-});

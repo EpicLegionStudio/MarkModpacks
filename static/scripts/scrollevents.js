@@ -5,7 +5,7 @@ const headingEl = document.querySelector(".introHeading");
 const scrollThumb = document.querySelector(".scrollBarThumb");
 const scrollBarTrack = document.querySelector(".scrollBarTrack");
 
-const lenis = new Lenis();
+// const lenis = new Lenis();
 
 window.addEventListener("scroll", function () {
     let scrollPosition = window.scrollY;

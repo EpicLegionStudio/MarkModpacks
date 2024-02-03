@@ -1,9 +1,10 @@
 let modpackNavIsAnimating = false;
+let lenis;
 
 function init() {
     let loadedEvent = new Event("loaded");
     window.scrollTo(0, 0);
-    const lenis = new Lenis({
+    lenis = new Lenis({
         duration: 2.25,
     });
 
@@ -61,7 +62,7 @@ function init() {
                 };
                 document.getElementById("settingsTab").href = "settings";
                 document.getElementById("commentPFPIMG").src = `https://markpacks.net/api/v1/users/${userId}/profile-pictures`;
-                document.querySelector(".viewMoreIconBackground").style.width = `calc(4.5em + ${document.querySelector(".profileTitleContainer").clientWidth}px)`;
+                menuBackground.style.width = `calc(4.5em + ${profileTitleContainer.clientWidth / document.documentElement.clientWidth * 100}vw)`;
                 document.getElementById("titleTabs").style.right = `calc(1.75em + ${profileTitleContainer.clientWidth + 1}px)`;
                 document.dispatchEvent(loadedEvent);
             } else {
@@ -72,7 +73,7 @@ function init() {
     });
     document.querySelector(".leftSecondContainer").style.filter = "";
     document.querySelector(".secondContainerNavContainer").style.filter = "";
-    document.querySelector(".viewMoreIconBackground").style.width = `calc(4.5em + ${document.querySelector(".profileTitleContainer").clientWidth}px)`;
+    menuBackground.style.width = `calc(4.5em + ${profileTitleContainer.clientWidth / document.documentElement.clientWidth * 100}vw)`;
     document.getElementById("titleTabs").style.right = `calc(1.75em + ${profileTitleContainer.clientWidth + 1}px)`;
     document.querySelector(".loadingScreen").classList.add("hideLoader");
 }
@@ -90,6 +91,20 @@ const slider = document.getElementById("sliderNav");
 slider.addEventListener("mouseleave", function () {
     hoverOption(selectedOption);
 });
+
+const lessMotionTab = document.getElementById("lessMotionTab");
+
+lessMotionTab.addEventListener("click", function () {
+    lessMotionTab.classList.toggle("titleTabSelected");
+    if (document.querySelector(".titleTabSelected") === null) {
+        document.getElementById("thirdcontainer-transition-light").style.display = "none";
+        lenis.options["smoothWheel"] = true;
+    } else {
+        document.getElementById("thirdcontainer-transition-light").style.display = "block";
+        lenis.options["smoothWheel"] = false;
+    }
+});
+
 
 const dataArr = [
     {
