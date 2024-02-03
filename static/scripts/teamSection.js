@@ -1,5 +1,5 @@
 function clickPFPTransition(index, newPFP) {
-    let dot = document.getElementById("profilePaginationLine");
+    let dot = document.getElementById("profilePaginationDot");
     let oldPFP = document.querySelector(".pfpSelected");
     oldPFP.classList.remove("pfpSelected");
     newPFP.classList.add("pfpSelected");

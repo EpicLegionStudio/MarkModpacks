@@ -316,6 +316,8 @@ let scrollTween = gsap.to(scrollThumb, {
 });
 
 // --------- TEAM SECTION TRANSITION ---------
+const profileDot = document.getElementById("profilePaginationDot");
+
 let tl = gsap.timeline({
     scrollTrigger: {
         trigger: ".team-section",
@@ -347,3 +349,7 @@ tl.add(() => {
     scrollBarTrack.classList.toggle("invisible");
 }, "5");
 tl.to(".teamTransitionCover", { height: 0, duration: 1.5 }, "5");
+
+tl.add(() => {
+    profileDot.classList.toggle("invisible");
+}, ">");
