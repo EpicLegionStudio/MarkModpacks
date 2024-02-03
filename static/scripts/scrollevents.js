@@ -372,5 +372,17 @@ tl.to(".CTsection", { top: "0", duration: 4 }, "CT-+2");
 
 // Phase 2
 tl.add(() => {
-    document.querySelector(".CTImgContainer").classList.toggle("fullScreen");
+    document.querySelector(".CTImgContainer").classList.remove("fullScreen");
+    document.getElementById("seeYouText").classList.remove("fullScreen");
 });
+
+tl.to("#seeYouText", { y: "-30%", duration: 1 }, "CT-+2");
+
+tl.to({}, { duration: 1 });
+
+tl.add(() => {
+    document.querySelector(".CTImgContainer").classList.add("fullScreen");
+    document.getElementById("seeYouText").classList.add("fullScreen");
+});
+
+tl.to({}, { duration: 1 });
