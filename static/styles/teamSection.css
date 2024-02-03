@@ -23,15 +23,16 @@
     width: 33.333333vw;
     height: 100%;
     object-fit: cover;
-    object-position: center center;
-    transform: translate3d(0vw, 0%, 0px);
+    object-position: 100% 50%;
+    transition: object-position 0.3s;
+    transform: translate3d(0vw, 100%, 0px);
 }
 
 .teamLeft .tImg2 {
-    transform: translate3d(33.3333333vw, 0%, 0px);
+    transform: translate3d(33.3333333vw, 100%, 0px);
 }
 .teamLeft .tImg3 {
-    transform: translate3d(66.6666666vw, 0%, 0px);
+    transform: translate3d(66.6666666vw, 100%, 0px);
 }
 
 .teamRight {
