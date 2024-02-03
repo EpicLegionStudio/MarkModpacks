@@ -346,9 +346,9 @@ tl.set(".teamRight", { opacity: 1 }, "4");
 
 // Phase 2
 // x changes transform: translate3D in css
-tl.to(".tImg1", { x: "0", objectPosition: "30% 50%", duration: 2 }, "4");
-tl.to(".tImg2", { x: "0", objectPosition: "30% 50%", duration: 3 }, "4");
-tl.to(".tImg3", { x: "0", duration: 4 }, "4");
+tl.to(".tImg1", { x: "-80%", duration: 2.5 }, "4");
+tl.to(".tImg2", { x: "0", duration: 2.9 }, "4");
+tl.to(".tImg3", { x: "0", duration: 3.7 }, "4");
 
 tl.add(() => {
     scrollBarTrack.classList.toggle("invisible");
