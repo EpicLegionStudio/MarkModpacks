@@ -324,7 +324,7 @@ let tl = gsap.timeline({
     scrollTrigger: {
         trigger: ".team-section",
         start: "top top",
-        end: "+=4000px",
+        end: "+=5500px",
         pin: true,
         scrub: 0.1,
     },
