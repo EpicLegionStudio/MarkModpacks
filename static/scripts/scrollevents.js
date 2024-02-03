@@ -17,7 +17,7 @@ window.addEventListener("scroll", function () {
 
     // Hide scrollbar when not scrolling
     function scrollBarToggle() {
-        if (roundedValue === lenis.targetScroll) {
+        if (roundedValue === lenis?.targetScroll) {
             scrollBarTrack.style.opacity = "0";
         } else {
             scrollBarTrack.style.opacity = "1";
@@ -357,7 +357,6 @@ tl.add(() => {
     document.body.classList.toggle("bg-primary");
     document.querySelector(".team-section").classList.toggle("bg-primary");
 }, "7");
-
 //
 //
 // --------- Comments SECTION TRANSITION ---------
@@ -368,7 +367,10 @@ tl.add(() => {
 
 // Phase 1
 tl.addLabel("CT");
-tl.to(".teamRight", { y: "-100%", duration: 3 }, "CT");
-tl.to(".CTsection", { top: "0", duration: 5 }, "CT+=0.3");
-tl.to(".CTImgContainer", { width: "100%", duration: 6 }, ">");
+tl.to(".teamRight", { y: "-100%", duration: 3 }, "CT-+2");
+tl.to(".CTsection", { top: "0", duration: 4 }, "CT-+2");
+
 // Phase 2
+tl.add(() => {
+    document.querySelector(".CTImgContainer").classList.toggle("fullScreen");
+});
