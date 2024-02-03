@@ -324,7 +324,7 @@ let tl = gsap.timeline({
     scrollTrigger: {
         trigger: ".team-section",
         start: "top top",
-        end: "+=3200px",
+        end: "+=4000px",
         pin: true,
         scrub: 0.1,
     },
@@ -368,7 +368,7 @@ tl.add(() => {
 
 // Phase 1
 tl.addLabel("CT");
-tl.to(".teamRight", { y: "-100%", duration: 2 }, "CT");
-tl.to(".CTsection", { top: "0", duration: 3 }, "CT");
-tl.to(".CTImgContainer", { width: "100%", duration: 3 }, ">");
+tl.to(".teamRight", { y: "-100%", duration: 3 }, "CT");
+tl.to(".CTsection", { top: "0", duration: 5 }, "CT+=0.3");
+tl.to(".CTImgContainer", { width: "100%", duration: 6 }, ">");
 // Phase 2
