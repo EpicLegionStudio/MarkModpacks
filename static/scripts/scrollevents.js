@@ -11,7 +11,7 @@ window.addEventListener("scroll", function () {
     let scrollPosition = window.scrollY;
     let banner = document.getElementById("banner");
     let bannerHeight = banner.offsetHeight;
-    let roundedValue = Math.round(lenis.actualScroll);
+    let roundedValue = Math.round(lenis?.actualScroll);
 
     updateScrollbar();
 
@@ -320,18 +320,13 @@ let scrollTween = gsap.to(scrollThumb, {
 
 const profileDot = document.getElementById("profilePaginationDot");
 
-let tlStatus = false;
-
 let tl = gsap.timeline({
     scrollTrigger: {
         trigger: ".team-section",
         start: "top top",
-        end: "+=2600px",
+        end: "+=3200px",
         pin: true,
         scrub: 0.1,
-        onToggle: function () {
-            tlStatus = !tlStatus;
-        },
     },
 });
 
@@ -347,9 +342,9 @@ tl.add(() => {
 tl.set(".teamRight", { opacity: 1 }, "4");
 
 // Phase 2
-tl.to(".tImg1", { x: "-80%", duration: 2.5 }, "4");
-tl.to(".tImg2", { x: "0", duration: 2.9 }, "4");
-tl.to(".tImg3", { x: "0", duration: 3.7 }, "4");
+tl.to(".tImg1", { x: "-80%", duration: 2.7 }, "4");
+tl.to(".tImg2", { x: "0", duration: 3.1 }, "4");
+tl.to(".tImg3", { x: "0", duration: 3.9 }, "4");
 
 tl.add(() => {
     scrollBarTrack.classList.toggle("invisible");
@@ -361,19 +356,20 @@ tl.add(() => {
     profileDot.classList.toggle("hide");
     document.body.classList.toggle("bg-primary");
     document.querySelector(".team-section").classList.toggle("bg-primary");
-}, ">");
+}, "7");
 
 //
 //
 // --------- Comments SECTION TRANSITION ---------
-//
 //
 
 // NOTE: x,y changes transform: translate3D in css
 // NOTE: .to, .from, .set function need these parameters -- func('Element to style', {What to style and duration, ease}, 'When to start')
 
 // Phase 1
-tl.to(".teamRight", { y: "-100%", duration: 3 }, ">");
-tl.to(".teamLeft", { y: "-100%", duration: 6 }, "<");
-
+tl.addLabel("CT");
+tl.to(".teamRight", { y: "-100%", duration: 2 }, "CT");
+tl.to(".teamLeft", { y: "-100%", duration: 3 }, "CT");
+tl.to(".CTsection", { top: "0", duration: 3 }, "CT");
+tl.to(".CTImgContainer", { width: "100%", duration: 3 }, ">");
 // Phase 2
