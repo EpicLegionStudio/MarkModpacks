@@ -24,11 +24,9 @@
     height: 100%;
     object-fit: cover;
     object-position: center center;
-}
-
-.teamLeft .tImg1 {
     transform: translate3d(-0%, 100%, 0px);
 }
+
 .teamLeft .tImg2 {
     transform: translate3d(100%, 100%, 0px);
 }
@@ -43,7 +41,7 @@
     top: 0;
     right: 0;
     opacity: 0;
-    transition: opacity 350ms;
+    transition: opacity 0.3s;
     z-index: -1;
 }
 
@@ -236,7 +234,7 @@
     transform: translateX(-1.5em);
     transition: right 0.2s ease-in-out, background 0.3s;
 }
-#profilePaginationDot.invisible {
+#profilePaginationDot.hide {
     background: transparent;
 }
 
