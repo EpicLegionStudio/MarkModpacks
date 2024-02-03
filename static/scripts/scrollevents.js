@@ -11,13 +11,13 @@ window.addEventListener("scroll", function () {
     let scrollPosition = window.scrollY;
     let banner = document.getElementById("banner");
     let bannerHeight = banner.offsetHeight;
-    let roundedValue = Math.round(lenis.actualScroll);
+    let roundedValue = Math.round(lenis?.actualScroll);
 
     updateScrollbar();
 
     // Hide scrollbar when not scrolling
     function scrollBarToggle() {
-        if (roundedValue === lenis.targetScroll) {
+        if (roundedValue === lenis?.targetScroll) {
             scrollBarTrack.style.opacity = "0";
         } else {
             scrollBarTrack.style.opacity = "1";
@@ -316,20 +316,17 @@ let scrollTween = gsap.to(scrollThumb, {
 });
 
 // --------- TEAM SECTION TRANSITION ---------
-const profileDot = document.getElementById("profilePaginationDot");
+// NOTE: x,y changes transform: translate3D in css
 
-let tlStatus = false;
+const profileDot = document.getElementById("profilePaginationDot");
 
 let tl = gsap.timeline({
     scrollTrigger: {
         trigger: ".team-section",
         start: "top top",
-        end: "+=2500px",
+        end: "+=5500px",
         pin: true,
         scrub: 0.1,
-        onToggle: function () {
-            tlStatus = !tlStatus;
-        },
     },
 });
 
@@ -345,10 +342,9 @@ tl.add(() => {
 tl.set(".teamRight", { opacity: 1 }, "4");
 
 // Phase 2
-// x changes transform: translate3D in css
-tl.to(".tImg1", { x: "-80%", duration: 2.5 }, "4");
-tl.to(".tImg2", { x: "0", duration: 2.9 }, "4");
-tl.to(".tImg3", { x: "0", duration: 3.7 }, "4");
+tl.to(".tImg1", { x: "-80%", duration: 2.7 }, "4");
+tl.to(".tImg2", { x: "0", duration: 3.1 }, "4");
+tl.to(".tImg3", { x: "0", duration: 3.9 }, "4");
 
 tl.add(() => {
     scrollBarTrack.classList.toggle("invisible");
@@ -357,5 +353,24 @@ tl.add(() => {
 tl.to(".teamTransitionCover", { height: 0, duration: 4 }, "5");
 
 tl.add(() => {
-    profileDot.classList.toggle("invisible");
-}, ">");
+    profileDot.classList.toggle("hide");
+    document.body.classList.toggle("bg-primary");
+    document.querySelector(".team-section").classList.toggle("bg-primary");
+}, "7");
+//
+//
+// --------- Comments SECTION TRANSITION ---------
+//
+
+// NOTE: x,y changes transform: translate3D in css
+// NOTE: .to, .from, .set function need these parameters -- func('Element to style', {What to style and duration, ease}, 'When to start')
+
+// Phase 1
+tl.addLabel("CT");
+tl.to(".teamRight", { y: "-100%", duration: 3 }, "CT-+2");
+tl.to(".CTsection", { top: "0", duration: 4 }, "CT-+2");
+
+// Phase 2
+tl.add(() => {
+    document.querySelector(".CTImgContainer").classList.toggle("fullScreen");
+});

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../static/styles/secondContainer.css">
 <link rel="stylesheet" href="../static/styles/othermods.css">
 <link rel="stylesheet" href="../static/styles/teamSection.css">
-<link rel="stylesheet" href="../static/styles/sixthContainer.css">
+<link rel="stylesheet" href="../static/styles/comments.css">
 
 <script defer src="../static/scripts/init.js"></script>
 <script defer src="../static/scripts/modpacknav.js"></script>
@@ -28,6 +28,11 @@
 {% block body %}
 
 <body>
+
+    <div id="circle-cursor">
+        <h1>Download</h1>
+    </div>
+
     <div class="scrollBarTrack invisible">
         <div class="scrollBarThumb"></div>
     </div>
@@ -316,7 +321,7 @@
         <div class="teamLeft">
             <img class="tImg1" src="/static/images/teamimage1.png">
             <img class="tImg2" src="/static/images/teamimage2.png">
-            <img class="tImg3" src="/static/images/teamimage3.png">
+            <img class="tImg3" src="/static/images/teamimage6.png">
         </div>
 
         <div class="teamRight">
@@ -452,18 +457,20 @@
                         <img class="profilePicture" src="../static/images/markPFP.png"
                             onclick="clickPFPTransition(1, this)">
                     </div>
-                    <hr id="profilePaginationDot" class="invisible">
+                    <hr id="profilePaginationDot" class="hide">
                 </div>
             </div>
         </div>
+
+        <section class="CTsection">
+            <div class="CTImgContainer">
+                <img src="../static/images/commentTransition.png">
+            </div>
+        </section>
     </section>
 
-    <div id="circle-cursor">
-        <h1>Download</h1>
-    </div>
-
-    <div class="sixthContainer hideCursor" id="6C">
-
+    <div class="commentSection hideCursor" id="6C">
+        <!-- CT= Comment Transtion -->
         <div class="commentContainer">
             <div class="commentHeading">
                 <h1 class="commentTitle">
