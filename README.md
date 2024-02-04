@@ -1,4 +1,7 @@
-PAGES
+# Mark Modpacks
+
+
+### PAGES
 | route     | description            | state   |
 |-----------|------------------------|---------|
 | /         | redirects to home page | working |
@@ -8,12 +11,48 @@ PAGES
 | /profile  | profile page           | working | <-- swicth verification to api ?
 | /inbox    | Inbox page             | --      |
 | /test     | Testing page           | working |
+<br />
+<br />
 
-----------------------------------------
-meow 
+## Contributors ✨
 
-Thanks to all of our contribs
-https://github.com/DonYall
-https://github.com/Kiro-Kobayashi
-https://github.com/ParallelXL
-https://github.com/shiny0907
+Made by these wonderful people -- Click on profile to check them out
+
+<table>
+  <tbody>
+    <tr>
+      <td align="center" valign="top" width="20%">
+        <a href="https://github.com/shiny0907">
+          <img src="https://avatars.githubusercontent.com/u/76713557?v=4" width="180px;"/>
+          <br />
+          <h1><b>Shiny</b></h1>
+          <p>Lead Manager/Designer</p>
+        </a>
+      </td>
+      <td align="center" valign="top" width="20%">
+        <a href="https://github.com/parallelXL">
+          <img src="https://avatars.githubusercontent.com/u/134038947?v=4" width="180px;"/>
+          <br />
+          <h1><b>ParallelXL</b></h1>
+          <p>FrontEnd Developer</p>
+        </a>
+      </td>
+      <td align="center" valign="top" width="20%">
+        <a href="https://github.com/DonYall">
+          <img src="https://avatars.githubusercontent.com/u/75219427?v=4" width="180px;"/>
+          <br />
+          <h1><b>Don</b></h1>
+          <p>FrontEnd Developer</p>
+        </a>
+      </td>
+       <td align="center" valign="top" width="20%">
+        <a href="https://github.com/Kiro-Kobayashi">
+          <img src="https://avatars.githubusercontent.com/u/150402378?v=4" width="180px;"/>
+          <br />
+          <h1><b>Life</b></h1>
+          <p>BackEnd Developer</p>
+        </a>
+      </td>
+    </tr>
+  </tbody>
+</table>
