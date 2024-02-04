@@ -27,7 +27,7 @@
 #seeYouText {
     position: absolute;
     font-family: "blockFont", sans-serif;
-    font-size: 20vw;
+    font-size: 18.5vw;
     text-align: center;
     left: 0;
     right: 0;
@@ -42,7 +42,7 @@
 }
 
 #seeYouText.fullScreen {
-    top: 44.5vh;
+    top: 48.5vh;
 }
 
 .commentSection {
