@@ -34,7 +34,7 @@
     top: 100vh;
     width: 90vw;
     height: 40vh;
-    color: rgb(11, 31, 50);
+    color: rgb(233, 209, 173);
     margin-left: 5vw;
     margin-right: 5vw;
     transform: translateY(-50%);
@@ -42,7 +42,7 @@
 }
 
 #seeYouText.fullScreen {
-    top: 49vh;
+    top: 50.5vh;
 }
 
 .commentSection {
