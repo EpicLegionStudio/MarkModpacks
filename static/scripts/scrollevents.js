@@ -368,6 +368,9 @@ tl.add(() => {
 // Phase 1
 tl.addLabel("CT");
 tl.to(".teamRight", { y: "-100%", duration: 3 }, "CT-+2");
+tl.to(".teamLeft", { y: "-30%", duration: 5 }, "CT-+2");
+// Adjust y to how much it goes up and duration for speed
+
 tl.to(".CTsection", { top: "0", duration: 4 }, "CT-+2");
 
 // Phase 2
