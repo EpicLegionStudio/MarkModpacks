@@ -38,11 +38,11 @@
     margin-left: 5vw;
     margin-right: 5vw;
     transform: translateY(-50%);
-    transition: top 1s ease-in-out;
+    transition: top 1s 0.2s ease-in-out;
 }
 
 #seeYouText.fullScreen {
-    top: 50.5vh;
+    top: 42vh;
 }
 
 .commentSection {

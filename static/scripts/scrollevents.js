@@ -303,7 +303,7 @@ function updateScrollbar() {
 }
 
 // Make scrollbar visible only after the banner/hero section
-let scrollTween = gsap.to(scrollThumb, {
+gsap.to(scrollThumb, {
     scrollTrigger: {
         trigger: ".blankContainer",
         start: "top top",
@@ -315,8 +315,21 @@ let scrollTween = gsap.to(scrollThumb, {
     },
 });
 
-// --------- TEAM SECTION TRANSITION ---------
-// NOTE: x,y changes transform: translate3D in css
+gsap.to(scrollThumb, {
+    scrollTrigger: {
+        trigger: ".commentContainer",
+        start: "top top",
+        end: "max",
+        scrub: true,
+        onToggle: () => {
+            scrollBarTrack.classList.toggle("invisible");
+        },
+    },
+});
+
+// ---------
+// --------- TEAM SECTION TRANSITION
+// ---------
 
 const profileDot = document.getElementById("profilePaginationDot");
 
@@ -357,15 +370,11 @@ tl.add(() => {
     document.body.classList.toggle("bg-primary");
     document.querySelector(".team-section").classList.toggle("bg-primary");
 }, "7");
-//
-//
-// --------- Comments SECTION TRANSITION ---------
-//
 
-// NOTE: x,y changes transform: translate3D in css
-// NOTE: .to, .from, .set function need these parameters -- func('Element to style', {What to style and duration, ease}, 'When to start')
+// ---------
+// --------- Comments SECTION TRANSITION
+// ---------
 
-// Phase 1
 tl.addLabel("CT");
 tl.to(".teamRight", { y: "-100%", duration: 3 }, "CT-+2");
 tl.to(".teamLeft", { y: "-30%", duration: 5 }, "CT-+2");
@@ -373,19 +382,10 @@ tl.to(".teamLeft", { y: "-30%", duration: 5 }, "CT-+2");
 
 tl.to(".CTsection", { top: "0", duration: 4 }, "CT-+2");
 
-// Phase 2
 tl.add(() => {
-    document.querySelector(".CTImgContainer").classList.remove("fullScreen");
-    document.getElementById("seeYouText").classList.remove("fullScreen");
+    scrollBarTrack.classList.toggle("invisible");
+    document.querySelector(".CTImgContainer").classList.toggle("fullScreen");
+    document.getElementById("seeYouText").classList.toggle("fullScreen");
 });
 
-tl.to("#seeYouText", { y: "-30%", duration: 1 }, "CT-+2");
-
-tl.to({}, { duration: 1 });
-
-tl.add(() => {
-    document.querySelector(".CTImgContainer").classList.add("fullScreen");
-    document.getElementById("seeYouText").classList.add("fullScreen");
-});
-
-tl.to({}, { duration: 1 });
+tl.to({}, { duration: 2 });
