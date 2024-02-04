@@ -441,7 +441,7 @@ a {
 .main-title,
 .sub-title,
 .mainTitle3 {
-    background-image: linear-gradient(45deg, var(--primaryClr), rgb(223, 206, 188));
+    background-image: linear-gradient(45deg, var(--primaryClr), #dfcebc);
     background-size: 100%;
     -webkit-background-clip: text;
     -moz-background-clip: text;
