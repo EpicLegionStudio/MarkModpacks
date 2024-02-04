@@ -11,3 +11,9 @@ PAGES
 
 ----------------------------------------
 meow 
+
+Thanks to all of our contribs
+https://github.com/DonYall
+https://github.com/Kiro-Kobayashi
+https://github.com/ParallelXL
+https://github.com/shiny0907
