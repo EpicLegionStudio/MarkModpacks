@@ -1,4 +1,9 @@
 <a href="https://markpacks.net"><img src="https://github.com/epicyeeto/MarkModpacks/assets/134038947/3ac97809-5ebc-4437-a96b-1006d45010a5" width="100%;"/></a>
+<a href="https://www.curseforge.com/members/markusgamingtwitch/projects">
+![Clicking this will redirect you to my curseforge packs](https://img.shields.io/badge/My-Modpacks-gold?style=for-the-badge&amp;logo=curseforge&amp;logoColor=gold)
+</a>
+<a href="https://discord.gg/epicer">
+![Clicking this banner will redirect you to our discord server](https://img.shields.io/discord/688600971982405701?color=gold&logo=discord&logoColor=gold&style=for-the-badge)
 
 # Mark Modpacks
 ## Description
