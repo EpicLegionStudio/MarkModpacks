@@ -1,6 +1,24 @@
-<a href="https://markpacks.net"><img src="https://github.com/epicyeeto/MarkModpacks/assets/134038947/1046350f-a656-4f66-8c7f-5375a9de0153" width="100%;"/></a>
+<a href="https://markpacks.net"><img src="https://github.com/epicyeeto/MarkModpacks/assets/134038947/3ac97809-5ebc-4437-a96b-1006d45010a5" width="100%;"/></a>
 
 # Mark Modpacks
+## Description
+<h4>This website is dedicated to providing a platform for Minecraft enthusiasts to discover and explore the incredible world of mods curated by Mark. We have carefully crafted this space to showcase the best and most exciting modpacks available for the game.</h4>
+
+
+<br />
+<br />
+
+## Demo/Showcase
+#### You can visit the website here: <a href="https://markpacks.net">Visit 👀</a>
+<br />
+<a href="https://markpacks.net">
+  <img src="https://github.com/epicyeeto/MarkModpacks/assets/134038947/8276b9ea-57e7-4ea0-8cf0-8e9732f261c1" width="40%;"/>
+  <img src="https://github.com/epicyeeto/MarkModpacks/assets/134038947/a9dd9b6e-2a42-463d-9ffb-a789fb2f22bb" width="40%;"/>
+</a>
+
+
+<br />
+<br />
 
 
 ### PAGES 📃
@@ -35,7 +53,7 @@ Made by these wonderful people -- Click on profile to check them out
         <a href="https://github.com/parallelXL">
           <img src="https://avatars.githubusercontent.com/u/134038947?v=4" width="180px;"/>
           <br />
-          <h1><b>ParallelXL</b></h1>
+          <h1><b>Ayan</b></h1>
           <p>Front-end Developer</p>
         </a>
       </td>
