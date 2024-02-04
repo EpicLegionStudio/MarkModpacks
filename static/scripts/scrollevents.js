@@ -342,9 +342,9 @@ tl.add(() => {
 tl.set(".teamRight", { opacity: 1 }, "4");
 
 // Phase 2
-tl.to(".tImg1", { x: "-80%", duration: 2.7 }, "4");
-tl.to(".tImg2", { x: "0", duration: 3.1 }, "4");
-tl.to(".tImg3", { x: "0", duration: 3.9 }, "4");
+tl.to(".tImg1", { x: "0", xPercent: "-80", duration: 2.7 }, "4");
+tl.to(".tImg2", { x: "100%", xPercent: "-100", duration: 3.1 }, "4");
+tl.to(".tImg3", { x: "200%", xPercent: "-200", duration: 3.9 }, "4");
 
 tl.add(() => {
     scrollBarTrack.classList.toggle("invisible");

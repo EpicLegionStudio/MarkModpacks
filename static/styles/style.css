@@ -15,7 +15,7 @@ body {
     -ms-overflow-style: none;
     scrollbar-width: none;
     background-color: var(--secondaryClr);
-    overflow-x: hidden;
+    /* overflow-x: hidden; */
 }
 
 ::-webkit-scrollbar {
@@ -189,7 +189,7 @@ a {
 
 .bannerContainer {
     background-color: hwb(220 5% 89%);
-    width: 100%;
+    width: 100vw;
     height: 100vh;
 }
 
@@ -463,6 +463,7 @@ a {
     position: relative;
     font-size: 3.75vw;
     left: 0.75em;
+    width: 35vw;
     font-family: "blockFont";
     margin-top: -1.7vw;
 }
