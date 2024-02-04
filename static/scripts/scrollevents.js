@@ -303,7 +303,7 @@ function updateScrollbar() {
 }
 
 // Make scrollbar visible only after the banner/hero section
-let scrollTween = gsap.to(scrollThumb, {
+gsap.to(scrollThumb, {
     scrollTrigger: {
         trigger: ".blankContainer",
         start: "top top",
@@ -315,8 +315,21 @@ let scrollTween = gsap.to(scrollThumb, {
     },
 });
 
-// --------- TEAM SECTION TRANSITION ---------
-// NOTE: x,y changes transform: translate3D in css
+gsap.to(scrollThumb, {
+    scrollTrigger: {
+        trigger: ".commentContainer",
+        start: "top top",
+        end: "max",
+        scrub: true,
+        onToggle: () => {
+            scrollBarTrack.classList.toggle("invisible");
+        },
+    },
+});
+
+// ---------
+// --------- TEAM SECTION TRANSITION
+// ---------
 
 const profileDot = document.getElementById("profilePaginationDot");
 
@@ -330,59 +343,52 @@ let tl = gsap.timeline({
     },
 });
 
-// Phase 1
-tl.to(".tImg1", { y: "0", duration: 4 }, "0");
-tl.to(".tImg2", { y: "0", duration: 3.3 }, "0.7");
-tl.to(".tImg3", { y: "0", duration: 2.7 }, "1.3");
+setTimeout(() => {
+    // Phase 1
+    tl.to(".tImg1", { y: "0", duration: 4 }, "0");
+    tl.to(".tImg2", { y: "0", duration: 3.3 }, "0.7");
+    tl.to(".tImg3", { y: "0", duration: 2.7 }, "1.3");
 
-tl.add(() => {
-    scrollBarTrack.classList.toggle("invisible");
-    scrollBarTrack.classList.toggle("light");
-}, "1");
-tl.set(".teamRight", { opacity: 1 }, "4");
+    tl.add(() => {
+        scrollBarTrack.classList.toggle("invisible");
+        scrollBarTrack.classList.toggle("light");
+    }, "1");
+    tl.set(".teamRight", { opacity: 1 }, "4");
 
-// Phase 2
-tl.to(".tImg1", { x: "0", xPercent: "-80", duration: 2.7 }, "4");
-tl.to(".tImg2", { x: "100%", xPercent: "-100", duration: 3.1 }, "4");
-tl.to(".tImg3", { x: "200%", xPercent: "-200", duration: 3.9 }, "4");
+    // Phase 2
+    tl.to(".tImg1", { x: "-80%", duration: 2.7 }, "4");
+    tl.to(".tImg2", { x: "0", duration: 3.1 }, "4");
+    tl.to(".tImg3", { x: "0", duration: 3.9 }, "4");
 
-tl.add(() => {
-    scrollBarTrack.classList.toggle("invisible");
-}, "5");
+    tl.add(() => {
+        scrollBarTrack.classList.toggle("invisible");
+    }, "5");
 
-tl.to(".teamTransitionCover", { height: 0, duration: 4 }, "5");
+    tl.to(".teamTransitionCover", { height: 0, duration: 4 }, "5");
 
-tl.add(() => {
-    profileDot.classList.toggle("hide");
-    document.body.classList.toggle("bg-primary");
-    document.querySelector(".team-section").classList.toggle("bg-primary");
-}, "7");
-//
-//
-// --------- Comments SECTION TRANSITION ---------
-//
+    tl.add(() => {
+        profileDot.classList.toggle("hide");
+        document.body.classList.toggle("bg-primary");
+        document.querySelector(".team-section").classList.toggle("bg-primary");
+    }, "7");
 
-// NOTE: x,y changes transform: translate3D in css
-// NOTE: .to, .from, .set function need these parameters -- func('Element to style', {What to style and duration, ease}, 'When to start')
+    // ---------
+    // --------- Comments SECTION TRANSITION
+    // ---------
 
-// Phase 1
-tl.addLabel("CT");
-tl.to(".teamRight", { y: "-100%", duration: 3 }, "CT-+2");
-tl.to(".CTsection", { top: "0", duration: 4 }, "CT-+2");
+    tl.to({}, { duration: 1 });
+    tl.addLabel("CT");
 
-// Phase 2
-tl.add(() => {
-    document.querySelector(".CTImgContainer").classList.remove("fullScreen");
-    document.getElementById("seeYouText").classList.remove("fullScreen");
-});
-
-tl.to("#seeYouText", { y: "-30%", duration: 1 }, "CT-+2");
-
-tl.to({}, { duration: 1 });
-
-tl.add(() => {
-    document.querySelector(".CTImgContainer").classList.add("fullScreen");
-    document.getElementById("seeYouText").classList.add("fullScreen");
-});
-
-tl.to({}, { duration: 1 });
+    tl.to(".teamRight", { y: "-110%", duration: 5.5 }, "CT2");
+    tl.to(".teamLeft", { y: "-60%", duration: 9 }, "CT2");
+    tl.to(".CTsection", { top: "0", duration: 4 }, "CT2");
+    tl.add(() => {
+        lenis.stop();
+        scrollBarTrack.classList.toggle("invisible");
+        document.querySelector(".CTImgContainer").classList.toggle("fullScreen");
+        document.getElementById("seeYouText").classList.toggle("fullScreen");
+        setTimeout(() => {
+            lenis.start();
+        }, 1200);
+    }, ">");
+}, 1000);
