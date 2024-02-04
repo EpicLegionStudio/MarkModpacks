@@ -53,7 +53,7 @@ Made by these wonderful people -- Click on profile to check them out
         <a href="https://github.com/parallelXL">
           <img src="https://avatars.githubusercontent.com/u/134038947?v=4" width="180px;"/>
           <br />
-          <h1><b>ParallelXL</b></h1>
+          <h1><b>Ayan</b></h1>
           <p>Front-end Developer</p>
         </a>
       </td>
