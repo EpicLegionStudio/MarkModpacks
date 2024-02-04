@@ -439,8 +439,8 @@ setTimeout(() => {
     tl.to({}, { duration: 1 });
     tl.addLabel("CT");
 
-    tl.to(".teamRight", { y: "-100%", duration: 5 }, "CT2");
-    tl.to(".teamLeft", { y: "-60%", duration: 8 }, "CT2");
+    tl.to(".teamRight", { y: "-100%", duration: 5.5 }, "CT2");
+    tl.to(".teamLeft", { y: "-60%", duration: 9 }, "CT2");
     tl.to(".CTsection", { top: "0", duration: 4 }, "CT2");
     tl.add(() => {
         lenis.stop();
