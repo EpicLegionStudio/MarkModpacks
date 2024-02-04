@@ -34,7 +34,7 @@ Made by these wonderful people -- Click on profile to check them out
           <img src="https://avatars.githubusercontent.com/u/134038947?v=4" width="180px;"/>
           <br />
           <h1><b>ParallelXL</b></h1>
-          <p>FrontEnd Developer</p>
+          <p>Front-end Developer</p>
         </a>
       </td>
       <td align="center" valign="top" width="20%">
@@ -42,7 +42,7 @@ Made by these wonderful people -- Click on profile to check them out
           <img src="https://avatars.githubusercontent.com/u/75219427?v=4" width="180px;"/>
           <br />
           <h1><b>Don</b></h1>
-          <p>FrontEnd Developer</p>
+          <p>Front-end Developer</p>
         </a>
       </td>
        <td align="center" valign="top" width="20%">
@@ -50,7 +50,7 @@ Made by these wonderful people -- Click on profile to check them out
           <img src="https://avatars.githubusercontent.com/u/150402378?v=4" width="180px;"/>
           <br />
           <h1><b>Life</b></h1>
-          <p>BackEnd Developer</p>
+          <p>Back-end Developer</p>
         </a>
       </td>
     </tr>
