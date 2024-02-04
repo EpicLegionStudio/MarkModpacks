@@ -27,7 +27,7 @@
 #seeYouText {
     position: absolute;
     font-family: "blockFont", sans-serif;
-    font-size: 24vw;
+    font-size: 20vw;
     text-align: center;
     left: 0;
     right: 0;
@@ -35,7 +35,7 @@
     width: 90vw;
     height: 40vh;
     color: white;
-    margin-left: 5vw; 
+    margin-left: 5vw;
     margin-right: 5vw;
     transform: translateY(-50%);
     transition: top 1s ease-in-out;
