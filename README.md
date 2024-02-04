@@ -2,7 +2,7 @@
 
 # Mark Modpacks
 ## Description
-<h4>This website is dedicated to providing a platform for Minecraft enthusiasts to discover and explore the incredible world of mods curated by Mark. As a passionate front-end web developer and Minecraft enthusiast, Mark has carefully crafted this space to showcase the best and most exciting mods available for the game.</h4>
+<h4>This website is dedicated to providing a platform for Minecraft enthusiasts to discover and explore the incredible world of mods curated by Mark. We have carefully crafted this space to showcase the best and most exciting mods available for the game.</h4>
 
 
 <br />
