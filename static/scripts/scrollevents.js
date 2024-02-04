@@ -375,6 +375,7 @@ setTimeout(() => {
     // ---------
     // --------- Comments SECTION TRANSITION
     // ---------
+
     tl.to({}, { duration: 1 });
     tl.addLabel("CT");
 
@@ -391,3 +392,7 @@ setTimeout(() => {
         }, 1200);
     }, ">");
 }, 1000);
+
+window.addEventListener("resize", () => {
+    tl.seek(0);
+});
