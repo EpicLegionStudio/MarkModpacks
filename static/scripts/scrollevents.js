@@ -389,6 +389,6 @@ setTimeout(() => {
         document.getElementById("seeYouText").classList.toggle("fullScreen");
         setTimeout(() => {
             lenis.start();
-        }, 1200);
+        },);
     }, ">");
-}, 1000);
+}, );
