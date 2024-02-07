@@ -5,8 +5,6 @@ const headingEl = document.querySelector(".introHeading");
 const scrollThumb = document.querySelector(".scrollBarThumb");
 const scrollBarTrack = document.querySelector(".scrollBarTrack");
 
-// const lenis = new Lenis();
-
 window.addEventListener("scroll", function () {
     let scrollPosition = window.scrollY;
     let banner = document.getElementById("banner");
@@ -179,7 +177,7 @@ window.addEventListener("scroll", function () {
 });
 
 // Gsap Stuff -- ParallelXL
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollToPlugin, ScrollTrigger);
 
 // Scroll to reveal for the Big Intro Heading
 Array.from(headingEl.children).forEach((element) => {
@@ -315,18 +313,6 @@ gsap.to(scrollThumb, {
     },
 });
 
-gsap.to(scrollThumb, {
-    scrollTrigger: {
-        trigger: ".commentContainer",
-        start: "top top",
-        end: "max",
-        scrub: true,
-        onToggle: () => {
-            scrollBarTrack.classList.toggle("invisible");
-        },
-    },
-});
-
 // ---------
 // --------- TEAM SECTION TRANSITION
 // ---------
@@ -343,11 +329,15 @@ let tl = gsap.timeline({
     },
 });
 
+gsap.set(".tImg1", { x: "0vw", y: "100%" });
+gsap.set(".tImg2", { x: "33.3333vw", y: "100%" });
+gsap.set(".tImg3", { x: "66.666vw", y: "100%" });
+
 setTimeout(() => {
     // Phase 1
-    tl.to(".tImg1", { y: "0", duration: 4 }, "0");
-    tl.to(".tImg2", { y: "0", duration: 3.3 }, "0.7");
-    tl.to(".tImg3", { y: "0", duration: 2.7 }, "1.3");
+    tl.to(".tImg1", { y: "0%", duration: 4 }, "0");
+    tl.to(".tImg2", { y: "0%", duration: 3.3 }, "0.7");
+    tl.to(".tImg3", { y: "0%", duration: 2.7 }, "1.3");
 
     tl.add(() => {
         scrollBarTrack.classList.toggle("invisible");
@@ -357,14 +347,14 @@ setTimeout(() => {
 
     // Phase 2
     tl.to(".tImg1", { x: "-80%", duration: 2.7 }, "4");
-    tl.to(".tImg2", { x: "0", duration: 3.1 }, "4");
-    tl.to(".tImg3", { x: "0", duration: 3.9 }, "4");
+    tl.to(".tImg2", { x: "0%", duration: 3.1 }, "4");
+    tl.to(".tImg3", { x: "0%", duration: 3.9 }, "4");
 
     tl.add(() => {
         scrollBarTrack.classList.toggle("invisible");
     }, "5");
 
-    tl.to(".teamTransitionCover", { height: 0, duration: 4 }, "5");
+    tl.to(".teamTransitionCover", { y: "100%", duration: 4 }, "5");
 
     tl.add(() => {
         profileDot.classList.toggle("hide");
@@ -376,19 +366,22 @@ setTimeout(() => {
     // --------- Comments SECTION TRANSITION
     // ---------
 
-    tl.to({}, { duration: 1 });
+    tl.to({}, { duration: 0.5 });
     tl.addLabel("CT");
 
-    tl.to(".teamRight", { y: "-110%", duration: 5.5 }, "CT2");
-    tl.to(".teamLeft", { y: "-60%", duration: 9 }, "CT2");
+    tl.to(".teamRight", { y: "-120%", duration: 4 }, "CT2");
+    tl.to(".teamLeft", { y: "-60%", duration: 4 }, "CT2");
+    tl.to(".CTImgContainer", { scaleY: "1.02", duration: 1 }, "CT2");
     tl.to(".CTsection", { top: "0", duration: 4 }, "CT2");
+
     tl.add(() => {
         lenis.stop();
-        scrollBarTrack.classList.toggle("invisible");
         document.querySelector(".CTImgContainer").classList.toggle("fullScreen");
         document.getElementById("seeYouText").classList.toggle("fullScreen");
+
         setTimeout(() => {
             lenis.start();
-        }, 1200);
+        }, 1050);
     }, ">");
+    tl.to({}, { duration: 0.5 });
 }, 1000);

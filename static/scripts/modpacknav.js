@@ -62,7 +62,7 @@ function init() {
                 };
                 document.getElementById("settingsTab").href = "settings";
                 document.getElementById("commentPFPIMG").src = `https://markpacks.net/api/v1/users/${userId}/profile-pictures`;
-                menuBackground.style.width = `calc(4.5em + ${profileTitleContainer.clientWidth / document.documentElement.clientWidth * 100}vw)`;
+                menuBackground.style.width = `calc(4.5em + ${(profileTitleContainer.clientWidth / document.documentElement.clientWidth) * 100}vw)`;
                 document.getElementById("titleTabs").style.right = `calc(1.75em + ${profileTitleContainer.clientWidth + 1}px)`;
                 document.dispatchEvent(loadedEvent);
             } else {
@@ -73,7 +73,7 @@ function init() {
     });
     document.querySelector(".leftSecondContainer").style.filter = "";
     document.querySelector(".secondContainerNavContainer").style.filter = "";
-    menuBackground.style.width = `calc(4.5em + ${profileTitleContainer.clientWidth / document.documentElement.clientWidth * 100}vw)`;
+    menuBackground.style.width = `calc(4.5em + ${(profileTitleContainer.clientWidth / document.documentElement.clientWidth) * 100}vw)`;
     document.getElementById("titleTabs").style.right = `calc(1.75em + ${profileTitleContainer.clientWidth + 1}px)`;
     document.querySelector(".loadingScreen").classList.add("hideLoader");
 }
@@ -104,7 +104,6 @@ lessMotionTab.addEventListener("click", function () {
         lenis.options["smoothWheel"] = false;
     }
 });
-
 
 const dataArr = [
     {
