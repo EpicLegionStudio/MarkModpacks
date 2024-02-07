@@ -177,7 +177,7 @@ window.addEventListener("scroll", function () {
 });
 
 // Gsap Stuff -- ParallelXL
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollToPlugin, ScrollTrigger);
 
 // Scroll to reveal for the Big Intro Heading
 Array.from(headingEl.children).forEach((element) => {
@@ -366,7 +366,7 @@ setTimeout(() => {
         scrollBarTrack.classList.toggle("invisible");
     }, "5");
 
-    tl.to(".teamTransitionCover", { height: 0, duration: 4 }, "5");
+    tl.to(".teamTransitionCover", { height: "0%", duration: 4 }, "5");
 
     tl.add(() => {
         profileDot.classList.toggle("hide");
@@ -386,9 +386,9 @@ setTimeout(() => {
     tl.to(".CTsection", { top: "0", duration: 5.5 }, "CT2");
     tl.add(() => {
         lenis.stop();
-        scrollBarTrack.classList.toggle("invisible");
         document.querySelector(".CTImgContainer").classList.toggle("fullScreen");
         document.getElementById("seeYouText").classList.toggle("fullScreen");
+        gsap.to(window, { scrollTo: { y: "#CTsection" }, duration: 0.2 });
         setTimeout(() => {
             lenis.start();
         }, 1050);
