@@ -439,10 +439,10 @@ setTimeout(() => {
     // --------- Comments SECTION TRANSITION
     // ---------
 
-    tl.to({}, { duration: 1 });
+    tl.to({}, { duration: 0.5 });
     tl.addLabel("CT");
 
-    tl.to(".teamRight", { y: "-150%", duration: 4 }, "CT2");
+    tl.to(".teamRight", { y: "-120%", duration: 4 }, "CT2");
     tl.to(".teamLeft", { y: "-60%", duration: 4 }, "CT2");
     tl.to(".CTsection", { top: "0", duration: 4 }, "CT2");
     tl.add(() => {
@@ -456,5 +456,5 @@ setTimeout(() => {
             lenis.start();
         }, 1050);
     }, ">");
-    tl.to({}, { duration: 0.2 });
+    tl.to({}, { duration: 0.5});
 }, 1000);
