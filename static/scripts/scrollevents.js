@@ -5,8 +5,6 @@ const headingEl = document.querySelector(".introHeading");
 const scrollThumb = document.querySelector(".scrollBarThumb");
 const scrollBarTrack = document.querySelector(".scrollBarTrack");
 
-// const lenis = new Lenis();
-
 window.addEventListener("scroll", function () {
     let scrollPosition = window.scrollY;
     let banner = document.getElementById("banner");
@@ -379,9 +377,9 @@ setTimeout(() => {
     tl.to({}, { duration: 1 });
     tl.addLabel("CT");
 
-    tl.to(".teamRight", { y: "-110%", duration: 5.5 }, "CT2");
-    tl.to(".teamLeft", { y: "-100%", duration: 4 }, "CT2");
-    tl.to(".CTsection", { top: "0", duration: 4 }, "CT2");
+    tl.to(".teamRight", { y: "-150%", duration: 5.5 }, "CT2");
+    tl.to(".teamLeft", { y: "-60%", duration: 5.5 }, "CT2");
+    tl.to(".CTsection", { top: "0", duration: 5.5 }, "CT2");
     tl.add(() => {
         lenis.stop();
         scrollBarTrack.classList.toggle("invisible");
@@ -389,6 +387,7 @@ setTimeout(() => {
         document.getElementById("seeYouText").classList.toggle("fullScreen");
         setTimeout(() => {
             lenis.start();
-        }, 1000);
+        }, 1050);
     }, ">");
-});
+    tl.to({}, { duration: 0.2 });
+}, 1000);
