@@ -355,8 +355,8 @@ setTimeout(() => {
 
     // Phase 2
     tl.to(".tImg1", { x: "-80%", duration: 2.7 }, "4");
-    tl.to(".tImg2", { x: "0", duration: 3.1 }, "4");
-    tl.to(".tImg3", { x: "0", duration: 3.9 }, "4");
+    tl.to(".tImg2", { x: "0%", duration: 3.1 }, "4");
+    tl.to(".tImg3", { x: "0%", duration: 3.9 }, "4");
 
     tl.add(() => {
         scrollBarTrack.classList.toggle("invisible");
