@@ -341,11 +341,15 @@ let tl = gsap.timeline({
     },
 });
 
+gsap.set(".tImg1", { x: "0vw", y: "100%" });
+gsap.set(".tImg2", { x: "33.3333vw", y: "100%" });
+gsap.set(".tImg3", { x: "66.666vw", y: "100%" });
+
 setTimeout(() => {
     // Phase 1
-    tl.to(".tImg1", { y: "0", duration: 4 }, "0");
-    tl.to(".tImg2", { y: "0", duration: 3.3 }, "0.7");
-    tl.to(".tImg3", { y: "0", duration: 2.7 }, "1.3");
+    tl.to(".tImg1", { y: "0%", duration: 4 }, "0");
+    tl.to(".tImg2", { y: "0%", duration: 3.3 }, "0.7");
+    tl.to(".tImg3", { y: "0%", duration: 2.7 }, "1.3");
 
     tl.add(() => {
         scrollBarTrack.classList.toggle("invisible");
