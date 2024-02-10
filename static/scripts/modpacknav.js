@@ -5,8 +5,8 @@ function init() {
     let loadedEvent = new Event("loaded");
     window.scrollTo(0, 0);
     lenis = new Lenis({
-        duraion: 3,
-        wheelMultiplier: 0.7,
+        duraion: 2.8,
+        wheelMultiplier: 0.8,
     });
     /*
      */
