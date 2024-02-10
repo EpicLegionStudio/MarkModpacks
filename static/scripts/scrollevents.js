@@ -383,5 +383,18 @@ setTimeout(() => {
             lenis.start();
         }, 1050);
     }, ">");
+    tl.set(".teamLeft", { opacity: 0 });
     tl.to({}, { duration: 0.5 });
 }, 1000);
+
+gsap.to(".CTImgContainer", {
+    borderRadius: "0 0 4vw 4vw",
+    y: "-50%",
+    scale: 0.96,
+    scrollTrigger: {
+        trigger: ".commentSection",
+        start: "top bottom",
+        end: "top center",
+        scrub: 1,
+    },
+});
