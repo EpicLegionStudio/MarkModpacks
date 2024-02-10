@@ -92,18 +92,18 @@
 .modBox2,
 .modBox6 {
     top: 40vh;
-    left: 70vh;
+    left: 70vw;
 }
 
 .modBox3,
 .modBox7 {
-    bottom: 10vh;
-    right: 10%;
+    top: 52vh;
+    left: 70vw;
 }
 
 .modBox4,
 .modBox8 {
-    bottom: 10vh;
+    top: 52vh;
     left: 30vw;
 }
 

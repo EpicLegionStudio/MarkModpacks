@@ -5,8 +5,11 @@ function init() {
     let loadedEvent = new Event("loaded");
     window.scrollTo(0, 0);
     lenis = new Lenis({
-        duration: 2.25,
+        duraion: 3,
+        wheelMultiplier: 0.7,
     });
+    /*
+     */
 
     function raf(time) {
         lenis.raf(time);

@@ -230,47 +230,56 @@ let modTl = gsap.timeline({
     scrollTrigger: {
         trigger: ".modSection",
         start: "top top",
-        end: "+=3000px",
+        end: "+=4000px",
         pin: true,
         scrub: 0.1,
-        markers: true,
     },
 });
 
 setTimeout(() => {
     modTl.add(() => {
+        if (lenis.direction === "-1") {
+            showNextHeading(3);
+        }
         showNextHeading(0);
     });
     modTl.addLabel("heading1");
     modTl.to(".modBox1", { opacity: 1, duration: "2" }, "heading1+=1");
-    modTl.to(".modBox1", { scale: "2.2", top: "-40vh", left: "-5vw", duration: "6" }, "<");
+    modTl.to(".modBox1", { scale: "2.3", top: "-22vh", left: "-15vw", duration: "10" }, "<");
 
-    modTl.to(".modBox2", { opacity: 1, duration: "2" }, ">-2.5");
-    modTl.to(".modBox2", { scale: "2.2", top: "-100vh", left: "110vw", duration: "6" }, "<");
+    modTl.to(".modBox2", { opacity: 1, duration: "2" }, ">-8");
+    modTl.to(".modBox2", { scale: "2.3", top: "-100vh", left: "110vw", duration: "10" }, "<");
 
-    modTl.to(".modBox3", { opacity: 1, duration: "2" }, ">-2.5");
-    modTl.to(".modBox3", { scale: "2.2", bottom: "-80vh", right: "-5vw", duration: "6" }, "<");
+    modTl.to(".modBox3", { opacity: 1, duration: "2" }, ">-8");
+    modTl.to(".modBox3", { scale: "2.3", top: "110vh", left: "120vw", duration: "11" }, "<");
 
     modTl.add(() => {
         showNextHeading(1);
-    });
-    modTl.addLabel("heading2");
-    modTl.to(".modBox4", { opacity: 1, duration: "2" }, "heading2+=1");
-    modTl.to(".modBox4", { scale: "2.2", bottom: "-80vh", left: "-5vw", duration: "6" }, "<");
+    }, ">-8");
+    modTl.to(".modBox4", { opacity: 1, duration: "2" }, "<");
+    modTl.to(".modBox4", { scale: "2.3", top: "100vh", left: "-20vw", duration: "10" }, "<");
 
-    // modTl.to(".modBox5", { scale: "3", opacity: 1, top: "-100%", y: "-100%", duration: "6" }, ">-2");
+    modTl.to(".modBox5", { opacity: 1, duration: "2" }, ">-7");
+    modTl.to(".modBox5", { scale: "2.3", top: "-22vh", left: "-15vw", duration: "10" }, "<");
 
-    // modTl.to(".modBox6", { scale: "3", opacity: 1, top: "-100%", duration: "6" }, ">-2");
+    modTl.to(".modBox6", { opacity: 1, duration: "2" }, ">-7");
+    modTl.to(".modBox6", { scale: "2.3", top: "-100vh", left: "110vw", duration: "10" }, "<");
 
-    // modTl.add(() => {
-    //     showNextHeading(2);
-    // });
-    // modTl.addLabel("heading3");
-    // modTl.to(".modBox7", { scale: "3", opacity: 1, bottom: "-100%", duration: "6" }, "heading3+=1");
+    modTl.add(() => {
+        showNextHeading(2);
+    }, ">-8");
+    modTl.to(".modBox7", { opacity: 1, duration: "2" }, "<");
+    modTl.to(".modBox7", { scale: "2.3", top: "110vh", left: "120vw", duration: "11" }, "<");
 
-    // modTl.to(".modBox8", { scale: "3", opacity: 1, bottom: "-100%", duration: "6" }, ">-2");
+    modTl.to(".modBox8", { opacity: 1, duration: "2" }, ">-7");
+    modTl.to(".modBox8", { scale: "2.3", top: "100vh", left: "-20vw", duration: "10" }, "<");
 
-    // modTl.to(".modBox9", { scale: "3", opacity: 1, top: "-100%", duration: "6" }, ">-2");
+    modTl.to(".modBox9", { opacity: 1, duration: "2" }, ">-7");
+    modTl.to(".modBox9", { scale: "2.3", top: "-20vh", left: "-15vw", duration: "8" }, "<");
+
+    modTl.add(() => {
+        showNextHeading(3);
+    }, ">-2");
 }, 1000);
 
 // --------- CUSTOM SCROLLBAR ---------
@@ -304,10 +313,9 @@ let tl = gsap.timeline({
     scrollTrigger: {
         trigger: ".team-section",
         start: "top top",
-        end: "+=5300px",
+        end: "+=2500px",
         pin: true,
         scrub: 0.1,
-        markers: true,
     },
 });
 
@@ -371,7 +379,7 @@ setTimeout(() => {
 
 gsap.to(".CTImgContainer", {
     borderRadius: "0 0 4vw 4vw",
-    y: "-50%",
+    y: "-45%",
     scale: 0.96,
     scrollTrigger: {
         trigger: ".commentSection",
