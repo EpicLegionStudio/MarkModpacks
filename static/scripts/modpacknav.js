@@ -5,8 +5,8 @@ function init() {
     let loadedEvent = new Event("loaded");
     window.scrollTo(0, 0);
     lenis = new Lenis({
-        duraion: 2.8,
-        wheelMultiplier: 0.8,
+        duraion: 2,
+        // wheelMultiplier: 0.8,
     });
     /*
      */
@@ -41,7 +41,8 @@ function init() {
     midText.style.transform = "translateY(-50%)";
     document.querySelector(".viewMoreAndProfile").style.top = 0;
     document.querySelector(".secondContainer").style.position = "fixed";
-    document.querySelector(".secondContainerNavContainer").style.position = "fixed";
+    document.querySelector(".secondContainerNavContainer").style.position =
+        "fixed";
     modpackNavIsAnimating = false;
     fetch("api/v1/users/", {
         method: "GET",
@@ -57,16 +58,30 @@ function init() {
                 const username = data.username;
                 const userId = data.user_id;
                 localStorage.setItem("user_id", userId);
-                document.getElementById("profileSignInUsername").innerHTML = username;
-                document.getElementById("ProfilePFP").src = `https://markpacks.net/api/v1/users/${userId}/profile-pictures`;
-                document.getElementById("selfCommentUsername").innerHTML = "Signed in as " + username;
+                document.getElementById("profileSignInUsername").innerHTML =
+                    username;
+                document.getElementById(
+                    "ProfilePFP"
+                ).src = `https://markpacks.net/api/v1/users/${userId}/profile-pictures`;
+                document.getElementById("selfCommentUsername").innerHTML =
+                    "Signed in as " + username;
                 document.getElementById("profileTitle").onclick = function () {
                     window.location.href = "profile";
                 };
                 document.getElementById("settingsTab").href = "settings";
-                document.getElementById("commentPFPIMG").src = `https://markpacks.net/api/v1/users/${userId}/profile-pictures`;
-                menuBackground.style.width = `calc(4.5em + ${(profileTitleContainer.clientWidth / document.documentElement.clientWidth) * 100}vw)`;
-                document.getElementById("titleTabs").style.right = `calc(1.75em + ${profileTitleContainer.clientWidth + 1}px)`;
+                document.getElementById(
+                    "commentPFPIMG"
+                ).src = `https://markpacks.net/api/v1/users/${userId}/profile-pictures`;
+                menuBackground.style.width = `calc(4.5em + ${
+                    (profileTitleContainer.clientWidth /
+                        document.documentElement.clientWidth) *
+                    100
+                }vw)`;
+                document.getElementById(
+                    "titleTabs"
+                ).style.right = `calc(1.75em + ${
+                    profileTitleContainer.clientWidth + 1
+                }px)`;
                 document.dispatchEvent(loadedEvent);
             } else {
                 localStorage.removeItem("user_id");
@@ -76,8 +91,14 @@ function init() {
     });
     document.querySelector(".leftSecondContainer").style.filter = "";
     document.querySelector(".secondContainerNavContainer").style.filter = "";
-    menuBackground.style.width = `calc(4.5em + ${(profileTitleContainer.clientWidth / document.documentElement.clientWidth) * 100}vw)`;
-    document.getElementById("titleTabs").style.right = `calc(1.75em + ${profileTitleContainer.clientWidth + 1}px)`;
+    menuBackground.style.width = `calc(4.5em + ${
+        (profileTitleContainer.clientWidth /
+            document.documentElement.clientWidth) *
+        100
+    }vw)`;
+    document.getElementById("titleTabs").style.right = `calc(1.75em + ${
+        profileTitleContainer.clientWidth + 1
+    }px)`;
     document.querySelector(".loadingScreen").classList.add("hideLoader");
 }
 
@@ -100,10 +121,14 @@ const lessMotionTab = document.getElementById("lessMotionTab");
 lessMotionTab.addEventListener("click", function () {
     lessMotionTab.classList.toggle("titleTabSelected");
     if (document.querySelector(".titleTabSelected") === null) {
-        document.getElementById("thirdcontainer-transition-light").style.display = "none";
+        document.getElementById(
+            "thirdcontainer-transition-light"
+        ).style.display = "none";
         lenis.options["smoothWheel"] = true;
     } else {
-        document.getElementById("thirdcontainer-transition-light").style.display = "block";
+        document.getElementById(
+            "thirdcontainer-transition-light"
+        ).style.display = "block";
         lenis.options["smoothWheel"] = false;
     }
 });
@@ -150,7 +175,8 @@ const dataArr = [
         selectedOptionIndex: 4,
         title: "EPICLY GALAXY",
         summary: `The First, the OG, the Alpha, the Omega, Here is the first ever pack ever made by Mark. Made years ago when Twitch still owned CurseForge. This was a passion project made with my amigo Don (who is helping out the website as well!). Although it got its last update a while ago, you should still try it as it features a ton of things (mainly spacecraft) for 1.12.2. Thank you, everyone.`,
-        downloadPage: "https://www.curseforge.com/minecraft/modpacks/epic-yeeto",
+        downloadPage:
+            "https://www.curseforge.com/minecraft/modpacks/epic-yeeto",
         downloadText: null,
         versionText: "1.12.2",
         prefix: "epic",
@@ -161,8 +187,12 @@ function fetchModpackData() {
     fetch("https://api.modrinth.com/v2/project/dying-light")
         .then((response) => response.json())
         .then((data) => {
-            dataArr[0].downloadText = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
-            dataArr[0].downloadText = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            dataArr[0].downloadText = data.downloads
+                .toString()
+                .replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            dataArr[0].downloadText = data.downloads
+                .toString()
+                .replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
             dataArr[0].versionText = data.game_versions.join(" <br/> ");
             changeDetails(dataArr[0], true);
             init();
@@ -170,28 +200,44 @@ function fetchModpackData() {
     fetch("https://api.cfwidget.com/508176")
         .then((response) => response.json())
         .then((data) => {
-            dataArr[1].downloadText = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
-            dataArr[1].downloadText = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            dataArr[1].downloadText = data.downloads.total
+                .toString()
+                .replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            dataArr[1].downloadText = data.downloads.total
+                .toString()
+                .replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
         });
     fetch("https://api.modrinth.com/v2/project/rinthed")
         .then((response) => response.json())
         .then((data) => {
-            dataArr[2].downloadText = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
-            dataArr[2].downloadText = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            dataArr[2].downloadText = data.downloads
+                .toString()
+                .replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            dataArr[2].downloadText = data.downloads
+                .toString()
+                .replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
             dataArr[2].versionText = data.game_versions.join(" · ");
         });
     fetch("https://api.modrinth.com/v2/project/wild")
         .then((response) => response.json())
         .then((data) => {
-            dataArr[3].downloadText = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
-            dataArr[3].downloadText = data.downloads.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            dataArr[3].downloadText = data.downloads
+                .toString()
+                .replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            dataArr[3].downloadText = data.downloads
+                .toString()
+                .replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
             dataArr[3].versionText = data.game_versions.join(" <br/> ");
         });
     fetch("https://api.cfwidget.com/411167")
         .then((response) => response.json())
         .then((data) => {
-            dataArr[4].downloadText = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
-            dataArr[4].downloadText = data.downloads.total.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            dataArr[4].downloadText = data.downloads.total
+                .toString()
+                .replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+            dataArr[4].downloadText = data.downloads.total
+                .toString()
+                .replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
         });
 }
 
@@ -248,7 +294,15 @@ SummaryEl.addEventListener("transitioncancel", () => {
 });
 
 function changeDetails(data, firstLoad = false) {
-    const { selectedOptionIndex, title, summary, downloadText, downloadPage, versionText, prefix = "DL" } = data;
+    const {
+        selectedOptionIndex,
+        title,
+        summary,
+        downloadText,
+        downloadPage,
+        versionText,
+        prefix = "DL",
+    } = data;
 
     if (!firstLoad) {
         if (selectedOption === selectedOptionIndex) return;
@@ -294,18 +348,28 @@ function changeDetails(data, firstLoad = false) {
         document.querySelector(".border").style.transform = `translateX(0)`;
         setTimeout(() => {
             activeCollection.classList.add("inactiveSoon");
-            document.getElementById(`${prefix}ImageGallery`).classList.add("activeSoon");
-            Array.from(document.querySelectorAll(".imageSelected")).forEach((img) => img.classList.remove("imageSelected"));
+            document
+                .getElementById(`${prefix}ImageGallery`)
+                .classList.add("activeSoon");
+            Array.from(document.querySelectorAll(".imageSelected")).forEach(
+                (img) => img.classList.remove("imageSelected")
+            );
             document.getElementById("i0").classList.add("imageSelected");
             for (let i = 0; i < 5; i++) {
-                pagination.children[i].children[0].src = `../static/images/${prefix + (i + 1)}.png`;
+                pagination.children[i].children[0].src = `../static/images/${
+                    prefix + (i + 1)
+                }.png`;
             }
         }, 300);
         setTimeout(() => {
             pagination.classList.remove("changeModpack");
             activeCollection.style.translate = "";
-            document.getElementById(`${prefix}ImageGallery`).classList.remove("activeSoon");
-            document.getElementById(`${prefix}ImageGallery`).classList.add("activeCollection");
+            document
+                .getElementById(`${prefix}ImageGallery`)
+                .classList.remove("activeSoon");
+            document
+                .getElementById(`${prefix}ImageGallery`)
+                .classList.add("activeCollection");
             activeCollection.classList.remove("inactiveSoon");
             activeCollection.classList.remove("activeCollection");
         }, 1000);
@@ -346,7 +410,9 @@ function changeSelectedImage() {
             if (index < 0) {
                 index = 4;
             }
-        } else if (document.querySelector(".circle:hover").id === "RightArrowCircle") {
+        } else if (
+            document.querySelector(".circle:hover").id === "RightArrowCircle"
+        ) {
             index = selectedMini.id.split("i")[1];
             index++;
             if (index > 4) {
@@ -401,9 +467,13 @@ imageContainer.addEventListener("mousemove", function (e) {
     arrow.style.transform = "scale(1)";
     circle.style.opacity = "1";
     circle.style.transform = "scale(1)";
-    circle.style.left = (e.clientX - rect.left) / scale - circle.offsetWidth / 2 + "px";
-    circle.style.top = (e.clientY - rect.top) / scale - circle.offsetWidth / 2 + "px";
-    otherArrows = document.querySelectorAll(".arrow:not(#" + circle.id.substring(0, circle.id.length - 6) + ")");
+    circle.style.left =
+        (e.clientX - rect.left) / scale - circle.offsetWidth / 2 + "px";
+    circle.style.top =
+        (e.clientY - rect.top) / scale - circle.offsetWidth / 2 + "px";
+    otherArrows = document.querySelectorAll(
+        ".arrow:not(#" + circle.id.substring(0, circle.id.length - 6) + ")"
+    );
     otherArrows.forEach(function (otherArrow) {
         otherArrowParent = document.getElementById(otherArrow.id + "Circle");
         if (otherArrowParent !== null) {
@@ -467,7 +537,8 @@ document.addEventListener("mousemove", function (e) {
     let translateX = Math.max(-20, Math.min(20, xPercent));
     let translateY = Math.max(-15, Math.min(15, yPercent));
 
-    imageGallery.style.transform = "translateX(" + translateX * 5 + "%) translateY(" + translateY + "%)";
+    imageGallery.style.transform =
+        "translateX(" + translateX * 5 + "%) translateY(" + translateY + "%)";
 });
 
 function showNextImage() {
@@ -478,7 +549,8 @@ function showNextImage() {
     if (imageIndex > 4) {
         imageIndex = 0;
     }
-    document.querySelector(".activeCollection").style.translate = -20 * imageIndex + "%";
+    document.querySelector(".activeCollection").style.translate =
+        -20 * imageIndex + "%";
 
     hoveredMini = document.getElementById("i" + imageIndex);
     selectedMini = document.querySelector(".imageSelected");
@@ -500,7 +572,8 @@ function showPreviousImage() {
     if (imageIndex < 0) {
         imageIndex = 4;
     }
-    document.querySelector(".activeCollection").style.translate = -20 * imageIndex + "%";
+    document.querySelector(".activeCollection").style.translate =
+        -20 * imageIndex + "%";
 
     hoveredMini = document.getElementById("i" + imageIndex);
     selectedMini = document.querySelector(".imageSelected");
