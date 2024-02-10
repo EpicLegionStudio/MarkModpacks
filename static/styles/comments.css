@@ -49,6 +49,7 @@
 .commentSection {
     background-color: rgb(244, 239, 236);
     cursor: default;
+    padding-top: 50vh;
 }
 
 input:focus::-webkit-input-placeholder,

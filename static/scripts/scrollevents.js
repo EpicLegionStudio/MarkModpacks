@@ -387,14 +387,25 @@ setTimeout(() => {
     tl.to({}, { duration: 0.5 });
 }, 1000);
 
-gsap.to(".CTImgContainer", {
-    borderRadius: "0 0 4vw 4vw",
-    y: "-50%",
-    scale: 0.96,
+let tl2 = gsap.timeline({
     scrollTrigger: {
         trigger: ".commentSection",
         start: "top bottom",
-        end: "top center",
+        end: "top top",
         scrub: 1,
     },
 });
+
+tl2.to(".CTImgContainer", {
+    borderRadius: "0 0 4vw 4vw",
+    y: "-10%",
+    scale: 0.96,
+});
+
+tl2.to(".CTImgSlow", {
+    y: "10%",
+}, '<');
+
+tl2.to("#seeYouText", {
+    y: "5%",
+}, '<');
