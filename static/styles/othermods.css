@@ -109,8 +109,8 @@
 
 .modImageContainer {
     color: rgb(244, 239, 236);
-    width: 15vw;
-    height: 15vw;
+    width: 20vw;
+    height: 28vw;
     border: 1px solid rgb(45, 45, 45);
     overflow: hidden;
 }
