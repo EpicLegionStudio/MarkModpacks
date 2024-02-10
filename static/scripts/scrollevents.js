@@ -319,12 +319,22 @@ let tl = gsap.timeline({
     },
 });
 
+let tl2 = gsap.timeline({
+    scrollTrigger: {
+        trigger: ".commentSection",
+        start: "top bottom",
+        end: "top top",
+        scrub: 1,
+    },
+});
+
 gsap.set(".tImg1", { x: "0vw", y: "110%" });
 gsap.set(".tImg2", { x: "33.3333vw", y: "110%" });
 gsap.set(".tImg3", { x: "66.666vw", y: "110%" });
 
 setTimeout(() => {
-    // Phase 1
+    // ---------
+    // --------- Team SECTION TRANSITION
     tl.to(".tImg1", { y: "0%", duration: 4 }, "0");
     tl.to(".tImg2", { y: "0%", duration: 3.3 }, "0.7");
     tl.to(".tImg3", { y: "0%", duration: 2.7 }, "1.3");
@@ -334,8 +344,6 @@ setTimeout(() => {
         scrollBarTrack.classList.toggle("light");
     }, "1");
     tl.set(".teamRight", { opacity: 1 }, "4");
-
-    // Phase 2
     tl.to(".tImg1", { x: "-80%", duration: 2.7 }, "4");
     tl.to(".tImg2", { x: "0%", duration: 3.1 }, "4");
     tl.to(".tImg3", { x: "0%", duration: 3.9 }, "4");
@@ -354,7 +362,6 @@ setTimeout(() => {
 
     // ---------
     // --------- Comments SECTION TRANSITION
-    // ---------
 
     tl.to({}, { duration: 0.5 });
     tl.addLabel("CT");
@@ -375,16 +382,10 @@ setTimeout(() => {
     }, ">");
     tl.set(".teamLeft", { opacity: 0 });
     tl.to({}, { duration: 0.5 });
-}, 1000);
 
-gsap.to(".CTImgContainer", {
-    borderRadius: "0 0 4vw 4vw",
-    y: "-45%",
-    scale: 0.96,
-    scrollTrigger: {
-        trigger: ".commentSection",
-        start: "top bottom",
-        end: "top center",
-        scrub: 1,
-    },
-});
+    // ---------
+    // --------- End Of the comment section
+    tl2.to(".CTImgContainer", { borderRadius: "0 0 4vw 4vw", y: "-10%", scale: 0.96 });
+    tl2.to(".CTImgSlow", { y: "10%" }, "<");
+    tl2.to("#seeYouText", { y: "5%" }, "<");
+}, 1000);
