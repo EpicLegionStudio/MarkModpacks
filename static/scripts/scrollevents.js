@@ -230,7 +230,7 @@ let modTl = gsap.timeline({
     scrollTrigger: {
         trigger: ".modSection",
         start: "top top",
-        end: "+=4000px",
+        end: "+=3500px",
         pin: true,
         scrub: 0.1,
     },
@@ -243,43 +243,43 @@ setTimeout(() => {
         }
         showNextHeading(0);
     });
-    modTl.addLabel("heading1");
-    modTl.to(".modBox1", { opacity: 1, duration: "2" }, "heading1+=1");
-    modTl.to(".modBox1", { scale: "2.3", top: "-22vh", left: "-15vw", duration: "10" }, "<");
+    modTl.to(".modBox1", { opacity: 1, duration: "2" });
+    modTl.to(".modBox1", { scale: "2.3", top: "-40vh", left: "-20vw", duration: "10" }, "<");
 
     modTl.to(".modBox2", { opacity: 1, duration: "2" }, ">-8");
     modTl.to(".modBox2", { scale: "2.3", top: "-100vh", left: "110vw", duration: "10" }, "<");
 
     modTl.to(".modBox3", { opacity: 1, duration: "2" }, ">-8");
-    modTl.to(".modBox3", { scale: "2.3", top: "110vh", left: "120vw", duration: "11" }, "<");
+    modTl.to(".modBox3", { scale: "2.3", top: "110vh", left: "125vw", duration: "11" }, "<");
 
     modTl.add(() => {
         showNextHeading(1);
-    }, ">-8");
-    modTl.to(".modBox4", { opacity: 1, duration: "2" }, "<");
+    });
+
+    modTl.to(".modBox4", { opacity: 1, duration: "2" }, ">-2");
     modTl.to(".modBox4", { scale: "2.3", top: "100vh", left: "-20vw", duration: "10" }, "<");
 
     modTl.to(".modBox5", { opacity: 1, duration: "2" }, ">-7");
-    modTl.to(".modBox5", { scale: "2.3", top: "-22vh", left: "-15vw", duration: "10" }, "<");
+    modTl.to(".modBox5", { scale: "2.3", top: "-100vh", left: "-20vw", duration: "10" }, "<");
 
     modTl.to(".modBox6", { opacity: 1, duration: "2" }, ">-7");
-    modTl.to(".modBox6", { scale: "2.3", top: "-100vh", left: "110vw", duration: "10" }, "<");
+    modTl.to(".modBox6", { scale: "2.3", top: "-100vh", left: "125vw", duration: "10" }, "<");
 
     modTl.add(() => {
         showNextHeading(2);
-    }, ">-8");
-    modTl.to(".modBox7", { opacity: 1, duration: "2" }, "<");
-    modTl.to(".modBox7", { scale: "2.3", top: "110vh", left: "120vw", duration: "11" }, "<");
+    });
+    modTl.to(".modBox7", { opacity: 1, duration: "2" }, ">-2");
+    modTl.to(".modBox7", { scale: "2.3", top: "110vh", left: "125vw", duration: "11" }, "<");
 
     modTl.to(".modBox8", { opacity: 1, duration: "2" }, ">-7");
-    modTl.to(".modBox8", { scale: "2.3", top: "100vh", left: "-20vw", duration: "10" }, "<");
+    modTl.to(".modBox8", { scale: "2.3", top: "100vh", left: "-25vw", duration: "10" }, "<");
 
     modTl.to(".modBox9", { opacity: 1, duration: "2" }, ">-7");
-    modTl.to(".modBox9", { scale: "2.3", top: "-20vh", left: "-15vw", duration: "8" }, "<");
+    modTl.to(".modBox9", { scale: "2.3", top: "-25vh", left: "-25vw", duration: "10" }, "<");
 
     modTl.add(() => {
         showNextHeading(3);
-    }, ">-2");
+    });
 }, 1000);
 
 // --------- CUSTOM SCROLLBAR ---------
@@ -313,28 +313,18 @@ let tl = gsap.timeline({
     scrollTrigger: {
         trigger: ".team-section",
         start: "top top",
-        end: "+=2500px",
+        end: "+=5500px",
         pin: true,
         scrub: 0.1,
     },
 });
 
-let tl2 = gsap.timeline({
-    scrollTrigger: {
-        trigger: ".commentSection",
-        start: "top bottom",
-        end: "top top",
-        scrub: 1,
-    },
-});
-
-gsap.set(".tImg1", { x: "0vw", y: "110%" });
-gsap.set(".tImg2", { x: "33.3333vw", y: "110%" });
-gsap.set(".tImg3", { x: "66.666vw", y: "110%" });
+gsap.set(".tImg1", { x: "0vw", y: "100%" });
+gsap.set(".tImg2", { x: "33.3333vw", y: "100%" });
+gsap.set(".tImg3", { x: "66.666vw", y: "100%" });
 
 setTimeout(() => {
-    // ---------
-    // --------- Team SECTION TRANSITION
+    // Phase 1
     tl.to(".tImg1", { y: "0%", duration: 4 }, "0");
     tl.to(".tImg2", { y: "0%", duration: 3.3 }, "0.7");
     tl.to(".tImg3", { y: "0%", duration: 2.7 }, "1.3");
@@ -344,6 +334,8 @@ setTimeout(() => {
         scrollBarTrack.classList.toggle("light");
     }, "1");
     tl.set(".teamRight", { opacity: 1 }, "4");
+
+    // Phase 2
     tl.to(".tImg1", { x: "-80%", duration: 2.7 }, "4");
     tl.to(".tImg2", { x: "0%", duration: 3.1 }, "4");
     tl.to(".tImg3", { x: "0%", duration: 3.9 }, "4");
@@ -362,6 +354,7 @@ setTimeout(() => {
 
     // ---------
     // --------- Comments SECTION TRANSITION
+    // ---------
 
     tl.to({}, { duration: 0.5 });
     tl.addLabel("CT");
@@ -382,10 +375,17 @@ setTimeout(() => {
     }, ">");
     tl.set(".teamLeft", { opacity: 0 });
     tl.to({}, { duration: 0.5 });
-
-    // ---------
-    // --------- End Of the comment section
-    tl2.to(".CTImgContainer", { borderRadius: "0 0 4vw 4vw", y: "-10%", scale: 0.96 });
-    tl2.to(".CTImgSlow", { y: "10%" }, "<");
-    tl2.to("#seeYouText", { y: "5%" }, "<");
 }, 1000);
+
+let tl2 = gsap.timeline({
+    scrollTrigger: {
+        trigger: ".commentSection",
+        start: "top bottom",
+        end: "top top",
+        scrub: 1,
+    },
+});
+
+tl2.to(".CTImgContainer", { borderRadius: "0 0 4vw 4vw", y: "-10%", scale: 0.96 });
+tl2.to(".CTImgSlow", { y: "10%" }, "<");
+tl2.to("#seeYouText", { y: "5%" }, "<");

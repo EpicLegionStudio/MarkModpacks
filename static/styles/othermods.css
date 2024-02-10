@@ -80,37 +80,38 @@
     position: absolute;
     translate: -50% -50%;
     opacity: 0;
+    transform: scale(0.3);
 }
 
 .modBox1,
 .modBox5,
 .modBox9 {
-    top: 40vh;
+    top: 42vh;
     left: 30vw;
 }
 
 .modBox2,
 .modBox6 {
-    top: 40vh;
-    left: 70vw;
+    top: 42vh;
+    left: 60vw;
 }
 
 .modBox3,
 .modBox7 {
-    top: 52vh;
-    left: 70vw;
+    top: 65vh;
+    left: 60vw;
 }
 
 .modBox4,
 .modBox8 {
-    top: 52vh;
+    top: 65vh;
     left: 30vw;
 }
 
 .modImageContainer {
     color: rgb(244, 239, 236);
-    width: 20vw;
-    height: 28vw;
+    width: 18vw;
+    height: 26vw;
     border: 1px solid rgb(45, 45, 45);
     overflow: hidden;
 }
