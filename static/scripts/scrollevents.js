@@ -177,9 +177,9 @@ window.addEventListener("scroll", function () {
 });
 
 // Gsap Stuff -- ParallelXL
-gsap.registerPlugin(ScrollToPlugin, ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger);
 
-// Scroll to reveal for the Big Intro Heading
+// Scroll to reveal for the modSection Intro Heading
 Array.from(headingEl.children).forEach((element) => {
     gsap.to(element, {
         opacity: 1,
@@ -192,105 +192,86 @@ Array.from(headingEl.children).forEach((element) => {
     });
 });
 
-// Toggle Class Functionality Used for parallax Headings
-const toggleClass = (el, className, hide) => {
-    setTimeout(() => {
-        el.classList.toggle(className);
-    }, 100);
+// --------- Mod Section ---------
 
-    if (hide) {
-        el.classList.add("hide");
+const parentDiv = document.querySelector(".parallaxHeadings");
+const words = [
+    ["EXPLORE", "NEW", "DIMENSIONS"],
+    ["CONQUER", "POWERFUL", "BOSSES"],
+    ["REDEFINE", "YOUR", "EXPERIENCE"],
+    ["", "", ""],
+];
+
+const showNextHeading = (number) => {
+    // Hide the current heading
+    Array.from(parentDiv.children)?.forEach((oldHeading) => {
+        oldHeading.classList.add("hide");
+        oldHeading.classList.remove("show");
         setTimeout(() => {
-            el.style.display = "none";
-            el.classList.remove("hide");
-            setTimeout(() => {
-                el.style.display = "flex";
-            }, 100);
-        }, 1000);
-    } else {
-        el.classList.remove("hide");
-    }
+            oldHeading.remove();
+        }, 2000);
+    });
+
+    // Show new heading
+    let newHeading = document.createElement("h1");
+    // Loop through the array and create a div for each word
+    words[number].forEach((word) => {
+        let div = document.createElement("div");
+        div.textContent = word;
+        newHeading.appendChild(div);
+    });
+    parentDiv.appendChild(newHeading);
+    setTimeout(() => {
+        newHeading.classList.add("show");
+    }, 100);
 };
 
-// --------- Parallax Heading ---------
-
-// Pin/unPin the heading at the center while inside the mod section
-const parallaxHeadingContainer = document.querySelector(".parallaxHeadings");
-gsap.to(".parallaxHeadings", {
+let modTl = gsap.timeline({
     scrollTrigger: {
-        trigger: ".parallaxHeadings",
-        start: "center center",
-        endTrigger: ".modSection",
-        end: "bottom bottom",
+        trigger: ".modSection",
+        start: "top top",
+        end: "+=3000px",
         pin: true,
-        pinSpacing: false,
+        scrub: 0.1,
+        markers: true,
     },
 });
 
-// Show different heading per 3 modcards
-const parallaxHeading1 = document.querySelector(".parallaxHeading1");
-const parallaxHeading2 = document.querySelector(".parallaxHeading2");
-const parallaxHeading3 = document.querySelector(".parallaxHeading3");
-
-gsap.to(".modSection", {
-    scrollTrigger: {
-        trigger: ".modGroup1",
-        start: "top bottom",
-        end: "bottom bottom",
-        scrub: 1,
-        onToggle: function (self) {
-            if (self.isActive) {
-                toggleClass(parallaxHeading1, "show1", false);
-            } else {
-                toggleClass(parallaxHeading1, "show1", true);
-            }
-        },
-    },
-});
-gsap.to(".modSection", {
-    scrollTrigger: {
-        trigger: ".modGroup2",
-        start: "top bottom",
-        end: "bottom bottom",
-        scrub: 1,
-        onToggle: function (self) {
-            if (self.isActive) {
-                toggleClass(parallaxHeading2, "show2", false);
-            } else {
-                toggleClass(parallaxHeading2, "show2", true);
-            }
-        },
-    },
-});
-gsap.to(".modSection", {
-    scrollTrigger: {
-        trigger: ".modGroup3",
-        start: "top bottom",
-        end: "bottom bottom",
-        scrub: 1,
-        onToggle: function (self) {
-            if (self.isActive) {
-                toggleClass(parallaxHeading3, "show3", false);
-            } else {
-                toggleClass(parallaxHeading3, "show3", true);
-            }
-        },
-    },
-});
-
-// --------- Parallax Images ---------
-const modImages = document.querySelectorAll(".modImageContainer img");
-modImages.forEach((modImg) => {
-    gsap.to(modImg, {
-        y: "-80px",
-        scrollTrigger: {
-            trigger: modImg,
-            start: "top 70%",
-            end: "bottom 20%",
-            scrub: true,
-        },
+setTimeout(() => {
+    modTl.add(() => {
+        showNextHeading(0);
     });
-});
+    modTl.addLabel("heading1");
+    modTl.to(".modBox1", { opacity: 1, duration: "2" }, "heading1+=1");
+    modTl.to(".modBox1", { scale: "2.2", top: "-40vh", left: "-5vw", duration: "6" }, "<");
+
+    modTl.to(".modBox2", { opacity: 1, duration: "2" }, ">-2.5");
+    modTl.to(".modBox2", { scale: "2.2", top: "-100vh", left: "110vw", duration: "6" }, "<");
+
+    modTl.to(".modBox3", { opacity: 1, duration: "2" }, ">-2.5");
+    modTl.to(".modBox3", { scale: "2.2", bottom: "-80vh", right: "-5vw", duration: "6" }, "<");
+
+    modTl.add(() => {
+        showNextHeading(1);
+    });
+    modTl.addLabel("heading2");
+    modTl.to(".modBox4", { opacity: 1, duration: "2" }, "heading2+=1");
+    modTl.to(".modBox4", { scale: "2.2", bottom: "-80vh", left: "-5vw", duration: "6" }, "<");
+
+    // modTl.to(".modBox5", { scale: "3", opacity: 1, top: "-100%", y: "-100%", duration: "6" }, ">-2");
+
+    // modTl.to(".modBox6", { scale: "3", opacity: 1, top: "-100%", duration: "6" }, ">-2");
+
+    // modTl.add(() => {
+    //     showNextHeading(2);
+    // });
+    // modTl.addLabel("heading3");
+    // modTl.to(".modBox7", { scale: "3", opacity: 1, bottom: "-100%", duration: "6" }, "heading3+=1");
+
+    // modTl.to(".modBox8", { scale: "3", opacity: 1, bottom: "-100%", duration: "6" }, ">-2");
+
+    // modTl.to(".modBox9", { scale: "3", opacity: 1, top: "-100%", duration: "6" }, ">-2");
+}, 1000);
 
 // --------- CUSTOM SCROLLBAR ---------
 // Update the thumb according to page scroll progress
@@ -323,15 +304,16 @@ let tl = gsap.timeline({
     scrollTrigger: {
         trigger: ".team-section",
         start: "top top",
-        end: "+=5500px",
+        end: "+=5300px",
         pin: true,
         scrub: 0.1,
+        markers: true,
     },
 });
 
-gsap.set(".tImg1", { x: "0vw", y: "100%" });
-gsap.set(".tImg2", { x: "33.3333vw", y: "100%" });
-gsap.set(".tImg3", { x: "66.666vw", y: "100%" });
+gsap.set(".tImg1", { x: "0vw", y: "110%" });
+gsap.set(".tImg2", { x: "33.3333vw", y: "110%" });
+gsap.set(".tImg3", { x: "66.666vw", y: "110%" });
 
 setTimeout(() => {
     // Phase 1
