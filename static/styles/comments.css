@@ -25,25 +25,23 @@
     object-fit: cover;
 }
 
-#seeYouText {
+.CTImgContainer #seeYouText {
     position: absolute;
     font-family: "blockFont", sans-serif;
     font-size: 18.25vw;
     text-align: center;
     line-height: 1em;
-    left: 0;
-    right: 0;
-    top: 100vh;
+    bottom: 0%;
     width: 90vw;
     color: rgb(233, 220, 200);
     text-shadow: 5px 5px 5px rgba(0, 0, 0, 0.3);
     margin-left: 5vw;
     margin-right: 5vw;
-    transition: top 1s cubic-bezier(0.5, 0, 0.1, 1);
+    transition: bottom 1s cubic-bezier(0.5, 0, 0.1, 1);
 }
 
-#seeYouText.fullScreen {
-    top: 35vh;
+.CTImgContainer #seeYouText.fullScreen {
+    bottom: 36%;
 }
 
 .commentSection {

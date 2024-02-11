@@ -388,4 +388,4 @@ let tl2 = gsap.timeline({
 
 tl2.to(".CTImgContainer", { borderRadius: "0 0 4vw 4vw", y: "-10%", scale: 0.96 });
 tl2.to(".CTImgSlow", { y: "10%" }, "<");
-tl2.to("#seeYouText", { y: "5%" }, "<");
+tl2.to("#seeYouText", { y: "10%" }, "<");
