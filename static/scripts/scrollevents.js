@@ -382,10 +382,10 @@ let tl2 = gsap.timeline({
         trigger: ".commentSection",
         start: "top bottom",
         end: "top top",
-        scrub: 1,
+        scrub: 0.1,
     },
 });
 
-tl2.to(".CTImgContainer", { borderRadius: "0 0 4vw 4vw", y: "-10%", scale: 0.96 });
+tl2.to(".CTImgContainer", { borderRadius: "0 0 4vw 4vw", scale: 0.96 });
 tl2.to(".CTImgSlow", { y: "10%" }, "<");
 tl2.to("#seeYouText", { y: "10%" }, "<");
