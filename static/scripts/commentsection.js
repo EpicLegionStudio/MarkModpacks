@@ -68,7 +68,7 @@ function addMessage(message, likes) {
         let newUserID = message["user_id"];
         let newLikes = message["total_likes"];
         let newReplies = howManyChildren(message);
-        let pfpSrc = `https://markpacks.net/api/v1/users/${newUserID}/profile-pictures`;
+        let pfpSrc = `api/v1/users/${newUserID}/profile-pictures`;
         let newDate = "&nbsp;" + (ddate.getMonth() + 1) + "/" + ddate.getDate() + "/" + ddate.getFullYear();
         newMessage.classList.add("comment");
         newMessage.classList.add(newMessageID);
@@ -141,9 +141,6 @@ function addMessage(message, likes) {
         let replyButton = likeReplyReportContainer.appendChild(document.createElement("div"));
         replyButton.classList.add("replyButton");
         replyButton.textContent = "REPLY";
-        replyButton.onclick = function () {
-            showReplyField(replyButton);
-        };
         let confirmEditButton = likeReplyReportContainer.appendChild(document.createElement("div"));
         confirmEditButton.classList.add("confirmEditButton");
         confirmEditButton.textContent = "CONFIRM";
@@ -158,29 +155,41 @@ function addMessage(message, likes) {
             cancelEditButtonClicked(commentParagraph, likeReplyReportContainer);
         };
         cancelEditButton.style.display = "none";
-        let replyBox = likeReplyReportContainer.appendChild(document.createElement("input"));
-        replyBox.classList.add("replyBox");
-        replyBox.type = "text";
-        replyBox.placeholder = "Reply Here";
-        replyBox.style.display = "none";
-        let replySubmitButtonRow = likeReplyReportContainer.appendChild(document.createElement("div"));
+        let typeBox = commentBody.appendChild(document.createElement("div"));
+        typeBox.classList.add("typeBox");
+        typeBox.style.display = "none";
+        replyButton.onclick = function () {
+            showReplyField(typeBox);
+        };
+        let replypfpcommentBox = typeBox.appendChild(document.createElement("div"));
+        replypfpcommentBox.classList.add("replypfpcommentBox");
+        let replyPFP = replypfpcommentBox.appendChild(document.createElement("div"));
+        replyPFP.classList.add("replyPFP");
+        replyPFP
+            .appendChild(document.createElement("img"))
+            .setAttribute(
+                "src",
+                userId == undefined || userId == null ? "static/images/beforeSignInCommentPFP.png" : `api/v1/users/${userId}/profile-pictures`
+            );
+        let replyCommentBox = typeBox.appendChild(document.createElement("textarea"));
+        replyCommentBox.classList.add("replyCommentBox");
+        replyCommentBox.placeholder = "Reply Here";
+        let replySubmitButtonRow = typeBox.appendChild(document.createElement("div"));
         replySubmitButtonRow.classList.add("replySubmitButtonRow");
         let replyCancelButton = replySubmitButtonRow.appendChild(document.createElement("input"));
         replyCancelButton.classList.add("replyCancelButton");
         replyCancelButton.type = "button";
         replyCancelButton.value = "Cancel";
-        replyCancelButton.onclick = function () {
-            hideReplyField(replySubmitButtonRow);
-        };
-        replyCancelButton.style.display = "none";
         let replySubmitButton = replySubmitButtonRow.appendChild(document.createElement("input"));
         replySubmitButton.classList.add("replySubmitButton");
         replySubmitButton.type = "button";
         replySubmitButton.value = "Comment";
+        replyCancelButton.onclick = function () {
+            hideReplyField(typeBox);
+        };
         replySubmitButton.onclick = function () {
             writeReply(replySubmitButton, newMessageID);
         };
-        replySubmitButton.style.display = "none";
         let reportButton = likeReplyReportContainer.appendChild(document.createElement("div"));
         reportButton.classList.add("reportButton");
         reportButton.appendChild(document.createElement("img")).setAttribute("src", "static/images/reportButton.png");
@@ -298,9 +307,6 @@ function addReply(index, parent, message, replyOfReply, likes) {
     let replyButton = likeReplyReportContainer.appendChild(document.createElement("div"));
     replyButton.classList.add("replyButton");
     replyButton.textContent = "REPLY";
-    replyButton.onclick = function () {
-        showReplyField(replyButton);
-    };
     let confirmEditButton = likeReplyReportContainer.appendChild(document.createElement("div"));
     confirmEditButton.classList.add("confirmEditButton");
     confirmEditButton.textContent = "CONFIRM";
@@ -315,29 +321,41 @@ function addReply(index, parent, message, replyOfReply, likes) {
         cancelEditButtonClicked(commentParagraph, likeReplyReportContainer);
     };
     cancelEditButton.style.display = "none";
-    let replyBox = likeReplyReportContainer.appendChild(document.createElement("input"));
-    replyBox.classList.add("replyBox");
-    replyBox.type = "text";
-    replyBox.placeholder = "Reply Here";
-    replyBox.style.display = "none";
-    let replySubmitButtonRow = likeReplyReportContainer.appendChild(document.createElement("div"));
+    let typeBox = commentParagraphContainer.appendChild(document.createElement("div"));
+    typeBox.classList.add("typeBox");
+    typeBox.style.display = "none";
+    replyButton.onclick = function () {
+        showReplyField(typeBox);
+    };
+    let replypfpcommentBox = typeBox.appendChild(document.createElement("div"));
+    replypfpcommentBox.classList.add("replypfpcommentBox");
+    let replyPFP = replypfpcommentBox.appendChild(document.createElement("div"));
+    replyPFP.classList.add("replyPFP");
+    replyPFP
+        .appendChild(document.createElement("img"))
+        .setAttribute(
+            "src",
+            userId == undefined || userId == null ? "static/images/beforeSignInCommentPFP.png" : `api/v1/users/${userId}/profile-pictures`
+        );
+    let replyCommentBox = typeBox.appendChild(document.createElement("textarea"));
+    replyCommentBox.classList.add("replyCommentBox");
+    replyCommentBox.placeholder = "Reply Here";
+    let replySubmitButtonRow = typeBox.appendChild(document.createElement("div"));
     replySubmitButtonRow.classList.add("replySubmitButtonRow");
     let replyCancelButton = replySubmitButtonRow.appendChild(document.createElement("input"));
     replyCancelButton.classList.add("replyCancelButton");
     replyCancelButton.type = "button";
     replyCancelButton.value = "Cancel";
-    replyCancelButton.onclick = function () {
-        hideReplyField(replySubmitButtonRow);
-    };
-    replyCancelButton.style.display = "none";
     let replySubmitButton = replySubmitButtonRow.appendChild(document.createElement("input"));
     replySubmitButton.classList.add("replySubmitButton");
     replySubmitButton.type = "button";
     replySubmitButton.value = "Comment";
+    replyCancelButton.onclick = function () {
+        hideReplyField(typeBox);
+    };
     replySubmitButton.onclick = function () {
         writeReply(replySubmitButton, newMessageID);
     };
-    replySubmitButton.style.display = "none";
     let reportButton = likeReplyReportContainer.appendChild(document.createElement("div"));
     reportButton.classList.add("reportButton");
     reportButton.appendChild(document.createElement("img")).setAttribute("src", "static/images/reportButton.png");
@@ -400,27 +418,18 @@ function hideCommentButtons(parentElement) {
     }
 }
 
-function showReplyField(siblingElement) {
-    let replyBox = siblingElement.parentElement.getElementsByClassName("replyBox")[0];
-    let replyCancelButton = siblingElement.parentElement.getElementsByClassName("replyCancelButton")[0];
-    let replySubmitButton = siblingElement.parentElement.getElementsByClassName("replySubmitButton")[0];
-    // hide all other reply fields
-    let replyBoxes = document.getElementsByClassName("replyBox");
-    for (let i = 0; i < replyBoxes.length; i++) {
-        hideReplyField(replyBoxes[i]);
-    }
-    replyBox.style.display = "block";
-    replyCancelButton.style.display = "inline-block";
-    replySubmitButton.style.display = "inline-block";
+function showReplyField(typeBox) {
+    typeBox.style.display = "flex";
+    let likeReplyReportContainer = typeBox.parentElement.getElementsByClassName("likeReplyReportContainer")[0];
+    let replyButton = likeReplyReportContainer.getElementsByClassName("replyButton")[0];
+    replyButton.style.display = "none";
 }
 
-function hideReplyField(siblingElement) {
-    let replyBox = siblingElement.parentElement.getElementsByClassName("replyBox")[0];
-    let replyCancelButton = siblingElement.parentElement.getElementsByClassName("replyCancelButton")[0];
-    let replySubmitButton = siblingElement.parentElement.getElementsByClassName("replySubmitButton")[0];
-    replyBox.style.display = "none";
-    replyCancelButton.style.display = "none";
-    replySubmitButton.style.display = "none";
+function hideReplyField(typeBox) {
+    typeBox.style.display = "none";
+    let likeReplyReportContainer = typeBox.parentElement.getElementsByClassName("likeReplyReportContainer")[0];
+    let replyButton = likeReplyReportContainer.getElementsByClassName("replyButton")[0];
+    replyButton.style.display = "inline-block";
 }
 
 function expandMoreButton(e, moreButton) {
