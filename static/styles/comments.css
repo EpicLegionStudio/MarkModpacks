@@ -229,7 +229,7 @@ input:focus::-moz-placeholder {
 }
 
 .comment.hasReplies {
-    margin-bottom: 0.75em;
+    margin-bottom: 1.25em;
 }
 
 .commentPFP {
@@ -350,8 +350,8 @@ input:focus::-moz-placeholder {
 }
 
 .viewReplies {
-    line-height: 1em;
-    padding-left: 1em;
+    line-height: 0.75em;
+    padding-left: 0.75em;
     font-family: sans-serif;
     font-weight: bolder;
     font-size: 0.75em;
