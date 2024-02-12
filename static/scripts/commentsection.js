@@ -72,6 +72,9 @@ function addMessage(message, likes) {
         let newDate = "&nbsp;" + (ddate.getMonth() + 1) + "/" + ddate.getDate() + "/" + ddate.getFullYear();
         newMessage.classList.add("comment");
         newMessage.classList.add(newMessageID);
+        if (newReplies > 0) {
+            newMessage.classList.add("hasReplies");
+        }
         let commentPFP = newMessage.appendChild(document.createElement("div"));
         commentPFP.classList.add("commentedPFP");
         commentPFP.appendChild(document.createElement("img")).setAttribute("src", pfpSrc);
