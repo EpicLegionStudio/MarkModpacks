@@ -183,14 +183,16 @@ input:focus::-moz-placeholder {
     outline: none;
     height: 1.5em;
     width: 100%;
-    margin: 2em 0em 1.75em 0.5em;
-    border-bottom: 0.15em solid rgb(11, 31, 50);
-    padding: 0.85rem 0.25rem;
+    margin: 2em 0 1.75em 0.5em;
+    border: 0.15em solid #0b1f32;
+    padding: 1rem 0.5rem;
     font-size: 1em;
-    color: rgb(11, 31, 50);
+    color: #0b1f32;
     font-family: sans-serif;
     font-weight: bolder;
     align-self: start;
+    background-color: transparent;
+    border-radius: 1em;
 }
 
 .replyBox {
@@ -427,6 +429,7 @@ input:focus::-moz-placeholder {
     width: 5em;
     align-self: flex-end;
     cursor: pointer;
+    border-radius: 0.75em;
 }
 
 .replyCancelButton:hover {
@@ -449,6 +452,7 @@ input:focus::-moz-placeholder {
     align-self: flex-end;
     border: none;
     cursor: pointer;
+    border-radius: 0.75em;
 }
 
 .replySubmitButton:hover {
