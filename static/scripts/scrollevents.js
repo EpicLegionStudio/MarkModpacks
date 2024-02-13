@@ -138,8 +138,11 @@ window.addEventListener("scroll", function () {
                         imageContainer.style.left = `${3.75 + scrollPercent * (-50 - 3.75)}vw`;
                         imageContainer.style.top = `${6.5625 + scrollPercent * (-12.5 - 6.5625)}vh`;
                     } else {
-                        imageContainer.style.height = `${87.5 / 2 + scrollPercent * (100 - 87.5 / 2)}vh`;
-                        imageContainer.style.top = `${0 + scrollPercent * (-56.25 - 0)}vh`;
+                        //template: ${start} + ${scrollPercent} * (${end} - ${start})
+                        imageContainer.style.height = `${(87.5 / 2) * 0.85 + scrollPercent * (100 - (87.5 / 2) * 0.85)}lvh`;
+                        imageContainer.style.width = `${85 + scrollPercent * (100 - 85)}lvw`;
+                        imageContainer.style.left = `${7.5 + scrollPercent * (0 - 7.5)}lvw`;
+                        imageContainer.style.top = `${0 + scrollPercent * (-(12.5 + 87.5 * 0.5) - 0)}lvh`;
                     }
                     imageContainer.style.borderRadius = `${1.75 - scrollPercent * (1.75 - 0)}vw`;
                     secondContainerElements[0].style.filter = `blur(${scrollPercent * 5}px)`;

@@ -432,8 +432,8 @@
     }
 
     .imageContainer {
-        width: 100%;
-        height: 100%;
+        width: 85%;
+        height: 85%;
         border-radius: 3.5vw;
     }
 
@@ -466,5 +466,14 @@
 
     .pagination {
         scale: 3;
+        margin-bottom: 3.5vw;
+    }
+
+    .pagination a {
+        display: flex;
+    }
+
+    .gallery-image {
+        translate: calc((85vw - 100%) / 2);
     }
 }
