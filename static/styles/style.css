@@ -29,10 +29,10 @@ body {
 .scrollBarTrack {
     position: fixed;
     top: 50%;
-    right: 1.5vw;
+    right: 1.5lvw;
     transform: translateY(-50%);
-    width: 0.6vw;
-    height: 27.5vh;
+    width: 0.6lvw;
+    height: 27.5lvh;
 
     background: rgba(48, 76, 96, 0.8);
     border-radius: 300px;
@@ -46,7 +46,7 @@ body {
     position: absolute;
     left: 0;
     width: 100%;
-    height: 5vh;
+    height: 5lvh;
     border-radius: 300px;
     background: rgba(11, 31, 50, 0.75);
     transition: background 0.3s ease-in-out;
@@ -127,8 +127,8 @@ a {
     display: flex;
     top: 0;
     z-index: 30;
-    width: 100vw;
-    height: 100dvh;
+    width: 100lvw;
+    height: 100lvh;
     background: linear-gradient(#0b1f32, rgb(13, 18, 28));
     align-items: center;
     justify-content: center;
@@ -136,7 +136,7 @@ a {
 }
 
 .loadingScreen.hideLoader {
-    top: -100dvh;
+    top: -100lvh;
 }
 
 .loadingScreenContent {
@@ -147,16 +147,16 @@ a {
 }
 
 .loadingScreenContent img {
-    width: 10vw;
+    width: 10lvw;
 }
 
 .loadingScreenContent h1 {
     font-family: "blockFont", sans-serif;
-    font-size: 9.25vw;
+    font-size: 9.25lvw;
     color: var(--primaryClr);
     opacity: 1;
     display: flex;
-    margin-top: -3.5vw;
+    margin-top: -3.5lvw;
 }
 
 .loadingStatus {
@@ -164,7 +164,7 @@ a {
     position: absolute;
     bottom: 0;
     left: 0;
-    font-size: 2vw;
+    font-size: 2lvw;
     width: 75%;
     display: flex;
     justify-content: end;
@@ -172,8 +172,8 @@ a {
 
 .loadingStatus h2 {
     font-family: "blockFont", sans-serif;
-    font-size: 4vw;
-    margin: 2vh;
+    font-size: 4lvw;
+    margin: 2lvh;
     font-weight: 200;
 }
 
@@ -181,16 +181,16 @@ a {
     position: absolute;
     bottom: 0;
     left: 0;
-    height: 1.5vh;
+    height: 1.5lvh;
     width: 75%;
     background: var(--primaryClr);
-    margin-top: 1vh;
+    margin-top: 1lvh;
 }
 
 .bannerContainer {
     background-color: hwb(220 5% 89%);
     width: 100%;
-    height: 100vh;
+    height: 100lvh;
 }
 
 .slide {
@@ -254,7 +254,7 @@ a {
     display: flex;
     flex-direction: row;
     position: relative;
-    margin-top: 1vw;
+    margin-top: 1lvw;
 }
 
 .viewMoreAndProfile {
@@ -262,11 +262,11 @@ a {
     position: relative;
     margin-left: auto;
     display: flex;
-    margin-right: 2.25vw;
-    margin-top: 1.25vw;
+    margin-right: 2.25lvw;
+    margin-top: 1.25lvw;
     transition: top 1s cubic-bezier(0.5, 0, 0.1, 1);
     transition-delay: 1.6s;
-    font-size: 1vw;
+    font-size: 1lvw;
 }
 
 .viewMoreIconBackground {
@@ -454,21 +454,21 @@ a {
     position: relative;
     line-height: 1em;
     left: 0.25em;
-    font-size: 11.5vw;
+    font-size: 11.5lvw;
     font-family: "blockFont";
-    margin-bottom: -0.5vw;
+    margin-bottom: -0.5lvw;
 }
 
 .sub-title {
     position: relative;
-    font-size: 3.75vw;
+    font-size: 3.75lvw;
     left: 0.75em;
     font-family: "blockFont";
-    margin-top: -1.7vw;
+    margin-top: -1.7lvw;
 }
 
 .mainTitle3 {
-    font-size: 1.4vw;
+    font-size: 1.4lvw;
     font-family: "blockFont";
     display: flex;
     align-items: center;
@@ -496,8 +496,8 @@ a {
 
 .midTextContainer {
     position: fixed;
-    height: 100vh;
-    width: 100vw;
+    height: 100lvh;
+    width: 100lvw;
     top: 0;
     left: 0;
     z-index: 2;
@@ -514,14 +514,14 @@ a {
     max-width: 65%;
     transform: translateY(-50%);
     font-family: "krona one", sans-serif;
-    font-size: 3.5vw;
+    font-size: 3.5lvw;
     font-weight: bold;
     color: rgb(172, 162, 137);
     transition: transform 0.3s ease-in-out;
 }
 
 #MidText2 {
-    top: 100vh;
+    top: 100lvh;
 }
 
 .highlight {
@@ -529,13 +529,13 @@ a {
 }
 
 #circle-cursor {
-    width: 1.75vw;
-    height: 1.75vw;
+    width: 1.75lvw;
+    height: 1.75lvw;
     border-radius: 50%;
     position: fixed;
     top: 0;
     left: 0;
-    transform: translate(-1.75vw, -1.75vw);
+    transform: translate(-1.75lvw, -1.75lvw);
     pointer-events: none;
     background: white;
     mix-blend-mode: difference;
@@ -546,10 +546,10 @@ a {
     justify-content: center;
 }
 #circle-cursor.DownloadCursor {
-    width: 5vw;
-    height: 5vw;
+    width: 5lvw;
+    height: 5lvw;
     mix-blend-mode: normal;
-    transform: scale(3) translate(-1.75vw, -1.75vw);
+    transform: scale(3) translate(-1.75lvw, -1.75lvw);
 }
 #circle-cursor.DownloadCursor h1 {
     opacity: 1;
@@ -558,8 +558,8 @@ a {
 #circle-cursor h1 {
     opacity: 0;
     font-weight: 500;
-    font-size: 0.6vw;
-    letter-spacing: -0.05vw;
+    font-size: 0.6lvw;
+    letter-spacing: -0.05lvw;
     font-family: "Krona one", sans-serif;
 }
 
