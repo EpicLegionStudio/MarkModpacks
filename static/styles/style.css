@@ -14,8 +14,8 @@
 body {
     -ms-overflow-style: none;
     scrollbar-width: none;
-    background-color: var(--secondaryClr);
     overflow-x: hidden;
+    background-color: var(--secondaryClr);
 }
 
 ::-webkit-scrollbar {
@@ -461,6 +461,7 @@ a {
 
 .sub-title {
     position: relative;
+    max-width: 50%;
     font-size: 3.75lvw;
     left: 0.75em;
     font-family: "blockFont";
