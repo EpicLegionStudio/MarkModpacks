@@ -18,8 +18,8 @@ function updateComments(sortBy = "likes", selectedElement = null) {
 }
 
 function updateCommentsLikes(likesArray, sortBy = "likes", selectedElement = null) {
-    // fetch("api/v1/comments/")
-    fetch("https://cors-anywhere.herokuapp.com/https://markpacks.net/api/v1/comments/")
+    fetch("api/v1/comments/")
+        // fetch("https://cors-anywhere.herokuapp.com/https://markpacks.net/api/v1/comments/")
         .then((res) => res.json())
         .then((messages) => {
             let messagesArray = Object.entries(messages).map(([key, value]) => ({
