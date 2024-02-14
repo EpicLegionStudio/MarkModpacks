@@ -19,6 +19,7 @@ function updateComments(sortBy = "likes", selectedElement = null) {
 
 function updateCommentsLikes(likesArray, sortBy = "likes", selectedElement = null) {
     fetch("api/v1/comments/")
+        // fetch("https://cors-anywhere.herokuapp.com/https://markpacks.net/api/v1/comments/")
         .then((res) => res.json())
         .then((messages) => {
             let messagesArray = Object.entries(messages).map(([key, value]) => ({
@@ -171,10 +172,12 @@ function addMessage(message, likes) {
                 "src",
                 userId == undefined || userId == null ? "static/images/beforeSignInCommentPFP.png" : `api/v1/users/${userId}/profile-pictures`
             );
-        let replyCommentBox = typeBox.appendChild(document.createElement("textarea"));
+        let replyForm = typeBox.appendChild(document.createElement("div"));
+        replyForm.classList.add("replyForm");
+        let replyCommentBox = replyForm.appendChild(document.createElement("input"));
         replyCommentBox.classList.add("replyCommentBox");
         replyCommentBox.placeholder = "Reply Here";
-        let replySubmitButtonRow = typeBox.appendChild(document.createElement("div"));
+        let replySubmitButtonRow = replyForm.appendChild(document.createElement("div"));
         replySubmitButtonRow.classList.add("replySubmitButtonRow");
         let replyCancelButton = replySubmitButtonRow.appendChild(document.createElement("input"));
         replyCancelButton.classList.add("replyCancelButton");
@@ -337,7 +340,7 @@ function addReply(index, parent, message, replyOfReply, likes) {
             "src",
             userId == undefined || userId == null ? "static/images/beforeSignInCommentPFP.png" : `api/v1/users/${userId}/profile-pictures`
         );
-    let replyCommentBox = typeBox.appendChild(document.createElement("textarea"));
+    let replyCommentBox = typeBox.appendChild(document.createElement("input"));
     replyCommentBox.classList.add("replyCommentBox");
     replyCommentBox.placeholder = "Reply Here";
     let replySubmitButtonRow = typeBox.appendChild(document.createElement("div"));

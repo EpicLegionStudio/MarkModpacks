@@ -97,8 +97,6 @@ input:focus::-moz-placeholder {
 
 .typeBox {
     display: flex;
-    justify-content: center;
-    align-items: center;
     margin-top: 0.5em;
 }
 
@@ -372,6 +370,7 @@ input:focus::-moz-placeholder {
     width: 2.75em;
     border-radius: 50%;
     margin-left: 0.75em;
+    margin-right: 0.5em;
 }
 
 .collapsed {
@@ -404,19 +403,21 @@ input:focus::-moz-placeholder {
     outline: none;
     height: 1.5em;
     width: 100%;
-    margin-left: 0.5em;
-    border-bottom: 0.15em solid rgb(11, 31, 50);
-    padding: 0.25em;
-    font-size: 1em;
-    color: rgb(11, 31, 50);
+    border: 0.15em solid #0b1f32;
+    padding: 0.5rem 0.25rem;
+    font-size: 0.8em;
+    color: #0b1f32;
     font-family: sans-serif;
     font-weight: bolder;
+    background-color: rgb(217, 217, 217);
+    border-radius: 1em;
 }
 
 .replySubmitButtonRow {
     display: flex;
     justify-content: flex-end;
-    margin-top: -0.25rem;
+    margin-left: 0.5em;
+    margin-top: 0.25rem;
 }
 
 .replyCancelButton {
