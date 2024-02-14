@@ -97,7 +97,6 @@ input:focus::-moz-placeholder {
 
 .typeBox {
     display: flex;
-    margin-top: 0.5em;
 }
 
 #sortBySignIn {
@@ -412,12 +411,12 @@ input:focus::-moz-placeholder {
     font-family: sans-serif;
     font-weight: bolder;
     background-color: transparent;
+    margin-top: 2.875em;
 }
 
 .replySubmitButtonRow {
     display: flex;
     justify-content: flex-end;
-    margin-left: 0.5em;
     margin-top: 0.5rem;
 }
 
