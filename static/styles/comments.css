@@ -409,7 +409,7 @@ input:focus::-moz-placeholder {
     color: #0b1f32;
     font-family: sans-serif;
     font-weight: bolder;
-    background-color: rgb(217, 217, 217);
+    background-color: white;
     border-radius: 1em;
 }
 
