@@ -97,7 +97,6 @@ input:focus::-moz-placeholder {
 
 .typeBox {
     display: flex;
-    margin-top: 0.5em;
 }
 
 #sortBySignIn {
@@ -210,6 +209,7 @@ input:focus::-moz-placeholder {
 #pfpcommentBox {
     display: flex;
     flex-direction: row;
+    margin-bottom: -1.75em;
 }
 
 .commentForm {
@@ -388,12 +388,13 @@ input:focus::-moz-placeholder {
 .replypfpcommentBox {
     display: flex;
     flex-direction: row;
+    align-items: center;
 }
 
 .replyForm {
     display: flex;
     flex-direction: column;
-    margin-top: 1em;
+    margin-top: 2.25em;
     width: 100%;
 }
 
@@ -403,21 +404,19 @@ input:focus::-moz-placeholder {
     outline: none;
     height: 1.5em;
     width: 100%;
-    border: 0.15em solid #0b1f32;
+    border-bottom: 2px solid #0b1f32;
     padding: 0.5rem 0.25rem;
     font-size: 0.8em;
     color: #0b1f32;
     font-family: sans-serif;
     font-weight: bolder;
-    background-color: white;
-    border-radius: 1em;
+    background-color: transparent;
 }
 
 .replySubmitButtonRow {
     display: flex;
     justify-content: flex-end;
-    margin-left: 0.5em;
-    margin-top: 0.25rem;
+    margin-top: 0.5rem;
 }
 
 .replyCancelButton {
