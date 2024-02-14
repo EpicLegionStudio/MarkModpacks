@@ -405,14 +405,13 @@ input:focus::-moz-placeholder {
     outline: none;
     height: 1.5em;
     width: 100%;
-    border: 0.15em solid #0b1f32;
+    border-bottom: 2px solid #0b1f32;
     padding: 0.5rem 0.25rem;
     font-size: 0.8em;
     color: #0b1f32;
     font-family: sans-serif;
     font-weight: bolder;
-    background-color: rgb(255, 254, 252);
-    border-radius: 1em;
+    background-color: transparent;
 }
 
 .replySubmitButtonRow {
