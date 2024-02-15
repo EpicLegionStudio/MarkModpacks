@@ -177,6 +177,9 @@ function addMessage(message, likes) {
         let replyCommentBox = replyForm.appendChild(document.createElement("input"));
         replyCommentBox.classList.add("replyCommentBox");
         replyCommentBox.placeholder = "Reply Here";
+        replyCommentBox.oninput = function () {
+            disableCommentButton(replyCommentBox);
+        };
         let replySubmitButtonRow = replyForm.appendChild(document.createElement("div"));
         replySubmitButtonRow.classList.add("replySubmitButtonRow");
         let replyCancelButton = replySubmitButtonRow.appendChild(document.createElement("input"));
@@ -187,6 +190,7 @@ function addMessage(message, likes) {
         replySubmitButton.classList.add("replySubmitButton");
         replySubmitButton.type = "button";
         replySubmitButton.value = "Comment";
+        replySubmitButton.disabled = true;
         replyCancelButton.onclick = function () {
             hideReplyField(typeBox);
         };
@@ -345,6 +349,9 @@ function addReply(index, parent, message, replyOfReply, likes) {
     let replyCommentBox = replyForm.appendChild(document.createElement("input"));
     replyCommentBox.classList.add("replyCommentBox");
     replyCommentBox.placeholder = "Reply Here";
+    replyCommentBox.oninput = function () {
+        disableCommentButton(replyCommentBox);
+    };
     let replySubmitButtonRow = replyForm.appendChild(document.createElement("div"));
     replySubmitButtonRow.classList.add("replySubmitButtonRow");
     let replyCancelButton = replySubmitButtonRow.appendChild(document.createElement("input"));
@@ -355,6 +362,7 @@ function addReply(index, parent, message, replyOfReply, likes) {
     replySubmitButton.classList.add("replySubmitButton");
     replySubmitButton.type = "button";
     replySubmitButton.value = "Comment";
+    replySubmitButton.disabled = true;
     replyCancelButton.onclick = function () {
         hideReplyField(typeBox);
     };
@@ -533,6 +541,15 @@ function viewRepliesClicked(parentComment) {
     }
     console.log(repliesShown);
     updateComments();
+}
+
+function disableCommentButton(inputField) {
+    let confirmbutton = inputField.parentElement.getElementsByClassName("replySubmitButton")[0];
+    if (inputField.value == "" || inputField.value == null) {
+        confirmbutton.disabled = true;
+    } else {
+        confirmbutton.disabled = false;
+    }
 }
 
 document.addEventListener("loaded", function () {

@@ -465,6 +465,11 @@ input:focus::-moz-placeholder {
     transition: background-color 0s ease-in-out;
 }
 
+.replySubmitButton:disabled {
+    background-color: rgb(178, 178, 178);
+    cursor: not-allowed;
+}
+
 #CancelSubmit {
     display: flex;
     flex-direction: column;
