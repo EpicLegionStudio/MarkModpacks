@@ -503,3 +503,7 @@ input:focus::-moz-placeholder {
 .moreButtonExpanded .dropdown-content {
     display: block;
 }
+
+.commentBody{
+    margin-bottom: 1em;
+}
