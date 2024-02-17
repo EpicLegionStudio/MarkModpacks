@@ -97,6 +97,7 @@ input:focus::-moz-placeholder {
 
 .typeBox {
     display: flex;
+    margin-top: -1em;
 }
 
 #sortBySignIn {
@@ -362,7 +363,7 @@ input:focus::-moz-placeholder {
 .replyCommentContainer {
     display: flex;
     flex-direction: row;
-    padding-top: 0.5em;
+    margin: 0.5em 0;
 }
 
 .replyPFP img {
@@ -370,7 +371,6 @@ input:focus::-moz-placeholder {
     width: 2.75em;
     border-radius: 50%;
     margin-left: 0.75em;
-    margin-right: 0.5em;
 }
 
 .collapsed {
@@ -395,6 +395,7 @@ input:focus::-moz-placeholder {
     display: flex;
     flex-direction: column;
     margin-top: 2.25em;
+    margin-left: 0.5em;
     width: 100%;
 }
 
