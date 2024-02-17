@@ -368,6 +368,7 @@ setTimeout(() => {
     tl.to(".CTsection", { top: "0", duration: 4 }, "CT2");
 
     tl.add(() => {
+        lenis.scrollTo(0, 15000);
         lenis.stop();
         document.querySelector(".CTImgContainer").classList.toggle("fullScreen");
         document.getElementById("seeYouText").classList.toggle("fullScreen");
@@ -391,4 +392,4 @@ let tl2 = gsap.timeline({
 
 tl2.to(".CTImgContainer", { borderRadius: "0 0 4vw 4vw", scale: 0.96 });
 tl2.to(".CTImgSlow", { y: "25%" }, "<");
-tl2.to("#seeYouText", { y: "40%" }, "<");
+tl2.to("#seeYouText", { y: "20%" }, "<");
