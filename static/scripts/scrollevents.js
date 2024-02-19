@@ -365,4 +365,4 @@ let tl2 = gsap.timeline({
 // prettier-ignore
 tl2.to(".CTImgContainer", { borderRadius: "0 0 4vw 4vw", scale: 0.96 })
    .to(".CTImgSlow", { y: "25%" }, "<")
-   .to("#seeYouText", { y: "0%" }, "<");
+   .to("#seeYouText", { y: "-40%" }, "<");
