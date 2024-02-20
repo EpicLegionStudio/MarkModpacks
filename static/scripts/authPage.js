@@ -121,6 +121,8 @@ signInForm.addEventListener("submit", function (event) {
         console.log(res);
         if (res.status === 200) {
             window.location.href = "/home";
+        } else if (res.status === 500) {
+            alert("Internal server error");
         } else {
             res.text().then((text) => {
                 alert(text);
