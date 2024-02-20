@@ -1,4 +1,4 @@
-from flask import Blueprint, session, request, current_app
+from flask import Blueprint, jsonify, session, request, current_app
 import psycopg2
 import psycopg2.extras
 import hashlib
@@ -29,9 +29,9 @@ def login():
                 RESTRICTED = ("salt", "hash")
                 return_val = {key:user[key] for key in user if key not in RESTRICTED}
             else:
-                return_val ="Wrong password/user"
+                return_val = jsonify({"error": "Invalid username or password"}, 401)
     conn.close()
-    return return_val 
+    return return_val
 
 @bp.delete("/logout")
 def logout():

@@ -119,6 +119,13 @@ signInForm.addEventListener("submit", function (event) {
         body: form,
     }).then((res) => {
         console.log(res);
-        window.location.href = "/home";
+        if (res.status === 200) {
+            window.location.href = "/home";
+        } else {
+            res.text().then((text) => {
+                alert(text);
+                form.delete("password");
+            });
+        }
     });
 });
