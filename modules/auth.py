@@ -21,7 +21,7 @@ def login():
             )
             user = curs.fetchone()
             if user is None:
-                return_val = jsonify({"error": "Invalid username"}, 401)
+                return_val = jsonify({"error": "Invalid username"}), 401
             else:
                 salt = eval(user["salt"])
                 hash = str(hashlib.pbkdf2_hmac("sha256", password, salt, 500000))
@@ -32,7 +32,7 @@ def login():
                     RESTRICTED = ("salt", "hash")
                     return_val = {key:user[key] for key in user if key not in RESTRICTED}
                 else:
-                    return_val = jsonify({"error": "Incorrect username or password"}, 401)
+                    return_val = jsonify({"error": "Incorrect username or password"}), 401
     conn.close()
     return return_val
 
