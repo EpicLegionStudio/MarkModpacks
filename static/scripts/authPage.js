@@ -125,8 +125,8 @@ signInForm.addEventListener("submit", function (event) {
             alert("Internal server error");
         } else {
             res.json().then((data) => {
+                document.getElementById("LoginPassword").value = "";
                 alert(data.error);
-                form.delete("password");
             });
         }
     });
