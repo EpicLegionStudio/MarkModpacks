@@ -124,8 +124,8 @@ signInForm.addEventListener("submit", function (event) {
         } else if (res.status === 500) {
             alert("Internal server error");
         } else {
-            res.text().then((text) => {
-                alert(text);
+            res.json().then((data) => {
+                alert(data.message);
                 form.delete("password");
             });
         }
