@@ -165,7 +165,9 @@ a {
     bottom: 0;
     left: 0;
     font-size: 2lvw;
-    width: 75%;
+
+    /* Change width using JS */
+    width: 100%;
     display: flex;
     justify-content: end;
 }
@@ -182,7 +184,9 @@ a {
     bottom: 0;
     left: 0;
     height: 1.5lvh;
-    width: 75%;
+
+    /* Change width using JS */
+    width: 100%;
     background: var(--primaryClr);
     margin-top: 1lvh;
 }

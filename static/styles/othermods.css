@@ -68,14 +68,16 @@
 .modBox1,
 .modBox5,
 .modBox9 {
-    top: 30%;
+    top: 50%;
     left: 30%;
+    transform: translate3d(0, -105%, 0);
 }
 
 .modBox2,
 .modBox6 {
-    top: 30%;
+    top: 50%;
     left: 62%;
+    transform: translate3d(0, -105%, 0);
 }
 
 .modBox3,
@@ -107,7 +109,7 @@
 .modCard h1 {
     font-family: "blockFont", sans-serif;
     color: rgb(244, 239, 236);
-    font-size: 1.2vw;
+    font-size: 0.4vw;
     margin: 0.05em 0.2em;
     white-space: nowrap;
 }

@@ -9,19 +9,17 @@ window.addEventListener("scroll", function () {
     let scrollPosition = window.scrollY;
     let banner = document.getElementById("banner");
     let bannerHeight = banner.offsetHeight;
-    let roundedValue = Math.round(lenis?.actualScroll);
-
     updateScrollbar();
 
     // Hide scrollbar when not scrolling
     function scrollBarToggle() {
-        if (roundedValue === lenis?.targetScroll) {
+        if (lenis?.actualScroll === lenis?.targetScroll) {
             scrollBarTrack.style.opacity = "0";
         } else {
             scrollBarTrack.style.opacity = "1";
         }
     }
-    setTimeout(scrollBarToggle, 100);
+    setTimeout(scrollBarToggle, 200);
 
     const secondContainerNav = document.querySelector(".secondContainerNavContainer");
     const midText = document.getElementById("MidText");
@@ -203,67 +201,89 @@ let modTl = gsap.timeline({
     scrollTrigger: {
         trigger: ".modSection",
         start: "top top",
-        end: "+=6000px",
+        end: "+=8000px",
         pin: true,
         scrub: 0.1,
     },
 });
 
+const animations = {
+    opacity: { opacity: 1, duration: 1.2 },
+    fontSize: { fontSize: "1.6vw", duration: 5 },
+
+    hideHeading: { y: "-100%", duration: 1.5 },
+    showHeading: { y: "100%", duration: 1.5 },
+
+    toTopLeft: { width: "38vw", height: "42vw", top: "0%", left: "0%", x: "-100%", y: "-100%", duration: 10 },
+    toTopRight: { width: "38vw", height: "42vw", top: "0%", left: "100%", y: "-100%", duration: 10 },
+    toBottomRight: { width: "38vw", height: "42vw", top: "100%", left: "100%", duration: 10 },
+    toBottomLeft: { width: "38vw", height: "42vw", top: "100%", left: "0%", x: "-100%", duration: 10 },
+};
+
 setTimeout(() => {
     modTl
         .add(() => {
-            document.body.style.background = "rgb(14 13 13)";
+            gsap.set("body", { background: "#0e0d0d" });
         })
-        .from(".div1", { y: "100%", duration: 1.5 })
-        .from(".div2", { y: "100%", duration: 1.5 }, "<+0.2")
-        .from(".div3", { y: "100%", duration: 1.5 }, "<+0.2")
+        .from(".div1", animations.showHeading)
+        .from(".div2", animations.showHeading, "<+0.2")
+        .from(".div3", animations.showHeading, "<+0.2")
 
-        .to(".modBox1", { opacity: 1, duration: 1 })
-        .to(".modBox1", { width: "38vw", height: "42vw", top: "0%", left: "0%", x: "-100%", y: "-100%", duration: 10 }, "<")
+        .to(".modBox1", animations.opacity)
+        .to(".modBox1 h1", animations.fontSize, "<")
+        .to(".modBox1", animations.toTopLeft, "<")
 
-        .to(".modBox2", { opacity: 1, duration: 1 }, ">-7")
-        .to(".modBox2", { width: "38vw", height: "42vw", top: "0%", left: "100%", y: "-100%", duration: 10 }, "<")
+        .to(".modBox2", animations.opacity, ">-7")
+        .to(".modBox2 h1", animations.fontSize, "<")
+        .to(".modBox2", animations.toTopRight, "<")
 
-        .to(".modBox3", { opacity: 1, duration: 1 }, ">-5")
-        .to(".modBox3", { width: "38vw", height: "42vw", top: "100%", left: "100%", duration: 10 }, "<")
+        .to(".modBox3", animations.opacity, ">-5")
+        .to(".modBox3 h1", animations.fontSize, "<")
+        .to(".modBox3", animations.toBottomRight, "<")
 
-        .to(".div1", { y: "-100%", duration: 1.5 }, ">-5")
-        .to(".div2", { y: "-100%", duration: 1.5 }, "<+0.2")
-        .to(".div3", { y: "-100%", duration: 1.5 }, "<+0.2")
+        .to(".div1", animations.hideHeading, ">-5")
+        .to(".div2", animations.hideHeading, "<+0.2")
+        .to(".div3", animations.hideHeading, "<+0.2")
 
-        .from(".div4", { y: "100%", duration: 1.5 }, "<-0.4")
-        .from(".div5", { y: "100%", duration: 1.5 }, "<+0.2")
-        .from(".div6", { y: "100%", duration: 1.5 }, "<+0.2")
+        .from(".div4", animations.showHeading, "<-0.4")
+        .from(".div5", animations.showHeading, "<+0.2")
+        .from(".div6", animations.showHeading, "<+0.2")
 
-        .to(".modBox4", { opacity: 1, duration: 1 }, ">-4")
-        .to(".modBox4", { width: "38vw", height: "42vw", top: "100%", left: "0%", x: "-100%", duration: 10 }, "<")
+        .to(".modBox4", animations.opacity, ">-4")
+        .to(".modBox4 h1", animations.fontSize, "<")
+        .to(".modBox4", animations.toBottomLeft, "<")
 
-        .to(".modBox5", { opacity: 1, duration: 1 }, ">-5")
-        .to(".modBox5", { width: "38vw", height: "42vw", top: "0%", left: "0%", x: "-100%", y: "-100%", duration: 10 }, "<")
+        .to(".modBox5", animations.opacity, ">-5")
+        .to(".modBox5 h1", animations.fontSize, "<")
+        .to(".modBox5", animations.toTopLeft, "<")
 
-        .to(".modBox6", { opacity: 1, duration: 1 }, ">-7")
-        .to(".modBox6", { width: "38vw", height: "42vw", top: "0%", left: "100%", y: "-100%", duration: 10 }, "<")
+        .to(".modBox6", animations.opacity, ">-7")
+        .to(".modBox6 h1", animations.fontSize, "<")
+        .to(".modBox6", animations.toTopRight, "<")
 
-        .to(".div4", { y: "-100%", duration: 1.5 }, ">-5")
-        .to(".div5", { y: "-100%", duration: 1.5 }, "<+0.2")
-        .to(".div6", { y: "-100%", duration: 1.5 }, "<+0.2")
+        .to(".div4", animations.hideHeading, ">-5")
+        .to(".div5", animations.hideHeading, "<+0.2")
+        .to(".div6", animations.hideHeading, "<+0.2")
 
-        .from(".div7", { y: "100%", duration: 1.5 }, "<-0.4")
-        .from(".div8", { y: "100%", duration: 1.5 }, "<+0.2")
-        .from(".div9", { y: "100%", duration: 1.5 }, "<+0.2")
+        .from(".div7", animations.showHeading, "<-0.4")
+        .from(".div8", animations.showHeading, "<+0.2")
+        .from(".div9", animations.showHeading, "<+0.2")
 
-        .to(".modBox7", { opacity: 1, duration: 1 }, ">-4")
-        .to(".modBox7", { width: "38vw", height: "42vw", top: "100%", left: "100%", duration: 10 }, "<")
+        .to(".modBox7", animations.opacity, ">-4")
+        .to(".modBox7 h1", animations.fontSize, "<")
+        .to(".modBox7", animations.toBottomRight, "<")
 
-        .to(".modBox8", { opacity: 1, duration: 1 }, ">-5")
-        .to(".modBox8", { width: "38vw", height: "42vw", top: "100%", left: "0%", x: "-100%", duration: 10 }, "<")
+        .to(".modBox8", animations.opacity, ">-5")
+        .to(".modBox8 h1", animations.fontSize, "<")
+        .to(".modBox8", animations.toBottomLeft, "<")
 
-        .to(".modBox9", { opacity: 1, duration: 1 }, ">-5")
-        .to(".modBox9", { width: "38vw", height: "42vw", top: "0%", left: "0%", x: "-100%", y: "-100%", duration: 10 }, "<")
+        .to(".modBox9", animations.opacity, ">-5")
+        .to(".modBox9 h1", animations.fontSize, "<")
+        .to(".modBox9", animations.toTopLeft, "<")
 
-        .to(".div7", { y: "-100%", duration: 1.5 }, ">")
-        .to(".div8", { y: "-100%", duration: 1.5 }, "<+0.2")
-        .to(".div9", { y: "-100%", duration: 1.5 }, "<+0.2");
+        .to(".div7", animations.hideHeading)
+        .to(".div8", animations.hideHeading, "<+0.2")
+        .to(".div9", animations.hideHeading, "<+0.2");
 }, 1000);
 
 // --------- CUSTOM SCROLLBAR ---------
@@ -308,7 +328,7 @@ gsap.set(".tImg2", { x: "33.3333vw", y: "100%" });
 gsap.set(".tImg3", { x: "66.666vw", y: "100%" });
 
 setTimeout(() => {
-    tl.from(".team-section", { y: "20px", duration: 0.1 });
+    tl.from(".team-section", { y: "100px", duration: 0.1 });
     // Phase 1
     tl.to(".tImg1", { y: "0%", duration: 4 }, "0")
         .to(".tImg2", { y: "0%", duration: 3.3 }, "0.7")
