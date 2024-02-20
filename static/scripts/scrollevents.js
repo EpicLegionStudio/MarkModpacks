@@ -198,91 +198,72 @@ Array.from(headingEl.children).forEach((element) => {
 // --------- Mod Section ---------
 
 const parentDiv = document.querySelector(".parallaxHeadings");
-const words = [
-    ["EXPLORE", "NEW", "DIMENSIONS"],
-    ["CONQUER", "POWERFUL", "BOSSES"],
-    ["REDEFINE", "YOUR", "EXPERIENCE"],
-    ["", "", ""],
-];
-
-const showNextHeading = (number) => {
-    // Hide the current heading
-    Array.from(parentDiv.children)?.forEach((oldHeading) => {
-        oldHeading.classList.add("hide");
-        oldHeading.classList.remove("show");
-        setTimeout(() => {
-            oldHeading.remove();
-        }, 2000);
-    });
-
-    // Show new heading
-    let newHeading = document.createElement("h1");
-    // Loop through the array and create a div for each word
-    words[number].forEach((word) => {
-        let div = document.createElement("div");
-        div.textContent = word;
-        newHeading.appendChild(div);
-    });
-    parentDiv.appendChild(newHeading);
-    setTimeout(() => {
-        newHeading.classList.add("show");
-    }, 100);
-};
 
 let modTl = gsap.timeline({
     scrollTrigger: {
         trigger: ".modSection",
         start: "top top",
-        end: "+=3500px",
+        end: "+=6000px",
         pin: true,
         scrub: 0.1,
     },
 });
 
 setTimeout(() => {
-    modTl.add(() => {
-        if (lenis.direction === "-1") {
-            showNextHeading(3);
-        }
-        showNextHeading(0);
-    });
-    modTl.to(".modBox1", { opacity: 1, duration: "2" });
-    modTl.to(".modBox1", { scale: "2.3", top: "-40vh", left: "-20vw", duration: "10" }, "<");
+    modTl
+        .add(() => {
+            document.body.style.background = "rgb(14 13 13)";
+        })
+        .from(".div1", { y: "100%", duration: 1.5 })
+        .from(".div2", { y: "100%", duration: 1.5 }, "<+0.2")
+        .from(".div3", { y: "100%", duration: 1.5 }, "<+0.2")
 
-    modTl.to(".modBox2", { opacity: 1, duration: "2" }, ">-8");
-    modTl.to(".modBox2", { scale: "2.3", top: "-100vh", left: "110vw", duration: "10" }, "<");
+        .to(".modBox1", { opacity: 1, duration: 1 })
+        .to(".modBox1", { width: "38vw", height: "42vw", top: "0%", left: "0%", x: "-100%", y: "-100%", duration: 10 }, "<")
 
-    modTl.to(".modBox3", { opacity: 1, duration: "2" }, ">-8");
-    modTl.to(".modBox3", { scale: "2.3", top: "110vh", left: "125vw", duration: "11" }, "<");
+        .to(".modBox2", { opacity: 1, duration: 1 }, ">-7")
+        .to(".modBox2", { width: "38vw", height: "42vw", top: "0%", left: "100%", y: "-100%", duration: 10 }, "<")
 
-    modTl.add(() => {
-        showNextHeading(1);
-    });
+        .to(".modBox3", { opacity: 1, duration: 1 }, ">-5")
+        .to(".modBox3", { width: "38vw", height: "42vw", top: "100%", left: "100%", duration: 10 }, "<")
 
-    modTl.to(".modBox4", { opacity: 1, duration: "2" }, ">-2");
-    modTl.to(".modBox4", { scale: "2.3", top: "100vh", left: "-20vw", duration: "10" }, "<");
+        .to(".div1", { y: "-100%", duration: 1.5 }, ">-5")
+        .to(".div2", { y: "-100%", duration: 1.5 }, "<+0.2")
+        .to(".div3", { y: "-100%", duration: 1.5 }, "<+0.2")
 
-    modTl.to(".modBox5", { opacity: 1, duration: "2" }, ">-7");
-    modTl.to(".modBox5", { scale: "2.3", top: "-100vh", left: "-20vw", duration: "10" }, "<");
+        .from(".div4", { y: "100%", duration: 1.5 }, "<-0.4")
+        .from(".div5", { y: "100%", duration: 1.5 }, "<+0.2")
+        .from(".div6", { y: "100%", duration: 1.5 }, "<+0.2")
 
-    modTl.to(".modBox6", { opacity: 1, duration: "2" }, ">-7");
-    modTl.to(".modBox6", { scale: "2.3", top: "-100vh", left: "125vw", duration: "10" }, "<");
+        .to(".modBox4", { opacity: 1, duration: 1 }, ">-4")
+        .to(".modBox4", { width: "38vw", height: "42vw", top: "100%", left: "0%", x: "-100%", duration: 10 }, "<")
 
-    modTl.add(() => {
-        showNextHeading(2);
-    });
-    modTl.to(".modBox7", { opacity: 1, duration: "2" }, ">-2");
-    modTl.to(".modBox7", { scale: "2.3", top: "110vh", left: "125vw", duration: "11" }, "<");
+        .to(".modBox5", { opacity: 1, duration: 1 }, ">-5")
+        .to(".modBox5", { width: "38vw", height: "42vw", top: "0%", left: "0%", x: "-100%", y: "-100%", duration: 10 }, "<")
 
-    modTl.to(".modBox8", { opacity: 1, duration: "2" }, ">-7");
-    modTl.to(".modBox8", { scale: "2.3", top: "100vh", left: "-25vw", duration: "10" }, "<");
+        .to(".modBox6", { opacity: 1, duration: 1 }, ">-7")
+        .to(".modBox6", { width: "38vw", height: "42vw", top: "0%", left: "100%", y: "-100%", duration: 10 }, "<")
 
-    modTl.to(".modBox9", { opacity: 1, duration: "2" }, ">-7");
-    modTl.to(".modBox9", { scale: "2.3", top: "-25vh", left: "-25vw", duration: "10" }, "<");
+        .to(".div4", { y: "-100%", duration: 1.5 }, ">-5")
+        .to(".div5", { y: "-100%", duration: 1.5 }, "<+0.2")
+        .to(".div6", { y: "-100%", duration: 1.5 }, "<+0.2")
 
-    modTl.add(() => {
-        showNextHeading(3);
-    });
+        .from(".div7", { y: "100%", duration: 1.5 }, "<-0.4")
+        .from(".div8", { y: "100%", duration: 1.5 }, "<+0.2")
+        .from(".div9", { y: "100%", duration: 1.5 }, "<+0.2")
+
+        .to(".modBox7", { opacity: 1, duration: 1 }, ">-4")
+        .to(".modBox7", { width: "38vw", height: "42vw", top: "100%", left: "100%", duration: 10 }, "<")
+
+        .to(".modBox8", { opacity: 1, duration: 1 }, ">-5")
+        .to(".modBox8", { width: "38vw", height: "42vw", top: "100%", left: "0%", x: "-100%", duration: 10 }, "<")
+
+        .to(".modBox9", { opacity: 1, duration: 1 }, ">-5")
+        .to(".modBox9", { width: "38vw", height: "42vw", top: "0%", left: "0%", x: "-100%", y: "-100%", duration: 10 }, "<")
+
+        .to(".div7", { y: "-100%", duration: 1.5 }, ">")
+        .to(".div8", { y: "-100%", duration: 1.5 }, "<+0.2")
+        .to(".div9", { y: "-100%", duration: 1.5 }, "<+0.2");
 }, 1000);
 
 // --------- CUSTOM SCROLLBAR ---------
@@ -327,58 +308,49 @@ gsap.set(".tImg2", { x: "33.3333vw", y: "100%" });
 gsap.set(".tImg3", { x: "66.666vw", y: "100%" });
 
 setTimeout(() => {
+    tl.from(".team-section", { y: "20px", duration: 0.1 });
     // Phase 1
-    tl.to(".tImg1", { y: "0%", duration: 4 }, "0");
-    tl.to(".tImg2", { y: "0%", duration: 3.3 }, "0.7");
-    tl.to(".tImg3", { y: "0%", duration: 2.7 }, "1.3");
-
-    tl.add(() => {
-        scrollBarTrack.classList.toggle("invisible");
-        scrollBarTrack.classList.toggle("light");
-    }, "1");
-    tl.set(".teamRight", { opacity: 1 }, "4");
+    tl.to(".tImg1", { y: "0%", duration: 4 }, "0")
+        .to(".tImg2", { y: "0%", duration: 3.3 }, "0.7")
+        .to(".tImg3", { y: "0%", duration: 2.7 }, "1.3")
+        .add(() => {
+            scrollBarTrack.classList.toggle("invisible");
+            scrollBarTrack.classList.toggle("light");
+        }, "1")
+        .set(".teamRight", { opacity: 1 }, "4");
 
     // Phase 2
-    tl.to(".tImg1", { x: "-80%", duration: 2.7 }, "4");
-    tl.to(".tImg2", { x: "0%", duration: 3.1 }, "4");
-    tl.to(".tImg3", { x: "0%", duration: 3.9 }, "4");
+    tl.to(".tImg1", { x: "-80%", duration: 2.7 }, "4")
+        .to(".tImg2", { x: "0%", duration: 3.1 }, "4")
+        .to(".tImg3", { x: "0%", duration: 3.9 }, "4")
+        .add(() => {
+            scrollBarTrack.classList.toggle("invisible");
+        }, "5")
+        .to(".teamTransitionCover", { y: "100%", duration: 4 }, "5")
+        .add(() => {
+            profileDot.classList.toggle("hide");
+            document.body.classList.toggle("bg-primary");
+            document.querySelector(".team-section").classList.toggle("bg-primary");
+        }, "7");
 
-    tl.add(() => {
-        scrollBarTrack.classList.toggle("invisible");
-    }, "5");
-
-    tl.to(".teamTransitionCover", { y: "100%", duration: 4 }, "5");
-
-    tl.add(() => {
-        profileDot.classList.toggle("hide");
-        document.body.classList.toggle("bg-primary");
-        document.querySelector(".team-section").classList.toggle("bg-primary");
-    }, "7");
-
-    // ---------
-    // --------- Comments SECTION TRANSITION
-    // ---------
-
-    tl.to({}, { duration: 0.5 });
-    tl.addLabel("CT");
-
-    tl.to(".teamRight", { y: "-120%", duration: 4 }, "CT2");
-    tl.to(".teamLeft", { y: "-60%", duration: 4 }, "CT2");
-    tl.to(".CTImgContainer", { scaleY: "1.02", duration: 1 }, "CT2");
-    tl.to(".CTsection", { top: "0", duration: 4 }, "CT2");
-
-    tl.add(() => {
-        lenis.scrollTo(0, 15000);
-        lenis.stop();
-        document.querySelector(".CTImgContainer").classList.toggle("fullScreen");
-        document.getElementById("seeYouText").classList.toggle("fullScreen");
-
-        setTimeout(() => {
-            lenis.start();
-        }, 1050);
-    }, ">");
-    tl.set(".teamLeft", { opacity: 0 });
-    tl.to({}, { duration: 0.5 });
+    // Comments SECTION TRANSITION
+    tl.to({}, { duration: 0.6 })
+        .addLabel("CT")
+        .to(".teamRight", { y: "-120%", duration: 4 }, "CT2")
+        .to(".teamLeft", { y: "-60%", duration: 4 }, "CT2")
+        .to(".CTImgContainer", { scaleY: "1.02", duration: 1 }, "CT2")
+        .to(".CTsection", { top: "0", duration: 4 }, "CT2")
+        .add(() => {
+            lenis.scrollTo(0, 15000);
+            lenis.stop();
+            document.querySelector(".CTImgContainer").classList.toggle("fullScreen");
+            document.getElementById("seeYouText").classList.toggle("fullScreen");
+            setTimeout(() => {
+                lenis.start();
+            }, 1050);
+        }, ">")
+        .set(".teamLeft", { opacity: 0 })
+        .to({}, { duration: 0.5 });
 }, 1000);
 
 let tl2 = gsap.timeline({
@@ -390,6 +362,7 @@ let tl2 = gsap.timeline({
     },
 });
 
-tl2.to(".CTImgContainer", { borderRadius: "0 0 4vw 4vw", scale: 0.96 });
-tl2.to(".CTImgSlow", { y: "25%" }, "<");
-tl2.to("#seeYouText", { y: "20%" }, "<");
+// prettier-ignore
+tl2.to(".CTImgContainer", { borderRadius: "0 0 4vw 4vw", scale: 0.96 })
+   .to(".CTImgSlow", { y: "25%" }, "<")
+   .to("#seeYouText", { y: "-45%" }, "<");
