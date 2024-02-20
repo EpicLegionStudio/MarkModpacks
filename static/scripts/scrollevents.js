@@ -201,23 +201,23 @@ let modTl = gsap.timeline({
     scrollTrigger: {
         trigger: ".modSection",
         start: "top top",
-        end: "+=8000px",
+        end: "+=7200px",
         pin: true,
         scrub: 0.1,
     },
 });
 
 const animations = {
-    opacity: { opacity: 1, duration: 1.2 },
-    fontSize: { fontSize: "1.6vw", duration: 5 },
+    opacity: { opacity: 1, duration: 1.2, ease: "power1.in" },
+    fontSize: { fontSize: "1.6vw", duration: 10, ease: "power1.in" },
 
     hideHeading: { y: "-100%", duration: 1.5 },
     showHeading: { y: "100%", duration: 1.5 },
 
-    toTopLeft: { width: "38vw", height: "42vw", top: "0%", left: "0%", x: "-100%", y: "-100%", duration: 10 },
-    toTopRight: { width: "38vw", height: "42vw", top: "0%", left: "100%", y: "-100%", duration: 10 },
-    toBottomRight: { width: "38vw", height: "42vw", top: "100%", left: "100%", duration: 10 },
-    toBottomLeft: { width: "38vw", height: "42vw", top: "100%", left: "0%", x: "-100%", duration: 10 },
+    toTopLeft: { width: "38vw", height: "42vw", top: "0%", left: "0%", x: "-100%", y: "-100%", duration: 10, ease: "power1.in" },
+    toTopRight: { width: "38vw", height: "42vw", top: "0%", left: "100%", y: "-100%", duration: 10, ease: "power1.in" },
+    toBottomRight: { width: "38vw", height: "42vw", top: "100%", left: "100%", duration: 10, ease: "power1.in" },
+    toBottomLeft: { width: "38vw", height: "42vw", top: "100%", left: "0%", x: "-100%", duration: 10, ease: "power1.in" },
 };
 
 setTimeout(() => {

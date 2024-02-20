@@ -70,14 +70,14 @@
 .modBox9 {
     top: 50%;
     left: 30%;
-    transform: translate3d(0, -105%, 0);
+    transform: translate3d(0, -110%, 0);
 }
 
 .modBox2,
 .modBox6 {
     top: 50%;
     left: 62%;
-    transform: translate3d(0, -105%, 0);
+    transform: translate3d(0, -110%, 0);
 }
 
 .modBox3,
@@ -104,6 +104,12 @@
     height: 100%;
     object-fit: cover;
     object-position: center;
+
+    transition: 0.4s;
+    perspective: 800px;
+}
+.modImageContainer img:hover {
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0.02, 1);
 }
 
 .modCard h1 {
@@ -113,3 +119,13 @@
     margin: 0.05em 0.2em;
     white-space: nowrap;
 }
+
+/*
+ transition: transform 0.3s ease-in-out;
+    perspective: 800px;
+}
+
+.paper-effect:hover {
+    
+}
+*/
