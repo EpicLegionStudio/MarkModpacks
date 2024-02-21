@@ -119,6 +119,15 @@ signInForm.addEventListener("submit", function (event) {
         body: form,
     }).then((res) => {
         console.log(res);
-        window.location.href = "/home";
+        if (res.status === 200) {
+            window.location.href = "/home";
+        } else if (res.status === 500) {
+            alert("Internal server error");
+        } else {
+            res.json().then((data) => {
+                document.getElementById("LoginPassword").value = "";
+                alert(data.error);
+            });
+        }
     });
 });
