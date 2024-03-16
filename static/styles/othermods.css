@@ -61,35 +61,35 @@
 .modCard {
     position: absolute;
     width: 6vw;
-    height: 10vw;
+    height: 9.5vw;
     opacity: 0;
 }
 
 .modBox1,
 .modBox5,
 .modBox9 {
-    top: 50%;
-    left: 30%;
+    top: 48%;
+    left: 34%;
     transform: translate3d(0, -110%, 0);
 }
 
 .modBox2,
 .modBox6 {
-    top: 50%;
-    left: 62%;
+    top: 48%;
+    left: 60%;
     transform: translate3d(0, -110%, 0);
 }
 
 .modBox3,
 .modBox7 {
     top: 52%;
-    left: 62%;
+    left: 60%;
 }
 
 .modBox4,
 .modBox8 {
     top: 52%;
-    left: 30%;
+    left: 34%;
 }
 
 .modImageContainer {
@@ -103,29 +103,12 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center;
-
-    transition: 0.4s;
-    perspective: 800px;
-}
-.modImageContainer img:hover {
-    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0.02, 1);
 }
 
 .modCard h1 {
     font-family: "blockFont", sans-serif;
     color: rgb(244, 239, 236);
-    font-size: 0.4vw;
+    font-size: 0.5vw;
     margin: 0.05em 0.2em;
     white-space: nowrap;
 }
-
-/*
- transition: transform 0.3s ease-in-out;
-    perspective: 800px;
-}
-
-.paper-effect:hover {
-    
-}
-*/
