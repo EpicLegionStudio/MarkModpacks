@@ -1,4 +1,4 @@
-from flask import Blueprint, session, request, current_app
+from flask import Blueprint, jsonify, session, request, current_app
 import psycopg2
 import psycopg2.extras
 import hashlib
@@ -20,18 +20,21 @@ def login():
                 values,
             )
             user = curs.fetchone()
-            salt = eval(user["salt"])
-            hash = str(hashlib.pbkdf2_hmac("sha256", password, salt, 500000))
-            if hash == user["hash"]:
-                session["user_id"] = user["user_id"]
-                session["username"] = user["username"]
-                session["logged_in"] = True
-                RESTRICTED = ("salt", "hash")
-                return_val = {key:user[key] for key in user if key not in RESTRICTED}
+            if user is None:
+                return_val = jsonify({"error": "Invalid username"}), 401
             else:
-                return_val ="Wrong password/user"
+                salt = eval(user["salt"])
+                hash = str(hashlib.pbkdf2_hmac("sha256", password, salt, 500000))
+                if hash == user["hash"]:
+                    session["user_id"] = user["user_id"]
+                    session["username"] = user["username"]
+                    session["logged_in"] = True
+                    RESTRICTED = ("salt", "hash")
+                    return_val = {key:user[key] for key in user if key not in RESTRICTED}
+                else:
+                    return_val = jsonify({"error": "Incorrect username or password"}), 401
     conn.close()
-    return return_val 
+    return return_val
 
 @bp.delete("/logout")
 def logout():
