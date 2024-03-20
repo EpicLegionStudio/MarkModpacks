@@ -330,6 +330,10 @@ input:focus::-moz-placeholder {
     cursor: pointer;
 }
 
+.replyButton {
+    border-radius: 0.75em;
+}
+
 .replyButton:hover {
     background-color: rgb(178, 178, 178);
 }
