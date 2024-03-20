@@ -47,14 +47,7 @@
     font-weight: 500;
     font-size: 3.5vw;
     width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.4em;
-}
-
-.parallaxHeadings h1 div {
-    width: fit-content;
+    text-align: center;
 }
 
 /* Mod Card */

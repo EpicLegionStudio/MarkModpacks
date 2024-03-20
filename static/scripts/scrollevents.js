@@ -211,8 +211,8 @@ const animations = {
     opacity: { opacity: 1, duration: 1.2, ease: "power1.in" },
     fontSize: { fontSize: "1.6vw", duration: 10, ease: "power1.in" },
 
-    hideHeading: { y: "-100%", duration: 1.5 },
-    showHeading: { y: "100%", duration: 1.5 },
+    hideHeading: { y: "-100%", duration: "2.3" },
+    showHeading: { y: "100%", duration: "2.3" },
 
     toTopLeft: { width: "38vw", height: "42vw", top: "0%", left: "0%", x: "-100%", y: "-100%", duration: 10, ease: "power1.in" },
     toTopRight: { width: "38vw", height: "42vw", top: "0%", left: "100%", y: "-100%", duration: 10, ease: "power1.in" },
@@ -225,9 +225,7 @@ setTimeout(() => {
         .add(() => {
             gsap.set("body", { background: "#0e0d0d" });
         })
-        .from(".div1", animations.showHeading)
-        .from(".div2", animations.showHeading, "<+0.2")
-        .from(".div3", animations.showHeading, "<+0.2")
+        .from(".heading1", animations.showHeading)
 
         .to(".modBox1", animations.opacity)
         .to(".modBox1 h1", animations.fontSize, "<")
@@ -241,13 +239,8 @@ setTimeout(() => {
         .to(".modBox3 h1", animations.fontSize, "<")
         .to(".modBox3", animations.toBottomRight, "<")
 
-        .to(".div1", animations.hideHeading, ">-5")
-        .to(".div2", animations.hideHeading, "<+0.2")
-        .to(".div3", animations.hideHeading, "<+0.2")
-
-        .from(".div4", animations.showHeading, "<-0.4")
-        .from(".div5", animations.showHeading, "<+0.2")
-        .from(".div6", animations.showHeading, "<+0.2")
+        .to(".heading1", animations.hideHeading)
+        .from(".heading2", animations.showHeading, "<+0.4")
 
         .to(".modBox4", animations.opacity, ">-4")
         .to(".modBox4 h1", animations.fontSize, "<")
@@ -261,13 +254,8 @@ setTimeout(() => {
         .to(".modBox6 h1", animations.fontSize, "<")
         .to(".modBox6", animations.toTopRight, "<")
 
-        .to(".div4", animations.hideHeading, ">-5")
-        .to(".div5", animations.hideHeading, "<+0.2")
-        .to(".div6", animations.hideHeading, "<+0.2")
-
-        .from(".div7", animations.showHeading, "<-0.4")
-        .from(".div8", animations.showHeading, "<+0.2")
-        .from(".div9", animations.showHeading, "<+0.2")
+        .to(".heading2", animations.hideHeading)
+        .from(".heading3", animations.showHeading, "<+0.4")
 
         .to(".modBox7", animations.opacity, ">-4")
         .to(".modBox7 h1", animations.fontSize, "<")
@@ -281,9 +269,7 @@ setTimeout(() => {
         .to(".modBox9 h1", animations.fontSize, "<")
         .to(".modBox9", animations.toTopLeft, "<")
 
-        .to(".div7", animations.hideHeading)
-        .to(".div8", animations.hideHeading, "<+0.2")
-        .to(".div9", animations.hideHeading, "<+0.2");
+        .to(".heading3", animations.hideHeading);
 }, 1000);
 
 // --------- CUSTOM SCROLLBAR ---------
@@ -312,6 +298,7 @@ gsap.to(scrollThumb, {
 // ---------
 
 const profileDot = document.getElementById("profilePaginationDot");
+const teamTitle = document.querySelector(".teamRight > h1");
 
 let tl = gsap.timeline({
     scrollTrigger: {
@@ -346,7 +333,12 @@ setTimeout(() => {
         .add(() => {
             scrollBarTrack.classList.toggle("invisible");
         }, "5")
-        .to(".teamTransitionCover", { y: "100%", duration: 4 }, "5")
+        .add(() => {
+            teamTitle.classList.toggle("toggleBorder");
+        }, "7")
+        .from(".TeamTitle", { y: "100%", duration: 2.2 }, "4.2")
+        .from(".teamDetailsContainer", { opacity: "0", duration: 1 }, ">+1")
+
         .add(() => {
             profileDot.classList.toggle("hide");
             document.body.classList.toggle("bg-primary");
@@ -365,6 +357,7 @@ setTimeout(() => {
             lenis.stop();
             document.querySelector(".CTImgContainer").classList.toggle("fullScreen");
             document.getElementById("seeYouText").classList.toggle("fullScreen");
+            scrollBarTrack.classList.toggle("invisible");
             setTimeout(() => {
                 lenis.start();
             }, 1050);
@@ -385,4 +378,16 @@ let tl2 = gsap.timeline({
 // prettier-ignore
 tl2.to(".CTImgContainer", { borderRadius: "0 0 4vw 4vw", scale: 0.96 })
    .to(".CTImgSlow", { y: "25%" }, "<")
-   .to("#seeYouText", { y: "-45%" }, "<");
+   .to("#seeYouText", { y: "-45%" }, "<")
+
+gsap.to(scrollThumb, {
+    scrollTrigger: {
+        trigger: ".commentTitle",
+        start: "center 80%",
+        end: "max",
+        scrub: true,
+        onToggle: () => {
+            scrollBarTrack.classList.toggle("invisible");
+        },
+    },
+});

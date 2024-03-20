@@ -62,8 +62,21 @@
     justify-content: center;
 
     color: rgb(11, 31, 50);
-    border-bottom: solid 3px rgb(11, 31, 50);
+    border-bottom: solid 3px rgba(11, 31, 50, 0);
     white-space: nowrap;
+    position: relative;
+
+    transition: 0.3s;
+}
+.teamRight > h1.toggleBorder {
+    border-color: rgb(11, 31, 50);
+}
+
+.teamRight > h1 span {
+    overflow: hidden;
+}
+.teamRight > h1 span small {
+    display: block;
 }
 
 .teamDetailsContainer {
