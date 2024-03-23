@@ -333,11 +333,9 @@ setTimeout(() => {
         .add(() => {
             scrollBarTrack.classList.toggle("invisible");
         }, "5")
-        .add(() => {
-            teamTitle.classList.toggle("toggleBorder");
-        }, "7")
-        .from(".TeamTitle", { y: "100%", duration: 2.2 }, "4.2")
-        .from(".teamDetailsContainer", { opacity: "0", duration: 1 }, ">+1")
+        .from(".TeamTitle", { y: "100%", duration: 2.2 }, "4.5")
+        .from(".teamDetailsContainer", { opacity: "0", duration: 1 }, ">")
+        .from(".teamTitleLine", { opacity: "0", duration: 1 }, "<")
 
         .add(() => {
             profileDot.classList.toggle("hide");
@@ -383,7 +381,7 @@ tl2.to(".CTImgContainer", { borderRadius: "0 0 4vw 4vw", scale: 0.96 })
 gsap.to(scrollThumb, {
     scrollTrigger: {
         trigger: ".commentTitle",
-        start: "center 80%",
+        start: "center center",
         end: "max",
         scrub: true,
         onToggle: () => {
