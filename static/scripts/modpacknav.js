@@ -91,9 +91,27 @@ slider.addEventListener("mouseleave", function () {
 });
 
 const lessMotionTab = document.getElementById("lessMotionTab");
+let firstFourChildren;
+let lessMotionOn = false;
+setTimeout(() => {
+    firstFourChildren = Array.from(lessMotionTab.children).slice(0, 4);
+}, 400);
+
+let text = ["M", "o", "r", "e"];
+let text2 = ["L", "e", "s", "s"];
 
 lessMotionTab.addEventListener("click", function () {
-    lessMotionTab.classList.toggle("titleTabSelected");
+    firstFourChildren.forEach((letter, i) => {
+        letter.style.transform = "translateY(-100%)";
+
+        setTimeout(() => {
+            letter.firstElementChild.textContent = lessMotionOn ? text[i] : text2[i];
+            letter.lastElementChild.textContent = lessMotionOn ? text[i] : text2[i];
+            console.log(letter.textContent);
+            letter.style.transform = "translateY(0%)";
+        }, 600);
+    });
+    lessMotionOn = !lessMotionOn;
     if (document.querySelector(".titleTabSelected") === null) {
         document.getElementById("thirdcontainer-transition-light").style.display = "none";
         lenis.options["smoothWheel"] = true;

@@ -6,9 +6,9 @@ const menuBars = Array.from(menuIcon.children);
 const settingsTab = document.getElementById("settingsTab");
 
 menuIcon.onmouseenter = function () {
-    const titleTabsWidth = document.getElementById("titleTabs").clientWidth / document.documentElement.clientWidth * 100;
+    const titleTabsWidth = (document.getElementById("titleTabs").clientWidth / document.documentElement.clientWidth) * 100;
     document.getElementById("titleTabs").style.right = `calc(1.75em + ${profileTitleContainer.clientWidth}px)`;
-    menuBackground.style.width = `calc(4.5em + ${profileTitleContainer.clientWidth / document.documentElement.clientWidth * 100 + titleTabsWidth}vw)`;
+    menuBackground.style.width = `calc(4.5em + ${(profileTitleContainer.clientWidth / document.documentElement.clientWidth) * 100 + titleTabsWidth}vw)`;
     menuBars.forEach((bar) => {
         bar.classList.add("navArrow");
     });
@@ -21,7 +21,7 @@ menuIcon.onmouseenter = function () {
 };
 
 menuBackground.onmouseleave = function () {
-    menuBackground.style.width = `calc(4.5em + ${profileTitleContainer.clientWidth / document.documentElement.clientWidth * 100}vw)`;
+    menuBackground.style.width = `calc(4.5em + ${(profileTitleContainer.clientWidth / document.documentElement.clientWidth) * 100}vw)`;
     menuBars.forEach((bar) => {
         bar.classList.remove("navArrow");
     });

@@ -350,10 +350,6 @@ a {
     display: flex;
 }
 
-.titleTab.titleTabSelected {
-    color: rgb(211, 162, 106);
-}
-
 .titleTab span {
     position: relative;
     overflow: hidden;
