@@ -95,7 +95,7 @@ let firstFourChildren;
 let lessMotionOn = false;
 setTimeout(() => {
     firstFourChildren = Array.from(lessMotionTab.children).slice(0, 4);
-}, 400);
+}, 200);
 
 let text = ["M", "o", "r", "e"];
 let text2 = ["L", "e", "s", "s"];
@@ -109,7 +109,7 @@ lessMotionTab.addEventListener("click", function () {
             letter.lastElementChild.textContent = lessMotionOn ? text[i] : text2[i];
             console.log(letter.textContent);
             letter.style.transform = "translateY(0%)";
-        }, 600);
+        }, 500);
     });
     lessMotionOn = !lessMotionOn;
     if (document.querySelector(".titleTabSelected") === null) {
