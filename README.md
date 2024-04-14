@@ -55,8 +55,8 @@ Made by these wonderful people -- Click on profile to check them out
         </a>
       </td>
       <td align="center" valign="top" width="20%">
-        <a href="https://github.com/parallelXL">
-          <img src="https://avatars.githubusercontent.com/u/134038947?v=4" width="180px;"/>
+        <a href="https://github.com/AyanNagorimsn">
+          <img src="https://avatars.githubusercontent.com/u/166312599?v=4" width="180px;"/>
           <br />
           <h1><b>Ayan</b></h1>
           <p>Front-end Developer</p>
