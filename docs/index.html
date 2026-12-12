@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/logo.png" />
+
+    <!-- Krona One Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Krona+One&display=swap" rel="stylesheet" />
+
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.32/dist/lenis.min.js"></script>
+    <!-- Gsap -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+
+
+    <!-- SEO DONT TOUCH!!!-->
+    <meta name="keywords"
+        content="minecraft, modpacks, gaming, fun, download, play, multiplayer fun, fun with friends," />
+    <meta name="description"
+        content="Epic Legion offers the best modpacks for play with friends or solo. Check out and download these amazing modpacks today." />
+
+    <meta name="og:description"
+        content="Epic Legion offers the best modpacks for play with friends or solo. Check out and download these amazing modpacks today." />
+    <meta name="og:card" content="summary" />
+    <meta property="og:site_name" content="Marks Modpacks" />
+    <meta property="og:locale" content="en-US" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://markpacks.netimages/logo transparent.png" />
+
+    <!-- Elon why? -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="twitter:domain" content="markpacks.net" />
+    <meta property="twitter:url" content="https://markpacks.net" />
+    <meta name="twitter:title" content="The Best Minecraft Modpacks Made by Mark | Epic Legion" />
+    <meta name="twitter:description"
+        content="Epic Legion offers the best modpacks for play with friends or solo. Check out and download these amazing modpacks today." />
+    <meta name="twitter:image" content="https://markpacks.netimages/logo transparent.png" />
+
+    <!-- Schema BS -->
+    <script type="application/ld+json">
+            {
+                "@content": "http://schema.org/"
+                "@type": "article",
+                "name": "Epic Legion Modpacks",
+                "url": "https://markpacks.net/home",
+        </script>
+
+    <link rel="preload" href="fonts/Blockletter.otf" as="font" crossorigin="anonymous">
+
+<link rel="stylesheet" href="styles/style.css">
+<link rel="stylesheet" href="styles/secondContainer.css">
+<link rel="stylesheet" href="styles/othermods.css">
+<link rel="stylesheet" href="styles/teamSection.css">
+<link rel="stylesheet" href="styles/comments.css">
+<link rel="stylesheet" href="styles/static.css">
+
+<script defer src="scripts/init.js"></script>
+<script defer src="scripts/modpacknav.js"></script>
+<script defer src="scripts/modpacks.js"></script>
+<script defer src="scripts/scrollevents.js"></script>
+<script defer src="scripts/mainnav.js"></script>
+<script defer src="scripts/teamSection.js"></script>
+<script defer src="scripts/circlecursor.js"></script>
+
+<meta name="robots" content="all">
+<meta name="og:title" content="The Best Minecraft Modpacks Made by Mark | Epic Legion">
+<meta name="og:url" content="https://markpacks.net">
+<link rel="canonical" href="https://markpacks.net">
+
+<title>Epic Legion</title> </head>
+
+<body>
+
+    <div id="circle-cursor">
+        <h1>Download</h1>
+    </div>
+
+    <div class="scrollBarTrack invisible">
+        <div class="scrollBarThumb"></div>
+    </div>
+
+    <main class="loadingScreen">
+        <div class="loadingScreenContent">
+            <img src="images/logo transparent.png" alt="">
+            <h1>Loading <div class="loadingDots"><span>.</span><span>.</span><span>.</span></div>
+            </h1>
+            <div class="loadingStatus">
+                <h2>100%</h2>
+            </div>
+            <article class="loadingLine"><!-- Status line --></article>
+        </div>
+    </main>
+
+    <section class="bannerContainer" id="1C">
+        <div class="slide" id="banner">
+            <div class="title-profile-container">
+                <h1 class="main-title">
+                    EPIC LEGION
+                </h1>
+                <div class="viewMoreAndProfile">
+                    <div class="viewMoreIconBackground">
+                        <div id="titleTabs" class="hideCursor">
+                            <a class="titleTab" id="lessMotionTab">Less Motion</a>
+                            <a class="titleTab" target="_blank" href="https://discord.com/invite/epic">Contact Us</a>
+                            <a class="titleTab" id="settingsTab">Settings</a>
+                        </div>
+                        <div id="viewMoreIcon">
+                            <span id="viewMoreTop"></span>
+                            <span id="viewMoreMiddle"></span>
+                            <span id="viewMoreBottom"></span>
+                        </div>
+                        <div class="profileTitleContainer hideCursor" onclick="window.location.href='auth.html'"
+                            id="profileTitle">
+                            <a id="profileSignInUsername">SIGN IN</a>
+                            <img id="ProfilePFP" src="images/beforeSigninPFP.png">
+                        </div>
+                    </div>
+                    <div id="settingsSignIn">
+                        <a href="auth.html">
+                            Sign in to use this feature.
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <h2 class="sub-title">
+                MODPACKS BY MARK
+            </h2>
+            <h3 class="mainTitle3">
+                <img src="images/scrollDownButton.gif">
+                <span>Scroll Down to Continue</span>
+            </h3>
+        </div>
+        <div class="midTextContainer">
+            <div id="MidText">IMMERSE YOURSELF IN A WORLD OF ENDLESS MODS.</div>
+            <div id="MidText2">WHERE EVERY BLOCK TELLS A STORY.</div>
+        </div>
+    </section>
+
+    <div class="blankContainer"></div>
+    <div class="secondContainerNavContainer hideCursor">
+        <div class="secondContainerNav">
+            <nav class="navbar2">
+                <ul id="sliderNav">
+                    <li class="navBtns selected" onclick="setActive(this)">
+                        <a onmouseover="hoverOption(0)" onclick="changeDetails(dataArr[0])">Dying Light</a>
+                    </li>
+                    <li class="navBtns" onclick="setActive(this)">
+                        <a onmouseover="hoverOption(1) " onclick="changeDetails(dataArr[1])">BruhPak 2</a>
+                    </li>
+                    <li class="navBtns" onclick="setActive(this)">
+                        <a onmouseover="hoverOption(2)" onclick="changeDetails(dataArr[2])">Rinthed</a>
+                    </li>
+                    <li class="navBtns" onclick="setActive(this)">
+                        <a onmouseover="hoverOption(3)" onclick="changeDetails(dataArr[3])">WILD</a>
+                    </li>
+                    <li class="navBtns" onclick="setActive(this)">
+                        <a onmouseover="hoverOption(4)" onclick="changeDetails(dataArr[4])">Epicly Galaxy</a>
+                    </li>
+                    <li id="SliderBackground">
+                    <li id="Slider">
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!--  -->
+    <!-- _____ Image Gallery Section _____ -->
+    <!--  -->
+    <div class="secondContainer">
+        <div class="leftSecondContainer">
+            <div id="Heading">
+                <div class="overflowStopper">
+                    <h1 id="Title"></h1>
+                </div>
+
+                <div class="overflowStopper">
+                    <span id="Versions" class="GOUP">
+                        <img id="VersionsImage" src="images/checkmark.png">
+                        <p id="VersionsText"></p>
+                        <p>&nbsp</p>
+                        <img id="DownloadsImage" src="images/dowload.png">
+                        <p id="DownloadsText"></p>
+                    </span>
+                </div>
+            </div>
+            <div class="overflowStopper">
+                <a id="Summary" class="downloadable" href="" target="_blank"></a>
+            </div>
+        </div>
+        <div class="rightSecondContainer">
+            <div class="imageContainer hideCursor">
+                <div id="ImageGallery">
+                    <div id="DLImageGallery" class="imageCollection activeCollection">
+                        <img src="images/DL1.png" class="gallery-image">
+                        <img src="images/DL2.png" class="gallery-image">
+                        <img src="images/DL3.png" class="gallery-image">
+                        <img src="images/DL4.png" class="gallery-image">
+                        <img src="images/DL5.png" class="gallery-image">
+                    </div>
+                    <div id="BPImageGallery" class="imageCollection">
+                        <img src="images/BP1.png" class="gallery-image">
+                        <img src="images/BP2.png" class="gallery-image">
+                        <img src="images/BP3.png" class="gallery-image">
+                        <img src="images/BP4.png" class="gallery-image">
+                        <img src="images/BP5.png" class="gallery-image">
+                    </div>
+                    <div id="rinthedImageGallery" class="imageCollection">
+                        <img src="images/rinthed1.png" class="gallery-image">
+                        <img src="images/rinthed2.png" class="gallery-image">
+                        <img src="images/rinthed3.png" class="gallery-image">
+                        <img src="images/rinthed4.png" class="gallery-image">
+                        <img src="images/rinthed5.png" class="gallery-image">
+                    </div>
+                    <div id="WILDImageGallery" class="imageCollection">
+                        <img src="images/WILD1.png" class="gallery-image">
+                        <img src="images/WILD2.png" class="gallery-image">
+                        <img src="images/WILD3.png" class="gallery-image">
+                        <img src="images/WILD4.png" class="gallery-image">
+                        <img src="images/WILD5.png" class="gallery-image">
+                    </div>
+                    <div id="epicImageGallery" class="imageCollection">
+                        <img src="images/epic1.png" class="gallery-image">
+                        <img src="images/epic2.png" class="gallery-image">
+                        <img src="images/epic3.png" class="gallery-image">
+                        <img src="images/epic4.png" class="gallery-image">
+                        <img src="images/epic5.png" class="gallery-image">
+                    </div>
+                </div>
+                <a class="circle" id="RightArrowCircle">
+                    <img class="arrow" id="RightArrow" src="images/rightArrow.png" onclick="showNextImage()">
+                </a>
+                <a class="circle" id="LeftArrowCircle">
+                    <img class="arrow" id="LeftArrow" src="images/leftArrow.png"
+                        onclick="showPreviousImage()">
+                </a>
+                <div class="pagination">
+                    <a><img class="miniImage imageSelected" id="i0" src="images/DL1.png"
+                            onclick="changeSelectedImage()"></a>
+                    <a><img class="miniImage" id="i1" src="images/DL2.png"
+                            onclick="changeSelectedImage()"></a>
+                    <a><img class="miniImage" id="i2" src="images/DL3.png"
+                            onclick="changeSelectedImage()"></a>
+                    <a><img class="miniImage" id="i3" src="images/DL4.png"
+                            onclick="changeSelectedImage()"></a>
+                    <a><img class="miniImage" id="i4" src="images/DL5.png"
+                            onclick="changeSelectedImage()"></a>
+                    <a class="border"></a>
+                </div>
+                <div id="thirdcontainer-transition"></div>
+            </div>
+        </div>
+    </div>
+    <div id="thirdcontainer-transition-light"></div>
+
+    <!--  -->
+    <!-- _____ Mods Section _____ -->
+    <!--  -->
+
+    <div class="introHeading"><span>AND</span> <span>THERE</span> <span>ARE</span> <span>MANY</span>
+        <span>MORE</span> <span>MODPACKS</span> <span>FOR</span>
+        <span>YOU</span> <span>TO</span> <span>EXPLORE...</span>
+    </div>
+
+    <section class="modSection">
+        <div class="parallaxHeadings">
+            <h1 class="heading1">EXPLORE NEW DIMENSIONS</h1>
+            <h1 class="heading2">CONQUER POWERFUL BOSSES</h1>
+            <h1 class="heading3">REDEFINE YOUR EXPERIENCE</h1>
+        </div>
+
+        <div class="modCard modBox1">
+            <div class="modImageContainer downloadable">
+                <a href="https://legacy.curseforge.com/minecraft/modpacks/bruhs-shops" target="_blank"> <img
+                        src="images/mod1.png" /></a>
+            </div>
+            <h1>Bruh's Shop</h1>
+        </div>
+        <div class="modCard modBox2">
+            <div class="modImageContainer downloadable">
+                <a href="https://modrinth.com/modpack/optimized-forge" target="_blank"> <img
+                        src="images/mod2.png" /></a>
+            </div>
+            <h1>Optimized Forge</h1>
+        </div>
+        <div class="modCard modBox3">
+            <div class="modImageContainer downloadable">
+                <a href="https://legacy.curseforge.com/minecraft/modpacks/the-ultra-hard-pack" target="_blank"><img
+                        src="images/mod3.png" /></a>
+            </div>
+            <h1>The Ultra Hard Pack</h1>
+        </div>
+        <div class="modCard modBox4">
+            <div class="modImageContainer downloadable">
+                <a href="https://legacy.curseforge.com/minecraft/modpacks/bruhs-funpack" target="_blank">
+                    <img src="images/mod4.png" /></a>
+            </div>
+            <h1>Bruh's Funpack</h1>
+        </div>
+        <div class="modCard modBox5">
+            <div class="modImageContainer downloadable">
+                <a href="https://legacy.curseforge.com/minecraft/modpacks/bruhpak-lite" target="_blank">
+                    <img src="images/mod5.png" /></a>
+            </div>
+            <h1>Bruhpak Lite</h1>
+        </div>
+        <div class="modCard modBox6">
+            <div class="modImageContainer downloadable">
+                <a href="https://legacy.curseforge.com/minecraft/modpacks/farmers-paradise" target="_blank">
+                    <img src="images/mod6.png" /></a>
+            </div>
+            <h1>Farmer's Paradise</h1>
+        </div>
+
+        <div class="modCard modBox7">
+            <div class="modImageContainer downloadable">
+                <a href="https://legacy.curseforge.com/minecraft/modpacks/definition-of-epic" target="_blank">
+                    <img src="images/mod7.png" /></a>
+            </div>
+            <h1>Definition of Epic</h1>
+        </div>
+        <div class="modCard modBox8">
+            <div class="modImageContainer downloadable">
+                <a href="https://legacy.curseforge.com/minecraft/modpacks/easy-and-awsome" target="_blank">
+                    <img src="images/mod8.png" /></a>
+            </div>
+            <h1>Easy and Awesome</h1>
+        </div>
+        <div class="modCard modBox9">
+            <div class="modImageContainer downloadable">
+                <a href="https://modrinth.com/modpack/assassin-creed" target="_blank">
+                    <img src="images/mod9.png" /></a>
+            </div>
+            <h1>Assassin's Faith</h1>
+        </div>
+    </section>
+
+    <!--  -->
+    <!-- _____ Team Section _____ -->
+    <!--  -->
+    <section class="team-section" id="5C">
+        <div class="teamLeft">
+            <img class="tImg1" src="images/teamimage1.png">
+            <img class="tImg2" src="images/teamimage2.png">
+            <img class="tImg3" src="images/teamimage6.png">
+        </div>
+
+        <div class="teamRight">
+            <h1>
+                <span><small class="TeamTitle">OUR TEAM</small></span>
+                <div class="teamTitleLine"></div>
+            </h1>
+
+
+            <div class="teamDetailsContainer">
+                <div class="teamProfilesContainer">
+                    <img class="mainProfilePicture slidingProfile" id="shinyProfileImage"
+                        src="images/shinyPFP.gif">
+                    <div class="profileDetails slidingProfile" id="shinyProfile">
+                        <h2>SHINING</h2>
+                        <h3>Lead Designer/Manager
+                        </h3>
+                        <a href="https://discord.com/invite/epic" target="_blank">
+                            <img src="images/discordLogo.png">
+                        </a>
+                        <a href="https://www.instagram.com/shiny_0907/src=" target="_blank">
+                            <img src="images/instagramLogo.png">
+                        </a>
+                        <a href="https://open.spotify.com/playlist/2cin9FtJO8tZz2WnmTlao5?si=36MWfcqATui-Cu0Mn5LnYA&pi=a-DUGgsUEXSj-o"
+                            target="_blank">
+                            <img src="images/spotifyLogo.png">
+
+                        </a>
+                        <p>
+                            19, currently serving mandatory military service in Singapore, posted to Brunei.
+                            Because
+                            I
+                            have some free time, I decided to continue my coding and not lose my skills since I
+                            have
+                            to
+                            resume my computer science major after my service. I got some friends to create
+                            websites
+                            together.
+                        </p>
+                    </div>
+                    <img class="mainProfilePicture slidingProfile" id="donProfileImage"
+                        src="images/donPFP.png">
+                    <div class="profileDetails slidingProfile" id="donProfile">
+                        <h2>DONYALL</h2>
+                        <h3>Lead Front-End Developer</h3>
+
+                        <a href="https://github.com/donyall" target="_blank">
+                            <img src="images/githubLogo.png">
+                        </a>
+                        <a href="https://open.spotify.com/user/smohccw3hyftw4gazn4acmhpy" target="_blank">
+                            <img src="images/spotifyLogo.png">
+                        </a>
+                        <p>
+                            While going through first-year undergraduate studies in Computer Science, I found
+                            myself enough free time to pursue my passion for web development. In just a few
+                            days, I
+                            managed to learn the basics of HTML, CSS, and JavaScript. This project was the
+                            perfect
+                            opportunity to put my skills to the test.
+                        </p>
+                    </div>
+                    <img class="mainProfilePicture slidingProfile" id="parallelProfileImage"
+                        src="images/ayannagoripfp.jpg">
+                    <div class="profileDetails slidingProfile" id="parallelProfile">
+                        <h2>Ayan Nagori</h2>
+                        <h3>Front-End Developer</h3>
+
+                        <a href="https://github.com/parallelxl" target="_blank">
+                            <img src="images/githubLogo.png">
+                        </a>
+                        <a href="https://ayannagori.vercel.app" target="_blank">
+                            <img src="images/websiteLogo.png">
+                        </a>
+                        <p class="profileAbout">
+                            Hi, I'm Ayan Nagori. 15 year passionate Front-End Developer from
+                            India.
+                            I was just looking around in a web dev discord server and found these amazing guys
+                            working on
+                            a project about minecraft mods. I love minecraft and I am a front-end dev too so decided
+                            to join visit my portfolio to check out my other projects.
+                        </p>
+                    </div>
+                    <img class="mainProfilePicture slidingProfile" id="lifeProfileImage"
+                        src="images/lifePFP.png">
+                    <div class="profileDetails slidingProfile" id="lifeProfile">
+                        <h2>LIFE</h2>
+                        <h3>Lead Back-end Developer</h3>
+
+                        <p>
+                            Introducing Life, a programming expert working behind the scenes.
+                            A Python enthusiast, he took charge of the website's backend using Flask from day one.
+                            Life's been with the project since its early days, quietly shaping it into what it is today.
+                            No fuss, just solid code that keeps everything running smoothly.
+                        </p>
+                    </div>
+                    <img class="mainProfilePicture slidingProfile" id="markProfileImage"
+                        src="images/markPFP.png">
+                    <div class="profileDetails slidingProfile" id="markProfile">
+                        <h2>MARK</h2>
+                        <h3>Creator</h3>
+
+                        <a href="https://github.com/epicyeeto" target="_blank"><img class="discordLogo"
+                                src="images/githubLogo.png"></a>
+                        <a href="https://www.youtube.com/channel/UCpCTyTkaCNF44q6cU4YDVkw" target="_blank"><img
+                                class="instagramLogo" src="images/youtubeLogo.png"></a>
+                        <p>
+                            Hi I'm Mark, and I make really cool modpacks (that you should try out), currently 16
+                            and
+                            doing coding as a side gig. Other than that I have a lot of other side hobbies such
+                            as
+                            game development and youtube. I like to see and try out whatever seems interesting
+                            to me
+                            so I'm always up to something new. I wanna go to MIT so wish me luck.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="profilePaginationContainer hideCursor">
+                    <div class="profilePictureContainer">
+                        <img class="profilePicture pfpSelected" src="images/shinyPFP.gif"
+                            onclick="clickPFPTransition(5, this)">
+                    </div>
+                    <div class="profilePictureContainer">
+                        <img class="profilePicture" src="images/donPFP.png"
+                            onclick="clickPFPTransition(4, this)">
+                    </div>
+                    <div class="profilePictureContainer">
+                        <img class="profilePicture" src="images/ayannagoripfp.jpg"
+                            onclick="clickPFPTransition(3, this)">
+                    </div>
+                    <div class="profilePictureContainer">
+                        <img class="profilePicture" src="images/lifePFP.png"
+                            onclick="clickPFPTransition(2, this)">
+                    </div>
+                    <div class="profilePictureContainer">
+                        <img class="profilePicture" src="images/markPFP.png"
+                            onclick="clickPFPTransition(1, this)">
+                    </div>
+                    <hr id="profilePaginationDot" class="hide">
+                </div>
+            </div>
+        </div>
+
+        <section class="CTsection" id="CTsection">
+            <div class="CTImgContainer">
+                <img src="images/commentTransition.png" class="CTImgSlow">
+                <div id="seeYouText">STAY EPIC</div>
+                <img src="images/commentTransitionCut.png" class="CTImgSlow">
+            </div>
+        </section>
+    </section>
+    <div class="pageEnd"></div>
+</body>
+
+</html>

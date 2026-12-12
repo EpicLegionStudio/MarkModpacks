@@ -1,0 +1,5 @@
+/* Added for the static build: closes the page where the comments section used to be. */
+.pageEnd {
+    background-color: rgb(244, 239, 236);
+    height: 50vh;
+}
