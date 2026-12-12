@@ -21,7 +21,7 @@ document.addEventListener("mousemove", function (e) {
 downloadable.forEach((card) => {
     card.addEventListener("mouseenter", (e) => {
         if (e.target.id == "Summary") {
-            cursor.style.background = "rgb(233, 209, 173)";
+            cursor.style.background = "rgb(245, 150, 61)";
         } else {
             cursor.style.background = "white";
         }

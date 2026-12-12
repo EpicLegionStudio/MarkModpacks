@@ -1,5 +1,5 @@
 .introHeading {
-    color: rgb(233, 209, 173);
+    color: rgb(245, 150, 61);
     font-family: "krona one", sans-serif;
     padding-top: 200vh;
     line-height: 8vw;
@@ -42,7 +42,7 @@
     top: 0;
     left: 50%;
     translate: -50% 0;
-    color: rgb(233, 209, 173);
+    color: rgb(245, 150, 61);
     font-family: "krona one", sans-serif;
     font-weight: 500;
     font-size: 3.5vw;

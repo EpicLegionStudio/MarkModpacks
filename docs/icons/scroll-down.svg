@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="240" viewBox="0 0 150 240">
+  <rect x="9" y="9" width="132" height="222" rx="66" fill="none" stroke="#F5963D" stroke-width="16" />
+  <circle cx="75" cy="62" r="9" fill="#F5963D">
+    <animate attributeName="cy" values="62;112" dur="1.6s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1" />
+    <animate attributeName="opacity" values="1;1;0" keyTimes="0;0.6;1" dur="1.6s" repeatCount="indefinite" />
+  </circle>
+</svg>

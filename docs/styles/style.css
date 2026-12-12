@@ -5,7 +5,7 @@
 }
 
 :root {
-    --primaryClr: #e9d1ad;
+    --primaryClr: #F5963D;
     --lightPrimaryClr: #f4efec;
 
     --secondaryClr: rgb(11, 31, 50);
@@ -468,7 +468,7 @@ a {
 .main-title,
 .sub-title,
 .mainTitle3 {
-    background-image: linear-gradient(45deg, var(--primaryClr), #dfcebc);
+    background-image: linear-gradient(45deg, var(--primaryClr), #F7B270);
     background-size: 100%;
     -webkit-background-clip: text;
     -moz-background-clip: text;
@@ -544,7 +544,7 @@ a {
     font-family: "krona one", sans-serif;
     font-size: 3.5lvw;
     font-weight: bold;
-    color: rgb(172, 162, 137);
+    color: rgb(184, 112, 48);
     transition: transform 0.3s ease-in-out;
 }
 

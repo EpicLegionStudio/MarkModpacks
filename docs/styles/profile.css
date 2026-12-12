@@ -44,7 +44,7 @@ a {
     font-family: "blockFont", sans-serif;
     font-size: 2.7em;
     line-height: 1em;
-    color: rgb(233, 209, 173);
+    color: rgb(245, 150, 61);
 }
 
 .menuContainer {
@@ -71,7 +71,7 @@ a {
 .menuContainer div:hover,
 .active {
     font-family: "blockFont", sans-serif;
-    color: rgb(233, 209, 173);
+    color: rgb(245, 150, 61);
 }
 
 .menuContainer div::after {
@@ -79,7 +79,7 @@ a {
     display: block;
     width: 0;
     height: 3px;
-    background: rgb(233, 209, 173);
+    background: rgb(245, 150, 61);
     border-radius: 2px;
     transition: width 0.4s cubic-bezier(0.075, 0.82, 0.165, 1);
 }
@@ -235,15 +235,15 @@ a {
 }
 
 .goBack a {
-    color: rgb(233, 209, 173);
+    color: rgb(245, 150, 61);
 }
 
 .menuContainer a {
-    color: rgb(123, 114, 100);
+    color: rgb(138, 96, 58);
 }
 
 .menuContainer a:hover {
-    color: rgb(233, 209, 173);
+    color: rgb(245, 150, 61);
 }
 
 .username {

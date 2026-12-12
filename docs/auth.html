@@ -83,7 +83,7 @@
                         <input required id="LoginUsername" type="text" class="replyCommentBox" placeholder="Username"
                             autocomplete="username" name="username" />
                         <img onclick="clearInput(this, 'LoginUsername')" class="input-icons hide" id="closeIcon"
-                            src="images/xIcon.png" />
+                            src="icons/x.svg" />
                     </div>
 
                     <div class="input-container with-eye">
@@ -91,8 +91,8 @@
                             placeholder="Password" autocomplete="current-password" name="password" />
 
                         <img onclick="clearInput(this, 'LoginPassword')" class="input-icons hide" id="closeIcon"
-                            src="images/xIcon.png" />
-                        <img class="input-icons hide" id="eye" src="images/closedEye.png"
+                            src="icons/x.svg" />
+                        <img class="input-icons hide" id="eye" src="icons/eye-off.svg"
                             onclick="handleEye(this, 'LoginPassword')" />
                     </div>
 
@@ -139,15 +139,15 @@
                             <input required type="text" class="replyCommentBox" placeholder="Username"
                                 autocomplete="username" id="signInUsername" name="username" />
                             <img onclick="clearInput('signInUsername', this)" class="input-icons hide" id="closeIcon"
-                                src="images/xIcon.png" />
+                                src="icons/x.svg" />
                         </div>
 
                         <div class="input-container with-eye">
                             <input required type="password" class="replyCommentBox" placeholder="Password"
                                 autocomplete="new-password" id="signInPassword" name="password_1" />
                             <img onclick="clearInput(this, 'signInPassword' )" class="input-icons hide" id="closeIcon"
-                                src="images/xIcon.png" />
-                            <img class="input-icons hide" id="eye" src="images/closedEye.png"
+                                src="icons/x.svg" />
+                            <img class="input-icons hide" id="eye" src="icons/eye-off.svg"
                                 onclick="handleEye(this, 'signInPassword')" />
                         </div>
 
@@ -155,8 +155,8 @@
                             <input required type="password" class="replyCommentBox" placeholder="Confirm Password"
                                 autocomplete="new-password" id="signInConfirmPassword" name="password_2" />
                             <img onclick="clearInput(this, 'signInConfirmPassword' )" class="input-icons hide"
-                                id="closeIcon" src="images/xIcon.png" />
-                            <img class="input-icons hide" id="eye" src="images/closedEye.png"
+                                id="closeIcon" src="icons/x.svg" />
+                            <img class="input-icons hide" id="eye" src="icons/eye-off.svg"
                                 onclick="handleEye(this, 'signInConfirmPassword')" />
                         </div>
 
@@ -178,14 +178,14 @@
 
         function handleEye(img, inputId) {
             // Check the current source
-            if (img.src.includes("eye.png")) {
+            if (img.src.endsWith("icons/eye.svg")) {
                 // hide passwords
                 document.getElementById(inputId).type = "password";
-                img.src = "images/closedEye.png";
+                img.src = "icons/eye-off.svg";
             } else {
                 // show passwords
                 document.getElementById(inputId).type = "text";
-                img.src = "images/eye.png";
+                img.src = "icons/eye.svg";
             }
         }
     </script>
