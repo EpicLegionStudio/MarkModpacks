@@ -179,7 +179,7 @@ a {
     background-repeat: no-repeat;
     flex-direction: column;
     transform-origin: center;
-    background-image: url("../images/headerBackgroundNight.png");
+    background-image: url("../images/headerBackgroundNight.webp");
 }
 
 @keyframes text-clip {

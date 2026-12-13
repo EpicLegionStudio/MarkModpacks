@@ -87,7 +87,7 @@ function build() {
             img.alt = `${pack.title} screenshot ${n + 1}`;
             img.draggable = false;
             img.decoding = "async";
-            const src = `images/${pack.prefix}${n + 1}.png`;
+            const src = `images/${pack.prefix}${n + 1}.webp`;
             if (n < 3) img.src = src;
             else img.dataset.src = src;
             return img;
