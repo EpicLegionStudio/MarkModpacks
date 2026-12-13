@@ -1,5 +1,517 @@
-/* Added for the static build: closes the page where the comments section used to be. */
+/* Page end: where the last off-white blocks lead. */
 .pageEnd {
-    background-color: rgb(244, 239, 236);
-    height: 50vh;
+    background-color: var(--lightPrimaryClr);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2vw;
+}
+
+.pageEndTitle {
+    margin: 0;
+    font-family: "Helina", sans-serif;
+    font-weight: normal;
+    font-size: 10.5vw;
+    line-height: 0.9;
+    text-align: center;
+    color: var(--secondaryClr);
+}
+
+.pageEndNote {
+    margin: 0;
+    font-family: "Geist", sans-serif;
+    font-size: 1vw;
+    color: rgba(11, 31, 50, 0.6);
+}
+
+/* Helina is a condensed display font: give it a little room at small sizes. */
+.titleTab,
+.mainTitle3,
+#profileSignInUsername,
+.profileDetails h3 {
+    letter-spacing: 0.06em;
+}
+
+/* Hero: "MARK'S / MODPACKS" stacked, flat cream (matches the design mockup). */
+.main-title {
+    font-size: 10.5lvw;
+    line-height: 0.9;
+    left: 0.25em;
+    margin-top: 0.15em;
+    background-image: none;
+    -webkit-text-fill-color: var(--primaryClr);
+    color: var(--primaryClr);
+}
+
+/* Space between the modpack name and its description (the stats line used to sit here). */
+/* Square cursor: hollow normally, filled over anything clickable */
+@media (hover: hover) and (pointer: fine) {
+    html, body, * {
+        cursor: url("../icons/cursor.svg") 11 11, auto;
+    }
+    a, a *, button, [onclick], [onclick] *, .profilePaginationContainer *, .profilePictureContainer * {
+        cursor: url("../icons/cursor-pointer.svg") 11 11, pointer;
+    }
+    /* Modpack picture pile: an arrow for the half you're over (previous / next picture) */
+    .packPile.shown[data-side="left"], .packPile.shown[data-side="left"] * {
+        cursor: url("../icons/cursor-left.svg") 14 14, w-resize;
+    }
+    .packPile.shown[data-side="right"], .packPile.shown[data-side="right"] * {
+        cursor: url("../icons/cursor-right.svg") 14 14, e-resize;
+    }
+}
+
+/* The cursor from scripts/cursor.js: a filled square that flips the colours under it. It takes over
+   from the CSS cursors above when the script runs. */
+html.hasCursor,
+html.hasCursor * {
+    cursor: none !important;
+}
+
+.cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    mix-blend-mode: difference;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.cursor.hidden {
+    visibility: hidden;
+}
+
+.cursorShape {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    translate: -50% -50%;
+    background: #fff;
+    /* A square, drawn with the same seven points as the arrow so one can turn into the other. */
+    clip-path: polygon(0 0, 50% 0, 100% 0, 100% 50%, 100% 100%, 50% 100%, 0 100%);
+    transition:
+        width 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        clip-path 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.12s ease;
+}
+
+.cursor[data-state="pointer"] .cursorShape {
+    width: 30px;
+    height: 30px;
+}
+
+/* Over the picture pile: a block arrow, pointing left on the left half. */
+.cursor[data-state="left"] .cursorShape,
+.cursor[data-state="right"] .cursorShape {
+    width: 34px;
+    height: 34px;
+    clip-path: polygon(0 36%, 54% 36%, 54% 10%, 100% 50%, 54% 90%, 54% 64%, 0 64%);
+}
+
+.cursor[data-state="left"] .cursorShape {
+    scale: -1 1;
+}
+
+.cursor.pressed .cursorShape {
+    transform: scale(0.82);
+}
+
+/* ---------- Block transitions (scripts/blockwipe.js) ---------- */
+.blockWipeCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9; /* above every section, below the scrollbar */
+    display: none;
+    pointer-events: none;
+}
+
+/* Once the blocks cover the screen, the section underneath turns the same flat colour. */
+.wipeCovered::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 -3vh 0; /* a little past the bottom, over pictures scaled slightly past their section */
+    z-index: 8;
+    background: var(--wipe-color);
+}
+
+/* Hero: holds on screen while the blocks build. The section's height is set by blockwipe.js. */
+.bannerContainer {
+    height: auto;
+    background-color: transparent;
+}
+
+.slide {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+/* Off-white section: statements, then the modpack gallery. */
+.lightSection {
+    position: relative;
+    background-color: var(--lightPrimaryClr);
+}
+
+.midTextContainer {
+    position: relative;
+    top: auto;
+    border-radius: 0;
+}
+
+.galleryPin {
+    position: relative;
+}
+
+.galleryStage {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    height: 100vh;
+    overflow: hidden;
+    background-color: var(--lightPrimaryClr);
+}
+
+/* Modpack gallery (scripts/modpacks.js): the packs listed down the left, the current one opened
+   to show its description, and a pile of its five pictures on the right. */
+.packLayout {
+    --ink: var(--secondaryClr);
+    --inkSoft: rgba(11, 31, 50, 0.45);
+    --inkFaint: rgba(11, 31, 50, 0.14);
+    --wrap: min(1440px, 88vw);
+    --titleSize: min(calc(var(--wrap) * 0.048), 7.4vh);
+    --ease: cubic-bezier(0.65, 0, 0.35, 1);
+    --easeOut: cubic-bezier(0.22, 1, 0.36, 1);
+    position: absolute;
+    inset: 0;
+    /* Its own layer, so the pictures' z-indexes stay under the black cover after the blocks. */
+    z-index: 0;
+    display: grid;
+    /* The list is only as wide as its longest name (or a description), leaving room for the
+       pile to shuffle into. */
+    grid-template-columns: max-content 1fr;
+    column-gap: calc(var(--wrap) * 0.05);
+    align-items: center;
+    padding: 0 calc((100% - var(--wrap)) / 2);
+}
+
+/* ---------- The list ---------- */
+.packList {
+    min-width: 400px;
+    border-bottom: 1px solid var(--inkFaint);
+}
+
+.packItem {
+    position: relative;
+    border-top: 1px solid var(--inkFaint);
+}
+
+/* Fills in along the line above the picked pack. */
+.packLine {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.7s var(--ease);
+}
+
+.packItem.open .packLine {
+    transform: none;
+}
+
+.packName {
+    display: flex;
+    width: 100%;
+    padding: 1.6vh 0 1.3vh;
+    border: 0;
+    background: none;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: left;
+    color: var(--ink);
+}
+
+.packName:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+}
+
+.packTitle {
+    font-family: "Helina", sans-serif;
+    font-weight: normal;
+    font-size: var(--titleSize);
+    line-height: 0.9;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+
+.packNum {
+    padding-top: 0.5em;
+    font-family: "Geist", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    font-variant-numeric: tabular-nums;
+    color: var(--inkSoft);
+}
+
+/* While you hover another pack to peek at its pictures, the rest step back. */
+.packList.previewing .packItem:not(.previewed) .packTitle {
+    color: rgba(11, 31, 50, 0.26);
+}
+
+/* The description opens under the current pack. */
+.packMore {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.65s var(--ease);
+}
+
+.packItem.open .packMore {
+    grid-template-rows: 1fr;
+}
+
+.packMore > div {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.packSummary {
+    max-width: 400px;
+    margin: 0;
+    padding: 0.2vh 0 2.2vh;
+    font-family: "Geist", sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    text-wrap: pretty;
+    color: rgba(11, 31, 50, 0.72);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, transform 0.5s var(--easeOut);
+}
+
+.packItem.open .packSummary {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.18s;
+}
+
+/* ---------- The pile of pictures ---------- */
+.packMedia {
+    width: min(100%, calc(56vh * 16 / 9));
+    justify-self: end;
+}
+
+.packPiles {
+    position: relative;
+    aspect-ratio: 16 / 9;
+}
+
+.packPile {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.packPile.shown {
+    pointer-events: auto;
+}
+
+/* Each picture's place in the pile (turned, offset, darker further down) is set by modpacks.js. */
+.packPile img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: var(--ink);
+    box-shadow:
+        0 1px 2px rgba(11, 31, 50, 0.12),
+        0 18px 40px -18px rgba(11, 31, 50, 0.5);
+    user-select: none;
+    transition: transform 0.75s var(--easeOut), filter 0.75s var(--easeOut);
+}
+
+/* Which picture you're on, under the pile. */
+.packUi {
+    display: flex;
+    margin-top: calc(4% + 22px);
+    align-items: center;
+    gap: 20px;
+}
+
+.packSegments {
+    display: flex;
+    gap: 6px;
+}
+
+.packSegments i {
+    position: relative;
+    width: 34px;
+    height: 2px;
+    overflow: hidden;
+    background: var(--inkFaint);
+}
+
+.packSegments i::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.55s var(--ease);
+}
+
+.packSegments i.on::after {
+    transform: none;
+}
+
+.packCounter {
+    margin-left: auto;
+    font-family: "Geist", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+}
+
+.packCounter span {
+    color: var(--inkSoft);
+}
+
+/* Narrow screens: the pile on top, the list under it. */
+@media (max-width: 800px) {
+    .packLayout {
+        --wrap: 88vw;
+        --titleSize: min(10vw, 5vh);
+        grid-template-columns: 1fr;
+        align-content: center;
+    }
+    .packList {
+        min-width: 0;
+        row-gap: 4vh;
+    }
+    .packMedia {
+        order: -1;
+        width: 100%;
+    }
+    .packSummary {
+        font-size: 13px;
+    }
+    .packSegments i {
+        width: 20px;
+    }
+}
+
+/* Black part after the gallery: starts right after the black blocks. It and the mods section are
+   see-through so the starfield (scripts/stars.js) shows behind them; the starfield paints the black. */
+.introHeading {
+    padding-top: 45vh;
+    background-color: transparent;
+}
+
+.modSection {
+    background-color: transparent;
+}
+
+.starfield {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    display: none;
+    width: 100%;
+    height: 100%;
+    background: rgb(14, 13, 13);
+    pointer-events: none;
+}
+
+/* Over a shooting star you can catch. */
+@media (hover: hover) and (pointer: fine) {
+    html.wishable:not(.hasCursor),
+    html.wishable:not(.hasCursor) * {
+        cursor: url("../icons/cursor-pointer.svg") 11 11, pointer !important;
+    }
+}
+
+.wishNote {
+    position: fixed;
+    z-index: 7;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    translate: -50% -50%;
+    font-family: "Geist", sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #f4efec;
+    pointer-events: none;
+    animation: wishNote 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.wishNote::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    background: currentColor;
+}
+
+@keyframes wishNote {
+    0% { opacity: 0; transform: translateY(6px); }
+    15% { opacity: 1; transform: translateY(-14px); }
+    70% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-34px); }
+}
+
+/* Mod pictures flying out of the middle: a faint frame, and a numbered label in the same style as
+   the modpack index. */
+.modSection {
+    counter-reset: mod;
+}
+
+.modCard {
+    counter-increment: mod;
+}
+
+.modImageContainer {
+    border: 0;
+    outline: 1px solid rgba(244, 239, 236, 0.12);
+    outline-offset: -1px;
+    background: #151413;
+}
+
+.modCard h1 {
+    display: flex;
+    gap: 0.9em;
+    margin: 0.9em 0 0;
+    font-family: "Geist", sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(244, 239, 236, 0.9);
+}
+
+.modCard h1::before {
+    content: counter(mod, decimal-leading-zero);
+    color: rgba(244, 239, 236, 0.4);
+    font-variant-numeric: tabular-nums;
+}
+
+/* A logo on white (Optimized Forge): turned dark so it doesn't glare on the black. */
+.modLogo .modImageContainer img {
+    filter: invert(1) hue-rotate(180deg) brightness(1.1);
+    mix-blend-mode: screen;
 }

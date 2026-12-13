@@ -5,7 +5,7 @@
 }
 
 :root {
-    --primaryClr: #F5963D;
+    --primaryClr: #F4EFEC;
     --lightPrimaryClr: #f4efec;
 
     --secondaryClr: rgb(11, 31, 50);
@@ -56,7 +56,7 @@ body {
 /* When we are in other mod section */
 .scrollBarTrack.light,
 .scrollBarTrack.light::after {
-    background: #aca289a9;
+    background: #b8b0a6a9;
 }
 .scrollBarTrack.light .scrollBarThumb {
     background: var(--primaryClr);
@@ -108,118 +108,61 @@ a {
 
 @font-face {
     font-display: block;
-    font-family: blockFont;
-    src: url("../fonts/Blockletter.otf");
+    font-family: "Helina";
+    src: url("../fonts/Helina.ttf");
+    font-weight: 100 900; /* single weight: use it as-is, no synthetic bold */
 }
 
 @font-face {
-    font-family: popW;
-    src: url("../fonts/popW.ttf");
+    font-family: "Geist";
+    src: url("../fonts/Geist-Variable.woff2") format("woff2");
+    font-weight: 100 900;
 }
 
-@font-face {
-    font-family: futurist;
-    src: url("../fonts/futurist-bold.otf");
-}
-
+/* Loading screen (scripts/init.js): blocks cut from the hero picture stack up the off-white screen
+   as the page's files arrive. At 100% it matches the hero exactly, so it just goes away. The
+   percentage sits where the hero title will be and turns off-white where blocks climb behind it. */
 .loadingScreen {
     position: fixed;
-    display: flex;
     top: 0;
+    left: 0;
     z-index: 30;
     width: 100%;
     height: 100lvh;
-    background: linear-gradient(#0b1f32, rgb(13, 18, 28));
-    align-items: center;
-    justify-content: center;
-    transition: top 0.7s cubic-bezier(0.42, 0, 1, 1);
+    overflow: hidden;
+    background: var(--lightPrimaryClr);
+    color: var(--secondaryClr);
+}
+
+.loadingScreen.handingOver {
+    background: none;
+    pointer-events: none;
 }
 
 .loadingScreen.hideLoader {
-    top: -100lvh;
+    visibility: hidden;
 }
 
-.loadingScreenContent {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-}
-
-.loadingScreenContent img {
-    width: 10lvw;
-}
-
-.loadingScreenContent h1 {
-    font-family: "blockFont", sans-serif;
-    font-size: 9.25lvw;
-    color: var(--primaryClr);
-    opacity: 1;
-    display: flex;
-    margin-top: -3.5lvw;
-}
-
-.loadingDots {
-    margin-left: 0.3vw;
-}
-
-.loadingDots span {
-    margin: 0 0.1vw;
-    animation: blink-animation 0.8s infinite alternate;
-}
-
-.loadingDots span:nth-child(2) {
-    animation-delay: 0.4s;
-}
-
-.loadingDots span:nth-child(3) {
-    animation-delay: 0.8s;
-}
-
-/* Define the blink animation */
-@keyframes blink-animation {
-    0% {
-        opacity: 1;
-    }
-    100% {
-        opacity: 0;
-    }
-}
-
-.loadingStatus {
-    color: var(--primaryClr);
+.loaderCanvas {
     position: absolute;
-    bottom: 0;
+    top: 0;
     left: 0;
-    font-size: 2lvw;
-
-    /* Change width using JS */
-    width: 100%;
-    display: flex;
-    justify-content: end;
 }
 
-.loadingStatus h2 {
-    font-family: "blockFont", sans-serif;
-    font-size: 4lvw;
-    margin: 2lvh;
-    font-weight: 200;
-}
-
-.loadingLine {
+/* Drawn on the canvas by init.js; the text stays here for screen readers. */
+.loaderPercent {
     position: absolute;
-    bottom: 0;
-    left: 0;
-    height: 1.5lvh;
-
-    /* Change width using JS */
-    width: 100%;
-    background: var(--primaryClr);
-    margin-top: 1lvh;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
 }
 
 .bannerContainer {
-    background-color: hwb(220 5% 89%);
+    /* Its own layer above the fixed modpack gallery; off-white shows around the shrinking hero. */
+    position: relative;
+    z-index: 2;
+    background-color: var(--lightPrimaryClr);
     width: 100%;
     height: 100dvh;
 }
@@ -317,7 +260,7 @@ a {
     height: 100%;
     background-color: rgb(13, 18, 28);
     color: var(--primaryClr);
-    font-family: "blockFont", sans-serif;
+    font-family: "Helina", sans-serif;
     font-size: 1.25em;
     border-radius: 0.9em;
     cursor: pointer;
@@ -341,7 +284,7 @@ a {
     position: relative;
 
     color: var(--primaryClr);
-    font-family: "blockFont", sans-serif;
+    font-family: "Helina", sans-serif;
     margin-left: 1.75em;
     white-space: nowrap;
     line-height: 1em;
@@ -398,7 +341,7 @@ a {
 }
 
 #settingsSignIn a {
-    font-family: "blockFont", sans-serif;
+    font-family: "Helina", sans-serif;
     color: var(--primaryClr);
 }
 
@@ -468,7 +411,7 @@ a {
 .main-title,
 .sub-title,
 .mainTitle3 {
-    background-image: linear-gradient(45deg, var(--primaryClr), #F7B270);
+    background-image: linear-gradient(45deg, var(--primaryClr), #E8E2DE);
     background-size: 100%;
     -webkit-background-clip: text;
     -moz-background-clip: text;
@@ -482,7 +425,7 @@ a {
     line-height: 1em;
     left: 0.25em;
     font-size: 11.5lvw;
-    font-family: "blockFont";
+    font-family: "Helina";
     margin-bottom: -0.5lvw;
 }
 
@@ -491,13 +434,13 @@ a {
     max-width: 50%;
     font-size: 3.75lvw;
     left: 0.75em;
-    font-family: "blockFont";
+    font-family: "Helina";
     margin-top: -1.7lvw;
 }
 
 .mainTitle3 {
     font-size: 1.4lvw;
-    font-family: "blockFont";
+    font-family: "Helina";
     display: flex;
     align-items: center;
 
@@ -507,89 +450,88 @@ a {
     translate: -50% 0;
 }
 
-.main-title.reveal {
-    animation: text-clip 1s 0.6s cubic-bezier(0.5, 0, 0.1, 1) both, left1 1s 1.6s cubic-bezier(0.5, 0, 0.1, 1) both;
+/* Hero title: each line rises out of its own slot, the first one just as the loading screen's
+   number sinks out of it (see the Loader in init.js). */
+.main-title .titleLine {
+    display: block;
+    overflow: hidden;
+}
+
+.main-title .titleLine > span {
+    display: block;
+    transform: translateY(100%);
+    transition: transform 0.75s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.main-title.reveal .titleLine > span {
+    transform: none;
+    transition-delay: 0.2s;
+}
+
+.main-title.reveal .titleLine + .titleLine > span {
+    transition-delay: 0.3s;
 }
 .sub-title.reveal {
     animation: text-clip 1s 0.6s cubic-bezier(0.5, 0, 0.1, 1) both, left2 1s 1.6s cubic-bezier(0.5, 0, 0.1, 1) both;
 }
 .mainTitle3.reveal {
-    animation: left3 1s 4.6s cubic-bezier(0.5, 0, 0.1, 1) both;
+    animation: left3 0.8s 1.2s cubic-bezier(0.5, 0, 0.1, 1) both;
 }
 
+/* The words are centred on the page; the mouse icon hangs off their left side, lined up with the
+   middle of the capitals. */
 .mainTitle3 img {
+    position: absolute;
+    right: 100%;
+    top: 50%;
     width: 0.9em;
     margin-right: 0.5rem;
+    transform: translateY(calc(-50% - 0.04em));
 }
 
+/* Statement panel right under the hero: scrolls normally, rounded bottom over the modpack gallery. */
 .midTextContainer {
-    position: fixed;
-    height: 100dvh;
-    width: 100%;
-    top: 0;
+    position: absolute;
+    top: 100%;
     left: 0;
-    z-index: 2;
-    background-color: var(--primaryClr);
+    width: 100%;
+    height: 150vh;
+    background-color: var(--lightPrimaryClr);
+    border-radius: 0 0 4vw 4vw;
     overflow: hidden;
-    transition: opacity 0.3s ease-in-out;
 }
 
-#MidText,
-#MidText2 {
-    position: relative;
-    left: 10%;
-    top: 50%;
-    max-width: 65%;
-    transform: translateY(-50%);
-    font-family: "krona one", sans-serif;
-    font-size: 3.5lvw;
-    font-weight: bold;
-    color: rgb(184, 112, 48);
-    transition: transform 0.3s ease-in-out;
+.statement {
+    position: absolute;
+    margin: 0;
+    font-family: "Helina", sans-serif;
+    font-size: 4.5vw;
+    line-height: 1.05;
+    white-space: pre-line;
+    color: rgb(184, 176, 166);
 }
 
-#MidText2 {
-    top: 100dvh;
+.statement-left {
+    top: 30vh;
+    left: 5.5vw;
+}
+
+.statement-right {
+    top: 92vh;
+    right: 5.5vw;
+    text-align: right;
+}
+
+@media only screen and (max-width: 767px) {
+    .statement {
+        font-size: 8vw;
+    }
 }
 
 .highlight {
     color: var(--secondaryClr);
 }
 
-#circle-cursor {
-    width: 1.75lvw;
-    height: 1.75lvw;
-    border-radius: 50%;
-    position: fixed;
-    top: 0;
-    left: 0;
-    transform: translate(-1.75lvw, -1.75lvw);
-    pointer-events: none;
-    background: white;
-    mix-blend-mode: difference;
-    z-index: 99;
-    transition: transform 0.07s linear, width 0.2s, height 0.2s, background 0.2s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-#circle-cursor.DownloadCursor {
-    width: 5lvw;
-    height: 5lvw;
-    mix-blend-mode: normal;
-    transform: scale(3) translate(-1.75lvw, -1.75lvw);
-}
-#circle-cursor.DownloadCursor h1 {
-    opacity: 1;
-}
-
-#circle-cursor h1 {
-    opacity: 0;
-    font-weight: 500;
-    font-size: 0.6lvw;
-    letter-spacing: -0.05lvw;
-    font-family: "Krona one", sans-serif;
-}
 
 /* body:not(.hideCursor) {
     cursor: none;

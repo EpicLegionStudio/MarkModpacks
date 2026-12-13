@@ -27,13 +27,13 @@
 
 .CTImgContainer #seeYouText {
     position: absolute;
-    font-family: "blockFont", sans-serif;
+    font-family: "Helina", sans-serif;
     font-size: 18.25vw;
     text-align: center;
     line-height: 1em;
     bottom: 0%;
     width: 90vw;
-    color: rgb(250, 196, 145);
+    color: rgb(244, 239, 236);
     text-shadow: 5px 5px 5px rgba(0, 0, 0, 0.3);
     margin-left: 5vw;
     margin-right: 5vw;
@@ -79,11 +79,11 @@ input:focus::-moz-placeholder {
 .commentTitle {
     color: rgb(11, 31, 50);
     font-size: 5em;
-    font-family: "Krona One", sans-serif;
+    font-family: "Helina", sans-serif;
 }
 
 .numOfComments {
-    font-family: "Krona One", sans-serif;
+    font-family: "Helina", sans-serif;
     color: rgb(11, 31, 50);
     font-size: 1.25em;
     margin-top: -0.5em;
@@ -108,7 +108,7 @@ input:focus::-moz-placeholder {
 }
 
 #sortBy {
-    font-family: "blockFont", sans-serif;
+    font-family: "Helina", sans-serif;
 }
 
 #sortByText {
@@ -158,13 +158,13 @@ input:focus::-moz-placeholder {
 }
 
 .sortBySelected {
-    font-family: "blockFont", sans-serif;
+    font-family: "Helina", sans-serif;
     font-size: 1em;
     border-bottom: 0.15em solid rgb(11, 31, 50);
 }
 
 #signIn {
-    font-family: "blockFont", sans-serif;
+    font-family: "Helina", sans-serif;
     display: flex;
     flex-direction: column;
     margin-left: auto;
@@ -257,7 +257,7 @@ input:focus::-moz-placeholder {
 }
 
 .username {
-    font-family: "futurist", sans-serif;
+    font-family: "Geist", sans-serif;
     font-size: 1.25em;
     display: flex;
     flex-direction: row;
@@ -430,7 +430,7 @@ input:focus::-moz-placeholder {
     background: none;
     padding: 0.45em;
     color: rgb(11, 31, 50);
-    font-family: "blockFont", sans-serif;
+    font-family: "Helina", sans-serif;
     font-size: 0.9em;
     width: 5em;
     align-self: flex-end;
@@ -444,7 +444,7 @@ input:focus::-moz-placeholder {
 }
 
 .replyCancelButton:active {
-    background-color: rgb(245, 150, 61);
+    background-color: rgb(244, 239, 236);
     transition: background-color 0s ease-in-out;
 }
 
@@ -452,7 +452,7 @@ input:focus::-moz-placeholder {
     background-color: rgb(11, 31, 50);
     padding: 0.45em;
     color: rgb(244, 239, 236);
-    font-family: "blockFont", sans-serif;
+    font-family: "Helina", sans-serif;
     font-size: 0.9em;
     width: 5em;
     align-self: flex-end;
@@ -498,7 +498,7 @@ input:focus::-moz-placeholder {
 
     display: block;
     font-size: 0.75em;
-    font-family: "blockFont", sans-serif;
+    font-family: "Helina", sans-serif;
 }
 
 .dropdown-content a:hover {

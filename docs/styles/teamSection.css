@@ -4,7 +4,6 @@
     display: flex;
     background: rgb(14, 13, 13);
     position: relative;
-    cursor: none;
 }
 
 .teamLeft {
@@ -53,7 +52,7 @@
     height: 30vh;
     width: 80%;
     font-size: 6vw;
-    font-family: "Krona One";
+    font-family: "Helina";
     margin-inline: auto;
     display: flex;
     align-items: center;
@@ -69,10 +68,9 @@
     overflow: hidden;
 }
 
+/* No rule under "OUR TEAM". */
 .teamRight .teamTitleLine {
-    height: 4px;
-    width: 100%;
-    background: rgb(11, 31, 50);
+    display: none;
 }
 
 .teamRight > h1 span small {
@@ -154,13 +152,12 @@
 
 .profileDetails {
     width: 28vw;
-    font-family: "blockFont", sans-serif;
+    font-family: "Helina", sans-serif;
     color: rgb(11, 31, 50);
 }
 
 .profileDetails h2 {
     width: max-content;
-    border-bottom: solid 3px rgb(11, 31, 50);
     font-size: 3.75vw;
     line-height: 3vw;
     font-weight: 500;
@@ -181,7 +178,7 @@
 }
 
 .profileDetails p {
-    font-family: "futurist", sans-serif;
+    font-family: "Geist", sans-serif;
     padding-top: 1.4vw;
     font-size: 1vw;
 }

@@ -7,9 +7,6 @@
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="images/logo.png" />
 
-    <!-- Krona One Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Krona+One&display=swap" rel="stylesheet" />
-
     <!-- Lenis Smooth Scroll -->
     <script src="https://unpkg.com/@studio-freight/lenis@1.0.32/dist/lenis.min.js"></script>
     <!-- Gsap -->
@@ -49,22 +46,21 @@
                 "url": "https://markpacks.net/home",
         </script>
 
-    <link rel="preload" href="fonts/Blockletter.otf" as="font" crossorigin="anonymous">
+    <link rel="preload" href="fonts/Helina.ttf" as="font" crossorigin="anonymous">
 
 <link rel="stylesheet" href="styles/style.css">
-<link rel="stylesheet" href="styles/secondContainer.css">
 <link rel="stylesheet" href="styles/othermods.css">
 <link rel="stylesheet" href="styles/teamSection.css">
 <link rel="stylesheet" href="styles/comments.css">
 <link rel="stylesheet" href="styles/static.css">
 
+<script defer src="scripts/blockwipe.js"></script>
 <script defer src="scripts/init.js"></script>
-<script defer src="scripts/modpacknav.js"></script>
 <script defer src="scripts/modpacks.js"></script>
 <script defer src="scripts/scrollevents.js"></script>
-<script defer src="scripts/mainnav.js"></script>
+<script defer src="scripts/stars.js"></script>
+<script defer src="scripts/cursor.js"></script>
 <script defer src="scripts/teamSection.js"></script>
-<script defer src="scripts/circlecursor.js"></script>
 
 <meta name="robots" content="all">
 <meta name="og:title" content="The Best Minecraft Modpacks Made by Mark | Epic Legion">
@@ -75,186 +71,59 @@
 
 <body>
 
-    <div id="circle-cursor">
-        <h1>Download</h1>
-    </div>
-
     <div class="scrollBarTrack invisible">
         <div class="scrollBarThumb"></div>
     </div>
 
-    <main class="loadingScreen">
-        <div class="loadingScreenContent">
-            <img src="images/logo transparent.png" alt="">
-            <h1>Loading <div class="loadingDots"><span>.</span><span>.</span><span>.</span></div>
-            </h1>
-            <div class="loadingStatus">
-                <h2>100%</h2>
-            </div>
-            <article class="loadingLine"><!-- Status line --></article>
-        </div>
+    <main class="loadingScreen" aria-label="Loading">
+        <canvas class="loaderCanvas" aria-hidden="true"></canvas>
+        <span class="loaderPercent">0</span>
     </main>
 
     <section class="bannerContainer" id="1C">
         <div class="slide" id="banner">
             <div class="title-profile-container">
                 <h1 class="main-title">
-                    EPIC LEGION
+                    <span class="titleLine"><span>MARK'S</span></span>
+                    <span class="titleLine"><span>MODPACKS</span></span>
                 </h1>
-                <div class="viewMoreAndProfile">
-                    <div class="viewMoreIconBackground">
-                        <div id="titleTabs" class="hideCursor">
-                            <a class="titleTab" id="lessMotionTab">Less Motion</a>
-                            <a class="titleTab" target="_blank" href="https://discord.com/invite/epic">Contact Us</a>
-                            <a class="titleTab" id="settingsTab">Settings</a>
-                        </div>
-                        <div id="viewMoreIcon">
-                            <span id="viewMoreTop"></span>
-                            <span id="viewMoreMiddle"></span>
-                            <span id="viewMoreBottom"></span>
-                        </div>
-                        <div class="profileTitleContainer hideCursor" onclick="window.location.href='auth.html'"
-                            id="profileTitle">
-                            <a id="profileSignInUsername">SIGN IN</a>
-                            <img id="ProfilePFP" src="icons/user.svg">
-                        </div>
-                    </div>
-                    <div id="settingsSignIn">
-                        <a href="auth.html">
-                            Sign in to use this feature.
-                        </a>
-                    </div>
-                </div>
             </div>
-            <h2 class="sub-title">
-                MODPACKS BY MARK
-            </h2>
             <h3 class="mainTitle3">
                 <img src="icons/scroll-down.svg">
                 <span>Scroll Down to Continue</span>
             </h3>
         </div>
-        <div class="midTextContainer">
-            <div id="MidText">IMMERSE YOURSELF IN A WORLD OF ENDLESS MODS.</div>
-            <div id="MidText2">WHERE EVERY BLOCK TELLS A STORY.</div>
-        </div>
     </section>
 
-    <div class="blankContainer"></div>
-    <div class="secondContainerNavContainer hideCursor">
-        <div class="secondContainerNav">
-            <nav class="navbar2">
-                <ul id="sliderNav">
-                    <li class="navBtns selected" onclick="setActive(this)">
-                        <a onmouseover="hoverOption(0)" onclick="changeDetails(dataArr[0])">Dying Light</a>
-                    </li>
-                    <li class="navBtns" onclick="setActive(this)">
-                        <a onmouseover="hoverOption(1) " onclick="changeDetails(dataArr[1])">BruhPak 2</a>
-                    </li>
-                    <li class="navBtns" onclick="setActive(this)">
-                        <a onmouseover="hoverOption(2)" onclick="changeDetails(dataArr[2])">Rinthed</a>
-                    </li>
-                    <li class="navBtns" onclick="setActive(this)">
-                        <a onmouseover="hoverOption(3)" onclick="changeDetails(dataArr[3])">WILD</a>
-                    </li>
-                    <li class="navBtns" onclick="setActive(this)">
-                        <a onmouseover="hoverOption(4)" onclick="changeDetails(dataArr[4])">Epicly Galaxy</a>
-                    </li>
-                    <li id="SliderBackground">
-                    <li id="Slider">
-                </ul>
-            </nav>
-        </div>
-    </div>
-
     <!--  -->
-    <!-- _____ Image Gallery Section _____ -->
+    <!-- _____ Light section: statements, then the modpack gallery _____ -->
     <!--  -->
-    <div class="secondContainer">
-        <div class="leftSecondContainer">
-            <div id="Heading">
-                <div class="overflowStopper">
-                    <h1 id="Title"></h1>
-                </div>
+    <section class="lightSection" id="lightSection">
+        <div class="midTextContainer">
+            <p class="statement statement-left">IMMERSE YOURSELF IN A
+                WORLD OF ENDLESS MODS.</p>
+            <p class="statement statement-right">WHERE EVERY BLOCK
+                TELLS A STORY.</p>
+        </div>
 
-                <div class="overflowStopper">
-                    <span id="Versions" class="GOUP">
-                        <img id="VersionsImage" src="icons/check.svg">
-                        <p id="VersionsText"></p>
-                        <p>&nbsp</p>
-                        <img id="DownloadsImage" src="icons/download.svg">
-                        <p id="DownloadsText"></p>
-                    </span>
-                </div>
-            </div>
-            <div class="overflowStopper">
-                <a id="Summary" class="downloadable" href="" target="_blank"></a>
-            </div>
-        </div>
-        <div class="rightSecondContainer">
-            <div class="imageContainer hideCursor">
-                <div id="ImageGallery">
-                    <div id="DLImageGallery" class="imageCollection activeCollection">
-                        <img src="images/DL1.png" class="gallery-image">
-                        <img src="images/DL2.png" class="gallery-image">
-                        <img src="images/DL3.png" class="gallery-image">
-                        <img src="images/DL4.png" class="gallery-image">
-                        <img src="images/DL5.png" class="gallery-image">
-                    </div>
-                    <div id="BPImageGallery" class="imageCollection">
-                        <img src="images/BP1.png" class="gallery-image">
-                        <img src="images/BP2.png" class="gallery-image">
-                        <img src="images/BP3.png" class="gallery-image">
-                        <img src="images/BP4.png" class="gallery-image">
-                        <img src="images/BP5.png" class="gallery-image">
-                    </div>
-                    <div id="rinthedImageGallery" class="imageCollection">
-                        <img src="images/rinthed1.png" class="gallery-image">
-                        <img src="images/rinthed2.png" class="gallery-image">
-                        <img src="images/rinthed3.png" class="gallery-image">
-                        <img src="images/rinthed4.png" class="gallery-image">
-                        <img src="images/rinthed5.png" class="gallery-image">
-                    </div>
-                    <div id="WILDImageGallery" class="imageCollection">
-                        <img src="images/WILD1.png" class="gallery-image">
-                        <img src="images/WILD2.png" class="gallery-image">
-                        <img src="images/WILD3.png" class="gallery-image">
-                        <img src="images/WILD4.png" class="gallery-image">
-                        <img src="images/WILD5.png" class="gallery-image">
-                    </div>
-                    <div id="epicImageGallery" class="imageCollection">
-                        <img src="images/epic1.png" class="gallery-image">
-                        <img src="images/epic2.png" class="gallery-image">
-                        <img src="images/epic3.png" class="gallery-image">
-                        <img src="images/epic4.png" class="gallery-image">
-                        <img src="images/epic5.png" class="gallery-image">
+        <div class="galleryPin" id="galleryPin">
+            <div class="galleryStage" id="galleryStage">
+                <!-- Filled from data/modpacks.json by scripts/modpacks.js -->
+                <div class="packLayout" id="packLayout">
+                    <!-- One entry per pack: its name, and its description while it's the current one -->
+                    <div class="packList" id="packList" role="list" aria-label="Modpacks"></div>
+                    <div class="packMedia">
+                        <!-- One pile of five pictures per pack -->
+                        <div class="packPiles" id="packPiles"></div>
+                        <div class="packUi">
+                            <span class="packSegments" id="packSegments" aria-hidden="true"></span>
+                            <span class="packCounter" id="packCounter" aria-live="polite"></span>
+                        </div>
                     </div>
                 </div>
-                <a class="circle" id="RightArrowCircle">
-                    <img class="arrow" id="RightArrow" src="icons/arrow-right.svg" onclick="showNextImage()">
-                </a>
-                <a class="circle" id="LeftArrowCircle">
-                    <img class="arrow" id="LeftArrow" src="icons/arrow-left.svg"
-                        onclick="showPreviousImage()">
-                </a>
-                <div class="pagination">
-                    <a><img class="miniImage imageSelected" id="i0" src="images/DL1.png"
-                            onclick="changeSelectedImage()"></a>
-                    <a><img class="miniImage" id="i1" src="images/DL2.png"
-                            onclick="changeSelectedImage()"></a>
-                    <a><img class="miniImage" id="i2" src="images/DL3.png"
-                            onclick="changeSelectedImage()"></a>
-                    <a><img class="miniImage" id="i3" src="images/DL4.png"
-                            onclick="changeSelectedImage()"></a>
-                    <a><img class="miniImage" id="i4" src="images/DL5.png"
-                            onclick="changeSelectedImage()"></a>
-                    <a class="border"></a>
-                </div>
-                <div id="thirdcontainer-transition"></div>
             </div>
         </div>
-    </div>
-    <div id="thirdcontainer-transition-light"></div>
+    </section>
 
     <!--  -->
     <!-- _____ Mods Section _____ -->
@@ -273,66 +142,60 @@
         </div>
 
         <div class="modCard modBox1">
-            <div class="modImageContainer downloadable">
-                <a href="https://legacy.curseforge.com/minecraft/modpacks/bruhs-shops" target="_blank"> <img
-                        src="images/mod1.png" /></a>
+            <div class="modImageContainer">
+                <img
+                        src="images/mod1.png" />
             </div>
             <h1>Bruh's Shop</h1>
         </div>
-        <div class="modCard modBox2">
-            <div class="modImageContainer downloadable">
-                <a href="https://modrinth.com/modpack/optimized-forge" target="_blank"> <img
-                        src="images/mod2.png" /></a>
+        <div class="modCard modBox2 modLogo">
+            <div class="modImageContainer">
+                <img
+                        src="images/mod2.png" />
             </div>
             <h1>Optimized Forge</h1>
         </div>
         <div class="modCard modBox3">
-            <div class="modImageContainer downloadable">
-                <a href="https://legacy.curseforge.com/minecraft/modpacks/the-ultra-hard-pack" target="_blank"><img
-                        src="images/mod3.png" /></a>
+            <div class="modImageContainer">
+                <img
+                        src="images/mod3.png" />
             </div>
             <h1>The Ultra Hard Pack</h1>
         </div>
         <div class="modCard modBox4">
-            <div class="modImageContainer downloadable">
-                <a href="https://legacy.curseforge.com/minecraft/modpacks/bruhs-funpack" target="_blank">
-                    <img src="images/mod4.png" /></a>
+            <div class="modImageContainer">
+                <img src="images/mod4.png" />
             </div>
             <h1>Bruh's Funpack</h1>
         </div>
         <div class="modCard modBox5">
-            <div class="modImageContainer downloadable">
-                <a href="https://legacy.curseforge.com/minecraft/modpacks/bruhpak-lite" target="_blank">
-                    <img src="images/mod5.png" /></a>
+            <div class="modImageContainer">
+                <img src="images/mod5.png" />
             </div>
             <h1>Bruhpak Lite</h1>
         </div>
         <div class="modCard modBox6">
-            <div class="modImageContainer downloadable">
-                <a href="https://legacy.curseforge.com/minecraft/modpacks/farmers-paradise" target="_blank">
-                    <img src="images/mod6.png" /></a>
+            <div class="modImageContainer">
+                <img src="images/mod6.png" />
             </div>
             <h1>Farmer's Paradise</h1>
         </div>
 
         <div class="modCard modBox7">
-            <div class="modImageContainer downloadable">
-                <a href="https://legacy.curseforge.com/minecraft/modpacks/definition-of-epic" target="_blank">
-                    <img src="images/mod7.png" /></a>
+            <div class="modImageContainer">
+                <img src="images/mod7.png" />
             </div>
             <h1>Definition of Epic</h1>
         </div>
         <div class="modCard modBox8">
-            <div class="modImageContainer downloadable">
-                <a href="https://legacy.curseforge.com/minecraft/modpacks/easy-and-awsome" target="_blank">
-                    <img src="images/mod8.png" /></a>
+            <div class="modImageContainer">
+                <img src="images/mod8.png" />
             </div>
             <h1>Easy and Awesome</h1>
         </div>
         <div class="modCard modBox9">
-            <div class="modImageContainer downloadable">
-                <a href="https://modrinth.com/modpack/assassin-creed" target="_blank">
-                    <img src="images/mod9.png" /></a>
+            <div class="modImageContainer">
+                <img src="images/mod9.png" />
             </div>
             <h1>Assassin's Faith</h1>
         </div>
@@ -341,7 +204,7 @@
     <!--  -->
     <!-- _____ Team Section _____ -->
     <!--  -->
-    <section class="team-section" id="5C">
+    <section class="team-section bg-primary" id="5C">
         <div class="teamLeft">
             <img class="tImg1" src="images/teamimage1.png">
             <img class="tImg2" src="images/teamimage2.png">
@@ -463,7 +326,7 @@
                     </div>
                 </div>
 
-                <div class="profilePaginationContainer hideCursor">
+                <div class="profilePaginationContainer">
                     <div class="profilePictureContainer">
                         <img class="profilePicture pfpSelected" src="images/shinyPFP.gif"
                             onclick="clickPFPTransition(5, this)">
@@ -497,7 +360,10 @@
             </div>
         </section>
     </section>
-    <div class="pageEnd"></div>
+    <footer class="pageEnd">
+        <h2 class="pageEndTitle">MARK'S<br>MODPACKS</h2>
+        <p class="pageEndNote">&copy; 2026 Epic Legion</p>
+    </footer>
 </body>
 
 </html>

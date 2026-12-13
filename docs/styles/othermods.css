@@ -1,6 +1,6 @@
 .introHeading {
-    color: rgb(245, 150, 61);
-    font-family: "krona one", sans-serif;
+    color: rgb(244, 239, 236);
+    font-family: "Helina", sans-serif;
     padding-top: 200vh;
     line-height: 8vw;
     font-size: 6vw;
@@ -42,8 +42,8 @@
     top: 0;
     left: 50%;
     translate: -50% 0;
-    color: rgb(245, 150, 61);
-    font-family: "krona one", sans-serif;
+    color: rgb(244, 239, 236);
+    font-family: "Helina", sans-serif;
     font-weight: 500;
     font-size: 3.5vw;
     width: 100%;
@@ -99,7 +99,7 @@
 }
 
 .modCard h1 {
-    font-family: "blockFont", sans-serif;
+    font-family: "Helina", sans-serif;
     color: rgb(244, 239, 236);
     font-size: 0.5vw;
     margin: 0.05em 0.2em;
