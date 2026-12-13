@@ -19,6 +19,50 @@
     color: var(--secondaryClr);
 }
 
+/* Back to top: a solid square-cornered button that flips to an outline on hover. */
+.backToTop {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 1vw;
+    padding: 16px 26px;
+    border: 1px solid var(--secondaryClr);
+    border-radius: 0;
+    background: var(--secondaryClr);
+    color: var(--lightPrimaryClr);
+    font-family: "Geist", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: background-color 0.25s, color 0.25s;
+}
+
+.backToTop:hover,
+.backToTop:focus-visible {
+    background: transparent;
+    color: var(--secondaryClr);
+}
+
+.backToTop:focus-visible {
+    outline: 2px solid var(--secondaryClr);
+    outline-offset: 3px;
+}
+
+/* The cursor's arrow shape, pointing up. */
+.backToTopArrow {
+    width: 12px;
+    height: 12px;
+    background: currentColor;
+    clip-path: polygon(0 36%, 54% 36%, 54% 10%, 100% 50%, 54% 90%, 54% 64%, 0 64%);
+    rotate: -90deg;
+    transition: translate 0.25s;
+}
+
+.backToTop:hover .backToTopArrow {
+    translate: 0 -2px;
+}
+
 .pageEndNote {
     margin: 0;
     font-family: "Geist", sans-serif;
@@ -29,8 +73,7 @@
 /* Helina is a condensed display font: give it a little room at small sizes. */
 .titleTab,
 .mainTitle3,
-#profileSignInUsername,
-.profileDetails h3 {
+#profileSignInUsername {
     letter-spacing: 0.06em;
 }
 
@@ -51,7 +94,7 @@
     html, body, * {
         cursor: url("../icons/cursor.svg") 11 11, auto;
     }
-    a, a *, button, [onclick], [onclick] *, .profilePaginationContainer *, .profilePictureContainer * {
+    a, a *, button, [onclick], [onclick] *, button * {
         cursor: url("../icons/cursor-pointer.svg") 11 11, pointer;
     }
     /* Modpack picture pile: an arrow for the half you're over (previous / next picture) */

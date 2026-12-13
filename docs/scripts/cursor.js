@@ -8,7 +8,7 @@
 (() => {
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
-    const CLICKABLE = "a, button, [onclick], label, select, .profilePictureContainer";
+    const CLICKABLE = "a, button, [onclick], label, select";
 
     const cursor = document.createElement("div");
     cursor.className = "cursor hidden";

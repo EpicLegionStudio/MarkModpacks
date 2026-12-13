@@ -99,7 +99,9 @@ const BlockWipe = (() => {
 
     function render() {
         frame = 0;
-        const active = wipes.find((wipe) => wipe.progress > 0 && wipe.progress < 1);
+        // Normally one at a time. The back-to-top wipe (made last) wins while the page's own
+        // wipes rewind underneath it during the jump.
+        const active = wipes.findLast((wipe) => wipe.progress > 0 && wipe.progress < 1);
         canvas.style.display = active ? "block" : "none";
         if (active) draw(active, ctx);
     }

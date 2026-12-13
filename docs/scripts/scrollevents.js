@@ -76,6 +76,28 @@ const endWipe = BlockWipe.create({
     },
 });
 
+// 5. Back to top (page end button): navy blocks build over the page, it jumps to the top under
+// them, and the blocks come back down the way they went up (last placed, first gone), showing
+// the hero from the top. Scrolling all the way back would replay every pinned section in reverse.
+const topWipe = BlockWipe.create({ color: "navy", seed: 5 });
+let toTop = null;
+document.getElementById("backToTop").addEventListener("click", () => {
+    if (toTop) return;
+    const jump = () => lenis.scrollTo(0, { immediate: true, force: true });
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return jump();
+    lenis.stop();
+    toTop = gsap
+        .timeline({ onComplete: () => (toTop = null) })
+        .fromTo(topWipe, { progress: 0 }, { progress: BlockWipe.SWAP, duration: 1.1, ease: "none" })
+        .add(() => {
+            lenis.start();
+            jump();
+            ScrollTrigger.update();
+        })
+        // A beat under full cover while the top of the page draws.
+        .to(topWipe, { progress: 0, duration: 0.9, ease: "none" }, "+=0.25");
+});
+
 // Scrollbar: hidden on the hero and the page end, light-coloured over the dark sections.
 function updateScrollbarTheme() {
     if (!wipesReady) return;
@@ -209,9 +231,6 @@ function updateScrollbar() {
 // --------- TEAM SECTION TRANSITION
 // ---------
 
-const profileDot = document.getElementById("profilePaginationDot");
-const teamTitle = document.querySelector(".teamRight > h1");
-
 let tl = gsap.timeline({
     scrollTrigger: {
         trigger: ".team-section",
@@ -240,12 +259,7 @@ setTimeout(() => {
         .to(".tImg2", { x: "0%", duration: 3.1 }, "4")
         .to(".tImg3", { x: "0%", duration: 3.9 }, "4")
         .from(".TeamTitle", { y: "100%", duration: 2.2 }, "4.5")
-        .from(".teamDetailsContainer", { opacity: "0", duration: 1 }, ">")
-        .from(".teamTitleLine", { opacity: "0", duration: 1 }, "<")
-
-        .add(() => {
-            profileDot.classList.toggle("hide");
-        }, "7");
+        .from([".teamDetailsContainer", ".teamNav"], { opacity: "0", duration: 1 }, ">");
 
     // Comments SECTION TRANSITION
     tl.to({}, { duration: 0.6 })
