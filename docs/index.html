@@ -7,11 +7,15 @@
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="images/logo.png" />
 
+    <!-- Libraries: deferred like the page's own scripts (which run after them, in order), so
+         they don't hold up the first paint. -->
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <!-- Lenis Smooth Scroll -->
-    <script src="https://unpkg.com/@studio-freight/lenis@1.0.32/dist/lenis.min.js"></script>
+    <script defer src="https://unpkg.com/@studio-freight/lenis@1.0.32/dist/lenis.min.js"></script>
     <!-- Gsap -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
 
 
     <!-- SEO DONT TOUCH!!!-->
@@ -51,7 +55,6 @@
 <link rel="stylesheet" href="styles/style.css">
 <link rel="stylesheet" href="styles/othermods.css">
 <link rel="stylesheet" href="styles/teamSection.css">
-<link rel="stylesheet" href="styles/comments.css">
 <link rel="stylesheet" href="styles/static.css">
 
 <script defer src="scripts/blockwipe.js"></script>
@@ -144,58 +147,58 @@
         <div class="modCard modBox1">
             <div class="modImageContainer">
                 <img
-                        src="images/mod1.webp" />
+                        loading="lazy" decoding="async" src="images/mod1.webp" />
             </div>
             <h1>Bruh's Shop</h1>
         </div>
         <div class="modCard modBox2 modLogo">
             <div class="modImageContainer">
                 <img
-                        src="images/mod2.webp" />
+                        loading="lazy" decoding="async" src="images/mod2.webp" />
             </div>
             <h1>Optimized Forge</h1>
         </div>
         <div class="modCard modBox3">
             <div class="modImageContainer">
                 <img
-                        src="images/mod3.webp" />
+                        loading="lazy" decoding="async" src="images/mod3.webp" />
             </div>
             <h1>The Ultra Hard Pack</h1>
         </div>
         <div class="modCard modBox4">
             <div class="modImageContainer">
-                <img src="images/mod4.webp" />
+                <img loading="lazy" decoding="async" src="images/mod4.webp" />
             </div>
             <h1>Bruh's Funpack</h1>
         </div>
         <div class="modCard modBox5">
             <div class="modImageContainer">
-                <img src="images/mod5.webp" />
+                <img loading="lazy" decoding="async" src="images/mod5.webp" />
             </div>
             <h1>Bruhpak Lite</h1>
         </div>
         <div class="modCard modBox6">
             <div class="modImageContainer">
-                <img src="images/mod6.webp" />
+                <img loading="lazy" decoding="async" src="images/mod6.webp" />
             </div>
             <h1>Farmer's Paradise</h1>
         </div>
 
         <div class="modCard modBox7">
             <div class="modImageContainer">
-                <img src="images/mod7.webp" />
+                <img loading="lazy" decoding="async" src="images/mod7.webp" />
             </div>
             <h1>Definition of Epic</h1>
         </div>
         <div class="modCard modBox8">
             <div class="modImageContainer">
-                <img src="images/mod8.webp" />
+                <img loading="lazy" decoding="async" src="images/mod8.webp" />
             </div>
             <h1>Easy and Awesome</h1>
         </div>
         <div class="modCard modBox9">
             <div class="modImageContainer">
-                <img src="images/mod9.webp" />
+                <img loading="lazy" decoding="async" src="images/mod9.webp" />
             </div>
             <h1>Assassin's Faith</h1>
         </div>
@@ -206,9 +209,9 @@
     <!--  -->
     <section class="team-section bg-primary" id="5C">
         <div class="teamLeft">
-            <img class="tImg1" src="images/teamimage1.webp">
-            <img class="tImg2" src="images/teamimage2.webp">
-            <img class="tImg3" src="images/teamimage6.webp">
+            <img class="tImg1" loading="lazy" decoding="async" src="images/teamimage1.webp">
+            <img class="tImg2" loading="lazy" decoding="async" src="images/teamimage2.webp">
+            <img class="tImg3" loading="lazy" decoding="async" src="images/teamimage6.webp">
         </div>
 
         <div class="teamRight">
@@ -221,7 +224,7 @@
                 <div class="teamDetailsContainer">
                     <div class="teamProfilesContainer" id="teamTrack">
                         <article class="teamMember">
-                            <img class="mainProfilePicture" src="images/shinyPFP.gif" alt="">
+                            <img class="mainProfilePicture" loading="lazy" decoding="async" src="images/shinyPFP.gif" alt="">
                             <div class="profileDetails">
                                 <h2>Shining</h2>
                                 <h3>Lead Designer / Manager</h3>
@@ -247,7 +250,7 @@
                         </article>
 
                         <article class="teamMember">
-                            <img class="mainProfilePicture" src="images/donPFP.png" alt="">
+                            <img class="mainProfilePicture" loading="lazy" decoding="async" src="images/donPFP.png" alt="">
                             <div class="profileDetails">
                                 <h2>Donyall</h2>
                                 <h3>Lead Front-End Developer</h3>
@@ -269,7 +272,7 @@
                         </article>
 
                         <article class="teamMember">
-                            <img class="mainProfilePicture" src="images/ayannagoripfp.webp" alt="">
+                            <img class="mainProfilePicture" loading="lazy" decoding="async" src="images/ayannagoripfp.webp" alt="">
                             <div class="profileDetails">
                                 <h2>Ayan Nagori</h2>
                                 <h3>Front-End Developer</h3>
@@ -291,7 +294,7 @@
                         </article>
 
                         <article class="teamMember">
-                            <img class="mainProfilePicture" src="images/lifePFP.png" alt="">
+                            <img class="mainProfilePicture" loading="lazy" decoding="async" src="images/lifePFP.png" alt="">
                             <div class="profileDetails">
                                 <h2>Life</h2>
                                 <h3>Lead Back-End Developer</h3>
@@ -305,7 +308,7 @@
                         </article>
 
                         <article class="teamMember">
-                            <img class="mainProfilePicture" src="images/markPFP.png" alt="">
+                            <img class="mainProfilePicture" loading="lazy" decoding="async" src="images/markPFP.png" alt="">
                             <div class="profileDetails">
                                 <h2>Mark</h2>
                                 <h3>Creator</h3>
@@ -333,19 +336,19 @@
                 <div class="teamNav" role="group" aria-label="Team members">
                     <div class="teamThumbs">
                         <button class="teamThumb" type="button" aria-label="Shining">
-                            <img src="images/shinyPFP.gif" alt=""><span class="teamThumbName">Shining</span>
+                            <img loading="lazy" decoding="async" src="images/shinyPFP.gif" alt=""><span class="teamThumbName">Shining</span>
                         </button>
                         <button class="teamThumb" type="button" aria-label="Donyall">
-                            <img src="images/donPFP.png" alt=""><span class="teamThumbName">Donyall</span>
+                            <img loading="lazy" decoding="async" src="images/donPFP.png" alt=""><span class="teamThumbName">Donyall</span>
                         </button>
                         <button class="teamThumb" type="button" aria-label="Ayan Nagori">
-                            <img src="images/ayannagoripfp.webp" alt=""><span class="teamThumbName">Ayan</span>
+                            <img loading="lazy" decoding="async" src="images/ayannagoripfp.webp" alt=""><span class="teamThumbName">Ayan</span>
                         </button>
                         <button class="teamThumb" type="button" aria-label="Life">
-                            <img src="images/lifePFP.png" alt=""><span class="teamThumbName">Life</span>
+                            <img loading="lazy" decoding="async" src="images/lifePFP.png" alt=""><span class="teamThumbName">Life</span>
                         </button>
                         <button class="teamThumb" type="button" aria-label="Mark">
-                            <img src="images/markPFP.png" alt=""><span class="teamThumbName">Mark</span>
+                            <img loading="lazy" decoding="async" src="images/markPFP.png" alt=""><span class="teamThumbName">Mark</span>
                         </button>
                     </div>
                 </div>
@@ -354,9 +357,9 @@
 
         <section class="CTsection" id="CTsection">
             <div class="CTImgContainer">
-                <img src="images/commentTransition.webp" class="CTImgSlow">
+                <img loading="lazy" decoding="async" src="images/commentTransition.webp" class="CTImgSlow">
                 <div id="seeYouText">STAY EPIC</div>
-                <img src="images/commentTransitionCut.webp" class="CTImgSlow">
+                <img loading="lazy" decoding="async" src="images/commentTransitionCut.webp" class="CTImgSlow">
             </div>
         </section>
     </section>

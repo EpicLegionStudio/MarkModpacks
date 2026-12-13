@@ -144,8 +144,11 @@ const Loader = (() => {
         if (!screen.classList.contains("hideLoader")) requestAnimationFrame(draw);
     }
 
-    // Everything already in the page: its images, the hero picture and both fonts.
-    Array.from(document.images).forEach(trackImage);
+    // What the first screens need: the page's eager images, the hero picture and both fonts.
+    // Pictures further down are loading="lazy"; they start once this screen is gone (init below).
+    Array.from(document.images)
+        .filter((img) => img.loading !== "lazy")
+        .forEach(trackImage);
     trackImage(heroImage);
     track(document.fonts.load('1em "Helina"'));
     track(document.fonts.load('1em "Geist"'));
@@ -177,4 +180,10 @@ function init() {
     document.querySelector(".main-title").classList.add("reveal");
     document.querySelector(".mainTitle3").classList.add("reveal");
     document.dispatchEvent(new Event("loaded"));
+
+    // Now fetch the pictures further down in the background, so they're ready before anyone
+    // scrolls that far (the pinned sections move them about, so don't leave it to "lazy").
+    setTimeout(() => {
+        document.querySelectorAll('img[loading="lazy"]').forEach((img) => (img.loading = "eager"));
+    }, 800);
 }

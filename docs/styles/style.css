@@ -95,14 +95,12 @@ a {
 }
 
 .main-title::selection,
-.sub-title::selection,
 .mainTitle3::selection,
-.mainTitle3 img,
-#Title {
+.mainTitle3 img {
     user-select: none;
 }
 
-*:not(.main-title, .sub-title, .mainTitle3, .mainTitle3 img, #Title)::selection {
+*:not(.main-title, .mainTitle3, .mainTitle3 img)::selection {
     background-color: rgb(64, 70, 85);
 }
 
@@ -182,36 +180,6 @@ a {
     background-image: url("../images/headerBackgroundNight.webp");
 }
 
-@keyframes text-clip {
-    from {
-        clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%);
-    }
-
-    to {
-        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-    }
-}
-
-@keyframes left1 {
-    from {
-        transform: translateX(35%);
-    }
-
-    to {
-        transform: none;
-    }
-}
-
-@keyframes left2 {
-    from {
-        transform: translateX(55%);
-    }
-
-    to {
-        transform: none;
-    }
-}
-
 @keyframes left3 {
     from {
         opacity: 0;
@@ -231,185 +199,7 @@ a {
     margin-top: 1lvw;
 }
 
-.viewMoreAndProfile {
-    top: -100%;
-    position: relative;
-    margin-left: auto;
-    display: flex;
-    margin-right: 2.25lvw;
-    margin-top: 1.25lvw;
-    transition: top 1s cubic-bezier(0.5, 0, 0.1, 1);
-    transition-delay: 1.6s;
-    font-size: 1lvw;
-}
-
-.viewMoreIconBackground {
-    position: relative;
-    background-color: rgb(11, 31, 50);
-    display: flex;
-    align-items: center;
-    justify-content: right;
-    border-radius: 1.25em;
-    height: 4.75em;
-    padding: 0.1875em;
-    overflow: hidden;
-    transition: width 0.6s cubic-bezier(0.5, 0, 0.1, 1);
-}
-
-.profileTitleContainer {
-    height: 100%;
-    background-color: rgb(13, 18, 28);
-    color: var(--primaryClr);
-    font-family: "Helina", sans-serif;
-    font-size: 1.25em;
-    border-radius: 0.9em;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    padding-left: 1em;
-    padding-right: 1em;
-    gap: 0.4em;
-    white-space: nowrap;
-}
-
-#titleTabs {
-    display: flex;
-    flex-direction: row;
-    position: absolute;
-    cursor: pointer;
-    overflow: hidden;
-}
-
-.titleTab {
-    position: relative;
-
-    color: var(--primaryClr);
-    font-family: "Helina", sans-serif;
-    margin-left: 1.75em;
-    white-space: nowrap;
-    line-height: 1em;
-    transform: translateY(-100%);
-    transition: transform 0.1s ease-out;
-    display: flex;
-}
-
-.titleTab span {
-    position: relative;
-    overflow: hidden;
-    transition: transform 0.6s, opacity 0.6s;
-}
-
-.titleTab span.out {
-    display: inline-flex;
-}
-
-.titleTab span.in {
-    position: absolute;
-    left: 0;
-    opacity: 0;
-    transform: translateX(100%);
-}
-
-.titleTab:hover span.out {
-    opacity: 0;
-    transform: translateX(-100%);
-}
-
-.titleTab:hover span.in {
-    opacity: 1;
-    transform: translateX(0);
-}
-.emptyLetterSpace {
-    padding: 0 0.1em;
-}
-
-#settingsSignIn {
-    position: absolute;
-    background-color: rgb(13, 18, 28);
-    width: 50%;
-    height: 30%;
-    left: 40%;
-    top: 75%;
-    clip-path: polygon(50% 10%, 55% 0, 60% 10%, 100% 10%, 100% 100%, 0 100%, 0 10%);
-    justify-content: center;
-    align-items: center;
-    display: none;
-}
-
-#settingsSignIn.settingsActive {
-    display: flex;
-}
-
-#settingsSignIn a {
-    font-family: "Helina", sans-serif;
-    color: var(--primaryClr);
-}
-
-#ProfilePFP {
-    width: 2em;
-    height: 2em;
-    border-radius: 50%;
-}
-
-#viewMoreIcon {
-    position: relative;
-    right: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: inherit;
-    height: 100%;
-    padding: 0 1.75em 0 2.5em;
-    margin-right: 0.3em;
-    transition: right 0.6s cubic-bezier(0.5, 0, 0.1, 1);
-}
-
-#viewMoreIcon span {
-    position: absolute;
-    width: 1em;
-    height: 0.2em;
-    background-color: var(--primaryClr);
-    color: var(--primaryClr);
-    border-radius: 0.1em;
-}
-
-#viewMoreMiddle {
-    opacity: 1;
-    transition: opacity 0s 0.5s;
-}
-
-#viewMoreMiddle.navArrow {
-    opacity: 0;
-}
-
-#viewMoreTop {
-    margin-top: 0.8em;
-    transform: rotate(0);
-    transform-origin: 100% 50%;
-    transition: margin-top 0.3s 0.5s ease-in-out, transform 0.5s cubic-bezier(0.5, 0, 0.1, 1);
-}
-
-#viewMoreBottom {
-    margin-bottom: 0.8em;
-    transform: rotate(0);
-    transform-origin: 100% 50%;
-    transition: margin-bottom 0.3s 0.5s ease-in-out, transform 0.5s cubic-bezier(0.5, 0, 0.1, 1);
-}
-
-#viewMoreTop.navArrow {
-    margin-top: 0;
-    transform: rotate(-30deg);
-    transition: margin-top 0.4s ease-in-out, transform 0.4s 0.4s cubic-bezier(0.5, 0, 0.1, 1);
-}
-
-#viewMoreBottom.navArrow {
-    margin-bottom: 0;
-    transform: rotate(30deg);
-    transition: margin-bottom 0.4s ease-in-out, transform 0.4s 0.4s cubic-bezier(0.5, 0, 0.1, 1);
-}
-
 .main-title,
-.sub-title,
 .mainTitle3 {
     background-image: linear-gradient(45deg, var(--primaryClr), #E8E2DE);
     background-size: 100%;
@@ -427,15 +217,6 @@ a {
     font-size: 11.5lvw;
     font-family: "Helina";
     margin-bottom: -0.5lvw;
-}
-
-.sub-title {
-    position: relative;
-    max-width: 50%;
-    font-size: 3.75lvw;
-    left: 0.75em;
-    font-family: "Helina";
-    margin-top: -1.7lvw;
 }
 
 .mainTitle3 {
@@ -470,9 +251,6 @@ a {
 
 .main-title.reveal .titleLine + .titleLine > span {
     transition-delay: 0.3s;
-}
-.sub-title.reveal {
-    animation: text-clip 1s 0.6s cubic-bezier(0.5, 0, 0.1, 1) both, left2 1s 1.6s cubic-bezier(0.5, 0, 0.1, 1) both;
 }
 .mainTitle3.reveal {
     animation: left3 0.8s 1.2s cubic-bezier(0.5, 0, 0.1, 1) both;
@@ -532,7 +310,3 @@ a {
     color: var(--secondaryClr);
 }
 
-
-/* body:not(.hideCursor) {
-    cursor: none;
-} */

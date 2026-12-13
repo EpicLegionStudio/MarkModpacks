@@ -71,9 +71,7 @@
 }
 
 /* Helina is a condensed display font: give it a little room at small sizes. */
-.titleTab,
-.mainTitle3,
-#profileSignInUsername {
+.mainTitle3 {
     letter-spacing: 0.06em;
 }
 
@@ -94,7 +92,7 @@
     html, body, * {
         cursor: url("../icons/cursor.svg") 11 11, auto;
     }
-    a, a *, button, [onclick], [onclick] *, button * {
+    a, a *, button, button * {
         cursor: url("../icons/cursor-pointer.svg") 11 11, pointer;
     }
     /* Modpack picture pile: an arrow for the half you're over (previous / next picture) */

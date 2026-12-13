@@ -78,8 +78,8 @@ function build() {
         el.addEventListener("pointermove", (e) => e.pointerType === "mouse" && schedulePreview(i));
         items.push({ el, line, button });
 
-        // The pile. The top three pictures of every pile load straight away (they all show);
-        // the rest wait until the page has loaded.
+        // The pile. The first pack's top three pictures load straight away (the loading screen
+        // waits for them); the rest wait until the page has loaded.
         const pileEl = make("div", "packPile", packPiles);
         pileEl.style.visibility = "hidden";
         const images = Array.from({ length: PICTURES }, (_, n) => {
@@ -88,7 +88,7 @@ function build() {
             img.draggable = false;
             img.decoding = "async";
             const src = `images/${pack.prefix}${n + 1}.webp`;
-            if (n < 3) img.src = src;
+            if (n < 3 && piles.length === 0) img.src = src;
             else img.dataset.src = src;
             return img;
         });
@@ -296,9 +296,21 @@ Loader.track(
         .catch((err) => console.error("Could not load data/modpacks.json", err))
 );
 
-// Once the page is in, load the rest of the pictures, and measure again with the real fonts.
+// Once the page is in, load the rest of the pictures (whichever comes last: the page or the
+// list), and measure again with the real fonts.
+function loadRest() {
+    if (document.readyState !== "complete") return;
+    piles.forEach(({ images }) =>
+        images.forEach((img) => {
+            if (!img.dataset.src) return;
+            img.src = img.dataset.src;
+            delete img.dataset.src;
+        })
+    );
+}
+document.addEventListener("loaded", loadRest); // the loading screen has gone
 window.addEventListener("load", () => {
-    piles.forEach(({ images }) => images.forEach((img) => img.dataset.src && (img.src = img.dataset.src)));
+    loadRest();
     document.fonts.ready.then(() => ScrollTrigger.refresh()); // headings in the real fonts can change the page height
     ScrollTrigger.refresh();
 });
